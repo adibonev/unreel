@@ -1,0 +1,26 @@
+# Build plan — every phase ends with an on-device check
+
+Work one phase at a time. A phase is done only when its check passes on the owner's iPhone via TestFlight.
+
+| # | Phase | Scope | Done when |
+|---|---|---|---|
+| 0 | Foundation ✅ | XcodeGen project, 4 targets, App Group, Family Controls entitlement, String Catalog (en + bg, de, es, fr, pt-BR), CI → TestFlight, product list screen | Build arrives in TestFlight and shows the 3 products with prices |
+| 1 | Browser core | One long-lived `WKWebView` (`WebViewStore`), default data store, fade-in without white flash, process-termination reload, back-swipe, pull-to-refresh, inline video, photo upload, external links → Safari | Login survives force-quit + 3 restarts; no white flash on cold start (screen recording, frame by frame); photo upload in a DM works; after 1 h in background the feed returns without a blank page |
+| 2 | Filters | Bundled `filters.json` → ContentRuleList + documentStart CSS + small observer; URL route guard for `/reels/`, `/explore/`; debug overlay with match counts (debug builds only); HTML fixture test | 30-min recorded session: 0 visible Reels in feed, profiles, search; tapping a Reels link returns within 300 ms; works with Instagram in Bulgarian AND English; fixture test green in CI |
+| 3 | Redirect + onboarding check | Shortcuts automation instructions (iOS 27 import path / iOS 17–26 manual with textless video + captions), "Test now" button using an App Group timestamp | Green "Works!" within 3 s; with the automation removed the test clearly FAILS; Instagram DM notification → tap → lands in Unreel |
+| 4 | Screen Time protection | `.individual` auth, picker with validation, Monitor threshold 2–3 min → shield, ShieldAction → local notification, revocation check on foreground, `denyAppRemoval` | Delete the automation → Instagram is shielded within ~5 min; revoke Screen Time access → app shows "Protection is off"; Instagram can't be deleted while protected; record whether the automation still fires on a shielded app |
+| 5 | PIN, toggles, 24h | PBKDF2 PIN in Keychain, attempt limit, 24h unlock with server time, toggles (Reels from DMs, Stories, suggested posts) behind PIN | Unit tests for timer with injected `now`; changing the device clock doesn't shorten 24h; 5 wrong PINs → lockout; "Reels from DMs" opens one reel without disabling other filters and without swiping to the next |
+| 6 | UX, paywall, localization | Onboarding (springs, numericText, haptics), custom StoreKit 2 paywall, `.storekit` config, Reduce Motion, all strings translated | Sandbox purchases (monthly/yearly with trial, lifetime) + Restore + offline retry work; 0 untranslated strings in bg; smooth at 120 Hz in a screen recording |
+| 7 | Submission | Review notes stressing the native layer, neutral name, disclaimer, privacy policy, App Privacy, screenshots | Approved; if rejected (4.2 / 5.2.2) fix only the stated reason |
+| 8 | After launch | Remote `filters.json` (data only) + daily anonymous health ping; posting mode via own App Intent; then Facebook (own data store), then YouTube | A broken selector is detected within 24 h and fixed without an app update; posting mode creates no redirect loops (10 tries in a row) |
+
+## Do NOT build (over-engineering for v1)
+fetch/GraphQL patching · own backend · RevenueCat · SwiftData · iOS 26 SwiftUI `WebView` · several data stores for Instagram · DI containers / protocols "just in case" · signing `filters.json` before a remote channel exists · posting mode before the redirect is proven stable.
+
+## Open questions to test on device (record results in the PR)
+- Does the Shortcuts automation still fire when Instagram is shielded?
+- Exactly which apps `denyAppRemoval` covers under `.individual`.
+- iOS 27 shared shortcut: does "Run Immediately" survive the import? Is bug FB24252363 fixed?
+- Does `continueInForeground` ask for confirmation when run from an automation?
+- Can a single `/reel/{id}` be locked against swiping to the next reel?
+- Does Instagram show a login checkpoint for a WKWebView login on a new account?

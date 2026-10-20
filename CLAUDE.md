@@ -1,5 +1,7 @@
 # Unreel — Instagram without Reels (iOS)
 
+Full agent instructions: `.github/copilot-instructions.md`. Phase plan: `docs/PLAN.md`. Summary below.
+
 ## Product (decided)
 - iOS 17+, Swift + SwiftUI. Instagram first; Facebook/YouTube later.
 - instagram.com in one long-lived WKWebView; Reels always blocked (no toggle).

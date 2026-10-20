@@ -1,0 +1,126 @@
+# Unreel — instructions for AI coding agents
+
+Read this whole file before every task. Also read `docs/PLAN.md` (phases and done-checks).
+`docs/research/architecture-report.md` is background research (Bulgarian) — consult it for details, but this file wins on any conflict.
+
+## 1. What we are building
+
+**Unreel: Reels Blocker** — an iOS app that lets people use Instagram **without Reels**, and makes it hard to escape back to the real Instagram app.
+
+- The user keeps the useful parts of Instagram: feed of people they follow, Stories, DMs, posting, search.
+- Reels are **always** blocked. There is no setting to turn them back on.
+- Target user: someone who already tried Screen Time or apps like Dull and kept bypassing them. We are the *strict* option.
+- Sold worldwide (subscription). English is the base language.
+
+### Why we win vs. the main competitor (Dull, getdull.app)
+Dull also wraps instagram.com in a WebView and redirects the real Instagram app — but via a Screen Time **shield**, which makes iOS **mute all Instagram notifications** (no DM alerts), needs 3 taps (shield → "send me to dull" → notification), and every protection is optional with one-tap escapes ("leave it as is", "skip for now", "bypass filters this session", redirect disabled instantly, 24h delay off by default).
+
+Our differentiators — protect these in every design decision:
+1. **Redirect that keeps notifications**: a Shortcuts personal automation ("When Instagram is opened → open Unreel") instead of a shield. ~1 s, tested on device.
+2. **Strict by default**: no one-tap bypass, no "leave it as is". Loosening anything needs a PIN held by *another person* or a 24-hour wait.
+3. **Setup verification**: onboarding proves the redirect works (user opens Instagram and must land in Unreel) before finishing.
+4. **A Reel sent in a DM** can be watched (if the toggle is on) — only that single Reel, no swipe to the next one, other filters stay on.
+5. Fast filter fixes (selectors as remote *data*, see §6), lower price, localized.
+
+## 2. Architecture — three layers, keep it this simple
+
+```
+Real Instagram app ──(Shortcuts automation)──► Unreel app
+                                                 │
+            ┌────────────────────────────────────┼─────────────────────────┐
+            │ Web layer                          │ Protection layer        │
+            │ one WKWebView → instagram.com      │ FamilyControls .individual
+            │ ContentRuleList + CSS + small JS   │ DeviceActivity monitor  │
+            │ route guard (/reels, /explore)     │ → ManagedSettings shield│
+            └────────────────────────────────────┴─────────────────────────┘
+                          shared state: App Group group.com.adi.unreel
+```
+
+### 2.1 Web layer (main app)
+- **One** `WKWebView`, created once at launch in a `WebViewStore` (@Observable, owned by the App). The SwiftUI `UIViewRepresentable` only returns that existing instance — never creates a new one, never lets SwiftUI recreate it.
+- `WKWebsiteDataStore.default()` — persists cookies/login across launches. (Per-platform stores only when Facebook arrives, iOS 17 `WKWebsiteDataStore(forIdentifier:)`.)
+- Mobile Safari user agent. Log in with Instagram username/password (not "Continue with Facebook").
+- Implement `webViewWebContentProcessDidTerminate` → reload (otherwise blank white page).
+- Native feel: `allowsBackForwardNavigationGestures = true`, pull-to-refresh, `allowsInlineMediaPlayback = true`, disable link previews and zoom, correct safe areas, photo/camera upload for posting and DMs (localized Info.plist usage strings).
+- No white flash: webview transparent over a matching background colour, keep it at opacity 0 and fade in when the page has drawn (not merely on didFinish).
+- Links outside instagram.com open in Safari.
+
+### 2.2 Filtering (inside the web layer)
+Apply in this order; stop at the first layer that solves the problem:
+1. **`WKContentRuleList`** (compiled JSON, `css-display-none` / `block`), compiled once and cached via `WKContentRuleListStore`. Applies before paint → no flash.
+2. **CSS injected at `.atDocumentStart`** (`WKUserScript`, main frame), `:has()` allowed for hiding a parent.
+3. **Small JS `MutationObserver`** only for what CSS can't do. Observe narrowly, batch with `requestAnimationFrame`, never scan the full document on every mutation.
+4. **Route guard**: SPA navigation (`history.pushState`) does NOT trigger `decidePolicyFor`. Observe `webView.url` via KVO (and/or a tiny pushState hook in `.page` content world posting a message). Block `/reels/` and `/explore/` → go back/home within ~300 ms. Allow a single `/reel/{id}` only when the "Reels from DMs" toggle is on, and block moving to the next reel.
+
+Selector rules (critical — the app is worldwide):
+- **Never** select by visible text or `aria-label` (they are localized). Use `href` patterns (`/reels/`, `/reel/`, `/explore/`), `data-*` attributes (e.g. `data-reel-type="suggested"`), `role`, and structure.
+- Never rely on obfuscated class names.
+- **Hide, don't remove** nodes React owns (removing `<main>` etc. breaks the page).
+- Do **not** patch `fetch`/XHR/GraphQL in v1 (Reels share endpoints with normal posts → breaks the page).
+- All selectors/rules live in one bundled `filters.json` (data, not code), loaded by the filter engine. Later the same JSON can be downloaded remotely (§6).
+
+### 2.3 Redirect (Shortcuts)
+- The user creates a personal automation: App → Instagram → "Is Opened" → Run Immediately → action "Open App: Unreel" (later: our own App Intent).
+- iOS 27+: automations can be shared inside a shortcut (installed off, one toggle). iOS 17–26: manual setup with short textless video + localized captions.
+- Verification: our App Intent / app launch writes a timestamp to the App Group; onboarding asks the user to open Instagram and checks for a fresh timestamp within a few seconds. Fail clearly if the automation is missing.
+- `openAppWhenRun` is static; conditional logic (e.g. "posting mode" bypass window) needs iOS 26 `supportedModes`/`continueInForeground` — test on device before relying on it.
+
+### 2.4 Protection layer (Screen Time, penalty only)
+- `AuthorizationCenter.shared.requestAuthorization(for: .individual)`. Re-check `authorizationStatus` on every foreground and in extension callbacks (the publisher is unreliable). If revoked → show "Protection is off".
+- `FamilyActivityPicker` → user selects Instagram (opaque tokens). Persist the `FamilyActivitySelection` (Codable) in App Group UserDefaults. Validate: exactly the intended app, not whole categories.
+- `DeviceActivityMonitor` extension (`com.adi.unreel.monitor`): repeating 00:00–23:59 schedule, event threshold ~2–3 min of real-Instagram use = the automation was removed → apply `ManagedSettingsStore().shield.applications`. Make handlers idempotent; re-call `startMonitoring` on each app launch; keep the extension tiny (≈6 MB memory limit).
+- Shield extensions: `ShieldConfiguration` (`.shieldconfig`) for our custom shield look; `ShieldAction` (`.shieldaction`) — a shield button cannot open our app (only `.none/.close/.defer`), so it posts a local notification "Open Unreel".
+- Shielded apps get their notifications muted by iOS — that's why the shield is only the penalty, never the normal path.
+- `denyAppRemoval` while protection is on (works under `.individual`, our own app stays deletable by design).
+
+### 2.5 PIN, toggles, 24h unlock
+- PIN set by another person; store only a salted PBKDF2 hash in the Keychain (access group via App Group if extensions need it). Rate-limit attempts (e.g. 5 wrong → lockout).
+- Keychain usually survives reinstall but Apple doesn't guarantee it — don't build security on that.
+- Toggles behind the PIN: Reels sent in DMs (single reel), Stories, suggested posts. Reels themselves: never.
+- 24h emergency unlock: start time from a trusted server time (simple HTTPS Date header is enough for v1) + monotonic uptime checks, so changing the device clock doesn't shorten it. Warn about the 24h rule clearly in onboarding and on the paywall.
+
+### 2.6 Monetization (StoreKit 2, no RevenueCat in v1)
+- Products: `com.adi.unreel.monthly`, `com.adi.unreel.yearly` (group "Pro", 7-day free trial each), `com.adi.unreel.lifetime` (non-consumable, no trial possible).
+- Custom paywall (SubscriptionStoreView can't show the lifetime purchase well). Shown at the end of onboarding, after the user has seen Instagram without Reels.
+- Always listen to `Transaction.updates`; entitlement from `Transaction.currentEntitlements`; Restore button required; no "free trial toggle" UI (rejected since 2026); clear billed amounts.
+- On trial expiry without purchase: lift shield + denyAppRemoval and tell the user how to remove the automation. Never hold their Instagram hostage.
+- Paid feature = the product as a whole, never "Screen Time blocking" itself (guideline 4.10).
+- Test with a `.storekit` configuration file and sandbox.
+
+## 3. Code rules (Karpathy guidelines — mandatory)
+- **Think first**: state assumptions in the PR description; if the task is ambiguous, ask instead of guessing.
+- **Simplest thing that works**. No speculative features, no abstraction for one use, no protocols "for testability" unless a test needs it, no DI containers.
+- **Change only what the task needs**. Don't reformat or refactor unrelated code; mention dead code instead of deleting it.
+- **Verifiable goals**: every task ends with a concrete check (unit test, or a described on-device TestFlight check). Logic (PIN, 24h timer with injected `now`, stats math, filter JSON parsing) gets Swift Testing tests.
+- Structure: plain feature folders (`Unreel/Web`, `Unreel/Protection`, `Unreel/Onboarding`, `Unreel/Paywall`, `Unreel/Settings`, `Unreel/Shared`). One `@Observable` store per feature. `Shared/` holds App Group keys and models used by extensions.
+- **Localization**: every user-facing string via String Catalog (`Unreel/Resources/Localizable.xcstrings`) with English source and translations for bg, de, es, fr, pt-BR. Never hardcode UI text. Info.plist usage strings via `InfoPlist.xcstrings`.
+- UI: SwiftUI, iOS 17 APIs. Springs everywhere (`.smooth`/`.snappy`, bounce ≤ 0.15), `contentTransition(.numericText())` for counting numbers, `.sensoryFeedback` for haptics, respect Reduce Motion. Keep `body` cheap; keep fast-changing values (timers) out of shared state.
+- Don't add dependencies (SPM packages) without a clear need stated in the PR.
+
+## 4. Build & CI (there is no Mac)
+- `project.yml` (XcodeGen) is the single source of truth. **Never commit `*.xcodeproj`**. Info.plists and entitlements are generated from `project.yml` into `Config/` — edit `project.yml`, not those files. New source folders must be added to the right target in `project.yml`.
+- Deployment target iOS 17.0, iPhone only (`TARGETED_DEVICE_FAMILY: "1"` set **per target** — XcodeGen defaults iOS targets to iPhone+iPad and App Store validation then fails).
+- Targets: `Unreel` (app), `UnreelMonitor`, `UnreelShieldConfig`, `UnreelShieldAction`. All share App Group `group.com.adi.unreel` and `com.apple.developer.family-controls`. Team `TUVMJC4VMX`, automatic signing.
+- Every push to `main` runs `.github/workflows/testflight.yml` (macos-15, newest Xcode): xcodegen → archive → export → upload to TestFlight using the ASC API key in repo secrets. Build number = run number.
+- On failure the workflow pushes logs to the `ci-logs` branch (`archive.errors.txt`, `export.errors.txt`) — read those to debug.
+- Work in branches/PRs; only merges to `main` trigger a TestFlight build (macOS minutes cost money). Use `[skip ci]` for docs-only commits.
+- Simulator can't test Screen Time; real verification happens on the owner's iPhone via TestFlight.
+
+## 5. Identifiers
+| Thing | Value |
+|---|---|
+| App name (store) | Unreel: Reels Blocker — home-screen name "Unreel" |
+| Bundle IDs | com.adi.unreel, com.adi.unreel.monitor, com.adi.unreel.shieldconfig, com.adi.unreel.shieldaction |
+| App Group | group.com.adi.unreel |
+| Team ID | TUVMJC4VMX |
+| Products | com.adi.unreel.monthly / .yearly / .lifetime |
+
+## 6. App Store & Meta constraints
+- Never use "Insta", "Gram", the Instagram glyph or gradient in the app name/icon. Mention Instagram only descriptively, with a "not affiliated with Instagram/Meta" disclaimer.
+- Guideline 2.5.2: remote updates may deliver **data only** (selectors, URL patterns in `filters.json`), never JavaScript or code. Always ship a bundled fallback.
+- Guideline 4.2: the app must be more than a website wrapper — the native protection, onboarding and stats are the product.
+- Nothing leaves the device (no analytics on browsing, credentials only inside the WebView). Privacy label "Data Not Collected" if we keep it that way.
+- Keep Instagram's ads (we're not an ad blocker) — lowers conflict with Meta.
+
+## 7. Known limits of instagram.com mobile web (accept them)
+No voice/video calls, no Live, limited Stories interactions, no Notes, voice messages may not work, no Reels camera. Posting mode (later) lets the user open the real app for 10 minutes for such cases.
