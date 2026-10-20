@@ -15,6 +15,10 @@ settings:
     SWIFT_VERSION: "5.0"
     SWIFT_EMIT_LOC_STRINGS: YES
     TARGETED_DEVICE_FAMILY: "1"
+  configs:
+    # Archive straight to App Store signing; TestFlight needs no registered devices.
+    Release:
+      CODE_SIGN_IDENTITY: Apple Distribution
 
 targets:
   Unreel:
