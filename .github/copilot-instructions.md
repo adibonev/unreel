@@ -86,6 +86,7 @@ Selector rules (critical — the app is worldwide):
 - On trial expiry without purchase: lift shield + denyAppRemoval and tell the user how to remove the automation. Never hold their Instagram hostage.
 - Paid feature = the product as a whole, never "Screen Time blocking" itself (guideline 4.10).
 - Test with a `.storekit` configuration file and sandbox.
+- App Store Connect has **no Bulgarian** metadata localization, so `product.displayName`/`description` come back in English for Bulgarian users. In the paywall show **our own** localized plan names/descriptions from the String Catalog; take only `displayPrice` (and period/trial info) from StoreKit.
 
 ## 3. Code rules (Karpathy guidelines — mandatory)
 - **Think first**: state assumptions in the PR description; if the task is ambiguous, ask instead of guessing.
