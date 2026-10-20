@@ -1,0 +1,18 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "No products found" : {
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Няма намерени продукти" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Keine Produkte gefunden" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se encontraron productos" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun produit trouvé" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhum produto encontrado" } }
+      }
+    },
+    "Unreel" : {
+      "shouldTranslate" : false
+    }
+  },
+  "version" : "1.0"
+}
