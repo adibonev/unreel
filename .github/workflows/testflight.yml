@@ -9,6 +9,9 @@ concurrency:
   group: testflight
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-15
@@ -50,7 +53,7 @@ jobs:
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             CURRENT_PROJECT_VERSION=${{ github.run_number }} \
-            | tail -n 200
+            2>&1 | tee "$RUNNER_TEMP/archive.log" | tail -n 200
 
       - name: Export and upload to TestFlight
         run: |
@@ -63,7 +66,19 @@ jobs:
             -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
-            | tail -n 200
+            2>&1 | tee "$RUNNER_TEMP/export.log" | tail -n 200
+
+      - name: Publish logs to ci-logs branch on failure
+        if: failure()
+        run: |
+          mkdir -p "$RUNNER_TEMP/logs"
+          cp "$RUNNER_TEMP"/*.log "$RUNNER_TEMP/logs/" 2>/dev/null || true
+          cd "$RUNNER_TEMP/logs"
+          for f in *.log; do grep -E "error:|warning: .*(sign|provision|entitle)|BUILD FAILED|ARCHIVE FAILED|EXPORT FAILED" "$f" > "${f%.log}.errors.txt" || true; done
+          git init -q -b ci-logs
+          git config user.name "ci"; git config user.email "ci@users.noreply.github.com"
+          git add -A && git commit -qm "Logs for run ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-logs
 
       - name: Remove API key
         if: always()
