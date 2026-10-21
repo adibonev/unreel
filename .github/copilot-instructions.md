@@ -17,7 +17,7 @@ Dull also wraps instagram.com in a WebView and redirects the real Instagram app 
 
 Our differentiators — protect these in every design decision:
 1. **Redirect that keeps notifications**: a Shortcuts personal automation ("When Instagram is opened → open Unreel") instead of a shield. ~1 s, tested on device.
-2. **Strict by default**: no one-tap bypass, no "leave it as is". Loosening anything needs a PIN held by *another person* or a 24-hour wait.
+2. **Strict by default**: no one-tap bypass, no "leave it as is". Loosening anything needs a PIN held by *another person* or a 48-hour wait.
 3. **Setup verification**: onboarding proves the redirect works (user opens Instagram and must land in Unreel) before finishing.
 4. **A Reel sent in a DM** can be watched (if the toggle is on) — only that single Reel, no swipe to the next one, other filters stay on.
 5. Fast filter fixes (selectors as remote *data*, see §6), lower price, localized.
@@ -74,20 +74,20 @@ Selector rules (critical — the app is worldwide):
 - `denyAppRemoval` while protection is on (works under `.individual`, our own app stays deletable by design).
 - **Browser hole**: instagram.com in Safari/Chrome bypasses the Shortcuts redirect. Use the Screen Time web-domain shield for instagram.com — but first verify on device it does not also block Unreel's own WKWebView (all iOS browsers use WebKit). Fallback: monitor the web domain with DeviceActivity and shield browsers only as a penalty. See `docs/PLAN.md` open questions.
 
-### 2.5 PIN, toggles, 24h unlock
+### 2.5 PIN, toggles, 48h unlock
 - PIN set by another person; store only a salted PBKDF2 hash in the Keychain (access group via App Group if extensions need it). Rate-limit attempts (e.g. 5 wrong → lockout).
 - Keychain usually survives reinstall but Apple doesn't guarantee it — don't build security on that.
 - Toggles behind the PIN: Reels sent in DMs (single reel), Stories, suggested posts. Reels themselves: never.
-- 24h emergency unlock: start time from a trusted server time (simple HTTPS Date header is enough for v1) + monotonic uptime checks, so changing the device clock doesn't shorten it. Warn about the 24h rule clearly in onboarding and on the paywall.
+- 48h unlock without PIN ("Stop protection" with the partner's PIN = immediate; without it = 48 hours): start time from a trusted server time (simple HTTPS Date header is enough for v1) + monotonic uptime checks, so changing the device clock doesn't shorten it. Warn about the 48h rule clearly in onboarding and on the paywall.
 
 ### 2.5b Deleting Unreel — accepted loophole, made costly (decided)
 - iOS cannot block deleting only our app (under `.individual` Apple guarantees the authorized app is always deletable, and deletion removes our restrictions). We do NOT use the global "Deleting Apps: Don't Allow" restriction — the owner decided not to restrict other apps.
 - Instead make leaving costly:
   - **Streak**: "days protected" counter on the main screen (stored on device only, App Group). A day counts when protection was on all day.
-  - Stopping protection from inside the app = the 24h cool-off; while counting down the app works normally and on every open asks "Still want to stop? You'll lose your N-day streak" with a prominent "Keep protection" button.
+  - Stopping protection from inside the app = the 48h cool-off; while counting down the app works normally and on every open asks "Still want to stop? You'll lose your N-day streak" with a prominent "Keep protection" button.
   - Deleting the app loses the streak, stats and settings (nothing in iCloud). Re-setup after reinstall goes through the full onboarding again (pause + questions + Screen Time + redirect check) — no "quick restore".
 - Never shame or guilt-trip in copy; state facts ("Your 23-day streak will reset").
-- **Don't advertise the loophole**: no UI, onboarding, FAQ or store text mentions that deleting the app removes protection. Talk only about the official path ("Stopping protection takes 24 hours").
+- **Don't advertise the loophole**: no UI, onboarding, FAQ or store text mentions that deleting the app removes protection. Talk only about the official path ("Stopping protection takes 48 hours").
 - **Never state falsehoods** either: never claim the app can't be deleted or that deleting triggers a cool-off. Support answers honestly if asked.
 
 ### 2.6 Monetization (StoreKit 2, no RevenueCat in v1)
@@ -103,7 +103,7 @@ Selector rules (critical — the app is worldwide):
 - **Think first**: state assumptions in the PR description; if the task is ambiguous, ask instead of guessing.
 - **Simplest thing that works**. No speculative features, no abstraction for one use, no protocols "for testability" unless a test needs it, no DI containers.
 - **Change only what the task needs**. Don't reformat or refactor unrelated code; mention dead code instead of deleting it.
-- **Verifiable goals**: every task ends with a concrete check (unit test, or a described on-device TestFlight check). Logic (PIN, 24h timer with injected `now`, stats math, filter JSON parsing) gets Swift Testing tests.
+- **Verifiable goals**: every task ends with a concrete check (unit test, or a described on-device TestFlight check). Logic (PIN, 48h timer with injected `now`, stats math, filter JSON parsing) gets Swift Testing tests.
 - Structure: plain feature folders (`Unreel/Web`, `Unreel/Protection`, `Unreel/Onboarding`, `Unreel/Paywall`, `Unreel/Settings`, `Unreel/Shared`). One `@Observable` store per feature. `Shared/` holds App Group keys and models used by extensions.
 - **Localization**: every user-facing string via String Catalog (`Unreel/Resources/Localizable.xcstrings`) with English source and translations for bg, de, es, fr, pt-BR. Never hardcode UI text. Info.plist usage strings via `InfoPlist.xcstrings`.
 - UI: SwiftUI, iOS 17 APIs. Springs everywhere (`.smooth`/`.snappy`, bounce ≤ 0.15), `contentTransition(.numericText())` for counting numbers, `.sensoryFeedback` for haptics, respect Reduce Motion. Keep `body` cheap; keep fast-changing values (timers) out of shared state.
