@@ -72,6 +72,7 @@ Selector rules (critical — the app is worldwide):
 - Shield extensions: `ShieldConfiguration` (`.shieldconfig`) for our custom shield look; `ShieldAction` (`.shieldaction`) — a shield button cannot open our app (only `.none/.close/.defer`), so it posts a local notification "Open Unreel".
 - Shielded apps get their notifications muted by iOS — that's why the shield is only the penalty, never the normal path.
 - `denyAppRemoval` while protection is on (works under `.individual`, our own app stays deletable by design).
+- **Browser hole**: instagram.com in Safari/Chrome bypasses the Shortcuts redirect. Use the Screen Time web-domain shield for instagram.com — but first verify on device it does not also block Unreel's own WKWebView (all iOS browsers use WebKit). Fallback: monitor the web domain with DeviceActivity and shield browsers only as a penalty. See `docs/PLAN.md` open questions.
 
 ### 2.5 PIN, toggles, 24h unlock
 - PIN set by another person; store only a salted PBKDF2 hash in the Keychain (access group via App Group if extensions need it). Rate-limit attempts (e.g. 5 wrong → lockout).
