@@ -52,6 +52,20 @@ Apply in this order; stop at the first layer that solves the problem:
 3. **Small JS `MutationObserver`** only for what CSS can't do. Observe narrowly, batch with `requestAnimationFrame`, never scan the full document on every mutation.
 4. **Route guard**: SPA navigation (`history.pushState`) does NOT trigger `decidePolicyFor`. Observe `webView.url` via KVO (and/or a tiny pushState hook in `.page` content world posting a message). Block `/reels/` and `/explore/` → go back/home within ~300 ms. Allow a single `/reel/{id}` only when the "Reels from DMs" toggle is on, and block moving to the next reel.
 
+Every entry point to a Reel must be closed (Reels are reachable from many places, not just the Reels tab):
+| Entry point | Required behaviour |
+|---|---|
+| Reels tab / `/reels/` | Hidden + route blocked |
+| Explore grid / `/explore/` | Hidden + route blocked (search bar stays, results show accounts/hashtags, no reel tiles) |
+| Reels in the home feed (suggested and from followed accounts) | Hidden |
+| Reel tiles in search results and on profiles (Reels tab, reel tiles in the grid) | Hidden |
+| **Stories that share a Reel** (reshared reel / "Watch reel" link or sticker) | Can't open the reel: tapping the attachment is blocked; if the story frame itself plays the reel, skip to the next story frame |
+| Reel links opened from anywhere else (shared links, comments, notifications) | Blocked |
+| Reel sent in a DM | Blocked by default; if the PIN-locked "Reels from DMs" toggle is on → open only that single reel, no swipe to the next |
+
+Rule for `/reel/{id}`: allowed **only** when the previous route was `/direct/...` AND the "Reels from DMs" toggle is on. Every other path to a reel is blocked.
+The exact DOM of stories with reshared reels must be inspected live (Instagram changes it often) — keep these selectors in `filters.json`.
+
 Selector rules (critical — the app is worldwide):
 - **Never** select by visible text or `aria-label` (they are localized). Use `href` patterns (`/reels/`, `/reel/`, `/explore/`), `data-*` attributes (e.g. `data-reel-type="suggested"`), `role`, and structure.
 - Never rely on obfuscated class names.
