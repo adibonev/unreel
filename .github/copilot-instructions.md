@@ -80,6 +80,14 @@ Selector rules (critical — the app is worldwide):
 - Toggles behind the PIN: Reels sent in DMs (single reel), Stories, suggested posts. Reels themselves: never.
 - 24h emergency unlock: start time from a trusted server time (simple HTTPS Date header is enough for v1) + monotonic uptime checks, so changing the device clock doesn't shorten it. Warn about the 24h rule clearly in onboarding and on the paywall.
 
+### 2.5b Deleting Unreel — accepted loophole, made costly (decided)
+- iOS cannot block deleting only our app (under `.individual` Apple guarantees the authorized app is always deletable, and deletion removes our restrictions). We do NOT use the global "Deleting Apps: Don't Allow" restriction — the owner decided not to restrict other apps.
+- Instead make leaving costly:
+  - **Streak**: "days protected" counter on the main screen (stored on device only, App Group). A day counts when protection was on all day.
+  - Stopping protection from inside the app = the 24h cool-off; while counting down the app works normally and on every open asks "Still want to stop? You'll lose your N-day streak" with a prominent "Keep protection" button.
+  - Deleting the app loses the streak, stats and settings (nothing in iCloud). Re-setup after reinstall goes through the full onboarding again (pause + questions + Screen Time + redirect check) — no "quick restore".
+- Never shame or guilt-trip in copy; state facts ("Your 23-day streak will reset").
+
 ### 2.6 Monetization (StoreKit 2, no RevenueCat in v1)
 - Products: `com.adi.unreel.monthly`, `com.adi.unreel.yearly` (group "Pro", 7-day free trial each), `com.adi.unreel.lifetime` (non-consumable, no trial possible).
 - Custom paywall (SubscriptionStoreView can't show the lifetime purchase well). Shown at the end of onboarding, after the user has seen Instagram without Reels.

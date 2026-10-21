@@ -7,6 +7,7 @@ Full agent instructions: `.github/copilot-instructions.md`. Phase plan: `docs/PL
 - instagram.com in one long-lived WKWebView; Reels always blocked (no toggle).
 - Toggles behind a PIN held by another person: Reels sent in DMs (single reel, no swipe to next), Stories, suggested posts. 24h delayed emergency unlock.
 - Redirect from the real Instagram via a Shortcuts automation (keeps notifications). Screen Time (FamilyControls `.individual`) is only the penalty: DeviceActivity detects real-Instagram use → shield.
+- Deleting Unreel can't be blocked on iOS (we won't restrict other apps); leaving is made costly instead: "days protected" streak, 24h cool-off with streak-loss prompt, full re-onboarding after reinstall.
 - Worldwide. English is the base language; also bg, de, es, fr, pt-BR. No hardcoded user-facing strings — String Catalog only. Filters must never depend on UI text (localized aria-labels).
 - Products: com.adi.unreel.monthly / .yearly (7-day free trial) / .lifetime (no trial).
 
