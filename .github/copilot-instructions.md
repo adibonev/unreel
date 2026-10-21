@@ -87,6 +87,8 @@ Selector rules (critical — the app is worldwide):
   - Stopping protection from inside the app = the 24h cool-off; while counting down the app works normally and on every open asks "Still want to stop? You'll lose your N-day streak" with a prominent "Keep protection" button.
   - Deleting the app loses the streak, stats and settings (nothing in iCloud). Re-setup after reinstall goes through the full onboarding again (pause + questions + Screen Time + redirect check) — no "quick restore".
 - Never shame or guilt-trip in copy; state facts ("Your 23-day streak will reset").
+- **Don't advertise the loophole**: no UI, onboarding, FAQ or store text mentions that deleting the app removes protection. Talk only about the official path ("Stopping protection takes 24 hours").
+- **Never state falsehoods** either: never claim the app can't be deleted or that deleting triggers a cool-off. Support answers honestly if asked.
 
 ### 2.6 Monetization (StoreKit 2, no RevenueCat in v1)
 - Products: `com.adi.unreel.monthly`, `com.adi.unreel.yearly` (group "Pro", 7-day free trial each), `com.adi.unreel.lifetime` (non-consumable, no trial possible).
