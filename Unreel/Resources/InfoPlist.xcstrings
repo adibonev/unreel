@@ -1,0 +1,16 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSPhotoLibraryUsageDescription" : {
+      "comment" : "Photo upload permission for Instagram web uploads.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Изберете снимки за качване в Instagram." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wähle Fotos aus, um sie auf Instagram hochzuladen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Selecciona fotos para subirlas a Instagram." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Sélectionnez des photos à publier sur Instagram." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Selecione fotos para enviar ao Instagram." } }
+      }
+    }
+  },
+  "version" : "1.0"
+}
