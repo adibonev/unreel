@@ -32,6 +32,8 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         ITSAppUsesNonExemptEncryption: false
         NSPhotoLibraryUsageDescription: Select photos to upload on Instagram.
+        NSCameraUsageDescription: Take photos or videos to upload on Instagram.
+        NSMicrophoneUsageDescription: Record audio for videos uploaded on Instagram.
     entitlements:
       path: Config/Unreel.entitlements
       properties:

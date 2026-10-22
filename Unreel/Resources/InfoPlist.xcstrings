@@ -1,6 +1,26 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "NSCameraUsageDescription" : {
+      "comment" : "Camera permission for Instagram uploads.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Направете снимки или видеа за качване в Instagram." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nimm Fotos oder Videos auf, um sie auf Instagram hochzuladen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Toma fotos o videos para subirlos a Instagram." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Prenez des photos ou des vidéos à publier sur Instagram." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tire fotos ou grave vídeos para enviar ao Instagram." } }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "comment" : "Microphone permission for Instagram video uploads.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Записвайте аудио за видеа, качвани в Instagram." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nimm Audio für Videos auf, die auf Instagram hochgeladen werden." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Graba audio para videos subidos a Instagram." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Enregistrez l’audio des vidéos publiées sur Instagram." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Grave áudio para vídeos enviados ao Instagram." } }
+      }
+    },
     "NSPhotoLibraryUsageDescription" : {
       "comment" : "Photo upload permission for Instagram web uploads.",
       "localizations" : {

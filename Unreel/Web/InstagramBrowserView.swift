@@ -83,6 +83,7 @@ final class WebViewStore: NSObject {
         contentController.add(self, name: Self.pageDidDrawMessageName)
 
         webView.navigationDelegate = self
+        webView.uiDelegate = self
         webView.customUserAgent = Self.mobileSafariUserAgent
         webView.allowsBackForwardNavigationGestures = true
         webView.allowsLinkPreview = false
@@ -95,10 +96,6 @@ final class WebViewStore: NSObject {
         webView.scrollView.refreshControl = refreshControl
 
         webView.load(URLRequest(url: Self.instagramURL))
-    }
-
-    deinit {
-        webView.configuration.userContentController.removeScriptMessageHandler(forName: Self.pageDidDrawMessageName)
     }
 
     @objc private func handlePullToRefresh() {
@@ -129,19 +126,18 @@ extension WebViewStore: WKScriptMessageHandler {
 }
 
 extension WebViewStore: WKNavigationDelegate {
-    func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
-        isPageVisible = false
-    }
-
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        isPageVisible = true
         finishRefreshing()
     }
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        isPageVisible = true
         finishRefreshing()
     }
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        isPageVisible = true
         finishRefreshing()
     }
 
@@ -169,5 +165,26 @@ extension WebViewStore: WKNavigationDelegate {
         }
 
         decisionHandler(.allow)
+    }
+}
+
+extension WebViewStore: WKUIDelegate {
+    func webView(
+        _ webView: WKWebView,
+        createWebViewWith configuration: WKWebViewConfiguration,
+        for navigationAction: WKNavigationAction,
+        windowFeatures: WKWindowFeatures
+    ) -> WKWebView? {
+        guard navigationAction.targetFrame == nil, let url = navigationAction.request.url else {
+            return nil
+        }
+
+        if isInstagram(url: url) {
+            webView.load(navigationAction.request)
+        } else {
+            UIApplication.shared.open(url)
+        }
+
+        return nil
     }
 }
