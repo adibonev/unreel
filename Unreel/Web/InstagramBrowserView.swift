@@ -99,8 +99,6 @@ final class WebViewStore: NSObject {
     let webView: WKWebView
     var isPageVisible = false
 
-    private let refreshControl = UIRefreshControl()
-
     override init() {
         let contentController = WKUserContentController()
         let drawScript = WKUserScript(
@@ -132,25 +130,12 @@ final class WebViewStore: NSObject {
         webView.scrollView.backgroundColor = .clear
         webView.scrollView.contentInsetAdjustmentBehavior = .never
 
-        refreshControl.addTarget(self, action: #selector(handlePullToRefresh), for: .valueChanged)
-        webView.scrollView.refreshControl = refreshControl
-
         webView.load(URLRequest(url: Self.instagramURL))
-    }
-
-    @objc private func handlePullToRefresh() {
-        webView.reload()
     }
 
     private func showPage() {
         guard !isPageVisible else { return }
         isPageVisible = true
-    }
-
-    private func finishRefreshing() {
-        if refreshControl.isRefreshing {
-            refreshControl.endRefreshing()
-        }
     }
 
     private func isInstagram(url: URL) -> Bool {
@@ -173,17 +158,14 @@ extension WebViewStore: WKScriptMessageHandler {
 extension WebViewStore: WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         showPage()
-        finishRefreshing()
     }
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
         showPage()
-        finishRefreshing()
     }
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
         showPage()
-        finishRefreshing()
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
