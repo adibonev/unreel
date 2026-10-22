@@ -8,15 +8,25 @@ struct InstagramBrowserView: View {
 
     var body: some View {
         ZStack {
-            Color(.systemBackground)
+            // Fills the status bar area above the web view.
+            Color(uiColor: .instagramBackground)
                 .ignoresSafeArea()
 
             InstagramWebViewRepresentable(
                 webView: webViewStore.webView,
                 isPageVisible: webViewStore.isPageVisible
             )
-            .ignoresSafeArea()
+            .ignoresSafeArea(edges: .bottom)
         }
+    }
+}
+
+extension UIColor {
+    // Instagram's page background, following the system appearance.
+    static let instagramBackground = UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0x0C / 255, green: 0x10 / 255, blue: 0x14 / 255, alpha: 1)
+            : .white
     }
 }
 
@@ -53,7 +63,7 @@ final class WebViewController: UIViewController {
         webView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(webView)
         NSLayoutConstraint.activate([
-            webView.topAnchor.constraint(equalTo: view.topAnchor),
+            webView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
             webView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             webView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             webView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
