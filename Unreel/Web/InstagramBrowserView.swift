@@ -74,7 +74,6 @@ final class WebViewController: UIViewController {
 final class WebViewStore: NSObject {
     private static let pageDidDrawMessageName = "pageDidDraw"
     private static let instagramURL = URL(string: "https://www.instagram.com/")!
-    private static let mobileSafariUserAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
     private static let pageDidDrawScript = """
     (function() {
       const notify = function() {
@@ -115,6 +114,9 @@ final class WebViewStore: NSObject {
         configuration.userContentController = contentController
         configuration.defaultWebpagePreferences.preferredContentMode = .mobile
         configuration.allowsInlineMediaPlayback = true
+        // Appended to WebKit's default user agent, which already carries the real iOS version.
+        let iOSMajorVersion = UIDevice.current.systemVersion.split(separator: ".").first ?? "17"
+        configuration.applicationNameForUserAgent = "Version/\(iOSMajorVersion).0 Mobile/15E148 Safari/604.1"
 
         webView = WKWebView(frame: .zero, configuration: configuration)
 
@@ -124,7 +126,6 @@ final class WebViewStore: NSObject {
 
         webView.navigationDelegate = self
         webView.uiDelegate = self
-        webView.customUserAgent = Self.mobileSafariUserAgent
         webView.allowsBackForwardNavigationGestures = true
         webView.allowsLinkPreview = false
         webView.isOpaque = false
