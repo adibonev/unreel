@@ -1,8 +1,7 @@
-import Observation
 import SwiftUI
 import UIKit
 
-// UIKit lifecycle so the diagnostics host mode can run the web view with no SwiftUI at all.
+// UIKit scene lifecycle: SwiftUI App without a scene manifest crashed WKWebView on iOS 27.
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {}
 
@@ -16,22 +15,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         let window = UIWindow(windowScene: windowScene)
         window.backgroundColor = .systemBackground
-
-        if Diagnostics.hostMode == .uiKitRoot {
-            let viewController = WebViewController(webView: webViewStore.webView, isPageVisible: webViewStore.isPageVisible)
-            window.rootViewController = viewController
-            // isPageVisible only ever changes once, from false to true.
-            withObservationTracking {
-                _ = webViewStore.isPageVisible
-            } onChange: { [webViewStore] in
-                Task { @MainActor in
-                    viewController.setPageVisible(webViewStore.isPageVisible)
-                }
-            }
-        } else {
-            window.rootViewController = UIHostingController(rootView: ContentView(webViewStore: webViewStore))
-        }
-
+        window.rootViewController = UIHostingController(rootView: ContentView(webViewStore: webViewStore))
         window.makeKeyAndVisible()
         self.window = window
     }

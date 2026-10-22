@@ -11,34 +11,12 @@ struct InstagramBrowserView: View {
             Color(.systemBackground)
                 .ignoresSafeArea()
 
-            if Diagnostics.hostMode == .view {
-                InstagramPlainWebViewRepresentable(
-                    webView: webViewStore.webView,
-                    isPageVisible: webViewStore.isPageVisible
-                )
-                .ignoresSafeArea()
-            } else {
-                InstagramWebViewRepresentable(
-                    webView: webViewStore.webView,
-                    isPageVisible: webViewStore.isPageVisible
-                )
-                .ignoresSafeArea()
-            }
+            InstagramWebViewRepresentable(
+                webView: webViewStore.webView,
+                isPageVisible: webViewStore.isPageVisible
+            )
+            .ignoresSafeArea()
         }
-    }
-}
-
-struct InstagramPlainWebViewRepresentable: UIViewRepresentable {
-    let webView: WKWebView
-    let isPageVisible: Bool
-
-    func makeUIView(context: Context) -> WKWebView {
-        webView.alpha = isPageVisible ? 1 : 0
-        return webView
-    }
-
-    func updateUIView(_ webView: WKWebView, context: Context) {
-        webView.fade(visible: isPageVisible)
     }
 }
 
@@ -83,16 +61,10 @@ final class WebViewController: UIViewController {
     }
 
     func setPageVisible(_ isPageVisible: Bool) {
-        webView.fade(visible: isPageVisible)
-    }
-}
-
-extension WKWebView {
-    func fade(visible: Bool) {
-        let alpha: CGFloat = visible ? 1 : 0
-        guard self.alpha != alpha else { return }
+        let alpha: CGFloat = isPageVisible ? 1 : 0
+        guard webView.alpha != alpha else { return }
         UIView.animate(withDuration: 0.2) {
-            self.alpha = alpha
+            self.webView.alpha = alpha
         }
     }
 }
@@ -101,6 +73,7 @@ extension WKWebView {
 @Observable
 final class WebViewStore: NSObject {
     private static let pageDidDrawMessageName = "pageDidDraw"
+    private static let instagramURL = URL(string: "https://www.instagram.com/")!
     private static let mobileSafariUserAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
     private static let pageDidDrawScript = """
     (function() {
@@ -126,18 +99,16 @@ final class WebViewStore: NSObject {
     let webView: WKWebView
     var isPageVisible = false
 
-    private let startURL = Diagnostics.startURL
+    private let refreshControl = UIRefreshControl()
 
     override init() {
         let contentController = WKUserContentController()
-        if Diagnostics.injectsPageDidDraw {
-            let drawScript = WKUserScript(
-                source: Self.pageDidDrawScript,
-                injectionTime: .atDocumentEnd,
-                forMainFrameOnly: true
-            )
-            contentController.addUserScript(drawScript)
-        }
+        let drawScript = WKUserScript(
+            source: Self.pageDidDrawScript,
+            injectionTime: .atDocumentEnd,
+            forMainFrameOnly: true
+        )
+        contentController.addUserScript(drawScript)
 
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = .default()
@@ -149,9 +120,7 @@ final class WebViewStore: NSObject {
 
         super.init()
 
-        if Diagnostics.injectsPageDidDraw {
-            contentController.add(self, name: Self.pageDidDrawMessageName)
-        }
+        contentController.add(self, name: Self.pageDidDrawMessageName)
 
         webView.navigationDelegate = self
         webView.uiDelegate = self
@@ -161,9 +130,16 @@ final class WebViewStore: NSObject {
         webView.isOpaque = false
         webView.backgroundColor = .clear
         webView.scrollView.backgroundColor = .clear
-        webView.scrollView.contentInsetAdjustmentBehavior = Diagnostics.automaticContentInset ? .automatic : .never
+        webView.scrollView.contentInsetAdjustmentBehavior = .never
 
-        webView.load(URLRequest(url: startURL))
+        refreshControl.addTarget(self, action: #selector(handlePullToRefresh), for: .valueChanged)
+        webView.scrollView.refreshControl = refreshControl
+
+        webView.load(URLRequest(url: Self.instagramURL))
+    }
+
+    @objc private func handlePullToRefresh() {
+        webView.reload()
     }
 
     private func showPage() {
@@ -171,9 +147,10 @@ final class WebViewStore: NSObject {
         isPageVisible = true
     }
 
-    // A custom diagnostics start URL keeps every link in the web view.
-    private func staysInApp(url: URL) -> Bool {
-        startURL != Diagnostics.defaultStartURL || isInstagram(url: url)
+    private func finishRefreshing() {
+        if refreshControl.isRefreshing {
+            refreshControl.endRefreshing()
+        }
     }
 
     private func isInstagram(url: URL) -> Bool {
@@ -196,14 +173,17 @@ extension WebViewStore: WKScriptMessageHandler {
 extension WebViewStore: WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         showPage()
+        finishRefreshing()
     }
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
         showPage()
+        finishRefreshing()
     }
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
         showPage()
+        finishRefreshing()
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
@@ -223,7 +203,7 @@ extension WebViewStore: WKNavigationDelegate {
             return
         }
 
-        guard staysInApp(url: url) else {
+        guard isInstagram(url: url) else {
             UIApplication.shared.open(url)
             decisionHandler(.cancel)
             return
@@ -244,7 +224,7 @@ extension WebViewStore: WKUIDelegate {
             return nil
         }
 
-        if staysInApp(url: url) {
+        if isInstagram(url: url) {
             webView.load(navigationAction.request)
         } else {
             UIApplication.shared.open(url)

@@ -126,6 +126,7 @@ Selector rules (critical — the app is worldwide):
 ## 4. Build & CI (there is no Mac)
 - `project.yml` (XcodeGen) is the single source of truth. **Never commit `*.xcodeproj`**. Info.plists and entitlements are generated from `project.yml` into `Config/` — edit `project.yml`, not those files. New source folders must be added to the right target in `project.yml`.
 - Deployment target iOS 17.0, iPhone only (`TARGETED_DEVICE_FAMILY: "1"` set **per target** — XcodeGen defaults iOS targets to iPhone+iPad and App Store validation then fails).
+- App lifecycle: UIKit AppDelegate + SceneDelegate with UIApplicationSceneManifest (SwiftUI App without a scene manifest crashed WKWebView on iOS 27). Keep Xcode-template Info.plist keys.
 - Targets: `Unreel` (app), `UnreelMonitor`, `UnreelShieldConfig`, `UnreelShieldAction`. All share App Group `group.com.adi.unreel` and `com.apple.developer.family-controls`. Team `TUVMJC4VMX`, automatic signing.
 - Every push to `main` runs `.github/workflows/testflight.yml` (macos-15, newest Xcode): xcodegen → archive → export → upload to TestFlight using the ASC API key in repo secrets. Build number = run number.
 - On failure the workflow pushes logs to the `ci-logs` branch (`archive.errors.txt`, `export.errors.txt`) — read those to debug.
