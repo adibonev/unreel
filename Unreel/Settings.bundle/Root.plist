@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PreferenceSpecifiers</key>
+	<array>
+		<dict>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+			<key>Title</key>
+			<string>Diagnostics</string>
+			<key>FooterText</key>
+			<string>Force quit Unreel after changing these.</string>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSMultiValueSpecifier</string>
+			<key>Title</key>
+			<string>Host mode</string>
+			<key>Key</key>
+			<string>diag.hostMode</string>
+			<key>DefaultValue</key>
+			<string>viewController</string>
+			<key>Titles</key>
+			<array>
+				<string>SwiftUI + view controller</string>
+				<string>SwiftUI + plain view</string>
+				<string>UIKit root, no SwiftUI</string>
+			</array>
+			<key>Values</key>
+			<array>
+				<string>viewController</string>
+				<string>view</string>
+				<string>uiKitRoot</string>
+			</array>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+			<key>Title</key>
+			<string>Inject pageDidDraw script</string>
+			<key>Key</key>
+			<string>diag.injectPageDidDraw</string>
+			<key>DefaultValue</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+			<key>Title</key>
+			<string>Automatic content inset</string>
+			<key>Key</key>
+			<string>diag.automaticContentInset</string>
+			<key>DefaultValue</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSTextFieldSpecifier</string>
+			<key>Title</key>
+			<string>Start URL</string>
+			<key>Key</key>
+			<string>diag.startURL</string>
+			<key>DefaultValue</key>
+			<string>https://www.instagram.com/</string>
+			<key>KeyboardType</key>
+			<string>URL</string>
+			<key>AutocapitalizationType</key>
+			<string>None</string>
+			<key>AutocorrectionType</key>
+			<string>No</string>
+		</dict>
+	</array>
+</dict>
+</plist>
