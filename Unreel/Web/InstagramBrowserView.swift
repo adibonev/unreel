@@ -11,9 +11,13 @@ struct InstagramBrowserView: View {
             Color(uiColor: .instagramBackground)
                 .ignoresSafeArea()
 
+            if !store.selectedWebTab.isPageVisible {
+                PageSkeleton()
+            }
+
             InstagramWebViewRepresentable(
-                webView: store.selectedWebTab.webView,
-                isPageVisible: store.selectedWebTab.isPageVisible
+                pages: store.createdWebTabs.map { WebPage(webView: $0.webView, isVisible: $0.isPageVisible) },
+                selectedWebView: store.selectedWebTab.webView
             )
             .ignoresSafeArea(edges: .bottom)
 
@@ -58,6 +62,34 @@ struct InstagramTabBar: View {
         .tabBarBackground()
         .padding(.horizontal, 24)
         .padding(.bottom, 4)
+    }
+}
+
+// Native placeholder in Instagram's layout while a tab's first page loads.
+struct PageSkeleton: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 14) {
+                ForEach(0..<6, id: \.self) { _ in
+                    Circle().frame(width: 64, height: 64)
+                }
+            }
+            HStack(spacing: 10) {
+                Circle().frame(width: 32, height: 32)
+                RoundedRectangle(cornerRadius: 4).frame(width: 120, height: 12)
+            }
+            Rectangle()
+                .aspectRatio(1, contentMode: .fit)
+                .padding(.horizontal, -12)
+            RoundedRectangle(cornerRadius: 4).frame(width: 220, height: 12)
+            RoundedRectangle(cornerRadius: 4).frame(width: 150, height: 12)
+        }
+        .padding(.horizontal, 12)
+        .padding(.top, 60)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .foregroundStyle(Color.primary.opacity(0.08))
+        .clipped()
+        .accessibilityHidden(true)
     }
 }
 
@@ -111,21 +143,26 @@ extension UIColor {
     }
 }
 
-struct InstagramWebViewRepresentable: UIViewControllerRepresentable {
+struct WebPage {
     let webView: WKWebView
-    let isPageVisible: Bool
+    let isVisible: Bool
+}
+
+struct InstagramWebViewRepresentable: UIViewControllerRepresentable {
+    let pages: [WebPage]
+    let selectedWebView: WKWebView
 
     func makeUIViewController(context: Context) -> WebViewController {
         WebViewController()
     }
 
     func updateUIViewController(_ viewController: WebViewController, context: Context) {
-        viewController.show(webView, isPageVisible: isPageVisible)
+        viewController.update(pages: pages, selectedWebView: selectedWebView)
     }
 }
 
-// Holds every tab's web view; each is added once and never re-parented.
-// Switching tabs only changes which one is visible.
+// Holds every tab's web view, preloaded ones included; each is added once and never
+// re-parented. Switching tabs only changes which one is visible.
 final class WebViewController: UIViewController {
     private var webViews: [WKWebView] = []
 
@@ -134,28 +171,35 @@ final class WebViewController: UIViewController {
         view.backgroundColor = .clear
     }
 
-    func show(_ webView: WKWebView, isPageVisible: Bool) {
-        if !webViews.contains(webView) {
-            webViews.append(webView)
-            webView.alpha = isPageVisible ? 1 : 0
-            webView.translatesAutoresizingMaskIntoConstraints = false
-            view.addSubview(webView)
-            NSLayoutConstraint.activate([
-                webView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-                webView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-                webView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-                webView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            ])
-        }
+    func update(pages: [WebPage], selectedWebView: WKWebView) {
+        for page in pages {
+            let webView = page.webView
+            let alpha: CGFloat = page.isVisible ? 1 : 0
 
-        for other in webViews {
-            other.isHidden = other !== webView
-        }
+            if !webViews.contains(webView) {
+                webViews.append(webView)
+                webView.alpha = alpha
+                webView.translatesAutoresizingMaskIntoConstraints = false
+                view.addSubview(webView)
+                NSLayoutConstraint.activate([
+                    webView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+                    webView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+                    webView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+                    webView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+                ])
+            }
 
-        let alpha: CGFloat = isPageVisible ? 1 : 0
-        guard webView.alpha != alpha else { return }
-        UIView.animate(withDuration: 0.2) {
-            webView.alpha = alpha
+            webView.isHidden = webView !== selectedWebView
+
+            // Only the visible web view fades in; background ones just switch.
+            guard webView.alpha != alpha else { continue }
+            if webView === selectedWebView {
+                UIView.animate(withDuration: 0.2) {
+                    webView.alpha = alpha
+                }
+            } else {
+                webView.alpha = alpha
+            }
         }
     }
 }

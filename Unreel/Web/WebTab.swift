@@ -30,8 +30,8 @@ final class WebTab: NSObject {
     })();
     """
 
-    // Hides Instagram's bottom nav, reads the username from it and sends links that belong
-    // to another native tab to the app. Matches by href and structure only, never by text.
+    // Hides Instagram's bottom nav and "Use the app" banner, reads the username from the nav and
+    // sends links that belong to another native tab to the app. Matches by href and structure only, never by text.
     private static func navScript(tab: BrowserStore.Tab, username: String?) -> String {
         let usernameLiteral = username.map { "\"\($0)\"" } ?? "null"
         return #"""
@@ -45,9 +45,35 @@ final class WebTab: NSObject {
             }
           };
 
+          // Instagram's own "Use the app" banner dismissal, set before the page reads it.
+          try {
+            localStorage.setItem("ig_uta_b", String(Date.now()));
+          } catch (error) {}
+
           const style = document.createElement("style");
-          style.textContent = "[data-unreel-nav] { display: none !important; }";
+          style.textContent = "[data-unreel-nav], [data-unreel-hidden] { display: none !important; }";
           document.documentElement.appendChild(style);
+
+          // Fallback: hide the fixed or sticky element around an app-store / open-in-app link.
+          const hideAppBanner = function() {
+            const links = document.querySelectorAll(
+              'a[href*="apps.apple.com"], a[href*="itunes.apple.com"], a[href^="instagram://"], a[href*="applink.instagram.com"]'
+            );
+            for (const link of links) {
+              if (link.closest("[data-unreel-hidden]")) {
+                continue;
+              }
+              let node = link;
+              while (node && node !== document.body) {
+                const position = getComputedStyle(node).position;
+                if (position === "fixed" || position === "sticky") {
+                  node.setAttribute("data-unreel-hidden", "");
+                  break;
+                }
+                node = node.parentElement;
+              }
+            }
+          };
 
           // The bottom nav is the fixed element holding both the Explore and a Reels link.
           let nav = null;
@@ -94,6 +120,7 @@ final class WebTab: NSObject {
             requestAnimationFrame(function() {
               scheduled = false;
               findNav();
+              hideAppBanner();
             });
           }).observe(document.documentElement, { childList: true, subtree: true });
 
@@ -211,6 +238,7 @@ final class WebTab: NSObject {
     private func showPage() {
         guard !isPageVisible else { return }
         isPageVisible = true
+        store.didShowFirstPage()
     }
 
     private func finishRefreshing() {

@@ -13,6 +13,7 @@ final class BrowserStore {
     }
 
     private static let usernameKey = "username"
+    private static let preloadOrder: [Tab] = [.messages, .search, .profile]
 
     private(set) var selectedTab: Tab = .home
     private(set) var webTabs: [Tab: WebTab] = [:]
@@ -20,6 +21,10 @@ final class BrowserStore {
 
     var selectedWebTab: WebTab {
         webTabs[selectedTab]!
+    }
+
+    var createdWebTabs: [WebTab] {
+        Tab.allCases.compactMap { webTabs[$0] }
     }
 
     var visibleTabs: [Tab] {
@@ -72,6 +77,26 @@ final class BrowserStore {
         username = newUsername
         UserDefaults.standard.set(newUsername, forKey: Self.usernameKey)
         webTabs[.profile]?.load(path: "/\(newUsername)/")
+        preloadNextTab()
+    }
+
+    func didShowFirstPage() {
+        preloadNextTab()
+    }
+
+    // After Home has drawn, loads the other tabs in the background one at a time,
+    // each after the previous one has drawn, so the first switch to them is instant.
+    private func preloadNextTab() {
+        guard webTabs[.home]?.isPageVisible == true else { return }
+        for tab in Self.preloadOrder {
+            if let webTab = webTabs[tab] {
+                guard webTab.isPageVisible else { return }
+                continue
+            }
+            guard let path = rootPath(of: tab) else { return }
+            webTabs[tab] = WebTab(tab: tab, path: path, store: self)
+            return
+        }
     }
 
     private func rootPath(of tab: Tab) -> String? {
