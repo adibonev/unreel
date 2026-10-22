@@ -1,0 +1,85 @@
+import Foundation
+import Observation
+
+// Owns one long-lived WebTab per native tab; tabs are created on first selection.
+@MainActor
+@Observable
+final class BrowserStore {
+    enum Tab: String, CaseIterable {
+        case home
+        case search
+        case messages
+        case profile
+    }
+
+    private static let usernameKey = "username"
+
+    private(set) var selectedTab: Tab = .home
+    private(set) var webTabs: [Tab: WebTab] = [:]
+    private(set) var username: String? = UserDefaults.standard.string(forKey: usernameKey)
+
+    var selectedWebTab: WebTab {
+        webTabs[selectedTab]!
+    }
+
+    var visibleTabs: [Tab] {
+        Tab.allCases.filter { $0 != .profile || username != nil }
+    }
+
+    // Like the native app, an open chat has no tab bar.
+    var isTabBarHidden: Bool {
+        selectedTab == .messages && selectedWebTab.path.hasPrefix("/direct/t/")
+    }
+
+    init() {
+        webTabs[.home] = WebTab(tab: .home, path: rootPath(of: .home)!, store: self)
+    }
+
+    func select(_ tab: Tab) {
+        if tab == selectedTab {
+            selectedWebTab.scrollToTop()
+        } else {
+            open(tab, path: nil)
+        }
+    }
+
+    // Selects `tab`, creating it if needed; a `path` is loaded unless the tab already shows it.
+    func open(_ tab: Tab, path: String?) {
+        if let webTab = webTabs[tab] {
+            if let path, path != webTab.path {
+                webTab.load(path: path)
+            }
+        } else {
+            guard let path = path ?? rootPath(of: tab) else { return }
+            webTabs[tab] = WebTab(tab: tab, path: path, store: self)
+        }
+        selectedTab = tab
+    }
+
+    // The tab that owns an Instagram path when it's opened from another tab.
+    func owner(ofPath path: String) -> Tab? {
+        if path.hasPrefix("/direct/") {
+            return .messages
+        }
+        if let username, path == "/\(username)/" || path == "/\(username)" {
+            return .profile
+        }
+        return nil
+    }
+
+    func didReadUsername(_ newUsername: String) {
+        guard newUsername != username else { return }
+        username = newUsername
+        UserDefaults.standard.set(newUsername, forKey: Self.usernameKey)
+        webTabs[.profile]?.load(path: "/\(newUsername)/")
+    }
+
+    private func rootPath(of tab: Tab) -> String? {
+        switch tab {
+        case .home: "/"
+        case .search: "/explore/search/"
+        case .messages: "/direct/inbox/"
+        case .profile: username.map { "/\($0)/" }
+        }
+    }
+}

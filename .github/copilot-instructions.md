@@ -37,7 +37,8 @@ Real Instagram app ──(Shortcuts automation)──► Unreel app
 ```
 
 ### 2.1 Web layer (main app)
-- **One** `WKWebView`, created once at launch in a `WebViewStore` (@Observable, owned by the App). The SwiftUI `UIViewRepresentable` only returns that existing instance — never creates a new one, never lets SwiftUI recreate it.
+- **One long-lived `WKWebView` per native tab** (Home, Search, Messages, Profile), each in a `WebTab` owned by `BrowserStore` (@Observable, owned by the SceneDelegate). Tabs are created lazily on first selection and kept alive; a UIKit container view controller adds each web view once (never re-parented) and switching tabs only changes visibility. SwiftUI never creates or recreates a web view.
+- Native floating tab bar (Liquid Glass on iOS 26+, `.regularMaterial` before); Instagram's own bottom nav is hidden by an injected script (href/structure, never text). Links to `/direct/…` and the user's own profile switch to the Messages/Profile tab.
 - `WKWebsiteDataStore.default()` — persists cookies/login across launches. (Per-platform stores only when Facebook arrives, iOS 17 `WKWebsiteDataStore(forIdentifier:)`.)
 - Mobile Safari user agent. Log in with Instagram username/password (not "Continue with Facebook").
 - Implement `webViewWebContentProcessDidTerminate` → reload (otherwise blank white page).

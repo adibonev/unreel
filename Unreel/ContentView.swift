@@ -1,10 +1,10 @@
 import SwiftUI
 
 struct ContentView: View {
-    var webViewStore: WebViewStore
+    var store: BrowserStore
 
     var body: some View {
-        InstagramBrowserView(webViewStore: webViewStore)
+        InstagramBrowserView(store: store)
     }
 }
 
