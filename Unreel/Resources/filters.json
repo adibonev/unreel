@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "contentRules": [
+    {
+      "trigger": { "url-filter": ".*", "if-domain": ["*instagram.com"] },
+      "action": {
+        "type": "css-display-none",
+        "selector": "a[href^=\"/reels/\"], a[href$=\"/reels/\"], a[href^=\"/reel/\"], a[href*=\"instagram.com/reel\"], a[href^=\"instagram://\"], a[href*=\"apps.apple.com\"], a[href*=\"itunes.apple.com\"], a[href*=\"play.google.com\"]"
+      }
+    }
+  ],
+  "css": [
+    { "id": "feedReelPost", "selector": "article:has(a[href^=\"/reel/\"])" },
+    { "id": "reelLinkParent", "selector": ":has(> a[href^=\"/reel/\"])" }
+  ],
+  "observer": [
+    {
+      "id": "appBanner",
+      "selector": "a[href*=\"apps.apple.com\"], a[href*=\"itunes.apple.com\"], a[href*=\"play.google.com\"], a[href^=\"instagram://\"], a[href*=\"applink.instagram.com\"]",
+      "hide": "fixedAncestor"
+    }
+  ],
+  "routes": {
+    "allow": ["^/explore/(search|tags|locations)/"],
+    "block": ["^/reels?(/|$)", "^/explore(/|$)", "^/[^/]+/reels/?$"],
+    "blockedSchemes": ["instagram", "itms", "itms-apps", "itms-appss"],
+    "blockedHosts": ["apps.apple.com", "itunes.apple.com"]
+  }
+}

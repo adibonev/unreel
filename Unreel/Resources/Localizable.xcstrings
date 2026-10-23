@@ -1,6 +1,14 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Close" : {
+      "comment" : "Debug tool action; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
+    "Filter debug" : {
+      "comment" : "Debug tool title; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
     "Home" : {
       "comment" : "Tab bar: Instagram home feed.",
       "localizations" : {
@@ -49,6 +57,10 @@
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Rechercher" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pesquisar" } }
       }
+    },
+    "Share page structure" : {
+      "comment" : "Debug tool action; removed before App Store submission.",
+      "shouldTranslate" : false
     },
     "Unreel" : {
       "shouldTranslate" : false

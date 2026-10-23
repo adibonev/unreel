@@ -19,8 +19,11 @@ final class BrowserStore {
     private(set) var webTabs: [Tab: WebTab] = [:]
     private(set) var username: String? = UserDefaults.standard.string(forKey: usernameKey)
 
-    var selectedWebTab: WebTab {
-        webTabs[selectedTab]!
+    @ObservationIgnored private var filters: FilterEngine?
+
+    // Nil only until the filters are ready, so no page ever loads unfiltered.
+    var selectedWebTab: WebTab? {
+        webTabs[selectedTab]
     }
 
     var createdWebTabs: [WebTab] {
@@ -33,16 +36,20 @@ final class BrowserStore {
 
     // Like the native app, an open chat has no tab bar.
     var isTabBarHidden: Bool {
-        selectedTab == .messages && selectedWebTab.path.hasPrefix("/direct/t/")
+        selectedTab == .messages && selectedWebTab?.path.hasPrefix("/direct/t/") == true
     }
 
     init() {
-        webTabs[.home] = WebTab(tab: .home, path: rootPath(of: .home)!, store: self)
+        Task {
+            let filters = await FilterEngine.load()
+            self.filters = filters
+            webTabs[.home] = WebTab(tab: .home, path: rootPath(of: .home)!, store: self, filters: filters)
+        }
     }
 
     func select(_ tab: Tab) {
         if tab == selectedTab {
-            selectedWebTab.scrollToTop()
+            selectedWebTab?.scrollToTop()
         } else {
             open(tab, path: nil)
         }
@@ -55,8 +62,8 @@ final class BrowserStore {
                 webTab.load(path: path)
             }
         } else {
-            guard let path = path ?? rootPath(of: tab) else { return }
-            webTabs[tab] = WebTab(tab: tab, path: path, store: self)
+            guard let filters, let path = path ?? rootPath(of: tab) else { return }
+            webTabs[tab] = WebTab(tab: tab, path: path, store: self, filters: filters)
         }
         selectedTab = tab
     }
@@ -87,19 +94,19 @@ final class BrowserStore {
     // After Home has drawn, loads the other tabs in the background one at a time,
     // each after the previous one has drawn, so the first switch to them is instant.
     private func preloadNextTab() {
-        guard webTabs[.home]?.isPageVisible == true else { return }
+        guard let filters, webTabs[.home]?.isPageVisible == true else { return }
         for tab in Self.preloadOrder {
             if let webTab = webTabs[tab] {
                 guard webTab.isPageVisible else { return }
                 continue
             }
             guard let path = rootPath(of: tab) else { return }
-            webTabs[tab] = WebTab(tab: tab, path: path, store: self)
+            webTabs[tab] = WebTab(tab: tab, path: path, store: self, filters: filters)
             return
         }
     }
 
-    private func rootPath(of tab: Tab) -> String? {
+    func rootPath(of tab: Tab) -> String? {
         switch tab {
         case .home: "/"
         case .search: "/explore/search/"

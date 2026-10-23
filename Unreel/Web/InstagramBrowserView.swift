@@ -11,15 +11,17 @@ struct InstagramBrowserView: View {
             Color(uiColor: .instagramBackground)
                 .ignoresSafeArea()
 
-            if !store.selectedWebTab.isPageVisible {
+            if store.selectedWebTab?.isPageVisible != true {
                 PageSkeleton()
             }
 
-            InstagramWebViewRepresentable(
-                pages: store.createdWebTabs.map { WebPage(webView: $0.webView, isVisible: $0.isPageVisible) },
-                selectedWebView: store.selectedWebTab.webView
-            )
-            .ignoresSafeArea(edges: .bottom)
+            if let selectedWebTab = store.selectedWebTab {
+                InstagramWebViewRepresentable(
+                    pages: store.createdWebTabs.map { WebPage(webView: $0.webView, isVisible: $0.isPageVisible) },
+                    selectedWebView: selectedWebTab.webView
+                )
+                .ignoresSafeArea(edges: .bottom)
+            }
 
             // Only the tab bar animates; the web views never take part in SwiftUI animations.
             VStack {
@@ -27,6 +29,12 @@ struct InstagramBrowserView: View {
                     InstagramTabBar(tabs: store.visibleTabs, selectedTab: store.selectedTab) { tab in
                         store.select(tab)
                     }
+                    // Hidden debug tool (until Phase 7).
+                    .simultaneousGesture(LongPressGesture(minimumDuration: 2).onEnded { _ in
+                        if let selectedWebTab = store.selectedWebTab {
+                            FilterDebugTool.present(for: selectedWebTab)
+                        }
+                    })
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
             }

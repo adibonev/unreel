@@ -30,8 +30,8 @@ final class WebTab: NSObject {
     })();
     """
 
-    // Hides Instagram's bottom nav and "Use the app" banner, reads the username from the nav and
-    // sends links that belong to another native tab to the app. Matches by href and structure only, never by text.
+    // Hides Instagram's bottom nav, reads the username from it and sends links that belong
+    // to another native tab to the app. Matches by href and structure only, never by text.
     private static func navScript(tab: BrowserStore.Tab, username: String?) -> String {
         let usernameLiteral = username.map { "\"\($0)\"" } ?? "null"
         return #"""
@@ -51,29 +51,8 @@ final class WebTab: NSObject {
           } catch (error) {}
 
           const style = document.createElement("style");
-          style.textContent = "[data-unreel-nav], [data-unreel-hidden] { display: none !important; }";
+          style.textContent = "[data-unreel-nav] { display: none !important; }";
           document.documentElement.appendChild(style);
-
-          // Fallback: hide the fixed or sticky element around an app-store / open-in-app link.
-          const hideAppBanner = function() {
-            const links = document.querySelectorAll(
-              'a[href*="apps.apple.com"], a[href*="itunes.apple.com"], a[href^="instagram://"], a[href*="applink.instagram.com"]'
-            );
-            for (const link of links) {
-              if (link.closest("[data-unreel-hidden]")) {
-                continue;
-              }
-              let node = link;
-              while (node && node !== document.body) {
-                const position = getComputedStyle(node).position;
-                if (position === "fixed" || position === "sticky") {
-                  node.setAttribute("data-unreel-hidden", "");
-                  break;
-                }
-                node = node.parentElement;
-              }
-            }
-          };
 
           // The bottom nav is the fixed element holding both the Explore and a Reels link.
           let nav = null;
@@ -120,7 +99,6 @@ final class WebTab: NSObject {
             requestAnimationFrame(function() {
               scheduled = false;
               findNav();
-              hideAppBanner();
             });
           }).observe(document.documentElement, { childList: true, subtree: true });
 
@@ -161,16 +139,22 @@ final class WebTab: NSObject {
     private(set) var path: String
 
     @ObservationIgnored private unowned let store: BrowserStore
+    @ObservationIgnored private let filters: FilterEngine
     @ObservationIgnored private let refreshControl = UIRefreshControl()
     @ObservationIgnored private var urlObservation: NSKeyValueObservation?
 
-    init(tab: BrowserStore.Tab, path: String, store: BrowserStore) {
+    init(tab: BrowserStore.Tab, path: String, store: BrowserStore, filters: FilterEngine) {
         self.tab = tab
         self.path = path
         self.store = store
+        self.filters = filters
 
-        // Every tab gets the same scripts; the nav script also carries the tab it runs in.
+        // Every tab gets the same filters and scripts; the nav script also carries the tab it runs in.
         let contentController = WKUserContentController()
+        if let ruleList = filters.ruleList {
+            contentController.add(ruleList)
+        }
+        contentController.addUserScript(filters.userScript)
         contentController.addUserScript(WKUserScript(
             source: Self.navScript(tab: tab, username: store.username),
             injectionTime: .atDocumentStart,
@@ -210,11 +194,15 @@ final class WebTab: NSObject {
         refreshControl.addTarget(self, action: #selector(handlePullToRefresh), for: .valueChanged)
         webView.scrollView.refreshControl = refreshControl
 
-        // Instagram navigates in-page with pushState, which the navigation delegate doesn't see.
+        // Instagram navigates in-page with pushState, which the navigation delegate doesn't see,
+        // so blocked routes reached that way are left here.
         urlObservation = webView.observe(\.url, options: [.new]) { [weak self] webView, _ in
             MainActor.assumeIsolated {
                 guard let self, let url = webView.url else { return }
                 self.path = url.path(percentEncoded: true)
+                if self.isInstagram(url: url), self.filters.blocksRoute(self.path) {
+                    self.leaveBlockedRoute()
+                }
             }
         }
 
@@ -229,6 +217,32 @@ final class WebTab: NSObject {
     func scrollToTop() {
         let scrollView = webView.scrollView
         scrollView.setContentOffset(CGPoint(x: 0, y: -scrollView.adjustedContentInset.top), animated: true)
+    }
+
+    // Debug tool (until Phase 7).
+    func filterReport() async -> String {
+        let result = try? await webView.callAsyncJavaScript("return window.__unreelFilterReport()", contentWorld: .defaultClient)
+        return result as? String ?? ""
+    }
+
+    // Debug tool (until Phase 7).
+    func capturePage() async -> String? {
+        let result = try? await webView.callAsyncJavaScript("return window.__unreelCapture()", contentWorld: .defaultClient)
+        return result as? String
+    }
+
+    private func leaveBlockedRoute() {
+        if webView.canGoBack {
+            webView.goBack()
+        } else if let rootPath = store.rootPath(of: tab) {
+            load(path: rootPath)
+        }
+    }
+
+    // Only http(s) ever leaves the app; WebKit handles about:, blob: and data: itself.
+    private func isWebURL(_ url: URL) -> Bool {
+        let scheme = url.scheme?.lowercased()
+        return scheme == "http" || scheme == "https"
     }
 
     @objc private func handlePullToRefresh() {
@@ -324,10 +338,24 @@ extension WebTab: WKNavigationDelegate {
         decidePolicyFor navigationAction: WKNavigationAction,
         decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
     ) {
-        guard
-            navigationAction.targetFrame?.isMainFrame ?? true,
-            let url = navigationAction.request.url
-        else {
+        guard let url = navigationAction.request.url else {
+            decisionHandler(.allow)
+            return
+        }
+
+        // Checked in every frame: the page must never launch the real Instagram app or the App Store.
+        if filters.blocksAppLink(url) {
+            decisionHandler(.cancel)
+            return
+        }
+
+        guard isWebURL(url) else {
+            let scheme = url.scheme?.lowercased()
+            decisionHandler(scheme == "about" || scheme == "blob" || scheme == "data" ? .allow : .cancel)
+            return
+        }
+
+        guard navigationAction.targetFrame?.isMainFrame ?? true else {
             decisionHandler(.allow)
             return
         }
@@ -338,7 +366,7 @@ extension WebTab: WKNavigationDelegate {
             return
         }
 
-        if routeToOwner(url) {
+        if routeToOwner(url) || filters.blocksRoute(url.path(percentEncoded: true)) {
             decisionHandler(.cancel)
             return
         }
@@ -358,9 +386,13 @@ extension WebTab: WKUIDelegate {
             return nil
         }
 
+        guard !filters.blocksAppLink(url), isWebURL(url) else {
+            return nil
+        }
+
         if !isInstagram(url: url) {
             UIApplication.shared.open(url)
-        } else if !routeToOwner(url) {
+        } else if !routeToOwner(url), !filters.blocksRoute(url.path(percentEncoded: true)) {
             webView.load(navigationAction.request)
         }
 

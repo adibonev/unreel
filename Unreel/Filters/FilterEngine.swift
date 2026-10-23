@@ -1,0 +1,132 @@
+import CryptoKit
+import Foundation
+import WebKit
+
+// Loads the bundled filters.json once and applies it to every tab's web view:
+// content rules (WKContentRuleList), the CSS + observer script, and the route rules.
+@MainActor
+final class FilterEngine {
+    private struct FilterFile: Decodable {
+        struct Routes: Decodable {
+            let allow: [String]
+            let block: [String]
+            let blockedSchemes: [String]
+            let blockedHosts: [String]
+        }
+
+        let css: [ScriptConfig.Rule]
+        let observer: [ScriptConfig.ObserverRule]
+        let routes: Routes
+    }
+
+    // What FilterScript.js receives as `config`.
+    private struct ScriptConfig: Codable {
+        struct Rule: Codable {
+            let id: String
+            let selector: String
+        }
+
+        struct ObserverRule: Codable {
+            let id: String
+            let selector: String
+            let hide: String
+            let path: String?
+        }
+
+        let css: [Rule]
+        let observer: [ObserverRule]
+        let contentRuleSelectors: [Rule]
+    }
+
+    let ruleList: WKContentRuleList?
+    let userScript: WKUserScript
+
+    private let allowedRoutes: [NSRegularExpression]
+    private let blockedRoutes: [NSRegularExpression]
+    private let blockedSchemes: Set<String>
+    private let blockedHosts: [String]
+
+    private init(ruleList: WKContentRuleList?, userScript: WKUserScript, routes: FilterFile.Routes) {
+        self.ruleList = ruleList
+        self.userScript = userScript
+        allowedRoutes = routes.allow.map { try! NSRegularExpression(pattern: $0) }
+        blockedRoutes = routes.block.map { try! NSRegularExpression(pattern: $0) }
+        blockedSchemes = Set(routes.blockedSchemes)
+        blockedHosts = routes.blockedHosts
+    }
+
+    // Bundled files are part of the app; a missing or invalid one is a packaging bug.
+    static func load() async -> FilterEngine {
+        guard
+            let jsonURL = Bundle.main.url(forResource: "filters", withExtension: "json"),
+            let data = try? Data(contentsOf: jsonURL),
+            let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+            let contentRules = object["contentRules"] as? [[String: Any]],
+            let contentRulesData = try? JSONSerialization.data(withJSONObject: contentRules),
+            let file = try? JSONDecoder().decode(FilterFile.self, from: data),
+            let scriptURL = Bundle.main.url(forResource: "FilterScript", withExtension: "js"),
+            let script = try? String(contentsOf: scriptURL, encoding: .utf8)
+        else {
+            fatalError("Bundled filters.json or FilterScript.js is missing or invalid")
+        }
+
+        // Content rule selectors are only passed to the script for the debug counts.
+        let contentRuleSelectors = contentRules.enumerated().compactMap { index, rule -> ScriptConfig.Rule? in
+            guard let action = rule["action"] as? [String: Any], let selector = action["selector"] as? String else { return nil }
+            return ScriptConfig.Rule(id: "contentRules.\(index)", selector: selector)
+        }
+        let config = ScriptConfig(css: file.css, observer: file.observer, contentRuleSelectors: contentRuleSelectors)
+        let configJSON = String(decoding: try! JSONEncoder().encode(config), as: UTF8.self)
+        let userScript = WKUserScript(
+            source: "(function (config) {\n\(script)\n})(\(configJSON));",
+            injectionTime: .atDocumentStart,
+            forMainFrameOnly: true,
+            in: .defaultClient
+        )
+
+        let ruleList = await compileRuleList(String(decoding: contentRulesData, as: UTF8.self))
+        return FilterEngine(ruleList: ruleList, userScript: userScript, routes: file.routes)
+    }
+
+    // Compiled once and cached by WebKit; the identifier changes whenever the rules do.
+    private static func compileRuleList(_ encodedRules: String) async -> WKContentRuleList? {
+        let hash = SHA256.hash(data: Data(encodedRules.utf8)).prefix(8).map { String(format: "%02x", $0) }.joined()
+        let identifier = "filters-\(hash)"
+        let store = WKContentRuleListStore.default()!
+
+        if let cached = try? await store.contentRuleList(forIdentifier: identifier) {
+            return cached
+        }
+
+        store.getAvailableContentRuleListIdentifiers { identifiers in
+            for old in identifiers ?? [] where old != identifier {
+                store.removeContentRuleList(forIdentifier: old) { _ in }
+            }
+        }
+
+        do {
+            return try await store.compileContentRuleList(forIdentifier: identifier, encodedContentRuleList: encodedRules)
+        } catch {
+            // The CSS and route layers still work without the content rules.
+            print("Content rule compilation failed: \(error)")
+            return nil
+        }
+    }
+
+    func blocksRoute(_ path: String) -> Bool {
+        let range = NSRange(path.startIndex..., in: path)
+        if allowedRoutes.contains(where: { $0.firstMatch(in: path, range: range) != nil }) {
+            return false
+        }
+        return blockedRoutes.contains { $0.firstMatch(in: path, range: range) != nil }
+    }
+
+    // instagram:// would open the real Instagram app (a redirect loop with the Shortcuts automation).
+    func blocksAppLink(_ url: URL) -> Bool {
+        if let scheme = url.scheme?.lowercased(), blockedSchemes.contains(scheme) {
+            return true
+        }
+        guard let host = url.host?.lowercased() else { return false }
+        return blockedHosts.contains { host == $0 || host.hasSuffix(".\($0)") }
+    }
+}
