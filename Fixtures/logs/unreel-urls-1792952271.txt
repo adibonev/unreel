@@ -1,0 +1,24 @@
+== home ==
+20:13:52,564 url https://www.instagram.com/?variant=following
+20:13:52,704 navigate https://www.instagram.com/?variant=following
+20:14:50,625 url https://www.instagram.com/
+
+== search ==
+20:13:56,445 url https://www.instagram.com/explore/search/
+20:13:56,515 navigate https://www.instagram.com/explore/search/
+20:15:22,504 url https://www.instagram.com/explore/search/keyword/?q=%23harrods
+
+== messages ==
+20:13:55,895 url https://www.instagram.com/direct/inbox/
+20:13:55,988 navigate https://www.instagram.com/direct/inbox/
+20:14:50,324 url https://www.instagram.com/
+20:14:50,324 route to home https://www.instagram.com/
+20:14:50,324 leave https://www.instagram.com/
+20:14:50,324 url https://www.instagram.com/direct/inbox/
+20:14:53,259 url https://www.instagram.com/direct/t/115536786506847/
+20:15:03,976 url https://www.instagram.com/direct/inbox/
+20:17:46,288 url https://www.instagram.com/direct/t/115536786506847/
+
+== profile ==
+20:13:57,569 url https://www.instagram.com/adibonev/
+20:13:57,746 navigate https://www.instagram.com/adibonev/
