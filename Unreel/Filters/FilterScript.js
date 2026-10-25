@@ -217,17 +217,31 @@ window.__unreelFilterReport = function () {
 };
 
 // Debug tool (until Phase 7): structure-only copy of the page for test fixtures.
-// Keeps tags, role, href, data-* and svg shapes (d, points); text becomes "x"; no scripts,
-// images or other attributes; usernames in links become "user". Fixed/sticky elements get their
+// Keeps tags, role, href, data-*, svg shapes (d, points) and input type/accept/multiple/capture;
+// text becomes "x"; no scripts, images or other attributes; usernames in links become "user"
+// (your own: "me"). Fixed/sticky elements get their
 // box (top,height) and containing-block makers are flagged, to debug misplaced fixed headers.
 const knownFirstSegments = new Set([
   "", "p", "reel", "reels", "explore", "direct", "stories", "accounts", "tv", "about",
-  "legal", "developer", "web", "emails", "challenge", "session", "privacy", "help", "api"
+  "legal", "developer", "web", "emails", "challenge", "session", "privacy", "help", "api",
+  "notifications", "create"
 ]);
+const knownStorySegments = new Set(["highlights", "create", "archive"]);
+
+// Your own username (the profile link in Instagram's hidden bottom nav) becomes "me", others "user".
+const ownUsername = function () {
+  for (const link of document.querySelectorAll("[data-unreel-nav] a[href]")) {
+    const path = new URL(link.getAttribute("href"), location.href).pathname;
+    if (/^\/[A-Za-z0-9._]+\/$/.test(path) && path !== "/explore/" && path !== "/reels/") {
+      return path.slice(1, -1);
+    }
+  }
+  return null;
+};
 const voidTags = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
 const skippedTags = new Set(["script", "style", "noscript", "link", "meta", "template"]);
 
-const sanitizeHref = function (href) {
+const sanitizeHref = function (href, me) {
   let url;
   try {
     url = new URL(href, location.href);
@@ -242,10 +256,10 @@ const sanitizeHref = function (href) {
   }
   const parts = url.pathname.split("/");
   if (parts[1] && !knownFirstSegments.has(parts[1])) {
-    parts[1] = "user";
+    parts[1] = parts[1] === me ? "me" : "user";
   }
-  if (parts[1] === "stories" && parts[2] && parts[2] !== "highlights") {
-    parts[2] = "user";
+  if (parts[1] === "stories" && parts[2] && !knownStorySegments.has(parts[2])) {
+    parts[2] = parts[2] === me ? "me" : "user";
   }
   const isAbsolute = /^[a-z][a-z0-9+.-]*:/i.test(href);
   return (isAbsolute ? url.origin : "") + parts.join("/");
@@ -256,6 +270,7 @@ const escapeAttribute = function (value) {
 };
 
 window.__unreelCapture = function () {
+  const me = ownUsername();
   const out = [];
   const walk = function (node) {
     if (node.nodeType === Node.TEXT_NODE) {
@@ -274,8 +289,9 @@ window.__unreelCapture = function () {
     let attributes = "";
     for (const attribute of node.attributes) {
       if (attribute.name === "href") {
-        attributes += " href=\"" + escapeAttribute(sanitizeHref(attribute.value)) + "\"";
-      } else if (attribute.name === "role" || attribute.name.startsWith("data-") || attribute.name === "d" || attribute.name === "points") {
+        attributes += " href=\"" + escapeAttribute(sanitizeHref(attribute.value, me)) + "\"";
+      } else if (attribute.name === "role" || attribute.name.startsWith("data-") || attribute.name === "d" || attribute.name === "points"
+        || (tag === "input" && ["type", "accept", "multiple", "capture"].includes(attribute.name))) {
         attributes += " " + attribute.name + "=\"" + escapeAttribute(attribute.value) + "\"";
       }
     }
@@ -306,5 +322,5 @@ window.__unreelCapture = function () {
     out.push("</" + tag + ">");
   };
   walk(document.documentElement);
-  return "<!doctype html>\n<!-- " + sanitizeHref(location.pathname) + " -->\n" + out.join("");
+  return "<!doctype html>\n<!-- " + sanitizeHref(location.pathname, me) + " -->\n" + out.join("");
 };
