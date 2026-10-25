@@ -80,5 +80,11 @@
     "visible": ["main", "a[href^=\"/me/p/\"]", "[role=\"tablist\"] a[href=\"/me/tagged/\"]", "header h1 [role=\"button\"]"],
     "counts": {"[data-unreel-your-story]": 0},
     "leaves": false
+  },
+  "create-style.html": {
+    "hidden": [],
+    "visible": ["header", "img"],
+    "counts": {"[data-unreel-hidden]": 0},
+    "leaves": false
   }
 }

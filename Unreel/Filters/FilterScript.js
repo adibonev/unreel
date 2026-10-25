@@ -86,9 +86,51 @@ const click = function (rule) {
 
 // "yourStory": Instagram's tray has no "Your story" item, so ours is the first circle: your avatar
 // (from your profile link in Instagram's hidden bottom nav) with a "+" badge, sized like the native
-// items. A tap opens Instagram's own "+" menu (Post / Story); you pick Story there, so the file
-// picker opens from your own tap and Instagram's story flow handles the file.
+// items. The "+" badge opens Instagram's own "+" menu (Post / Story); you pick Story there, so the
+// file picker opens from your own tap. The avatar opens /stories/<you>/; if Instagram sends you
+// back to "/" within 15 s (no active story), the "+" menu opens instead.
 const YOUR_STORY = "data-unreel-your-story";
+const OWN_STORY_ATTEMPT = "unreel.ownStoryAttempt";
+
+const openPlusMenu = function (rule) {
+  const menu = document.querySelector(rule.menu);
+  if (menu) {
+    menu.click();
+  }
+};
+
+const openOwnStory = function (rule) {
+  const me = ownUsername();
+  if (!me) {
+    openPlusMenu(rule);
+    return;
+  }
+  try {
+    sessionStorage.setItem(OWN_STORY_ATTEMPT, String(Date.now()));
+  } catch (error) {}
+  location.assign("/stories/" + me + "/");
+};
+
+// Runs on "/" only: back on Home shortly after trying your story means there was none.
+const finishOwnStoryAttempt = function (rule) {
+  let startedAt = 0;
+  try {
+    startedAt = Number(sessionStorage.getItem(OWN_STORY_ATTEMPT)) || 0;
+  } catch (error) {
+    return;
+  }
+  if (!startedAt) {
+    return;
+  }
+  if (Date.now() - startedAt > 15000) {
+    sessionStorage.removeItem(OWN_STORY_ATTEMPT);
+    return;
+  }
+  if (document.querySelector(rule.menu)) {
+    sessionStorage.removeItem(OWN_STORY_ATTEMPT);
+    openPlusMenu(rule);
+  }
+};
 
 const ownAvatarSource = function () {
   const me = ownUsername();
@@ -117,6 +159,7 @@ const makeYourStoryItem = function (rule) {
   circle.appendChild(picture);
 
   const plus = document.createElement("div");
+  plus.setAttribute(YOUR_STORY + "-plus", "");
   plus.textContent = "+";
   plus.style.cssText = "position:absolute;right:2px;bottom:2px;width:26px;height:26px;border-radius:50%;background:#0095f6;color:#fff;" +
     "font:600 21px/22px -apple-system,system-ui,sans-serif;text-align:center;box-sizing:border-box;border:2px solid " + background + ";";
@@ -131,9 +174,10 @@ const makeYourStoryItem = function (rule) {
   item.addEventListener("click", function (event) {
     event.preventDefault();
     event.stopPropagation();
-    const menu = document.querySelector(rule.menu);
-    if (menu) {
-      menu.click();
+    if (event.target.closest("[" + YOUR_STORY + "-plus]")) {
+      openPlusMenu(rule);
+    } else {
+      openOwnStory(rule);
     }
   });
   return item;
@@ -142,6 +186,7 @@ const makeYourStoryItem = function (rule) {
 // Keeps our item first in the tray (re-added if Instagram re-renders it) and fills in the avatar
 // once Instagram has loaded it.
 const yourStory = function (rule) {
+  finishOwnStoryAttempt(rule);
   if (rule.nativeItem && document.querySelector(rule.nativeItem)) {
     for (const ours of document.querySelectorAll("[" + YOUR_STORY + "]")) {
       ours.remove();
