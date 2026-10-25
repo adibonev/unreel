@@ -53,13 +53,6 @@
       "pinToggle": "reelsInDMs"
     },
     {
-      "id": "skipReelStory",
-      "path": "^/stories/",
-      "selector": "a[href^=\"/p/\"]:has(svg path[d^=\"M22.942 7.464\"])",
-      "next": "div[role=\"presentation\"] > div:empty + div:empty:last-child",
-      "action": "skipStory"
-    },
-    {
       "id": "reelPostPage",
       "path": "^/([^/]+/)?p/[^/]+/?$",
       "selector": "article a[href^=\"/reels/audio/\"], article a[href*=\"/reel/\"]",

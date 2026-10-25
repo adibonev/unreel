@@ -3,7 +3,6 @@
 // structure only, never by visible text or aria-label (they are localized).
 
 const HIDDEN = "data-unreel-hidden";
-const SKIPPING = "data-unreel-skipping";
 
 // Debug measurements (until Phase 7), only with the "Measure performance" switch on.
 const perf = {
@@ -25,10 +24,7 @@ style.textContent = config.css
     const declarations = rule.collapse ? COLLAPSE : (rule.declarations || "display: none !important;");
     return rule.selector + " { " + declarations + " }";
   })
-  .concat([
-    "[" + HIDDEN + "] { display: none !important; }",
-    "[" + SKIPPING + "] video { visibility: hidden !important; }"
-  ])
+  .concat(["[" + HIDDEN + "] { display: none !important; }"])
   .join("\n");
 document.documentElement.appendChild(style);
 
@@ -88,54 +84,12 @@ const click = function (rule) {
   }
 };
 
-// "skipStory": this story segment is a reshared reel (its header links to the reel, with the reel
-// icon). Mute, pause and hide its video, then tap the viewer's "next" area. The URL changes per
-// segment; a segment is retried after 1.5 s if it didn't advance, at most 3 times.
-const skipAttempts = {};
-const skipStory = function (rule) {
-  const link = document.querySelector(rule.selector);
-  if (!link) {
-    return;
-  }
-  const segment = location.pathname;
-  const attempt = skipAttempts[segment] || { count: 0, at: -Infinity };
-  if (attempt.count >= 3 || performance.now() - attempt.at < 1500) {
-    return;
-  }
-  let viewer = link.parentElement;
-  while (viewer && !viewer.querySelector(rule.next)) {
-    viewer = viewer.parentElement;
-  }
-  if (!viewer) {
-    return;
-  }
-  skipAttempts[segment] = { count: attempt.count + 1, at: performance.now() };
-  viewer.setAttribute(SKIPPING, segment);
-  for (const video of viewer.querySelectorAll("video")) {
-    video.muted = true;
-    video.pause();
-  }
-  const next = viewer.querySelector(rule.next);
-  next.setAttribute("data-unreel-clicked", rule.id);
-  next.click();
-};
-
-// The story viewer is reused for the next segment: show its video again once the segment changed.
-const clearSkipping = function () {
-  for (const viewer of document.querySelectorAll("[" + SKIPPING + "]")) {
-    if (viewer.getAttribute(SKIPPING) !== location.pathname) {
-      viewer.removeAttribute(SKIPPING);
-    }
-  }
-};
-
 // Each matched element is handled once: walking ancestors with getComputedStyle forces a style
 // recalculation, and the feed mutates on every video frame.
 const processed = new WeakSet();
 
 const applyObserverRules = function () {
   const batchStart = config.measure ? performance.now() : 0;
-  clearSkipping();
   for (const rule of observerRules) {
     const ruleStart = config.measure ? performance.now() : 0;
     applyObserverRule(rule);
@@ -168,10 +122,6 @@ const applyObserverRule = function (rule) {
   }
   if (rule.action === "click") {
     click(rule);
-    return;
-  }
-  if (rule.action === "skipStory") {
-    skipStory(rule);
     return;
   }
   for (const match of document.querySelectorAll(rule.selector)) {

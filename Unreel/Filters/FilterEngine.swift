@@ -41,8 +41,6 @@ final class FilterEngine {
             let path: String?
             // "click" only: click while this selector matches.
             let when: String?
-            // "skipStory" only: the story viewer's "next" tap area.
-            let next: String?
         }
 
         let css: [Rule]

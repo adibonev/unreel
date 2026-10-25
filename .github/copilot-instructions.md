@@ -60,7 +60,7 @@ Every entry point to a Reel must be closed (Reels are reachable from many places
 | Explore grid / `/explore/` | Hidden + route blocked (search bar stays, results show accounts/hashtags, no reel tiles) |
 | Reels in the home feed (suggested and from followed accounts) | Hidden |
 | Reel tiles in search results and on profiles (Reels tab, reel tiles in the grid) | Hidden |
-| **Stories that share a Reel** (reshared reel / "Watch reel" link or sticker) | Can't open the reel: tapping the attachment is blocked; if the story frame itself plays the reel, skip to the next story frame |
+| **Stories that share a Reel** (reshared reel / "Watch Full Reel" link or sticker) | The segment stays visible and plays like any story segment (decided: auto-skipping left a black screen). Only opening the full reel is blocked: the "Watch Full Reel" link (`a[href^="/p/"]` in the story header) is hidden, and a `/p/` reel page reached anyway is sent back by the route guard |
 | Reel links opened from anywhere else (shared links, comments, notifications) | Blocked |
 | Reel sent in a DM | Blocked by default; if the PIN-locked "Reels from DMs" toggle is on → open only that single reel, no swipe to the next |
 

@@ -7,7 +7,8 @@
   },
   "feed-story-reel.html": {
     "hidden": ["a[href=\"/p/De1w-MTo-ZP/\"]", "div[data-visualcompletion=\"ignore\"] > div > div > div > button", "header h1 [role=\"button\"] [data-visualcompletion=\"ignore\"]"],
-    "visible": ["article", "a[href=\"/p/De1QTWgjBkK/liked_by/\"]", "a[href=\"/user/p/De1QTWgjBkK/\"]", "header h1 > div > div > [role=\"button\"]"],
+    "visible": ["article", "a[href=\"/p/De1QTWgjBkK/liked_by/\"]", "a[href=\"/user/p/De1QTWgjBkK/\"]", "header h1 > div > div > [role=\"button\"]", "[data-pagelet=\"story_tray\"] [role=\"button\"]:has(> form[role=\"presentation\"])"],
+    "counts": {"[data-pagelet=\"story_tray\"] [role=\"button\"]:has(> form[role=\"presentation\"])": 1},
     "leaves": false
   },
   "profile.html": {
@@ -45,15 +46,15 @@
     "leaves": false
   },
   "story-reshared-reel.html": {
-    "hidden": ["[data-unreel-skipping] video"],
+    "hidden": ["a[href=\"/p/De6FMFUS7tx/\"]"],
     "visible": ["textarea"],
-    "counts": {"[data-unreel-clicked=\"skipReelStory\"]": 1},
+    "counts": {"[data-unreel-clicked]": 0},
     "leaves": false
   },
   "story-normal.html": {
     "hidden": [],
     "visible": ["textarea"],
-    "counts": {"[data-unreel-clicked]": 0, "[data-unreel-skipping]": 0},
+    "counts": {"[data-unreel-clicked]": 0},
     "leaves": false
   }
 }
