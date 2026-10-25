@@ -13,10 +13,25 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = scene as? UIWindowScene else { return }
 
-        let window = UIWindow(windowScene: windowScene)
+        let window = ShakeWindow(windowScene: windowScene)
+        window.onShake = { [store] in
+            FilterDebugTool.present(store: store)
+        }
         window.backgroundColor = .systemBackground
         window.rootViewController = UIHostingController(rootView: ContentView(store: store))
         window.makeKeyAndVisible()
         self.window = window
+    }
+}
+
+// Hidden debug tool trigger that works on every screen, incl. DMs and stories (until Phase 7).
+final class ShakeWindow: UIWindow {
+    var onShake: (() -> Void)?
+
+    override func motionEnded(_ motion: UIEvent.EventSubtype, with event: UIEvent?) {
+        if motion == .motionShake {
+            onShake?()
+        }
+        super.motionEnded(motion, with: event)
     }
 }

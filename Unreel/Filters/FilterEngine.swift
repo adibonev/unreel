@@ -43,15 +43,18 @@ final class FilterEngine {
 
     let ruleList: WKContentRuleList?
     let userScript: WKUserScript
+    // All CSS and observer rule ids, including ones turned off by a debug switch.
+    let ruleIDs: [String]
 
     private let allowedRoutes: [NSRegularExpression]
     private let blockedRoutes: [NSRegularExpression]
     private let blockedSchemes: Set<String>
     private let blockedHosts: [String]
 
-    private init(ruleList: WKContentRuleList?, userScript: WKUserScript, routes: FilterFile.Routes) {
+    private init(ruleList: WKContentRuleList?, userScript: WKUserScript, ruleIDs: [String], routes: FilterFile.Routes) {
         self.ruleList = ruleList
         self.userScript = userScript
+        self.ruleIDs = ruleIDs
         allowedRoutes = routes.allow.map { try! NSRegularExpression(pattern: $0) }
         blockedRoutes = routes.block.map { try! NSRegularExpression(pattern: $0) }
         blockedSchemes = Set(routes.blockedSchemes)
@@ -78,7 +81,12 @@ final class FilterEngine {
             guard let action = rule["action"] as? [String: Any], let selector = action["selector"] as? String else { return nil }
             return ScriptConfig.Rule(id: "contentRules.\(index)", selector: selector)
         }
-        let config = ScriptConfig(css: file.css, observer: file.observer, contentRuleSelectors: contentRuleSelectors)
+        let disabled = DebugSwitches.disabledRules
+        let config = ScriptConfig(
+            css: file.css.filter { !disabled.contains($0.id) },
+            observer: file.observer.filter { !disabled.contains($0.id) },
+            contentRuleSelectors: contentRuleSelectors
+        )
         let configJSON = String(decoding: try! JSONEncoder().encode(config), as: UTF8.self)
         let userScript = WKUserScript(
             source: "(function (config) {\n\(script)\n})(\(configJSON));",
@@ -87,8 +95,9 @@ final class FilterEngine {
             in: .defaultClient
         )
 
-        let ruleList = await compileRuleList(String(decoding: contentRulesData, as: UTF8.self))
-        return FilterEngine(ruleList: ruleList, userScript: userScript, routes: file.routes)
+        let ruleList = DebugSwitches.contentRulesOff ? nil : await compileRuleList(String(decoding: contentRulesData, as: UTF8.self))
+        let ruleIDs = file.css.map(\.id) + file.observer.map(\.id)
+        return FilterEngine(ruleList: ruleList, userScript: userScript, ruleIDs: ruleIDs, routes: file.routes)
     }
 
     // Compiled once and cached by WebKit; the identifier changes whenever the rules do.

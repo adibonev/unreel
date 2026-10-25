@@ -36,6 +36,10 @@ const leave = function (rule) {
   }
 };
 
+// Each matched element is handled once: walking ancestors with getComputedStyle forces a style
+// recalculation, and the feed mutates on every video frame.
+const processed = new WeakSet();
+
 const applyObserverRules = function () {
   for (const rule of observerRules) {
     if (rule.pathPattern && !rule.pathPattern.test(location.pathname)) {
@@ -48,6 +52,10 @@ const applyObserverRules = function () {
       continue;
     }
     for (const match of document.querySelectorAll(rule.selector)) {
+      if (processed.has(match)) {
+        continue;
+      }
+      processed.add(match);
       if (match.closest("[" + HIDDEN + "]")) {
         continue;
       }

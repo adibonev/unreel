@@ -144,6 +144,8 @@ final class WebTab: NSObject {
     @ObservationIgnored private var urlObservation: NSKeyValueObservation?
     @ObservationIgnored private var leftPath: String?
     @ObservationIgnored private var lastFeedCorrection: Date?
+    // Debug tool (until Phase 7): every URL change and navigation decision, newest last.
+    @ObservationIgnored private(set) var urlLog: [String] = []
 
     init(tab: BrowserStore.Tab, path: String, store: BrowserStore, filters: FilterEngine) {
         self.tab = tab
@@ -202,11 +204,13 @@ final class WebTab: NSObject {
         urlObservation = webView.observe(\.url, options: [.new]) { [weak self] webView, _ in
             MainActor.assumeIsolated {
                 guard let self, let url = webView.url else { return }
+                self.log("url", url)
                 self.path = url.path(percentEncoded: true)
                 if self.path != self.leftPath {
                     self.leftPath = nil
                 }
                 if self.shouldCorrectFeed(url) {
+                    self.log("correct feed", url)
                     self.loadFollowingFeed()
                 }
                 if self.isInstagram(url: url), self.filters.blocksRoute(self.path) {
@@ -240,7 +244,16 @@ final class WebTab: NSObject {
         return result as? String
     }
 
+    private func log(_ event: String, _ url: URL?) {
+        let time = Date.now.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute().second().secondFraction(.fractional(3)))
+        urlLog.append("\(time) \(event) \(url?.absoluteString ?? "-")")
+        if urlLog.count > 200 {
+            urlLog.removeFirst(urlLog.count - 200)
+        }
+    }
+
     private func leaveBlockedRoute() {
+        log("leave", webView.url)
         if webView.canGoBack {
             webView.goBack()
         } else if let rootPath = store.rootPath(of: tab) {
@@ -252,6 +265,7 @@ final class WebTab: NSObject {
     // Corrected at most once per 10 s, so we never fight Instagram in a reload loop if it rewrites the URL itself.
     private func shouldCorrectFeed(_ url: URL) -> Bool {
         guard
+            !DebugSwitches.feedCorrectionOff,
             tab == .home,
             isInstagram(url: url),
             url.path(percentEncoded: true) == "/",
@@ -361,6 +375,10 @@ extension WebTab: WKScriptMessageHandler {
 }
 
 extension WebTab: WKNavigationDelegate {
+    func webView(_ webView: WKWebView, didReceiveServerRedirectForProvisionalNavigation navigation: WKNavigation!) {
+        log("server redirect", webView.url)
+    }
+
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         showPage()
         finishRefreshing()
@@ -407,6 +425,8 @@ extension WebTab: WKNavigationDelegate {
             return
         }
 
+        log("navigate", url)
+
         guard isInstagram(url: url) else {
             UIApplication.shared.open(url)
             decisionHandler(.cancel)
@@ -415,6 +435,7 @@ extension WebTab: WKNavigationDelegate {
 
         // Full loads of "For you" (e.g. Instagram's redirect after login) become Following.
         if shouldCorrectFeed(url) {
+            log("correct feed (load)", url)
             decisionHandler(.cancel)
             loadFollowingFeed()
             return

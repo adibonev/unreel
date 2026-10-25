@@ -31,9 +31,7 @@ struct InstagramBrowserView: View {
                     }
                     // Hidden debug tool (until Phase 7).
                     .simultaneousGesture(LongPressGesture(minimumDuration: 2).onEnded { _ in
-                        if let selectedWebTab = store.selectedWebTab {
-                            FilterDebugTool.present(for: selectedWebTab)
-                        }
+                        FilterDebugTool.present(store: store)
                     })
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                 }

@@ -1,10 +1,38 @@
 import UIKit
 
-// Hidden debug tool until Phase 7 (long-press the tab bar for 2 s): shows how many elements
-// each filter rule matches on the current page and shares a structure-only copy of it.
+// Hidden debug switches until Phase 7; read at launch, so changes apply after a force quit.
+enum DebugSwitches {
+    private static let defaults = UserDefaults.standard
+
+    static var contentRulesOff: Bool {
+        get { defaults.bool(forKey: "debug.contentRulesOff") }
+        set { defaults.set(newValue, forKey: "debug.contentRulesOff") }
+    }
+
+    // CSS and observer rule ids from filters.json.
+    static var disabledRules: Set<String> {
+        get { Set(defaults.stringArray(forKey: "debug.disabledRules") ?? []) }
+        set { defaults.set(Array(newValue), forKey: "debug.disabledRules") }
+    }
+
+    static var feedCorrectionOff: Bool {
+        get { defaults.bool(forKey: "debug.feedCorrectionOff") }
+        set { defaults.set(newValue, forKey: "debug.feedCorrectionOff") }
+    }
+
+    static var preloadOff: Bool {
+        get { defaults.bool(forKey: "debug.preloadOff") }
+        set { defaults.set(newValue, forKey: "debug.preloadOff") }
+    }
+}
+
+// Hidden debug tool until Phase 7 (long-press the tab bar for 2 s, or shake the phone): shows how
+// many elements each filter rule matches, shares a structure-only copy of the page and the URL log,
+// and turns filter layers off one by one.
 @MainActor
 enum FilterDebugTool {
-    static func present(for webTab: WebTab) {
+    static func present(store: BrowserStore) {
+        guard let webTab = store.selectedWebTab, let top = topViewController(), !isShowingDebugUI(top) else { return }
         Task {
             let report = await webTab.filterReport()
             let alert = UIAlertController(
@@ -19,21 +47,88 @@ enum FilterDebugTool {
                 sharePageStructure(of: webTab)
             })
             alert.addAction(UIAlertAction(
-                title: String(localized: "Close", comment: "Debug tool action; removed before App Store submission."),
-                style: .cancel
-            ))
+                title: String(localized: "Share URL log", comment: "Debug tool action; removed before App Store submission."),
+                style: .default
+            ) { _ in
+                shareURLLog(of: store)
+            })
+            alert.addAction(UIAlertAction(
+                title: String(localized: "Switches", comment: "Debug tool action; removed before App Store submission."),
+                style: .default
+            ) { _ in
+                presentSwitches(store: store)
+            })
+            alert.addAction(closeAction())
             topViewController()?.present(alert, animated: true)
         }
+    }
+
+    private static func presentSwitches(store: BrowserStore) {
+        let alert = UIAlertController(
+            title: String(localized: "Switches", comment: "Debug tool action; removed before App Store submission."),
+            message: String(localized: "Switches apply after you force quit Unreel.", comment: "Debug tool hint; removed before App Store submission."),
+            preferredStyle: .actionSheet
+        )
+        let reopen = { presentSwitches(store: store) }
+
+        addSwitch(to: alert, title: String(localized: "Content rules", comment: "Debug switch; removed before App Store submission."),
+                  isOn: !DebugSwitches.contentRulesOff) {
+            DebugSwitches.contentRulesOff.toggle()
+            reopen()
+        }
+        for id in store.filters?.ruleIDs ?? [] {
+            addSwitch(to: alert, title: id, isOn: !DebugSwitches.disabledRules.contains(id)) {
+                DebugSwitches.disabledRules.formSymmetricDifference([id])
+                reopen()
+            }
+        }
+        addSwitch(to: alert, title: String(localized: "Following correction", comment: "Debug switch; removed before App Store submission."),
+                  isOn: !DebugSwitches.feedCorrectionOff) {
+            DebugSwitches.feedCorrectionOff.toggle()
+            reopen()
+        }
+        addSwitch(to: alert, title: String(localized: "Preload tabs", comment: "Debug switch; removed before App Store submission."),
+                  isOn: !DebugSwitches.preloadOff) {
+            DebugSwitches.preloadOff.toggle()
+            reopen()
+        }
+        alert.addAction(closeAction())
+        topViewController()?.present(alert, animated: true)
+    }
+
+    private static func addSwitch(to alert: UIAlertController, title: String, isOn: Bool, toggle: @escaping () -> Void) {
+        alert.addAction(UIAlertAction(title: (isOn ? "✓ " : "✗ ") + title, style: .default) { _ in toggle() })
+    }
+
+    private static func closeAction() -> UIAlertAction {
+        UIAlertAction(
+            title: String(localized: "Close", comment: "Debug tool action; removed before App Store submission."),
+            style: .cancel
+        )
     }
 
     private static func sharePageStructure(of webTab: WebTab) {
         Task {
             guard let html = await webTab.capturePage() else { return }
-            let fileURL = FileManager.default.temporaryDirectory
-                .appendingPathComponent("unreel-\(webTab.tab.rawValue)-\(Int(Date().timeIntervalSince1970)).html")
-            guard (try? html.write(to: fileURL, atomically: true, encoding: .utf8)) != nil else { return }
-            topViewController()?.present(UIActivityViewController(activityItems: [fileURL], applicationActivities: nil), animated: true)
+            share(html, fileName: "unreel-\(webTab.tab.rawValue)-\(Int(Date().timeIntervalSince1970)).html")
         }
+    }
+
+    private static func shareURLLog(of store: BrowserStore) {
+        let log = store.createdWebTabs
+            .map { "== \($0.tab.rawValue) ==\n" + $0.urlLog.joined(separator: "\n") }
+            .joined(separator: "\n\n")
+        share(log, fileName: "unreel-urls-\(Int(Date().timeIntervalSince1970)).txt")
+    }
+
+    private static func share(_ text: String, fileName: String) {
+        let fileURL = FileManager.default.temporaryDirectory.appendingPathComponent(fileName)
+        guard (try? text.write(to: fileURL, atomically: true, encoding: .utf8)) != nil else { return }
+        topViewController()?.present(UIActivityViewController(activityItems: [fileURL], applicationActivities: nil), animated: true)
+    }
+
+    private static func isShowingDebugUI(_ viewController: UIViewController) -> Bool {
+        viewController is UIAlertController || viewController is UIActivityViewController
     }
 
     private static func topViewController() -> UIViewController? {

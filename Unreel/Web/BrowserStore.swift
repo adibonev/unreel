@@ -19,7 +19,7 @@ final class BrowserStore {
     private(set) var webTabs: [Tab: WebTab] = [:]
     private(set) var username: String? = UserDefaults.standard.string(forKey: usernameKey)
 
-    @ObservationIgnored private var filters: FilterEngine?
+    @ObservationIgnored private(set) var filters: FilterEngine?
 
     // Nil only until the filters are ready, so no page ever loads unfiltered.
     var selectedWebTab: WebTab? {
@@ -94,7 +94,7 @@ final class BrowserStore {
     // After Home has drawn, loads the other tabs in the background one at a time,
     // each after the previous one has drawn, so the first switch to them is instant.
     private func preloadNextTab() {
-        guard let filters, webTabs[.home]?.isPageVisible == true else { return }
+        guard let filters, !DebugSwitches.preloadOff, webTabs[.home]?.isPageVisible == true else { return }
         for tab in Self.preloadOrder {
             if let webTab = webTabs[tab] {
                 guard webTab.isPageVisible else { return }

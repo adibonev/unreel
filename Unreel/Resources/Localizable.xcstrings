@@ -5,8 +5,16 @@
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
     },
+    "Content rules" : {
+      "comment" : "Debug switch; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
     "Filter debug" : {
       "comment" : "Debug tool title; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
+    "Following correction" : {
+      "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
     },
     "Home" : {
@@ -38,6 +46,10 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhum produto encontrado" } }
       }
     },
+    "Preload tabs" : {
+      "comment" : "Debug switch; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
     "Profile" : {
       "comment" : "Tab bar: the user's own Instagram profile.",
       "localizations" : {
@@ -58,8 +70,20 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pesquisar" } }
       }
     },
+    "Share URL log" : {
+      "comment" : "Debug tool action; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
     "Share page structure" : {
       "comment" : "Debug tool action; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
+    "Switches" : {
+      "comment" : "Debug tool action; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
+    "Switches apply after you force quit Unreel." : {
+      "comment" : "Debug tool hint; removed before App Store submission.",
       "shouldTranslate" : false
     },
     "Unreel" : {
