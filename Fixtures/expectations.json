@@ -6,8 +6,8 @@
     "leaves": true
   },
   "feed-story-reel.html": {
-    "hidden": ["a[href=\"/p/De1w-MTo-ZP/\"]", "div[data-visualcompletion=\"ignore\"] > div > div > div > button", "header h1 [role=\"button\"] [data-visualcompletion=\"ignore\"]"],
-    "visible": ["article", "a[href=\"/p/De1QTWgjBkK/liked_by/\"]", "a[href=\"/user/p/De1QTWgjBkK/\"]", "header h1 > div > div > [role=\"button\"]", "[data-pagelet=\"story_tray\"] [role=\"button\"]:has(> form[role=\"presentation\"])"],
+    "hidden": ["a[href=\"/p/De1w-MTo-ZP/\"]", "div[data-visualcompletion=\"ignore\"] > div > div > div > button"],
+    "visible": ["article", "a[href=\"/p/De1QTWgjBkK/liked_by/\"]", "a[href=\"/user/p/De1QTWgjBkK/\"]", "[data-pagelet=\"story_tray\"] [role=\"button\"]:has(> form[role=\"presentation\"])"],
     "counts": {"[data-pagelet=\"story_tray\"] [role=\"button\"]:has(> form[role=\"presentation\"])": 1},
     "leaves": false
   },
@@ -55,6 +55,30 @@
     "hidden": [],
     "visible": ["textarea"],
     "counts": {"[data-unreel-clicked]": 0},
+    "leaves": false
+  },
+  "home-following-top.html": {
+    "hidden": [],
+    "visible": ["[data-unreel-your-story]", "[data-pagelet=\"story_tray\"] [data-unreel-your-story]:first-child img", "header"],
+    "counts": {"[data-unreel-your-story]": 1, "[data-pagelet=\"story_tray\"] [data-unreel-your-story]:first-child": 1, "[data-pagelet=\"story_tray\"] [data-unreel-your-story]:first-child img": 1},
+    "leaves": false
+  },
+  "home-foryou-tray.html": {
+    "hidden": ["header h1 [role=\"button\"] [data-visualcompletion=\"ignore\"]"],
+    "visible": ["[data-unreel-your-story]", "header h1 > div > div > [role=\"button\"]"],
+    "counts": {"[data-unreel-your-story]": 1, "[data-pagelet=\"story_tray\"] [data-unreel-your-story]:first-child": 1},
+    "leaves": false
+  },
+  "home-plus-menu-open.html": {
+    "hidden": [],
+    "visible": ["[role=\"dialog\"]", "[role=\"dialog\"] [role=\"button\"]:has(svg path[d^=\"M3.914 5.32\"])"],
+    "counts": {"[role=\"dialog\"] [role=\"button\"]:has(svg path[d^=\"M3.914 5.32\"])": 1, "header input[type=\"file\"][accept=\"image/jpeg\"]": 1},
+    "leaves": false
+  },
+  "profile-me.html": {
+    "hidden": ["a[href*=\"/reel/\"]", "[role=\"tablist\"] a[href$=\"/reels/\"]"],
+    "visible": ["main", "a[href^=\"/me/p/\"]", "[role=\"tablist\"] a[href=\"/me/tagged/\"]", "header h1 [role=\"button\"]"],
+    "counts": {"[data-unreel-your-story]": 0},
     "leaves": false
   }
 }

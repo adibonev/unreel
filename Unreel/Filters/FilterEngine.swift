@@ -41,12 +41,18 @@ final class FilterEngine {
             let path: String?
             // "click" only: click while this selector matches.
             let when: String?
+            // "yourStory" only: Instagram's story upload input, and the "+" menu with its Story item
+            // as a fallback when the input is missing.
+            let upload: String?
+            let menu: String?
+            let menuItem: String?
         }
 
         let css: [Rule]
         let observer: [ObserverRule]
         let contentRuleSelectors: [Rule]
         let measure: Bool
+        let yourStoryLabel: String
     }
 
     let ruleList: WKContentRuleList?
@@ -95,7 +101,8 @@ final class FilterEngine {
             css: allOff ? [] : file.css.filter { !disabled.contains($0.id) },
             observer: allOff ? [] : file.observer.filter { !disabled.contains($0.id) },
             contentRuleSelectors: contentRuleSelectors,
-            measure: DebugSwitches.measurePerformance
+            measure: DebugSwitches.measurePerformance,
+            yourStoryLabel: String(localized: "Your story", comment: "Story tray: our own first circle to add or view your story.")
         )
         let configJSON = String(decoding: try! JSONEncoder().encode(config), as: UTF8.self)
         let userScript = WKUserScript(

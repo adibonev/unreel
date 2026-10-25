@@ -84,6 +84,89 @@ const click = function (rule) {
   }
 };
 
+// "yourStory": Instagram's Following tray has no "Your story" item, so ours is the first circle:
+// your avatar (from your profile link in Instagram's hidden bottom nav) with a "+" badge.
+// Both open Instagram's own story upload, by clicking its story file input directly from the tap
+// (a file picker only opens from a user gesture). Fallback: the "+" menu and its Story item.
+const YOUR_STORY = "data-unreel-your-story";
+
+const openStoryUpload = function (rule) {
+  const input = document.querySelector(rule.upload);
+  if (input) {
+    input.click();
+    return;
+  }
+  const menu = document.querySelector(rule.menu);
+  if (menu) {
+    menu.click();
+    setTimeout(function () {
+      const item = document.querySelector(rule.menuItem);
+      if (item) {
+        item.click();
+      }
+    }, 300);
+  }
+};
+
+const makeYourStoryItem = function (rule) {
+  const me = ownUsername();
+  const avatar = me ? document.querySelector("[data-unreel-nav] a[href=\"/" + me + "/\"] img") : null;
+  const background = getComputedStyle(document.body).backgroundColor;
+
+  const item = document.createElement("div");
+  item.setAttribute(YOUR_STORY, "");
+  item.setAttribute("role", "button");
+  item.setAttribute("aria-label", config.yourStoryLabel);
+  item.style.cssText = "display:flex;flex-direction:column;align-items:center;flex:0 0 auto;width:80px;cursor:pointer;";
+
+  const circle = document.createElement("div");
+  circle.style.cssText = "position:relative;width:66px;height:66px;border-radius:50%;display:flex;align-items:center;justify-content:center;";
+  const picture = document.createElement(avatar ? "img" : "div");
+  if (avatar) {
+    picture.src = avatar.currentSrc || avatar.src;
+  }
+  picture.style.cssText = "width:62px;height:62px;border-radius:50%;object-fit:cover;background:rgba(128,128,128,0.3);";
+  circle.appendChild(picture);
+
+  const plus = document.createElement("div");
+  plus.setAttribute(YOUR_STORY + "-plus", "");
+  plus.textContent = "+";
+  plus.style.cssText = "position:absolute;right:0;bottom:0;width:22px;height:22px;border-radius:50%;background:#0095f6;color:#fff;" +
+    "font:600 18px/20px -apple-system,system-ui,sans-serif;text-align:center;box-sizing:border-box;border:2px solid " + background + ";";
+  circle.appendChild(plus);
+  item.appendChild(circle);
+
+  const label = document.createElement("span");
+  label.textContent = config.yourStoryLabel;
+  label.style.cssText = "margin-top:4px;max-width:74px;font:12px -apple-system,system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+  item.appendChild(label);
+
+  // The avatar would open your active story once it can be detected (no structural signal yet);
+  // until then both parts open the upload.
+  item.addEventListener("click", function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+    openStoryUpload(rule);
+  });
+  return item;
+};
+
+// Keeps our item first in the tray; re-added if Instagram re-renders the tray.
+const yourStory = function (rule) {
+  const first = document.querySelector(rule.selector + ":not([" + YOUR_STORY + "])");
+  if (!first) {
+    return;
+  }
+  const list = first.parentElement;
+  if (list.firstElementChild && list.firstElementChild.hasAttribute(YOUR_STORY)) {
+    return;
+  }
+  for (const stale of document.querySelectorAll("[" + YOUR_STORY + "]")) {
+    stale.remove();
+  }
+  list.insertBefore(makeYourStoryItem(rule), list.firstChild);
+};
+
 // Each matched element is handled once: walking ancestors with getComputedStyle forces a style
 // recalculation, and the feed mutates on every video frame.
 const processed = new WeakSet();
@@ -122,6 +205,10 @@ const applyObserverRule = function (rule) {
   }
   if (rule.action === "click") {
     click(rule);
+    return;
+  }
+  if (rule.action === "yourStory") {
+    yourStory(rule);
     return;
   }
   for (const match of document.querySelectorAll(rule.selector)) {

@@ -100,6 +100,16 @@
     },
     "Unreel" : {
       "shouldTranslate" : false
+    },
+    "Your story" : {
+      "comment" : "Story tray: our own first circle to add or view your story.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Вашата история" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Deine Story" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu historia" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre story" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu story" } }
+      }
     }
   },
   "version" : "1.0"
