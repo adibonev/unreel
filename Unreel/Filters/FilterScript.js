@@ -4,10 +4,20 @@
 
 const HIDDEN = "data-unreel-hidden";
 
+// Items in Instagram's scrolling lists stay in the layout (1px, invisible, zero width in a row):
+// display:none on them stops infinite scroll, which waits for those items to come into view.
+const COLLAPSE = [
+  "height: 1px", "min-height: 0", "max-height: 1px", "flex: 0 0 0px", "width: 0", "min-width: 0", "max-width: 0",
+  "margin: 0", "padding: 0", "border: 0", "overflow: hidden", "visibility: hidden", "opacity: 0", "pointer-events: none"
+].map(function (declaration) { return declaration + " !important;"; }).join(" ");
+
 // CSS layer: one rule per selector, so an unsupported selector only drops its own rule.
 const style = document.createElement("style");
 style.textContent = config.css
-  .map(function (rule) { return rule.selector + " { " + (rule.declarations || "display: none !important;") + " }"; })
+  .map(function (rule) {
+    const declarations = rule.collapse ? COLLAPSE : (rule.declarations || "display: none !important;");
+    return rule.selector + " { " + declarations + " }";
+  })
   .concat(["[" + HIDDEN + "] { display: none !important; }"])
   .join("\n");
 document.documentElement.appendChild(style);
@@ -36,6 +46,19 @@ const leave = function (rule) {
   }
 };
 
+// "silence": a video inside a hidden reel stays muted and paused, also when Instagram plays it
+// again; it is left alone once it no longer matches (Instagram reuses video elements).
+const silence = function (video, selector) {
+  video.muted = true;
+  video.pause();
+  video.addEventListener("play", function () {
+    if (video.matches(selector)) {
+      video.muted = true;
+      video.pause();
+    }
+  });
+};
+
 // Each matched element is handled once: walking ancestors with getComputedStyle forces a style
 // recalculation, and the feed mutates on every video frame.
 const processed = new WeakSet();
@@ -56,6 +79,10 @@ const applyObserverRules = function () {
         continue;
       }
       processed.add(match);
+      if (rule.action === "silence") {
+        silence(match, rule.selector);
+        continue;
+      }
       if (match.closest("[" + HIDDEN + "]")) {
         continue;
       }
@@ -95,7 +122,7 @@ window.__unreelFilterReport = function () {
     lines.push(rule.id + ": " + count(rule.selector));
   }
   for (const rule of config.observer) {
-    const selector = rule.action === "leave" ? rule.selector : "[" + HIDDEN + "=\"" + rule.id + "\"]";
+    const selector = rule.action === "hideFixedAncestor" ? "[" + HIDDEN + "=\"" + rule.id + "\"]" : rule.selector;
     lines.push(rule.id + ": " + count(selector));
   }
   return lines.join("\n");

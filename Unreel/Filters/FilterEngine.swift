@@ -29,6 +29,8 @@ final class FilterEngine {
             let selector: String
             // CSS rules only; defaults to "display: none !important;".
             var declarations: String?
+            // CSS rules only: keep a 1px slot in the layout instead of display:none (list items).
+            var collapse: Bool?
         }
 
         struct ObserverRule: Codable {

@@ -11,6 +11,8 @@ final class FilterTests: XCTestCase {
         let visible: [String]
         // Optional exact number of matches per selector.
         let counts: [String: Int]?
+        // Optional: hidden list items that must stay in the layout (infinite scroll needs them).
+        let inLayout: [String]?
         let leaves: Bool
     }
 
@@ -109,7 +111,8 @@ final class FilterTests: XCTestCase {
 
         let result = try await webView.callAsyncJavaScript(
             """
-            const isHidden = el => el.getClientRects().length === 0;
+            // Collapsed list items keep a 1px box but are invisible.
+            const isHidden = el => el.getClientRects().length === 0 || getComputedStyle(el).visibility === "hidden";
             const errors = [];
             for (const selector of hidden) {
               const elements = [...document.querySelectorAll(selector)];
@@ -121,13 +124,18 @@ final class FilterTests: XCTestCase {
               if (!elements.length) errors.push("no match: " + selector);
               elements.forEach((el, i) => { if (isHidden(el)) errors.push("hidden: " + selector + " #" + i); });
             }
+            for (const selector of inLayout) {
+              const elements = [...document.querySelectorAll(selector)];
+              if (!elements.length) errors.push("no match: " + selector);
+              elements.forEach((el, i) => { if (el.getClientRects().length === 0) errors.push("not in layout: " + selector + " #" + i); });
+            }
             for (const [selector, count] of Object.entries(counts)) {
               const actual = document.querySelectorAll(selector).length;
               if (actual !== count) errors.push("count " + actual + " != " + count + ": " + selector);
             }
             return errors;
             """,
-            arguments: ["hidden": expectation.hidden, "visible": expectation.visible, "counts": expectation.counts ?? [:]],
+            arguments: ["hidden": expectation.hidden, "visible": expectation.visible, "counts": expectation.counts ?? [:], "inLayout": expectation.inLayout ?? []],
             contentWorld: .page
         )
 

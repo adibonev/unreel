@@ -34,7 +34,7 @@ final class BrowserStore {
         Tab.allCases.filter { $0 != .profile || username != nil }
     }
 
-    private static let loggedOutPaths = ["/accounts/login", "/accounts/emailsignup", "/accounts/signup", "/accounts/password/", "/challenge/"]
+    static let loggedOutPaths = ["/accounts/login", "/accounts/emailsignup", "/accounts/signup", "/accounts/password/", "/challenge/"]
 
     // Like the native app, an open chat has no tab bar; logged-out pages need the whole screen.
     var isTabBarHidden: Bool {
@@ -74,6 +74,9 @@ final class BrowserStore {
 
     // The tab that owns an Instagram path when it's opened from another tab.
     func owner(ofPath path: String) -> Tab? {
+        if path == "/" {
+            return .home
+        }
         if path.hasPrefix("/direct/") {
             return .messages
         }

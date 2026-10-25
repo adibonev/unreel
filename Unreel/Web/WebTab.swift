@@ -103,6 +103,9 @@ final class WebTab: NSObject {
           }).observe(document.documentElement, { childList: true, subtree: true });
 
           const ownerOf = function(path) {
+            if (path === "/") {
+              return "home";
+            }
             if (path.startsWith("/direct/")) {
               return "messages";
             }
@@ -218,6 +221,13 @@ final class WebTab: NSObject {
                 }
                 if self.isInstagram(url: url), self.filters.blocksRoute(self.path) {
                     self.leaveBlockedRoute()
+                } else if self.isInstagram(url: url), let owner = self.store.owner(ofPath: self.path), owner != self.tab {
+                    // An in-page navigation left this tab's section (e.g. Messages → "/"): this tab goes
+                    // back and the owning tab shows it.
+                    self.log("route to \(owner.rawValue)", url)
+                    let path = self.path
+                    self.leaveBlockedRoute()
+                    self.store.open(owner, path: path)
                 }
             }
         }
@@ -320,7 +330,12 @@ final class WebTab: NSObject {
     private func routeToOwner(_ url: URL) -> Bool {
         let path = url.path(percentEncoded: true)
         guard let owner = store.owner(ofPath: path), owner != tab else { return false }
+        log("route to \(owner.rawValue)", url)
         store.open(owner, path: path)
+        // A tab that was showing the login page (e.g. logged in here) returns to its own start page.
+        if BrowserStore.loggedOutPaths.contains(where: { self.path.hasPrefix($0) }), let rootPath = store.rootPath(of: tab) {
+            load(path: rootPath)
+        }
         return true
     }
 
