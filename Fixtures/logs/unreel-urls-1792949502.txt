@@ -1,0 +1,16 @@
+== home ==
+19:25:08,531 url https://www.instagram.com/?variant=following
+19:25:08,620 navigate https://www.instagram.com/?variant=following
+
+== search ==
+19:25:12,864 url https://www.instagram.com/explore/search/
+19:25:12,933 navigate https://www.instagram.com/explore/search/
+
+== messages ==
+19:25:11,801 url https://www.instagram.com/direct/inbox/
+19:25:11,906 navigate https://www.instagram.com/direct/inbox/
+19:31:37,523 url https://www.instagram.com/direct/t/115536786506847/
+
+== profile ==
+19:25:14,285 url https://www.instagram.com/adibonev/
+19:25:14,390 navigate https://www.instagram.com/adibonev/
