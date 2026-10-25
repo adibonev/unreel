@@ -1,0 +1,44 @@
+== home ==
+18:57:24,682 url https://www.instagram.com/?variant=following
+18:57:24,800 navigate https://www.instagram.com/?variant=following
+18:57:45,093 url https://www.instagram.com/
+18:57:45,093 correct feed https://www.instagram.com/
+18:57:45,094 url https://www.instagram.com/?variant=following
+18:57:45,097 navigate https://www.instagram.com/?variant=following
+18:57:48,088 url https://www.instagram.com/stories/kiril.x/
+18:57:55,793 url https://www.instagram.com/stories/kukusheff/4015140067471062055/
+18:58:01,382 url https://www.instagram.com/stories/kukusheff/4015501614624474685/
+18:58:02,695 url https://www.instagram.com/stories/kukusheff/4015609997276881343/
+18:58:03,387 url https://www.instagram.com/stories/kukusheff/4015615311986076682/
+18:58:04,290 url https://www.instagram.com/stories/kukusheff/4015616133440499399/
+18:58:04,976 url https://www.instagram.com/stories/kukusheff/4015615311986076682/
+18:58:07,470 url https://www.instagram.com/stories/kukusheff/4015616133440499399/
+18:58:08,417 url https://www.instagram.com/stories/kukusheff/4015616940147776296/
+18:58:09,446 url https://www.instagram.com/stories/prokletajena/4015273790748564057/
+18:58:11,678 url https://www.instagram.com/stories/prokletajena/4015613177025916190/
+18:58:14,026 url https://www.instagram.com/stories/prokletajena/4015613355862715115/
+18:58:14,939 url https://www.instagram.com/stories/prokletajena/4015639983342998419/
+18:58:15,588 url https://www.instagram.com/stories/prokletajena/4015651806003630138/
+18:58:16,166 url https://www.instagram.com/stories/gracepacerace/4015618253375718385/
+18:58:18,285 url https://www.instagram.com/stories/gracepacerace/4015849320579389733/
+18:58:20,018 url https://www.instagram.com/stories/gracepacerace/4015855196388405065/
+18:58:21,580 url https://www.instagram.com/stories/veche.znaem/4015854686543454029/
+18:58:24,940 url https://www.instagram.com/stories/bnt.bg_/4015528019015296483/
+18:58:56,925 url https://www.instagram.com/?variant=following
+
+== search ==
+18:57:28,488 url https://www.instagram.com/explore/search/
+18:57:28,571 navigate https://www.instagram.com/explore/search/
+
+== messages ==
+18:57:27,829 url https://www.instagram.com/direct/inbox/
+18:57:27,916 navigate https://www.instagram.com/direct/inbox/
+18:59:01,199 url https://www.instagram.com/direct/t/115536786506847/
+19:17:48,791 url https://www.instagram.com/direct/inbox/
+19:17:50,109 url https://www.instagram.com/
+19:17:56,143 url https://www.instagram.com/?variant=following
+19:18:02,249 url https://www.instagram.com/
+
+== profile ==
+18:57:29,472 url https://www.instagram.com/adibonev/
+18:57:29,609 navigate https://www.instagram.com/adibonev/
