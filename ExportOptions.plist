@@ -9,7 +9,20 @@
 	<key>teamID</key>
 	<string>TUVMJC4VMX</string>
 	<key>signingStyle</key>
-	<string>automatic</string>
+	<string>manual</string>
+	<key>signingCertificate</key>
+	<string>Apple Distribution</string>
+	<key>provisioningProfiles</key>
+	<dict>
+		<key>com.adi.unreel</key>
+		<string>Unreel CI com.adi.unreel</string>
+		<key>com.adi.unreel.monitor</key>
+		<string>Unreel CI com.adi.unreel.monitor</string>
+		<key>com.adi.unreel.shieldconfig</key>
+		<string>Unreel CI com.adi.unreel.shieldconfig</string>
+		<key>com.adi.unreel.shieldaction</key>
+		<string>Unreel CI com.adi.unreel.shieldaction</string>
+	</dict>
 	<key>uploadSymbols</key>
 	<true/>
 	<key>manageAppVersionAndBuildNumber</key>
