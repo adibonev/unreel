@@ -7,7 +7,7 @@ const HIDDEN = "data-unreel-hidden";
 // CSS layer: one rule per selector, so an unsupported selector only drops its own rule.
 const style = document.createElement("style");
 style.textContent = config.css
-  .map(function (rule) { return rule.selector + " { display: none !important; }"; })
+  .map(function (rule) { return rule.selector + " { " + (rule.declarations || "display: none !important;") + " }"; })
   .concat(["[" + HIDDEN + "] { display: none !important; }"])
   .join("\n");
 document.documentElement.appendChild(style);

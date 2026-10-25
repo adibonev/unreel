@@ -27,6 +27,8 @@ final class FilterEngine {
         struct Rule: Codable {
             let id: String
             let selector: String
+            // CSS rules only; defaults to "display: none !important;".
+            var declarations: String?
         }
 
         struct ObserverRule: Codable {

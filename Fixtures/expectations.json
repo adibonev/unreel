@@ -1,33 +1,28 @@
 {
   "post-reel.html": {
-    "hidden": [
-      "article",
-      "a[href=\"/user/reel/De1w-MTo-ZP/\"]",
-      "div[data-visualcompletion=\"ignore\"] > div > div > div > button"
-    ],
+    "hidden": ["article", "a[href=\"/user/reel/De1w-MTo-ZP/\"]", "div[data-visualcompletion=\"ignore\"] > div > div > div > button"],
     "visible": ["main", "main > nav header"],
     "leaves": true
   },
   "feed-story-reel.html": {
-    "hidden": [
-      "a[href=\"/p/De1w-MTo-ZP/\"]",
-      "div[data-visualcompletion=\"ignore\"] > div > div > div > button"
-    ],
-    "visible": ["article", "a[href=\"/p/De1QTWgjBkK/liked_by/\"]", "a[href=\"/user/p/De1QTWgjBkK/\"]"],
+    "hidden": ["a[href=\"/p/De1w-MTo-ZP/\"]", "div[data-visualcompletion=\"ignore\"] > div > div > div > button", "header h1 [role=\"button\"] [data-visualcompletion=\"ignore\"]"],
+    "visible": ["article", "a[href=\"/p/De1QTWgjBkK/liked_by/\"]", "a[href=\"/user/p/De1QTWgjBkK/\"]", "header h1 > div > div > [role=\"button\"]"],
     "leaves": false
   },
   "profile.html": {
-    "hidden": [
-      "a[href*=\"/reel/\"]",
-      "[role=\"tablist\"] a[href$=\"/reels/\"]",
-      "div[data-visualcompletion=\"ignore\"] > div > div > div > button"
-    ],
+    "hidden": ["a[href*=\"/reel/\"]", "[role=\"tablist\"] a[href$=\"/reels/\"]", "div[data-visualcompletion=\"ignore\"] > div > div > div > button"],
     "visible": ["main", "a[href^=\"/user/p/\"]", "[role=\"tablist\"] a[href=\"/user/tagged/\"]"],
     "leaves": false
   },
   "search-grid.html": {
     "hidden": [],
     "visible": ["main", "a[href^=\"/p/\"]"],
+    "leaves": false
+  },
+  "search-grid-icons.html": {
+    "hidden": ["a[href^=\"/p/\"]:has(svg path[d^=\"M22.942 7.464\"])"],
+    "visible": ["main", "a[href^=\"/p/\"]:not(:has(svg path[d^=\"M22.942 7.464\"]))"],
+    "counts": {"a[href^=\"/p/\"]:has(svg path[d^=\"M22.942 7.464\"])": 15, "a[href^=\"/p/\"]:not(:has(svg path[d^=\"M22.942 7.464\"]))": 9},
     "leaves": false
   },
   "dm-inbox.html": {

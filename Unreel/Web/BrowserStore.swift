@@ -34,9 +34,13 @@ final class BrowserStore {
         Tab.allCases.filter { $0 != .profile || username != nil }
     }
 
-    // Like the native app, an open chat has no tab bar.
+    private static let loggedOutPaths = ["/accounts/login", "/accounts/emailsignup", "/accounts/signup", "/accounts/password/", "/challenge/"]
+
+    // Like the native app, an open chat has no tab bar; logged-out pages need the whole screen.
     var isTabBarHidden: Bool {
-        selectedTab == .messages && selectedWebTab?.path.hasPrefix("/direct/t/") == true
+        guard let path = selectedWebTab?.path else { return false }
+        return (selectedTab == .messages && path.hasPrefix("/direct/t/"))
+            || Self.loggedOutPaths.contains { path.hasPrefix($0) }
     }
 
     init() {

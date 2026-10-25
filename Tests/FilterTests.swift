@@ -9,6 +9,8 @@ final class FilterTests: XCTestCase {
     private struct Expectation: Decodable {
         let hidden: [String]
         let visible: [String]
+        // Optional exact number of matches per selector.
+        let counts: [String: Int]?
         let leaves: Bool
     }
 
@@ -119,9 +121,13 @@ final class FilterTests: XCTestCase {
               if (!elements.length) errors.push("no match: " + selector);
               elements.forEach((el, i) => { if (isHidden(el)) errors.push("hidden: " + selector + " #" + i); });
             }
+            for (const [selector, count] of Object.entries(counts)) {
+              const actual = document.querySelectorAll(selector).length;
+              if (actual !== count) errors.push("count " + actual + " != " + count + ": " + selector);
+            }
             return errors;
             """,
-            arguments: ["hidden": expectation.hidden, "visible": expectation.visible],
+            arguments: ["hidden": expectation.hidden, "visible": expectation.visible, "counts": expectation.counts ?? [:]],
             contentWorld: .page
         )
 

@@ -14,7 +14,10 @@
     { "id": "reelLinkParent", "selector": ":has(> a[href*=\"/reel/\"])" },
     { "id": "profileReelsTab", "selector": "[role=\"tablist\"] > div:has(> a[href$=\"/reels/\"])" },
     { "id": "storyReelLink", "selector": "a[href^=\"/p/\"]:has(svg polyline)" },
-    { "id": "useTheAppBar", "selector": "div[data-visualcompletion=\"ignore\"]:has(> div > div > div > [role=\"button\"] svg polyline):has(> div > div > div > button)" }
+    { "id": "useTheAppBar", "selector": "div[data-visualcompletion=\"ignore\"]:has(> div > div > div > [role=\"button\"] svg polyline):has(> div > div > div > button)" },
+    { "id": "searchReelTile", "selector": "div:has(> a[href^=\"/p/\"] svg path[d^=\"M22.942 7.464\"])" },
+    { "id": "feedPicker", "selector": "header h1 [role=\"button\"]", "declarations": "pointer-events: none !important;" },
+    { "id": "feedPickerChevron", "selector": "header h1 [role=\"button\"] [data-visualcompletion=\"ignore\"]" }
   ],
   "observer": [
     {
