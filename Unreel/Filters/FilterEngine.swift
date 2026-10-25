@@ -6,6 +6,9 @@ import WebKit
 // content rules (WKContentRuleList), the CSS + observer script, and the route rules.
 @MainActor
 final class FilterEngine {
+    // FilterScript.js posts {type: "leave", path} here, in the .defaultClient content world.
+    static let messageName = "unreelFilter"
+
     private struct FilterFile: Decodable {
         struct Routes: Decodable {
             let allow: [String]
@@ -29,7 +32,7 @@ final class FilterEngine {
         struct ObserverRule: Codable {
             let id: String
             let selector: String
-            let hide: String
+            let action: String
             let path: String?
         }
 

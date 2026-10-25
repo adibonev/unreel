@@ -142,6 +142,7 @@ final class WebTab: NSObject {
     @ObservationIgnored private let filters: FilterEngine
     @ObservationIgnored private let refreshControl = UIRefreshControl()
     @ObservationIgnored private var urlObservation: NSKeyValueObservation?
+    @ObservationIgnored private var leftPath: String?
 
     init(tab: BrowserStore.Tab, path: String, store: BrowserStore, filters: FilterEngine) {
         self.tab = tab
@@ -181,6 +182,7 @@ final class WebTab: NSObject {
 
         contentController.add(self, name: Self.pageDidDrawMessageName)
         contentController.add(self, name: Self.navMessageName)
+        contentController.add(self, contentWorld: .defaultClient, name: FilterEngine.messageName)
 
         webView.navigationDelegate = self
         webView.uiDelegate = self
@@ -200,6 +202,9 @@ final class WebTab: NSObject {
             MainActor.assumeIsolated {
                 guard let self, let url = webView.url else { return }
                 self.path = url.path(percentEncoded: true)
+                if self.path != self.leftPath {
+                    self.leftPath = nil
+                }
                 if self.isInstagram(url: url), self.filters.blocksRoute(self.path) {
                     self.leaveBlockedRoute()
                 }
@@ -276,6 +281,20 @@ final class WebTab: NSObject {
         return true
     }
 
+    // The filter script found a reel on a page the route rules can't recognize (e.g. /p/<code>/).
+    // Leaves it once; repeated or stale messages for another path are ignored.
+    private func handleFilterMessage(_ body: Any) {
+        guard
+            let body = body as? [String: Any],
+            body["type"] as? String == "leave",
+            let messagePath = body["path"] as? String,
+            messagePath == path,
+            messagePath != leftPath
+        else { return }
+        leftPath = messagePath
+        leaveBlockedRoute()
+    }
+
     private func handleNavMessage(_ body: Any) {
         guard let body = body as? [String: Any], let type = body["type"] as? String else { return }
 
@@ -306,6 +325,8 @@ extension WebTab: WKScriptMessageHandler {
                 showPage()
             case Self.navMessageName:
                 handleNavMessage(message.body)
+            case FilterEngine.messageName:
+                handleFilterMessage(message.body)
             default:
                 break
             }

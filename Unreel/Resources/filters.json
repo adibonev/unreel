@@ -5,24 +5,33 @@
       "trigger": { "url-filter": ".*", "if-domain": ["*instagram.com"] },
       "action": {
         "type": "css-display-none",
-        "selector": "a[href^=\"/reels/\"], a[href$=\"/reels/\"], a[href^=\"/reel/\"], a[href*=\"instagram.com/reel\"], a[href^=\"instagram://\"], a[href*=\"apps.apple.com\"], a[href*=\"itunes.apple.com\"], a[href*=\"play.google.com\"]"
+        "selector": "a[href^=\"/reels/\"], a[href$=\"/reels/\"], a[href*=\"/reel/\"], a[href^=\"instagram://\"], a[href*=\"apps.apple.com\"], a[href*=\"itunes.apple.com\"], a[href*=\"play.google.com\"]"
       }
     }
   ],
   "css": [
-    { "id": "feedReelPost", "selector": "article:has(a[href^=\"/reel/\"])" },
-    { "id": "reelLinkParent", "selector": ":has(> a[href^=\"/reel/\"])" }
+    { "id": "feedReelPost", "selector": "article:has(a[href*=\"/reel/\"]), article:has(a[href^=\"/reels/audio/\"])" },
+    { "id": "reelLinkParent", "selector": ":has(> a[href*=\"/reel/\"])" },
+    { "id": "profileReelsTab", "selector": "[role=\"tablist\"] > div:has(> a[href$=\"/reels/\"])" },
+    { "id": "storyReelLink", "selector": "a[href^=\"/p/\"]:has(svg polyline)" },
+    { "id": "useTheAppBar", "selector": "div[data-visualcompletion=\"ignore\"]:has(> div > div > div > [role=\"button\"] svg polyline):has(> div > div > div > button)" }
   ],
   "observer": [
     {
       "id": "appBanner",
       "selector": "a[href*=\"apps.apple.com\"], a[href*=\"itunes.apple.com\"], a[href*=\"play.google.com\"], a[href^=\"instagram://\"], a[href*=\"applink.instagram.com\"]",
-      "hide": "fixedAncestor"
+      "action": "hideFixedAncestor"
+    },
+    {
+      "id": "reelPostPage",
+      "path": "^/([^/]+/)?p/[^/]+/?$",
+      "selector": "article a[href^=\"/reels/audio/\"], article a[href*=\"/reel/\"]",
+      "action": "leave"
     }
   ],
   "routes": {
     "allow": ["^/explore/(search|tags|locations)/"],
-    "block": ["^/reels?(/|$)", "^/explore(/|$)", "^/[^/]+/reels/?$"],
+    "block": ["^/reels?(/|$)", "^/[^/]+/reels?(/|$)", "^/explore(/|$)"],
     "blockedSchemes": ["instagram", "itms", "itms-apps", "itms-appss"],
     "blockedHosts": ["apps.apple.com", "itunes.apple.com"]
   }

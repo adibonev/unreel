@@ -128,10 +128,30 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.adi.unreel.shieldaction
         TARGETED_DEVICE_FAMILY: "1"
 
+  # Filter fixture tests; run by .github/workflows/filter-tests.yml, never by the TestFlight archive.
+  UnreelTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+      - path: Fixtures
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: Unreel
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.adi.unreel.tests
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+
 schemes:
   Unreel:
     build:
       targets:
         Unreel: all
+    test:
+      targets:
+        - UnreelTests
     archive:
       config: Release

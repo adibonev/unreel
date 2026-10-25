@@ -28,16 +28,30 @@ const fixedAncestor = function (node) {
   return null;
 };
 
+// "leave": this page is a reel the route rules can't see (e.g. a /p/ URL); the app goes back.
+const leave = function (rule) {
+  const handler = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.unreelFilter;
+  if (handler) {
+    handler.postMessage({ type: "leave", rule: rule.id, path: location.pathname });
+  }
+};
+
 const applyObserverRules = function () {
   for (const rule of observerRules) {
     if (rule.pathPattern && !rule.pathPattern.test(location.pathname)) {
+      continue;
+    }
+    if (rule.action === "leave") {
+      if (document.querySelector(rule.selector)) {
+        leave(rule);
+      }
       continue;
     }
     for (const match of document.querySelectorAll(rule.selector)) {
       if (match.closest("[" + HIDDEN + "]")) {
         continue;
       }
-      const target = rule.hide === "fixedAncestor" ? fixedAncestor(match) : match;
+      const target = fixedAncestor(match);
       if (target) {
         target.setAttribute(HIDDEN, rule.id);
       }
@@ -46,7 +60,7 @@ const applyObserverRules = function () {
 };
 
 let scheduled = false;
-new MutationObserver(function () {
+const schedule = function () {
   if (scheduled) {
     return;
   }
@@ -55,7 +69,9 @@ new MutationObserver(function () {
     scheduled = false;
     applyObserverRules();
   });
-}).observe(document.documentElement, { childList: true, subtree: true });
+};
+new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
+schedule();
 
 // Debug tool (until Phase 7): how many elements each rule matches on this page.
 window.__unreelFilterReport = function () {
@@ -71,14 +87,15 @@ window.__unreelFilterReport = function () {
     lines.push(rule.id + ": " + count(rule.selector));
   }
   for (const rule of config.observer) {
-    lines.push(rule.id + ": " + count("[" + HIDDEN + "=\"" + rule.id + "\"]"));
+    const selector = rule.action === "leave" ? rule.selector : "[" + HIDDEN + "=\"" + rule.id + "\"]";
+    lines.push(rule.id + ": " + count(selector));
   }
   return lines.join("\n");
 };
 
 // Debug tool (until Phase 7): structure-only copy of the page for test fixtures.
-// Keeps tags, role, href and data-*; text becomes "x"; no scripts, images or other attributes;
-// usernames in links become "user".
+// Keeps tags, role, href, data-* and svg shapes (d, points); text becomes "x"; no scripts,
+// images or other attributes; usernames in links become "user".
 const knownFirstSegments = new Set([
   "", "p", "reel", "reels", "explore", "direct", "stories", "accounts", "tv", "about",
   "legal", "developer", "web", "emails", "challenge", "session", "privacy", "help", "api"
@@ -134,7 +151,7 @@ window.__unreelCapture = function () {
     for (const attribute of node.attributes) {
       if (attribute.name === "href") {
         attributes += " href=\"" + escapeAttribute(sanitizeHref(attribute.value)) + "\"";
-      } else if (attribute.name === "role" || attribute.name.startsWith("data-")) {
+      } else if (attribute.name === "role" || attribute.name.startsWith("data-") || attribute.name === "d" || attribute.name === "points") {
         attributes += " " + attribute.name + "=\"" + escapeAttribute(attribute.value) + "\"";
       }
     }

@@ -1,0 +1,134 @@
+import WebKit
+import XCTest
+@testable import Unreel
+
+// Runs the real filters (content rules + FilterScript.js) in WebKit against the
+// structure-only captures in Fixtures/, using the assertions in Fixtures/expectations.json.
+@MainActor
+final class FilterTests: XCTestCase {
+    private struct Expectation: Decodable {
+        let hidden: [String]
+        let visible: [String]
+        let leaves: Bool
+    }
+
+    private final class LoadWaiter: NSObject, WKNavigationDelegate {
+        var continuation: CheckedContinuation<Void, Never>?
+
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            continuation?.resume()
+            continuation = nil
+        }
+    }
+
+    private final class LeaveRecorder: NSObject, WKScriptMessageHandler {
+        var didLeave = false
+
+        func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+            didLeave = true
+        }
+    }
+
+    func testRoutes() async {
+        let filters = await FilterEngine.load()
+        for path in ["/reels/", "/reels/audio/1/", "/reel/abc/", "/user/reel/abc/", "/user/reels/", "/explore/", "/explore/abc/"] {
+            XCTAssertTrue(filters.blocksRoute(path), path)
+        }
+        for path in ["/", "/user/", "/p/abc/", "/user/p/abc/", "/explore/search/", "/explore/search/keyword/",
+                     "/explore/tags/x/", "/explore/locations/1/", "/direct/inbox/", "/direct/t/1/", "/stories/user/1/"] {
+            XCTAssertFalse(filters.blocksRoute(path), path)
+        }
+    }
+
+    func testAppLinks() async {
+        let filters = await FilterEngine.load()
+        for link in ["instagram://user?username=x", "itms-apps://apps.apple.com/app/id389801252", "https://apps.apple.com/app/id389801252"] {
+            XCTAssertTrue(filters.blocksAppLink(URL(string: link)!), link)
+        }
+        for link in ["https://www.instagram.com/", "https://example.com/"] {
+            XCTAssertFalse(filters.blocksAppLink(URL(string: link)!), link)
+        }
+    }
+
+    func testFixtures() async throws {
+        let filters = await FilterEngine.load()
+        let fixtures = try XCTUnwrap(Bundle(for: FilterTests.self).url(forResource: "Fixtures", withExtension: nil))
+        let expectations = try JSONDecoder().decode(
+            [String: Expectation].self,
+            from: Data(contentsOf: fixtures.appendingPathComponent("expectations.json"))
+        )
+        XCTAssertFalse(expectations.isEmpty)
+
+        for (name, expectation) in expectations.sorted(by: { $0.key < $1.key }) {
+            var html = try String(contentsOf: fixtures.appendingPathComponent(name), encoding: .utf8)
+            // Captures are taken with the filters on; drop our own marks so the test starts clean.
+            html = html.replacingOccurrences(of: #" data-unreel-hidden="[^"]*""#, with: "", options: .regularExpression)
+            let pathRange = try XCTUnwrap(html.range(of: #"(?<=<!-- )\S+(?= -->)"#, options: .regularExpression), name)
+            let baseURL = try XCTUnwrap(URL(string: "https://www.instagram.com" + html[pathRange]))
+
+            let errors = try await check(html: html, baseURL: baseURL, expectation: expectation, filters: filters)
+            XCTAssertEqual(errors, [], name)
+        }
+    }
+
+    private func check(html: String, baseURL: URL, expectation: Expectation, filters: FilterEngine) async throws -> [String] {
+        let contentController = WKUserContentController()
+        if let ruleList = filters.ruleList {
+            contentController.add(ruleList)
+        }
+        contentController.addUserScript(filters.userScript)
+        let recorder = LeaveRecorder()
+        contentController.add(recorder, contentWorld: .defaultClient, name: FilterEngine.messageName)
+        defer { contentController.removeAllScriptMessageHandlers() }
+
+        let configuration = WKWebViewConfiguration()
+        configuration.userContentController = contentController
+        configuration.websiteDataStore = .nonPersistent()
+
+        // In a window, so layout and requestAnimationFrame run like on device.
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+        let webView = WKWebView(frame: window.bounds, configuration: configuration)
+        window.addSubview(webView)
+        window.isHidden = false
+        defer { window.isHidden = true }
+
+        let waiter = LoadWaiter()
+        webView.navigationDelegate = waiter
+        await withCheckedContinuation { continuation in
+            waiter.continuation = continuation
+            webView.loadHTMLString(html, baseURL: baseURL)
+        }
+
+        // Let the observer's requestAnimationFrame batches run.
+        _ = try await webView.callAsyncJavaScript(
+            "await new Promise(r => setTimeout(r, 500));",
+            contentWorld: .page
+        )
+
+        let result = try await webView.callAsyncJavaScript(
+            """
+            const isHidden = el => el.getClientRects().length === 0;
+            const errors = [];
+            for (const selector of hidden) {
+              const elements = [...document.querySelectorAll(selector)];
+              if (!elements.length) errors.push("no match: " + selector);
+              elements.forEach((el, i) => { if (!isHidden(el)) errors.push("not hidden: " + selector + " #" + i); });
+            }
+            for (const selector of visible) {
+              const elements = [...document.querySelectorAll(selector)];
+              if (!elements.length) errors.push("no match: " + selector);
+              elements.forEach((el, i) => { if (isHidden(el)) errors.push("hidden: " + selector + " #" + i); });
+            }
+            return errors;
+            """,
+            arguments: ["hidden": expectation.hidden, "visible": expectation.visible],
+            contentWorld: .page
+        )
+
+        var errors = result as? [String] ?? ["no result"]
+        if recorder.didLeave != expectation.leaves {
+            errors.append("leaves: expected \(expectation.leaves)")
+        }
+        return errors
+    }
+}

@@ -1,0 +1,38 @@
+{
+  "post-reel.html": {
+    "hidden": [
+      "article",
+      "a[href=\"/user/reel/De1w-MTo-ZP/\"]",
+      "div[data-visualcompletion=\"ignore\"] > div > div > div > button"
+    ],
+    "visible": ["main", "main > nav header"],
+    "leaves": true
+  },
+  "feed-story-reel.html": {
+    "hidden": [
+      "a[href=\"/p/De1w-MTo-ZP/\"]",
+      "div[data-visualcompletion=\"ignore\"] > div > div > div > button"
+    ],
+    "visible": ["article", "a[href=\"/p/De1QTWgjBkK/liked_by/\"]", "a[href=\"/user/p/De1QTWgjBkK/\"]"],
+    "leaves": false
+  },
+  "profile.html": {
+    "hidden": [
+      "a[href*=\"/reel/\"]",
+      "[role=\"tablist\"] a[href$=\"/reels/\"]",
+      "div[data-visualcompletion=\"ignore\"] > div > div > div > button"
+    ],
+    "visible": ["main", "a[href^=\"/user/p/\"]", "[role=\"tablist\"] a[href=\"/user/tagged/\"]"],
+    "leaves": false
+  },
+  "search-grid.html": {
+    "hidden": [],
+    "visible": ["main", "a[href^=\"/p/\"]"],
+    "leaves": false
+  },
+  "dm-inbox.html": {
+    "hidden": [],
+    "visible": ["a[href=\"/direct/new/\"]", "a[href=\"/direct/requests/\"]"],
+    "leaves": false
+  }
+}
