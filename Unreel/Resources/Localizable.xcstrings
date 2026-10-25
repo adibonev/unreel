@@ -1,6 +1,10 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "All filters off" : {
+      "comment" : "Debug switch; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
     "Close" : {
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
@@ -26,6 +30,10 @@
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Accueil" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Início" } }
       }
+    },
+    "Measure performance" : {
+      "comment" : "Debug switch; removed before App Store submission.",
+      "shouldTranslate" : false
     },
     "Messages" : {
       "comment" : "Tab bar: Instagram direct messages.",
@@ -75,6 +83,10 @@
       "shouldTranslate" : false
     },
     "Share page structure" : {
+      "comment" : "Debug tool action; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
+    "Share performance report" : {
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
     },

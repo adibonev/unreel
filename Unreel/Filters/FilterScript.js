@@ -4,6 +4,12 @@
 
 const HIDDEN = "data-unreel-hidden";
 
+// Debug measurements (until Phase 7), only with the "Measure performance" switch on.
+const perf = {
+  mutationCallbacks: 0, mutationRecords: 0, batches: 0, observerMs: 0, maxBatchMs: 0, ruleMs: {},
+  frames: 0, slowFrames: 0, longFrames: 0, worstFrameMs: 0, feed: []
+};
+
 // Items in Instagram's scrolling lists stay in the layout (1px, invisible, zero width in a row):
 // display:none on them stops infinite scroll, which waits for those items to come into view.
 const COLLAPSE = [
@@ -64,32 +70,52 @@ const silence = function (video, selector) {
 const processed = new WeakSet();
 
 const applyObserverRules = function () {
+  const batchStart = config.measure ? performance.now() : 0;
   for (const rule of observerRules) {
-    if (rule.pathPattern && !rule.pathPattern.test(location.pathname)) {
+    const ruleStart = config.measure ? performance.now() : 0;
+    applyObserverRule(rule);
+    if (config.measure) {
+      perf.ruleMs[rule.id] = (perf.ruleMs[rule.id] || 0) + performance.now() - ruleStart;
+    }
+  }
+  if (config.measure) {
+    const batchMs = performance.now() - batchStart;
+    perf.batches += 1;
+    perf.observerMs += batchMs;
+    perf.maxBatchMs = Math.max(perf.maxBatchMs, batchMs);
+    const articles = document.getElementsByTagName("article").length;
+    const last = perf.feed[perf.feed.length - 1];
+    if (!last || last[1] !== articles) {
+      perf.feed.push([Math.round(performance.now()), articles]);
+    }
+  }
+};
+
+const applyObserverRule = function (rule) {
+  if (rule.pathPattern && !rule.pathPattern.test(location.pathname)) {
+    return;
+  }
+  if (rule.action === "leave") {
+    if (document.querySelector(rule.selector)) {
+      leave(rule);
+    }
+    return;
+  }
+  for (const match of document.querySelectorAll(rule.selector)) {
+    if (processed.has(match)) {
       continue;
     }
-    if (rule.action === "leave") {
-      if (document.querySelector(rule.selector)) {
-        leave(rule);
-      }
+    processed.add(match);
+    if (rule.action === "silence") {
+      silence(match, rule.selector);
       continue;
     }
-    for (const match of document.querySelectorAll(rule.selector)) {
-      if (processed.has(match)) {
-        continue;
-      }
-      processed.add(match);
-      if (rule.action === "silence") {
-        silence(match, rule.selector);
-        continue;
-      }
-      if (match.closest("[" + HIDDEN + "]")) {
-        continue;
-      }
-      const target = fixedAncestor(match);
-      if (target) {
-        target.setAttribute(HIDDEN, rule.id);
-      }
+    if (match.closest("[" + HIDDEN + "]")) {
+      continue;
+    }
+    const target = fixedAncestor(match);
+    if (target) {
+      target.setAttribute(HIDDEN, rule.id);
     }
   }
 };
@@ -105,8 +131,47 @@ const schedule = function () {
     applyObserverRules();
   });
 };
-new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
+new MutationObserver(function (records) {
+  if (config.measure) {
+    perf.mutationCallbacks += 1;
+    perf.mutationRecords += records.length;
+  }
+  schedule();
+}).observe(document.documentElement, { childList: true, subtree: true });
 schedule();
+
+// Frame times while the page is on screen (hidden tabs get no animation frames).
+if (config.measure) {
+  let lastFrame = 0;
+  const tick = function (now) {
+    if (lastFrame) {
+      const frameMs = now - lastFrame;
+      perf.frames += 1;
+      if (frameMs > 34) perf.slowFrames += 1;
+      if (frameMs > 100) perf.longFrames += 1;
+      perf.worstFrameMs = Math.max(perf.worstFrameMs, frameMs);
+    }
+    lastFrame = now;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+window.__unreelPerfReport = function () {
+  if (!config.measure) {
+    return "Measure performance is off.";
+  }
+  const round = function (value) { return Math.round(value * 10) / 10; };
+  const rules = Object.keys(perf.ruleMs).map(function (id) { return id + " " + round(perf.ruleMs[id]) + " ms"; });
+  return [
+    "page " + location.pathname + ", " + Math.round(performance.now() / 1000) + " s since load",
+    "frames " + perf.frames + ", slow (>34 ms) " + perf.slowFrames + ", long (>100 ms) " + perf.longFrames + ", worst " + round(perf.worstFrameMs) + " ms",
+    "mutation callbacks " + perf.mutationCallbacks + ", records " + perf.mutationRecords,
+    "filter observer: " + perf.batches + " batches, " + round(perf.observerMs) + " ms total, max batch " + round(perf.maxBatchMs) + " ms",
+    "per rule: " + (rules.join(", ") || "-"),
+    "articles over time (ms since load, count): " + perf.feed.map(function (p) { return p[0] + ":" + p[1]; }).join(" ")
+  ].join("\n");
+};
 
 // Debug tool (until Phase 7): how many elements each rule matches on this page.
 window.__unreelFilterReport = function () {

@@ -90,6 +90,12 @@ final class WebTab: NSObject {
             }
           };
 
+          // Debug measurement (until Phase 7): time spent here, for the performance report.
+          const navPerf = { batches: 0, ms: 0 };
+          window.__unreelNavPerf = function() {
+            return "nav script: " + navPerf.batches + " batches, " + Math.round(navPerf.ms * 10) / 10 + " ms total";
+          };
+
           let scheduled = false;
           new MutationObserver(function() {
             if (scheduled) {
@@ -98,7 +104,10 @@ final class WebTab: NSObject {
             scheduled = true;
             requestAnimationFrame(function() {
               scheduled = false;
+              const start = performance.now();
               findNav();
+              navPerf.batches += 1;
+              navPerf.ms += performance.now() - start;
             });
           }).observe(document.documentElement, { childList: true, subtree: true });
 
@@ -252,6 +261,19 @@ final class WebTab: NSObject {
     }
 
     // Debug tool (until Phase 7).
+    func performanceReport() async -> String {
+        let filter = try? await webView.callAsyncJavaScript("return window.__unreelPerfReport()", contentWorld: .defaultClient)
+        let nav = try? await webView.callAsyncJavaScript("return window.__unreelNavPerf()", contentWorld: .page)
+        return [
+            "tab \(tab.rawValue); \(DebugSwitches.summary)",
+            filter as? String ?? "no filter report",
+            nav as? String ?? "no nav report",
+            "",
+            "URL log:",
+        ].joined(separator: "\n") + "\n" + urlLog.joined(separator: "\n")
+    }
+
+    // Debug tool (until Phase 7).
     func capturePage() async -> String? {
         let result = try? await webView.callAsyncJavaScript("return window.__unreelCapture()", contentWorld: .defaultClient)
         return result as? String
@@ -309,6 +331,7 @@ final class WebTab: NSObject {
 
     private func showPage() {
         guard !isPageVisible else { return }
+        log("first draw", webView.url)
         isPageVisible = true
         store.didShowFirstPage()
     }

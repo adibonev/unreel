@@ -43,6 +43,7 @@ final class FilterEngine {
         let css: [Rule]
         let observer: [ObserverRule]
         let contentRuleSelectors: [Rule]
+        let measure: Bool
     }
 
     let ruleList: WKContentRuleList?
@@ -86,10 +87,12 @@ final class FilterEngine {
             return ScriptConfig.Rule(id: "contentRules.\(index)", selector: selector)
         }
         let disabled = DebugSwitches.disabledRules
+        let allOff = DebugSwitches.allFiltersOff
         let config = ScriptConfig(
-            css: file.css.filter { !disabled.contains($0.id) },
-            observer: file.observer.filter { !disabled.contains($0.id) },
-            contentRuleSelectors: contentRuleSelectors
+            css: allOff ? [] : file.css.filter { !disabled.contains($0.id) },
+            observer: allOff ? [] : file.observer.filter { !disabled.contains($0.id) },
+            contentRuleSelectors: contentRuleSelectors,
+            measure: DebugSwitches.measurePerformance
         )
         let configJSON = String(decoding: try! JSONEncoder().encode(config), as: UTF8.self)
         let userScript = WKUserScript(
@@ -99,7 +102,7 @@ final class FilterEngine {
             in: .defaultClient
         )
 
-        let ruleList = DebugSwitches.contentRulesOff ? nil : await compileRuleList(String(decoding: contentRulesData, as: UTF8.self))
+        let ruleList = DebugSwitches.contentRulesOff || allOff ? nil : await compileRuleList(String(decoding: contentRulesData, as: UTF8.self))
         let ruleIDs = file.css.map(\.id) + file.observer.map(\.id)
         return FilterEngine(ruleList: ruleList, userScript: userScript, ruleIDs: ruleIDs, routes: file.routes)
     }

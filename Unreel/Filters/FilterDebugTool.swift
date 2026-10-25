@@ -24,6 +24,34 @@ enum DebugSwitches {
         get { defaults.bool(forKey: "debug.preloadOff") }
         set { defaults.set(newValue, forKey: "debug.preloadOff") }
     }
+
+    // Baseline: the page with none of our filters (only the bottom-nav script the tab bar needs).
+    static var allFiltersOff: Bool {
+        get { defaults.bool(forKey: "debug.allFiltersOff") }
+        set { defaults.set(newValue, forKey: "debug.allFiltersOff") }
+    }
+
+    // Frame times, feed progress and our own JS time; off by default so it doesn't perturb normal use.
+    static var measurePerformance: Bool {
+        get { defaults.bool(forKey: "debug.measurePerformance") }
+        set { defaults.set(newValue, forKey: "debug.measurePerformance") }
+    }
+
+    static var summary: String {
+        [
+            allFiltersOff ? "all filters OFF" : nil,
+            contentRulesOff ? "content rules OFF" : nil,
+            disabledRules.isEmpty ? nil : "rules OFF: " + disabledRules.sorted().joined(separator: ", "),
+            feedCorrectionOff ? "following correction OFF" : nil,
+            preloadOff ? "preload OFF" : nil,
+        ].compactMap { $0 }.joined(separator: "; ").ifEmpty("all filters ON, preload ON")
+    }
+}
+
+private extension String {
+    func ifEmpty(_ fallback: String) -> String {
+        isEmpty ? fallback : self
+    }
 }
 
 // Hidden debug tool until Phase 7 (long-press the tab bar for 2 s, or shake the phone): shows how
@@ -53,6 +81,12 @@ enum FilterDebugTool {
                 shareURLLog(of: store)
             })
             alert.addAction(UIAlertAction(
+                title: String(localized: "Share performance report", comment: "Debug tool action; removed before App Store submission."),
+                style: .default
+            ) { _ in
+                sharePerformanceReport(of: webTab)
+            })
+            alert.addAction(UIAlertAction(
                 title: String(localized: "Switches", comment: "Debug tool action; removed before App Store submission."),
                 style: .default
             ) { _ in
@@ -70,6 +104,17 @@ enum FilterDebugTool {
             preferredStyle: .actionSheet
         )
         let reopen = { presentSwitches(store: store) }
+
+        addSwitch(to: alert, title: String(localized: "Measure performance", comment: "Debug switch; removed before App Store submission."),
+                  isOn: DebugSwitches.measurePerformance) {
+            DebugSwitches.measurePerformance.toggle()
+            reopen()
+        }
+        addSwitch(to: alert, title: String(localized: "All filters off", comment: "Debug switch; removed before App Store submission."),
+                  isOn: DebugSwitches.allFiltersOff) {
+            DebugSwitches.allFiltersOff.toggle()
+            reopen()
+        }
 
         addSwitch(to: alert, title: String(localized: "Content rules", comment: "Debug switch; removed before App Store submission."),
                   isOn: !DebugSwitches.contentRulesOff) {
@@ -111,6 +156,13 @@ enum FilterDebugTool {
         Task {
             guard let html = await webTab.capturePage() else { return }
             share(html, fileName: "unreel-\(webTab.tab.rawValue)-\(Int(Date().timeIntervalSince1970)).html")
+        }
+    }
+
+    private static func sharePerformanceReport(of webTab: WebTab) {
+        Task {
+            let report = await webTab.performanceReport()
+            share(report, fileName: "unreel-perf-\(webTab.tab.rawValue)-\(Int(Date().timeIntervalSince1970)).txt")
         }
     }
 

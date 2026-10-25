@@ -13,7 +13,6 @@
   "profile.html": {
     "hidden": ["a[href*=\"/reel/\"]", "[role=\"tablist\"] a[href$=\"/reels/\"]", "div[data-visualcompletion=\"ignore\"] > div > div > div > button"],
     "visible": ["main", "a[href^=\"/user/p/\"]", "[role=\"tablist\"] a[href=\"/user/tagged/\"]"],
-    "inLayout": [":has(> a[href*=\"/reel/\"])"],
     "leaves": false
   },
   "search-grid.html": {
@@ -24,7 +23,6 @@
   "search-grid-icons.html": {
     "hidden": ["a[href^=\"/p/\"]:has(svg path[d^=\"M22.942 7.464\"])"],
     "visible": ["main", "a[href^=\"/p/\"]:not(:has(svg path[d^=\"M22.942 7.464\"]))"],
-    "inLayout": ["div:has(> a[href^=\"/p/\"] svg path[d^=\"M22.942 7.464\"])"],
     "counts": {"a[href^=\"/p/\"]:has(svg path[d^=\"M22.942 7.464\"])": 15, "a[href^=\"/p/\"]:not(:has(svg path[d^=\"M22.942 7.464\"]))": 9},
     "leaves": false
   },
