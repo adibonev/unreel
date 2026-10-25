@@ -18,6 +18,8 @@
     { "id": "searchReelTile", "selector": "div:has(> a[href^=\"/p/\"] svg path[d^=\"M22.942 7.464\"])" },
     { "id": "feedPicker", "selector": "header:has(a svg path[d^=\"M21 11h-8\"]) h1 [role=\"button\"]", "declarations": "pointer-events: none !important;" },
     { "id": "feedPickerChevron", "selector": "header:has(a svg path[d^=\"M21 11h-8\"]) h1 [role=\"button\"] [data-visualcompletion=\"ignore\"]" },
+    { "id": "followingBack", "selector": "header h1 a[href=\"/\"]", "declarations": "pointer-events: none !important;" },
+    { "id": "followingBackChevron", "selector": "header h1 a[href=\"/\"] span:has(> svg path[d^=\"M21 17.502\"])" },
     { "id": "dmSentReel", "selector": "div[role=\"article\"]:has(svg path[d^=\"M22.942 7.464\"])", "collapse": true, "pinToggle": "reelsInDMs" },
     { "id": "dmSharedReel", "selector": "[data-reel-type=\"reshared\"]", "pinToggle": "reelsInDMs" },
     { "id": "dmSuggestedReels", "selector": "[data-reel-type=\"suggested\"]" }
@@ -56,9 +58,8 @@
       "id": "yourStory",
       "path": "^/$",
       "selector": "[data-pagelet=\"story_tray\"] [role=\"button\"]",
-      "upload": "header input[type=\"file\"][accept=\"image/jpeg\"]",
       "menu": "header a:has(svg path[d^=\"M21 11h-8\"])",
-      "menuItem": "[role=\"dialog\"] [role=\"button\"]:has(svg path[d^=\"M3.914 5.32\"])",
+      "nativeItem": "[data-pagelet=\"story_tray\"] [role=\"button\"]:has(> form[role=\"presentation\"])",
       "action": "yourStory"
     },
     {

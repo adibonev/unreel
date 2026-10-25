@@ -39,7 +39,9 @@ final class FilterTests: XCTestCase {
             XCTAssertTrue(filters.blocksRoute(path), path)
         }
         for path in ["/", "/user/", "/p/abc/", "/user/p/abc/", "/explore/search/", "/explore/search/keyword/",
-                     "/explore/tags/x/", "/explore/locations/1/", "/direct/inbox/", "/direct/t/1/", "/stories/user/1/"] {
+                     "/explore/tags/x/", "/explore/locations/1/", "/direct/inbox/", "/direct/t/1/", "/stories/user/1/",
+                     // Post and story creation must always work.
+                     "/create/story/", "/create/select/", "/create/style/", "/create/details/", "/stories/create/"] {
             XCTAssertFalse(filters.blocksRoute(path), path)
         }
     }
@@ -129,6 +131,10 @@ final class FilterTests: XCTestCase {
               if (!elements.length) errors.push("no match: " + selector);
               elements.forEach((el, i) => { if (el.getClientRects().length === 0) errors.push("not in layout: " + selector + " #" + i); });
             }
+            // Dialogs (e.g. the "+" menu, the post/story editor) must never be hidden by a rule.
+            [...document.querySelectorAll('[role="dialog"]')].forEach((el, i) => {
+              if (isHidden(el)) errors.push("dialog hidden #" + i);
+            });
             for (const [selector, count] of Object.entries(counts)) {
               const actual = document.querySelectorAll(selector).length;
               if (actual !== count) errors.push("count " + actual + " != " + count + ": " + selector);

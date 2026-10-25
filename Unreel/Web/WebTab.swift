@@ -171,15 +171,19 @@ final class WebTab: NSObject {
             contentController.add(ruleList)
         }
         contentController.addUserScript(filters.userScript)
+        // Our scripts run in the isolated content world (like the filter script): Instagram's code
+        // never sees window.webkit.messageHandlers, a common in-app-browser signal.
         contentController.addUserScript(WKUserScript(
             source: Self.navScript(tab: tab, username: store.username),
             injectionTime: .atDocumentStart,
-            forMainFrameOnly: true
+            forMainFrameOnly: true,
+            in: .defaultClient
         ))
         contentController.addUserScript(WKUserScript(
             source: Self.pageDidDrawScript,
             injectionTime: .atDocumentEnd,
-            forMainFrameOnly: true
+            forMainFrameOnly: true,
+            in: .defaultClient
         ))
 
         let configuration = WKWebViewConfiguration()
@@ -195,8 +199,8 @@ final class WebTab: NSObject {
 
         super.init()
 
-        contentController.add(self, name: Self.pageDidDrawMessageName)
-        contentController.add(self, name: Self.navMessageName)
+        contentController.add(self, contentWorld: .defaultClient, name: Self.pageDidDrawMessageName)
+        contentController.add(self, contentWorld: .defaultClient, name: Self.navMessageName)
         contentController.add(self, contentWorld: .defaultClient, name: FilterEngine.messageName)
 
         webView.navigationDelegate = self
@@ -217,13 +221,16 @@ final class WebTab: NSObject {
             MainActor.assumeIsolated {
                 guard let self, let url = webView.url else { return }
                 self.log("url", url)
+                let previousPath = self.path
                 self.path = url.path(percentEncoded: true)
                 if self.path != self.leftPath {
                     self.leftPath = nil
                 }
-                // Any "/" without variant=following on Home is "For you" (feed picker, the "<" in the
-                // Following header, login); Instagram doesn't change it on its own (build 21 logs).
-                if self.shouldCorrectFeed(url) {
+                // Only an arrival at "/" from another page (e.g. after login) is corrected, never a query
+                // change on "/": Instagram's story editor changes the URL on "/" and a reload killed it.
+                // The ways into "For you" (feed picker, the "<" in the Following header) are locked
+                // structurally in filters.json instead.
+                if previousPath != "/", self.shouldCorrectFeed(url) {
                     self.log("correct feed", url)
                     self.loadFollowingFeed()
                 }
@@ -262,7 +269,7 @@ final class WebTab: NSObject {
     // Debug tool (until Phase 7).
     func performanceReport() async -> String {
         let filter = try? await webView.callAsyncJavaScript("return window.__unreelPerfReport()", contentWorld: .defaultClient)
-        let nav = try? await webView.callAsyncJavaScript("return window.__unreelNavPerf()", contentWorld: .page)
+        let nav = try? await webView.callAsyncJavaScript("return window.__unreelNavPerf()", contentWorld: .defaultClient)
         return [
             "tab \(tab.rawValue); \(DebugSwitches.summary)",
             filter as? String ?? "no filter report",
@@ -283,6 +290,17 @@ final class WebTab: NSObject {
         urlLog.append("\(time) \(event) \(url?.absoluteString ?? "-")")
         if urlLog.count > 200 {
             urlLog.removeFirst(urlLog.count - 200)
+        }
+    }
+
+    // Debug tool (until Phase 7): what Instagram's own code sees of us.
+    private func logPageEnvironment() {
+        Task {
+            let result = try? await webView.callAsyncJavaScript(
+                "return navigator.userAgent + ' | window.webkit visible to page: ' + (typeof window.webkit !== 'undefined')",
+                contentWorld: .page
+            )
+            log("page sees: \(result as? String ?? "?")", webView.url)
         }
     }
 
@@ -420,6 +438,7 @@ extension WebTab: WKNavigationDelegate {
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        logPageEnvironment()
         showPage()
         finishRefreshing()
     }

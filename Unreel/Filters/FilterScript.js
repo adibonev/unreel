@@ -84,81 +84,84 @@ const click = function (rule) {
   }
 };
 
-// "yourStory": Instagram's Following tray has no "Your story" item, so ours is the first circle:
-// your avatar (from your profile link in Instagram's hidden bottom nav) with a "+" badge.
-// Both open Instagram's own story upload, by clicking its story file input directly from the tap
-// (a file picker only opens from a user gesture). Fallback: the "+" menu and its Story item.
+// "yourStory": Instagram's tray has no "Your story" item, so ours is the first circle: your avatar
+// (from your profile link in Instagram's hidden bottom nav) with a "+" badge, sized like the native
+// items. A tap opens Instagram's own "+" menu (Post / Story); you pick Story there, so the file
+// picker opens from your own tap and Instagram's story flow handles the file.
 const YOUR_STORY = "data-unreel-your-story";
 
-const openStoryUpload = function (rule) {
-  const input = document.querySelector(rule.upload);
-  if (input) {
-    input.click();
-    return;
-  }
-  const menu = document.querySelector(rule.menu);
-  if (menu) {
-    menu.click();
-    setTimeout(function () {
-      const item = document.querySelector(rule.menuItem);
-      if (item) {
-        item.click();
-      }
-    }, 300);
-  }
+const ownAvatarSource = function () {
+  const me = ownUsername();
+  const avatar = me ? document.querySelector("[data-unreel-nav] a[href=\"/" + me + "/\"] img") : null;
+  return avatar ? (avatar.currentSrc || avatar.getAttribute("src") || "") : "";
 };
 
 const makeYourStoryItem = function (rule) {
-  const me = ownUsername();
-  const avatar = me ? document.querySelector("[data-unreel-nav] a[href=\"/" + me + "/\"] img") : null;
   const background = getComputedStyle(document.body).backgroundColor;
 
   const item = document.createElement("div");
   item.setAttribute(YOUR_STORY, "");
   item.setAttribute("role", "button");
   item.setAttribute("aria-label", config.yourStoryLabel);
-  item.style.cssText = "display:flex;flex-direction:column;align-items:center;flex:0 0 auto;width:80px;cursor:pointer;";
+  item.style.cssText = "display:flex;flex-direction:column;align-items:center;flex:0 0 auto;width:102px;cursor:pointer;";
 
   const circle = document.createElement("div");
-  circle.style.cssText = "position:relative;width:66px;height:66px;border-radius:50%;display:flex;align-items:center;justify-content:center;";
-  const picture = document.createElement(avatar ? "img" : "div");
-  if (avatar) {
-    picture.src = avatar.currentSrc || avatar.src;
+  circle.style.cssText = "position:relative;width:87px;height:87px;display:flex;align-items:center;justify-content:center;";
+  const picture = document.createElement("img");
+  picture.alt = "";
+  picture.style.cssText = "width:79px;height:79px;border-radius:50%;object-fit:cover;background:rgba(128,128,128,0.3);";
+  const source = ownAvatarSource();
+  if (source) {
+    picture.src = source;
   }
-  picture.style.cssText = "width:62px;height:62px;border-radius:50%;object-fit:cover;background:rgba(128,128,128,0.3);";
   circle.appendChild(picture);
 
   const plus = document.createElement("div");
-  plus.setAttribute(YOUR_STORY + "-plus", "");
   plus.textContent = "+";
-  plus.style.cssText = "position:absolute;right:0;bottom:0;width:22px;height:22px;border-radius:50%;background:#0095f6;color:#fff;" +
-    "font:600 18px/20px -apple-system,system-ui,sans-serif;text-align:center;box-sizing:border-box;border:2px solid " + background + ";";
+  plus.style.cssText = "position:absolute;right:2px;bottom:2px;width:26px;height:26px;border-radius:50%;background:#0095f6;color:#fff;" +
+    "font:600 21px/22px -apple-system,system-ui,sans-serif;text-align:center;box-sizing:border-box;border:2px solid " + background + ";";
   circle.appendChild(plus);
   item.appendChild(circle);
 
   const label = document.createElement("span");
   label.textContent = config.yourStoryLabel;
-  label.style.cssText = "margin-top:4px;max-width:74px;font:12px -apple-system,system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+  label.style.cssText = "margin-top:6px;max-width:96px;font:12px -apple-system,system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
   item.appendChild(label);
 
-  // The avatar would open your active story once it can be detected (no structural signal yet);
-  // until then both parts open the upload.
   item.addEventListener("click", function (event) {
     event.preventDefault();
     event.stopPropagation();
-    openStoryUpload(rule);
+    const menu = document.querySelector(rule.menu);
+    if (menu) {
+      menu.click();
+    }
   });
   return item;
 };
 
-// Keeps our item first in the tray; re-added if Instagram re-renders the tray.
+// Keeps our item first in the tray (re-added if Instagram re-renders it) and fills in the avatar
+// once Instagram has loaded it.
 const yourStory = function (rule) {
+  if (rule.nativeItem && document.querySelector(rule.nativeItem)) {
+    for (const ours of document.querySelectorAll("[" + YOUR_STORY + "]")) {
+      ours.remove();
+    }
+    return;
+  }
   const first = document.querySelector(rule.selector + ":not([" + YOUR_STORY + "])");
   if (!first) {
     return;
   }
   const list = first.parentElement;
-  if (list.firstElementChild && list.firstElementChild.hasAttribute(YOUR_STORY)) {
+  const current = list.firstElementChild;
+  if (current && current.hasAttribute(YOUR_STORY)) {
+    const picture = current.querySelector("img");
+    if (picture && !picture.getAttribute("src")) {
+      const source = ownAvatarSource();
+      if (source) {
+        picture.src = source;
+      }
+    }
     return;
   }
   for (const stale of document.querySelectorAll("[" + YOUR_STORY + "]")) {

@@ -8,7 +8,7 @@
   "feed-story-reel.html": {
     "hidden": ["a[href=\"/p/De1w-MTo-ZP/\"]", "div[data-visualcompletion=\"ignore\"] > div > div > div > button"],
     "visible": ["article", "a[href=\"/p/De1QTWgjBkK/liked_by/\"]", "a[href=\"/user/p/De1QTWgjBkK/\"]", "[data-pagelet=\"story_tray\"] [role=\"button\"]:has(> form[role=\"presentation\"])"],
-    "counts": {"[data-pagelet=\"story_tray\"] [role=\"button\"]:has(> form[role=\"presentation\"])": 1},
+    "counts": {"[data-pagelet=\"story_tray\"] [role=\"button\"]:has(> form[role=\"presentation\"])": 1, "[data-unreel-your-story]": 0},
     "leaves": false
   },
   "profile.html": {
@@ -58,8 +58,8 @@
     "leaves": false
   },
   "home-following-top.html": {
-    "hidden": [],
-    "visible": ["[data-unreel-your-story]", "[data-pagelet=\"story_tray\"] [data-unreel-your-story]:first-child img", "header"],
+    "hidden": ["header h1 a[href=\"/\"] span:has(> svg path[d^=\"M21 17.502\"])"],
+    "visible": ["[data-unreel-your-story]", "[data-pagelet=\"story_tray\"] [data-unreel-your-story]:first-child img", "header", "header h1 a[href=\"/\"]"],
     "counts": {"[data-unreel-your-story]": 1, "[data-pagelet=\"story_tray\"] [data-unreel-your-story]:first-child": 1, "[data-pagelet=\"story_tray\"] [data-unreel-your-story]:first-child img": 1},
     "leaves": false
   },
