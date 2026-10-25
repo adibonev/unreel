@@ -65,6 +65,25 @@ const silence = function (video, selector) {
   });
 };
 
+// "click": while `rule.when` matches (e.g. the DM reels player is open), click the element
+// (its close button), at most every 500 ms.
+const lastClick = {};
+const click = function (rule) {
+  if (rule.when && !document.querySelector(rule.when)) {
+    return;
+  }
+  const now = performance.now();
+  if (now - (lastClick[rule.id] || -Infinity) < 500) {
+    return;
+  }
+  const button = document.querySelector(rule.selector);
+  if (button) {
+    lastClick[rule.id] = now;
+    button.setAttribute("data-unreel-clicked", rule.id);
+    button.click();
+  }
+};
+
 // Each matched element is handled once: walking ancestors with getComputedStyle forces a style
 // recalculation, and the feed mutates on every video frame.
 const processed = new WeakSet();
@@ -99,6 +118,10 @@ const applyObserverRule = function (rule) {
     if (document.querySelector(rule.selector)) {
       leave(rule);
     }
+    return;
+  }
+  if (rule.action === "click") {
+    click(rule);
     return;
   }
   for (const match of document.querySelectorAll(rule.selector)) {

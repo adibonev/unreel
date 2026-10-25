@@ -17,7 +17,10 @@
     { "id": "useTheAppBar", "selector": "div[data-visualcompletion=\"ignore\"]:has(> div > div > div > [role=\"button\"] svg polyline):has(> div > div > div > button)" },
     { "id": "searchReelTile", "selector": "div:has(> a[href^=\"/p/\"] svg path[d^=\"M22.942 7.464\"])" },
     { "id": "feedPicker", "selector": "header h1 [role=\"button\"]", "declarations": "pointer-events: none !important;" },
-    { "id": "feedPickerChevron", "selector": "header h1 [role=\"button\"] [data-visualcompletion=\"ignore\"]" }
+    { "id": "feedPickerChevron", "selector": "header h1 [role=\"button\"] [data-visualcompletion=\"ignore\"]" },
+    { "id": "dmSentReel", "selector": "div[role=\"article\"]:has(svg path[d^=\"M22.942 7.464\"])", "collapse": true, "pinToggle": "reelsInDMs" },
+    { "id": "dmSharedReel", "selector": "[data-reel-type=\"reshared\"]", "pinToggle": "reelsInDMs" },
+    { "id": "dmSuggestedReels", "selector": "[data-reel-type=\"suggested\"]" }
   ],
   "observer": [
     {
@@ -29,6 +32,25 @@
       "id": "silenceHiddenReels",
       "selector": "article:has(a[href*=\"/reel/\"]) video, article:has(a[href^=\"/reels/audio/\"]) video",
       "action": "silence"
+    },
+    {
+      "id": "silenceDmSharedReel",
+      "selector": "[data-reel-type=\"reshared\"] video",
+      "action": "silence",
+      "pinToggle": "reelsInDMs"
+    },
+    {
+      "id": "silenceDmSuggestedReels",
+      "selector": "[data-reel-type=\"suggested\"] video",
+      "action": "silence"
+    },
+    {
+      "id": "closeDmReelPlayer",
+      "path": "^/direct/",
+      "selector": "[role=\"button\"]:has(> div > span > svg path[d^=\"M21 17.502\"])",
+      "when": "[data-reel-type]",
+      "action": "click",
+      "pinToggle": "reelsInDMs"
     },
     {
       "id": "reelPostPage",

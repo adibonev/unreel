@@ -33,11 +33,14 @@ final class FilterEngine {
             var collapse: Bool?
         }
 
+        // "pinToggle" in filters.json marks rules the PIN toggle of that name will lift (Phase 5).
         struct ObserverRule: Codable {
             let id: String
             let selector: String
             let action: String
             let path: String?
+            // "click" only: click while this selector matches.
+            let when: String?
         }
 
         let css: [Rule]

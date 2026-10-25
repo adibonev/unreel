@@ -30,5 +30,18 @@
     "hidden": [],
     "visible": ["a[href=\"/direct/new/\"]", "a[href=\"/direct/requests/\"]"],
     "leaves": false
+  },
+  "dm-thread.html": {
+    "hidden": ["div[role=\"article\"]:has(svg path[d^=\"M22.942 7.464\"])"],
+    "visible": ["textarea"],
+    "inLayout": ["div[role=\"article\"]:has(svg path[d^=\"M22.942 7.464\"])"],
+    "counts": {"div[role=\"article\"]:has(svg path[d^=\"M22.942 7.464\"])": 2},
+    "leaves": false
+  },
+  "dm-thread-reel-open.html": {
+    "hidden": ["[data-reel-type]"],
+    "visible": ["[role=\"button\"]:has(> div > span > svg path[d^=\"M21 17.502\"])"],
+    "counts": {"[data-reel-type]": 3, "[data-unreel-clicked=\"closeDmReelPlayer\"]": 1},
+    "leaves": false
   }
 }
