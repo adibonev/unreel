@@ -108,7 +108,9 @@ final class BrowserStore {
 
     func rootPath(of tab: Tab) -> String? {
         switch tab {
-        case .home: "/"
+        // Following only: plain "/" is the "For you" feed of suggested posts and reels.
+        // (Phase 5's "suggested posts" toggle will decide this.)
+        case .home: "/?variant=following"
         case .search: "/explore/search/"
         case .messages: "/direct/inbox/"
         case .profile: username.map { "/\($0)/" }

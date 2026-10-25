@@ -143,6 +143,7 @@ final class WebTab: NSObject {
     @ObservationIgnored private let refreshControl = UIRefreshControl()
     @ObservationIgnored private var urlObservation: NSKeyValueObservation?
     @ObservationIgnored private var leftPath: String?
+    @ObservationIgnored private var lastFeedCorrection: Date?
 
     init(tab: BrowserStore.Tab, path: String, store: BrowserStore, filters: FilterEngine) {
         self.tab = tab
@@ -205,6 +206,9 @@ final class WebTab: NSObject {
                 if self.path != self.leftPath {
                     self.leftPath = nil
                 }
+                if self.shouldCorrectFeed(url) {
+                    self.loadFollowingFeed()
+                }
                 if self.isInstagram(url: url), self.filters.blocksRoute(self.path) {
                     self.leaveBlockedRoute()
                 }
@@ -240,6 +244,28 @@ final class WebTab: NSObject {
         if webView.canGoBack {
             webView.goBack()
         } else if let rootPath = store.rootPath(of: tab) {
+            load(path: rootPath)
+        }
+    }
+
+    // Home shows the Following feed; plain "/" (e.g. via Instagram's feed picker) is "For you".
+    // Corrected at most once per 10 s, so we never fight Instagram in a reload loop if it rewrites the URL itself.
+    private func shouldCorrectFeed(_ url: URL) -> Bool {
+        guard
+            tab == .home,
+            isInstagram(url: url),
+            url.path(percentEncoded: true) == "/",
+            !(url.query ?? "").contains("variant=following")
+        else { return false }
+        if let lastFeedCorrection, Date().timeIntervalSince(lastFeedCorrection) < 10 {
+            return false
+        }
+        lastFeedCorrection = Date()
+        return true
+    }
+
+    private func loadFollowingFeed() {
+        if let rootPath = store.rootPath(of: tab) {
             load(path: rootPath)
         }
     }
@@ -384,6 +410,13 @@ extension WebTab: WKNavigationDelegate {
         guard isInstagram(url: url) else {
             UIApplication.shared.open(url)
             decisionHandler(.cancel)
+            return
+        }
+
+        // Full loads of "For you" (e.g. Instagram's redirect after login) become Following.
+        if shouldCorrectFeed(url) {
+            decisionHandler(.cancel)
+            loadFollowingFeed()
             return
         }
 
