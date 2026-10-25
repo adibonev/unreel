@@ -43,5 +43,17 @@
     "visible": ["[role=\"button\"]:has(> div > span > svg path[d^=\"M21 17.502\"])"],
     "counts": {"[data-reel-type]": 3, "[data-unreel-clicked=\"closeDmReelPlayer\"]": 1},
     "leaves": false
+  },
+  "story-reshared-reel.html": {
+    "hidden": ["[data-unreel-skipping] video"],
+    "visible": ["textarea"],
+    "counts": {"[data-unreel-clicked=\"skipReelStory\"]": 1},
+    "leaves": false
+  },
+  "story-normal.html": {
+    "hidden": [],
+    "visible": ["textarea"],
+    "counts": {"[data-unreel-clicked]": 0, "[data-unreel-skipping]": 0},
+    "leaves": false
   }
 }

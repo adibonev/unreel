@@ -217,14 +217,13 @@ final class WebTab: NSObject {
             MainActor.assumeIsolated {
                 guard let self, let url = webView.url else { return }
                 self.log("url", url)
-                let previousPath = self.path
                 self.path = url.path(percentEncoded: true)
                 if self.path != self.leftPath {
                     self.leftPath = nil
                 }
-                // Instagram itself turns /?variant=following into "/" while you scroll, so only an
-                // arrival at "/" from another page (e.g. after login) is corrected, never a query change.
-                if previousPath != "/", self.shouldCorrectFeed(url) {
+                // Any "/" without variant=following on Home is "For you" (feed picker, the "<" in the
+                // Following header, login); Instagram doesn't change it on its own (build 21 logs).
+                if self.shouldCorrectFeed(url) {
                     self.log("correct feed", url)
                     self.loadFollowingFeed()
                 }
