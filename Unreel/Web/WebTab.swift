@@ -240,7 +240,7 @@ final class WebTab: NSObject {
                 let previousPath = self.path
                 self.path = url.path(percentEncoded: true)
                 if previousPath.hasPrefix("/create/"), !self.path.hasPrefix("/create/") {
-                    self.store.refreshOwnStoryState()
+                    self.store.setOwnStoryUnknown()
                 }
                 if self.path != self.leftPath {
                     self.leftPath = nil
@@ -452,11 +452,11 @@ final class WebTab: NSObject {
     }
 
     // Home's "Your story" circle: whether you have an active story (from the Profile tab).
-    func setOwnStory(active: Bool) {
+    func setOwnStory(active: Bool?) {
         Task {
             _ = try? await webView.callAsyncJavaScript(
                 "if (window.__unreelSetOwnStory) { window.__unreelSetOwnStory(active); }",
-                arguments: ["active": active],
+                arguments: ["active": active.map { $0 as Any } ?? NSNull()],
                 contentWorld: .defaultClient
             )
         }

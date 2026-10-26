@@ -145,7 +145,8 @@ const click = function (rule) {
 // items. The "+" badge opens Instagram's own "+" menu (Post / Story). The avatar: with an active
 // story (reported by the Profile tab) it opens /stories/<you>/ and the circle gets the story ring;
 // without one it opens the story photo picker directly from the tap; while unknown it tries
-// /stories/<you>/ and opens the "+" menu if Instagram sends you back to "/" within 15 s.
+// /stories/<you>/. Whenever Instagram sends you back to "/" within 15 s of trying your story, the
+// "+" menu opens and the app learns there is no active story.
 const YOUR_STORY = "data-unreel-your-story";
 const OWN_STORY_ATTEMPT = "unreel.ownStoryAttempt";
 const STORY_RING = "linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5)";
@@ -211,6 +212,8 @@ const finishOwnStoryAttempt = function (rule) {
   if (document.querySelector(rule.menu)) {
     sessionStorage.removeItem(OWN_STORY_ATTEMPT);
     openPlusMenu(rule);
+    // Instagram sent you back: there is no active story (also corrects an outdated "active").
+    postToApp({ type: "ownStory", active: false });
   }
 };
 
