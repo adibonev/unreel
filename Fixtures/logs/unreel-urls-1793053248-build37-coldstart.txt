@@ -1,0 +1,41 @@
+== home ==
+00:20:08,217 url https://www.instagram.com/?variant=following
+00:20:08,310 navigate (start) https://www.instagram.com/?variant=following
+00:20:11,558 first draw https://www.instagram.com/?variant=following
+00:20:11,560 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+00:20:13,762 perf / | observer 10 runs (2/s), 5 ms, max 1 ms | top yourStory 4, appBanner 0, silenceHiddenReels 0 | nav 6 runs, 0 ms | mutations 1174 | stalls 4: 134ms@0.7s /, 73ms@2.6s /, 51ms@2.8s /, 53ms@2.9s / -
+00:20:18,762 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top yourStory 1, appBanner 0, silenceHiddenReels 0 | nav 1 runs, 0 ms | mutations 1 | stalls 1: 58ms@9.3s / -
+00:20:23,764 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top yourStory 1, appBanner 0, silenceHiddenReels 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+00:20:35,011 app background -
+00:20:45,737 app foreground -
+
+== search ==
+00:20:16,349 url https://www.instagram.com/explore/search/
+00:20:16,420 navigate (preload) https://www.instagram.com/explore/search/
+00:20:17,796 first draw https://www.instagram.com/explore/search/
+00:20:17,806 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+00:20:22,105 perf /explore/search/ | observer 9 runs (1.8/s), 2 ms, max 1 ms | top silenceHiddenReels 1, appBanner 0, silenceDmSharedReel 0 | nav 3 runs, 1 ms | mutations 370 | stalls 5: 72ms@0.3s /explore/search/, 174ms@0.5s /explore/search/, 130ms@0.6s /explore/search/, 83ms@1s /explore/search/, 53ms@1s /explore/search/ -
+00:20:32,108 perf /explore/search/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+00:20:35,011 app background -
+00:20:45,737 app foreground -
+
+== messages ==
+00:20:13,674 url https://www.instagram.com/direct/inbox/
+00:20:13,748 navigate (preload) https://www.instagram.com/direct/inbox/
+00:20:14,240 first draw https://www.instagram.com/direct/inbox/
+00:20:14,321 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+00:20:19,053 perf /direct/inbox/ | observer 8 runs (1.6/s), 2 ms, max 1 ms | top yourStory 1, appBanner 0, silenceHiddenReels 0 | nav 4 runs, 0 ms | mutations 355 | stalls 5: 94ms@0.3s /direct/inbox/, 105ms@0.4s /direct/inbox/, 97ms@0.7s /direct/inbox/, 66ms@1.2s /direct/inbox/, 58ms@4s /direct/inbox/ -
+00:20:29,054 perf /direct/inbox/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top silenceDmSharedReel 1, appBanner 0, silenceHiddenReels 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+00:20:34,058 perf /direct/inbox/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 67ms@15.3s /direct/inbox/ -
+00:20:35,011 app background -
+00:20:45,737 app foreground -
+
+== profile ==
+00:20:19,906 url https://www.instagram.com/adibonev/
+00:20:19,974 navigate (preload) https://www.instagram.com/adibonev/
+00:20:21,462 first draw https://www.instagram.com/adibonev/
+00:20:21,497 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+00:20:25,545 perf /adibonev/ | observer 10 runs (2/s), 4 ms, max 1 ms | top ownStoryState 2, appBanner 1, silenceHiddenReels 0 | nav 5 runs, 1 ms | mutations 381 | stalls 8: 74ms@0.4s /adibonev/, 51ms@0.5s /adibonev/, 51ms@0.7s /adibonev/, 102ms@0.8s /adibonev/, 84ms@0.9s /adibonev/, 76ms@1.9s /adibonev/, 211ms@2.1s /adibonev/, 54ms@2.9s /adibonev/ -
+00:20:35,011 app background -
+00:20:35,625 perf /adibonev/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+00:20:45,737 app foreground -
