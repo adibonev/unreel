@@ -389,13 +389,17 @@ final class WebTab: NSObject {
     // Like the native app, the old page stays visible (a snapshot) while the new one loads, until it
     // shows real content instead of Instagram's grey skeleton; at most 5 s.
     @objc private func handlePullToRefresh() {
+        // Back at the top first, so the snapshot sits exactly where the reloaded page will be
+        // (taken while pulled down, it was shifted by the spinner's height).
+        refreshControl.endRefreshing()
+        let scrollView = webView.scrollView
+        scrollView.setContentOffset(CGPoint(x: 0, y: -scrollView.adjustedContentInset.top), animated: false)
         showRefreshCover()
-        finishRefreshing()
         reload(reason: "pull-to-refresh")
     }
 
     private func showRefreshCover() {
-        guard refreshCover == nil, let snapshot = webView.snapshotView(afterScreenUpdates: false) else { return }
+        guard refreshCover == nil, let snapshot = webView.snapshotView(afterScreenUpdates: true) else { return }
         snapshot.frame = webView.bounds
         let spinner = UIActivityIndicatorView(style: .medium)
         spinner.center = CGPoint(x: snapshot.bounds.midX, y: 32)

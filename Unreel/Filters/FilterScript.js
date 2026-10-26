@@ -93,14 +93,15 @@ const ownStory = function (rule) {
 };
 
 // Pull-to-refresh: the app covers the page with a snapshot of the old one until the new page shows
-// real content (a loaded image in main), not Instagram's grey skeleton.
+// real content: a loaded image at least 100 px wide (post or grid media), not Instagram's grey
+// skeleton or the story tray's small avatars, which load first.
 let contentReadySent = false;
 const reportContentReady = function () {
   if (contentReadySent) {
     return;
   }
   for (const image of document.querySelectorAll("main img")) {
-    if (image.complete && image.naturalWidth > 0) {
+    if (image.complete && image.naturalWidth > 0 && image.getBoundingClientRect().width >= 100) {
       contentReadySent = true;
       postToApp({ type: "contentReady" });
       return;

@@ -22,9 +22,9 @@
     "leaves": false
   },
   "search-grid-icons.html": {
-    "hidden": ["a[href^=\"/p/\"]:has(svg path[d^=\"M22.942 7.464\"])"],
-    "visible": ["main", "a[href^=\"/p/\"]:not(:has(svg path[d^=\"M22.942 7.464\"]))"],
-    "counts": {"a[href^=\"/p/\"]:has(svg path[d^=\"M22.942 7.464\"])": 15, "a[href^=\"/p/\"]:not(:has(svg path[d^=\"M22.942 7.464\"]))": 9},
+    "hidden": ["a[href^=\"/p/\"]:has(svg path[d^=\"M22.942 7.464\"])", "div:has(> div > a[href^=\"/p/\"] svg path[d^=\"M22.942 7.464\"])"],
+    "visible": ["main", "a[href^=\"/p/\"]:not(:has(svg path[d^=\"M22.942 7.464\"]))", "div:has(> div > a[href^=\"/p/\"]):not(:has(svg path[d^=\"M22.942 7.464\"]))"],
+    "counts": {"a[href^=\"/p/\"]:has(svg path[d^=\"M22.942 7.464\"])": 15, "a[href^=\"/p/\"]:not(:has(svg path[d^=\"M22.942 7.464\"]))": 9, "div:has(> div > a[href^=\"/p/\"] svg path[d^=\"M22.942 7.464\"])": 15, "div:has(> div > a[href^=\"/p/\"]):not(:has(svg path[d^=\"M22.942 7.464\"]))": 9},
     "leaves": false
   },
   "dm-inbox.html": {
