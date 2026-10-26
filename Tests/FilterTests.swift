@@ -41,7 +41,9 @@ final class FilterTests: XCTestCase {
         for path in ["/", "/user/", "/p/abc/", "/user/p/abc/", "/explore/search/", "/explore/search/keyword/",
                      "/explore/tags/x/", "/explore/locations/1/", "/direct/inbox/", "/direct/t/1/", "/stories/user/1/",
                      // Post and story creation must always work.
-                     "/create/story/", "/create/select/", "/create/style/", "/create/details/", "/stories/create/"] {
+                     "/create/story/", "/create/select/", "/create/style/", "/create/details/", "/stories/create/",
+                     // Notifications must stay reachable (Instagram's own errors there aren't ours).
+                     "/notifications/"] {
             XCTAssertFalse(filters.blocksRoute(path), path)
         }
     }
