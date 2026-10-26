@@ -115,9 +115,9 @@ final class FilterTests: XCTestCase {
             webView.loadHTMLString(html, baseURL: baseURL)
         }
 
-        // Let the observer's requestAnimationFrame batches run.
+        // Let the observer passes run (throttled to one every 125 ms).
         _ = try await webView.callAsyncJavaScript(
-            "await new Promise(r => setTimeout(r, 500));",
+            "await new Promise(r => setTimeout(r, 1000));",
             contentWorld: .page
         )
 

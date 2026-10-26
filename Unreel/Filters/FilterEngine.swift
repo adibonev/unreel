@@ -31,6 +31,9 @@ final class FilterEngine {
             var declarations: String?
             // CSS rules only: keep a 1px slot in the layout instead of display:none (list items).
             var collapse: Bool?
+            // CSS rules only: the rule is active only on pages whose path matches (fewer :has()
+            // selectors for WebKit to re-check on every DOM change).
+            var path: String?
         }
 
         // "pinToggle" in filters.json marks rules the PIN toggle of that name will lift (Phase 5).

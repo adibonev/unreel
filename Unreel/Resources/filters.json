@@ -2,7 +2,12 @@
   "version": 1,
   "contentRules": [
     {
-      "trigger": { "url-filter": ".*", "if-domain": ["*instagram.com"] },
+      "trigger": {
+        "url-filter": ".*",
+        "if-domain": [
+          "*instagram.com"
+        ]
+      },
       "action": {
         "type": "css-display-none",
         "selector": "a[href^=\"/reels/\"], a[href$=\"/reels/\"], a[href*=\"/reel/\"], a[href^=\"instagram://\"], a[href*=\"apps.apple.com\"], a[href*=\"itunes.apple.com\"], a[href*=\"play.google.com\"]"
@@ -10,20 +15,20 @@
     }
   ],
   "css": [
-    { "id": "feedReelPost", "selector": "article:has(a[href*=\"/reel/\"]), article:has(a[href^=\"/reels/audio/\"])", "collapse": true },
-    { "id": "reelLinkParent", "selector": ":has(> a[href*=\"/reel/\"])" },
-    { "id": "profileReelsTab", "selector": "[role=\"tablist\"] > div:has(> a[href$=\"/reels/\"])" },
-    { "id": "storyReelLink", "selector": "a[href^=\"/p/\"]:has(svg polyline)" },
-    { "id": "useTheAppBar", "selector": "div[data-visualcompletion=\"ignore\"]:has(> div > div > div > [role=\"button\"] svg polyline):has(> div > div > div > button)" },
-    { "id": "searchReelTile", "selector": "div:has(> a[href^=\"/p/\"] svg path[d^=\"M22.942 7.464\"])" },
-    { "id": "feedPicker", "selector": "header:has(a svg path[d^=\"M21 11h-8\"]) h1 [role=\"button\"]", "declarations": "pointer-events: none !important;" },
-    { "id": "feedPickerChevron", "selector": "header:has(a svg path[d^=\"M21 11h-8\"]) h1 [role=\"button\"] [data-visualcompletion=\"ignore\"]" },
-    { "id": "followingBack", "selector": "header h1 a[href=\"/\"]", "declarations": "pointer-events: none !important;" },
-    { "id": "followingBackChevron", "selector": "header h1 a[href=\"/\"] span:has(> svg path[d^=\"M21 17.502\"])" },
-    { "id": "inboxBack", "selector": "[role=\"navigation\"]:has(a[href=\"/direct/new/\"]) [role=\"button\"]:has(> div > span > svg polyline)" },
-    { "id": "dmSentReel", "selector": "div[role=\"article\"]:has(svg path[d^=\"M22.942 7.464\"])", "collapse": true, "pinToggle": "reelsInDMs" },
-    { "id": "dmSharedReel", "selector": "[data-reel-type=\"reshared\"]", "pinToggle": "reelsInDMs" },
-    { "id": "dmSuggestedReels", "selector": "[data-reel-type=\"suggested\"]" }
+    {"id": "feedReelPost", "selector": "article:has(a[href*=\"/reel/\"]), article:has(a[href^=\"/reels/audio/\"])", "collapse": true, "path": "^/$|^/(stories|p)/|^/[^/]+/(p|reel)/"},
+    {"id": "reelLinkParent", "selector": "div:has(> a[href*=\"/reel/\"])", "path": "^/(?!direct/)"},
+    {"id": "profileReelsTab", "selector": "[role=\"tablist\"] > div:has(> a[href$=\"/reels/\"])", "path": "^/(?!direct/|explore/|stories/|p/|reels?/|accounts/)[^/]+/"},
+    {"id": "storyReelLink", "selector": "a[href^=\"/p/\"]:has(svg polyline)", "path": "^/stories/"},
+    {"id": "useTheAppBar", "selector": "div[data-visualcompletion=\"ignore\"]:has(> div > div > div > [role=\"button\"] svg polyline):has(> div > div > div > button)", "path": "^/(?!direct/)"},
+    {"id": "searchReelTile", "selector": "div:has(> a[href^=\"/p/\"] svg path[d^=\"M22.942 7.464\"])", "path": "^/(explore|stories)/"},
+    {"id": "feedPicker", "selector": "header:has(a svg path[d^=\"M21 11h-8\"]) h1 [role=\"button\"]", "declarations": "pointer-events: none !important;", "path": "^/$|^/stories/"},
+    {"id": "feedPickerChevron", "selector": "header:has(a svg path[d^=\"M21 11h-8\"]) h1 [role=\"button\"] [data-visualcompletion=\"ignore\"]", "path": "^/$|^/stories/"},
+    {"id": "followingBack", "selector": "header h1 a[href=\"/\"]", "declarations": "pointer-events: none !important;", "path": "^/$|^/stories/"},
+    {"id": "followingBackChevron", "selector": "header h1 a[href=\"/\"] span:has(> svg path[d^=\"M21 17.502\"])", "path": "^/$|^/stories/"},
+    {"id": "inboxBack", "selector": "[role=\"navigation\"]:has(a[href=\"/direct/new/\"]) [role=\"button\"]:has(> div > span > svg polyline)", "path": "^/direct/"},
+    {"id": "dmSentReel", "selector": "div[role=\"article\"]:has(svg path[d^=\"M22.942 7.464\"])", "collapse": true, "pinToggle": "reelsInDMs", "path": "^/direct/"},
+    {"id": "dmSharedReel", "selector": "[data-reel-type=\"reshared\"]", "pinToggle": "reelsInDMs", "path": "^/direct/"},
+    {"id": "dmSuggestedReels", "selector": "[data-reel-type=\"suggested\"]", "path": "^/direct/"}
   ],
   "observer": [
     {
@@ -34,18 +39,21 @@
     {
       "id": "silenceHiddenReels",
       "selector": "article:has(a[href*=\"/reel/\"]) video, article:has(a[href^=\"/reels/audio/\"]) video",
-      "action": "silence"
+      "action": "silence",
+      "path": "^/$|^/(stories|p)/|^/[^/]+/(p|reel)/"
     },
     {
       "id": "silenceDmSharedReel",
       "selector": "[data-reel-type=\"reshared\"] video",
       "action": "silence",
-      "pinToggle": "reelsInDMs"
+      "pinToggle": "reelsInDMs",
+      "path": "^/direct/"
     },
     {
       "id": "silenceDmSuggestedReels",
       "selector": "[data-reel-type=\"suggested\"] video",
-      "action": "silence"
+      "action": "silence",
+      "path": "^/direct/"
     },
     {
       "id": "closeDmReelPlayer",
@@ -79,9 +87,23 @@
     }
   ],
   "routes": {
-    "allow": ["^/explore/(search|tags|locations)/"],
-    "block": ["^/reels?(/|$)", "^/[^/]+/reels?(/|$)", "^/explore(/|$)"],
-    "blockedSchemes": ["instagram", "itms", "itms-apps", "itms-appss"],
-    "blockedHosts": ["apps.apple.com", "itunes.apple.com"]
+    "allow": [
+      "^/explore/(search|tags|locations)/"
+    ],
+    "block": [
+      "^/reels?(/|$)",
+      "^/[^/]+/reels?(/|$)",
+      "^/explore(/|$)"
+    ],
+    "blockedSchemes": [
+      "instagram",
+      "itms",
+      "itms-apps",
+      "itms-appss"
+    ],
+    "blockedHosts": [
+      "apps.apple.com",
+      "itunes.apple.com"
+    ]
   }
 }

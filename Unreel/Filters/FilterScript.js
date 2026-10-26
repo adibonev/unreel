@@ -5,10 +5,15 @@
 const HIDDEN = "data-unreel-hidden";
 
 // Debug measurements (until Phase 7), only with the "Measure performance" switch on.
+// `perf` is cumulative (performance report), `recent` covers the last 5 s (URL log).
 const perf = {
   mutationCallbacks: 0, mutationRecords: 0, batches: 0, observerMs: 0, maxBatchMs: 0, ruleMs: {},
   frames: 0, slowFrames: 0, longFrames: 0, worstFrameMs: 0, feed: []
 };
+const newRecent = function () {
+  return { mutations: 0, batches: 0, observerMs: 0, maxBatchMs: 0, ruleMs: {}, stalls: [] };
+};
+let recent = newRecent();
 
 // Items in Instagram's scrolling lists stay in the layout (1px, invisible, zero width in a row):
 // display:none on them stops infinite scroll, which waits for those items to come into view.
@@ -17,15 +22,30 @@ const COLLAPSE = [
   "margin: 0", "padding: 0", "border: 0", "overflow: hidden", "visibility: hidden", "opacity: 0", "pointer-events: none"
 ].map(function (declaration) { return declaration + " !important;"; }).join(" ");
 
-// CSS layer: one rule per selector, so an unsupported selector only drops its own rule.
+// CSS layer: one rule per selector, so an unsupported selector only drops its own rule. Only the
+// rules for the current path are in the stylesheet: WebKit re-checks every :has() selector on DOM
+// changes, and e.g. feed rules can never match in DMs. Rebuilt as soon as the path changes.
+const cssRules = config.css.map(function (rule) {
+  const declarations = rule.collapse ? COLLAPSE : (rule.declarations || "display: none !important;");
+  return { text: rule.selector + " { " + declarations + " }", pathPattern: rule.path ? new RegExp(rule.path) : null };
+});
 const style = document.createElement("style");
-style.textContent = config.css
-  .map(function (rule) {
-    const declarations = rule.collapse ? COLLAPSE : (rule.declarations || "display: none !important;");
-    return rule.selector + " { " + declarations + " }";
-  })
-  .concat(["[" + HIDDEN + "] { display: none !important; }"])
-  .join("\n");
+let stylePath = null;
+const updateStyle = function () {
+  if (stylePath === location.pathname) {
+    return;
+  }
+  stylePath = location.pathname;
+  const text = cssRules
+    .filter(function (rule) { return !rule.pathPattern || rule.pathPattern.test(stylePath); })
+    .map(function (rule) { return rule.text; })
+    .concat(["[" + HIDDEN + "] { display: none !important; }"])
+    .join("\n");
+  if (style.textContent !== text) {
+    style.textContent = text;
+  }
+};
+updateStyle();
 document.documentElement.appendChild(style);
 
 // Observer layer: only for what CSS can't do.
@@ -291,7 +311,9 @@ const applyObserverRules = function () {
     const ruleStart = config.measure ? performance.now() : 0;
     applyObserverRule(rule);
     if (config.measure) {
-      perf.ruleMs[rule.id] = (perf.ruleMs[rule.id] || 0) + performance.now() - ruleStart;
+      const ruleMs = performance.now() - ruleStart;
+      perf.ruleMs[rule.id] = (perf.ruleMs[rule.id] || 0) + ruleMs;
+      recent.ruleMs[rule.id] = (recent.ruleMs[rule.id] || 0) + ruleMs;
     }
   }
   if (config.measure) {
@@ -299,6 +321,9 @@ const applyObserverRules = function () {
     perf.batches += 1;
     perf.observerMs += batchMs;
     perf.maxBatchMs = Math.max(perf.maxBatchMs, batchMs);
+    recent.batches += 1;
+    recent.observerMs += batchMs;
+    recent.maxBatchMs = Math.max(recent.maxBatchMs, batchMs);
     const articles = document.getElementsByTagName("article").length;
     const last = perf.feed[perf.feed.length - 1];
     if (!last || last[1] !== articles) {
@@ -348,41 +373,81 @@ const applyObserverRule = function (rule) {
   }
 };
 
+// At most one observer pass every 125 ms (hiding itself is instant, by CSS), and none while this
+// tab's web view is hidden; one pass when it becomes visible again.
+const OBSERVER_INTERVAL = 125;
 let scheduled = false;
+let lastRun = -Infinity;
+const runObserver = function () {
+  scheduled = false;
+  lastRun = performance.now();
+  applyObserverRules();
+};
 const schedule = function () {
-  if (scheduled) {
+  if (scheduled || document.visibilityState === "hidden") {
     return;
   }
   scheduled = true;
-  requestAnimationFrame(function () {
-    scheduled = false;
-    applyObserverRules();
-  });
+  const wait = Math.max(0, OBSERVER_INTERVAL - (performance.now() - lastRun));
+  setTimeout(function () {
+    requestAnimationFrame(runObserver);
+  }, wait);
 };
+document.addEventListener("visibilitychange", schedule);
 new MutationObserver(function (records) {
+  updateStyle();
   if (config.measure) {
     perf.mutationCallbacks += 1;
     perf.mutationRecords += records.length;
+    recent.mutations += records.length;
   }
   schedule();
 }).observe(document.documentElement, { childList: true, subtree: true });
 schedule();
 
-// Frame times while the page is on screen (hidden tabs get no animation frames).
+// Frame times while the page is on screen (hidden tabs get no animation frames). A gap over
+// 50 ms between frames is a main-thread stall; each is kept with its time and path.
 if (config.measure) {
   let lastFrame = 0;
   const tick = function (now) {
-    if (lastFrame) {
+    if (lastFrame && document.visibilityState === "visible") {
       const frameMs = now - lastFrame;
       perf.frames += 1;
       if (frameMs > 34) perf.slowFrames += 1;
       if (frameMs > 100) perf.longFrames += 1;
       perf.worstFrameMs = Math.max(perf.worstFrameMs, frameMs);
+      if (frameMs > 50 && recent.stalls.length < 20) {
+        recent.stalls.push(Math.round(frameMs) + "ms@" + (Math.round(now / 100) / 10) + "s " + location.pathname);
+      }
     }
     lastFrame = now;
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
+
+  // Every 5 s, a summary line in this tab's URL log (only when something happened).
+  let lastNav = { batches: 0, ms: 0 };
+  setInterval(function () {
+    const nav = window.__unreelNavPerfData || { batches: 0, ms: 0 };
+    const navBatches = nav.batches - lastNav.batches;
+    const navMs = nav.ms - lastNav.ms;
+    lastNav = { batches: nav.batches, ms: nav.ms };
+    if (!recent.batches && !recent.stalls.length && !navBatches) {
+      return;
+    }
+    const round = function (value) { return Math.round(value * 10) / 10; };
+    const topRules = Object.keys(recent.ruleMs)
+      .sort(function (a, b) { return recent.ruleMs[b] - recent.ruleMs[a]; })
+      .slice(0, 3)
+      .map(function (id) { return id + " " + round(recent.ruleMs[id]); });
+    postToApp({ type: "perf", text:
+      location.pathname + " | observer " + recent.batches + " runs (" + round(recent.batches / 5) + "/s), " +
+      round(recent.observerMs) + " ms, max " + round(recent.maxBatchMs) + " ms | top " + (topRules.join(", ") || "-") +
+      " | nav " + navBatches + " runs, " + round(navMs) + " ms | mutations " + recent.mutations +
+      " | stalls " + recent.stalls.length + (recent.stalls.length ? ": " + recent.stalls.join(", ") : "")
+    });
+    recent = newRecent();
+  }, 5000);
 }
 
 window.__unreelPerfReport = function () {

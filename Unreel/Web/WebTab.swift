@@ -90,26 +90,41 @@ final class WebTab: NSObject {
             }
           };
 
-          // Debug measurement (until Phase 7): time spent here, for the performance report.
+          // Debug measurement (until Phase 7): time spent here, for the performance report and the
+          // filter script's 5 s URL log summary (same content world).
           const navPerf = { batches: 0, ms: 0 };
+          window.__unreelNavPerfData = navPerf;
           window.__unreelNavPerf = function() {
             return "nav script: " + navPerf.batches + " batches, " + Math.round(navPerf.ms * 10) / 10 + " ms total";
           };
 
+          // Like the filter observer: at most every 125 ms, never while this tab is hidden; while
+          // Instagram's nav is missing (chats, stories) it is searched at most once a second.
           let scheduled = false;
-          new MutationObserver(function() {
-            if (scheduled) {
+          let lastRun = -Infinity;
+          let lastSearch = -Infinity;
+          const run = function() {
+            scheduled = false;
+            lastRun = performance.now();
+            if (!(nav && nav.isConnected) && lastRun - lastSearch < 1000) {
+              return;
+            }
+            lastSearch = lastRun;
+            findNav();
+            navPerf.batches += 1;
+            navPerf.ms += performance.now() - lastRun;
+          };
+          const schedule = function() {
+            if (scheduled || document.visibilityState === "hidden") {
               return;
             }
             scheduled = true;
-            requestAnimationFrame(function() {
-              scheduled = false;
-              const start = performance.now();
-              findNav();
-              navPerf.batches += 1;
-              navPerf.ms += performance.now() - start;
-            });
-          }).observe(document.documentElement, { childList: true, subtree: true });
+            setTimeout(function() {
+              requestAnimationFrame(run);
+            }, Math.max(0, 125 - (performance.now() - lastRun)));
+          };
+          document.addEventListener("visibilitychange", schedule);
+          new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
 
           const ownerOf = function(path) {
             if (path === "/") {
@@ -427,6 +442,10 @@ final class WebTab: NSObject {
             }
         case "contentReady":
             hideRefreshCover()
+        case "perf":
+            if let text = body["text"] as? String {
+                log("perf " + text, nil)
+            }
         default:
             break
         }
