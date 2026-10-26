@@ -36,10 +36,13 @@ final class BrowserStore {
 
     static let loggedOutPaths = ["/accounts/login", "/accounts/emailsignup", "/accounts/signup", "/accounts/password/", "/challenge/"]
 
-    // Like the native app, an open chat has no tab bar; logged-out pages need the whole screen.
+    // Like the native app, an open chat and the story viewer (/stories/<user>/…, /stories/highlights/…)
+    // have no tab bar; logged-out pages need the whole screen. The web view always runs to the bottom
+    // edge under the floating bar, so hiding it frees the full height.
     var isTabBarHidden: Bool {
         guard let path = selectedWebTab?.path else { return false }
         return (selectedTab == .messages && path.hasPrefix("/direct/t/"))
+            || path.hasPrefix("/stories/")
             || Self.loggedOutPaths.contains { path.hasPrefix($0) }
     }
 
