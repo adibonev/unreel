@@ -156,6 +156,7 @@ final class WebTab: NSObject {
     @ObservationIgnored private var urlObservation: NSKeyValueObservation?
     @ObservationIgnored private var leftPath: String?
     @ObservationIgnored private var lastFeedCorrection: Date?
+    @ObservationIgnored private var refreshCover: UIView?
     // Debug tool (until Phase 7): every URL change and navigation decision, newest last.
     @ObservationIgnored private(set) var urlLog: [String] = []
 
@@ -223,6 +224,9 @@ final class WebTab: NSObject {
                 self.log("url", url)
                 let previousPath = self.path
                 self.path = url.path(percentEncoded: true)
+                if previousPath.hasPrefix("/create/"), !self.path.hasPrefix("/create/") {
+                    self.store.refreshOwnStoryState()
+                }
                 if self.path != self.leftPath {
                     self.leftPath = nil
                 }
@@ -342,8 +346,36 @@ final class WebTab: NSObject {
         return scheme == "http" || scheme == "https"
     }
 
+    // Like the native app, the old page stays visible (a snapshot) while the new one loads, until it
+    // shows real content instead of Instagram's grey skeleton; at most 5 s.
     @objc private func handlePullToRefresh() {
+        showRefreshCover()
+        finishRefreshing()
         webView.reload()
+    }
+
+    private func showRefreshCover() {
+        guard refreshCover == nil, let snapshot = webView.snapshotView(afterScreenUpdates: false) else { return }
+        snapshot.frame = webView.bounds
+        let spinner = UIActivityIndicatorView(style: .medium)
+        spinner.center = CGPoint(x: snapshot.bounds.midX, y: 32)
+        spinner.startAnimating()
+        snapshot.addSubview(spinner)
+        webView.addSubview(snapshot)
+        refreshCover = snapshot
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in
+            self?.hideRefreshCover()
+        }
+    }
+
+    private func hideRefreshCover() {
+        guard let cover = refreshCover else { return }
+        refreshCover = nil
+        UIView.animate(withDuration: 0.2) {
+            cover.alpha = 0
+        } completion: { _ in
+            cover.removeFromSuperview()
+        }
     }
 
     private func showPage() {
@@ -382,15 +414,37 @@ final class WebTab: NSObject {
     // The filter script found a reel on a page the route rules can't recognize (e.g. /p/<code>/).
     // Leaves it once; repeated or stale messages for another path are ignored.
     private func handleFilterMessage(_ body: Any) {
-        guard
-            let body = body as? [String: Any],
-            body["type"] as? String == "leave",
-            let messagePath = body["path"] as? String,
-            messagePath == path,
-            messagePath != leftPath
-        else { return }
-        leftPath = messagePath
-        leaveBlockedRoute()
+        guard let body = body as? [String: Any], let type = body["type"] as? String else { return }
+
+        switch type {
+        case "leave":
+            guard let messagePath = body["path"] as? String, messagePath == path, messagePath != leftPath else { return }
+            leftPath = messagePath
+            leaveBlockedRoute()
+        case "ownStory":
+            if let active = body["active"] as? Bool {
+                store.didReadOwnStory(active: active)
+            }
+        case "contentReady":
+            hideRefreshCover()
+        default:
+            break
+        }
+    }
+
+    // Home's "Your story" circle: whether you have an active story (from the Profile tab).
+    func setOwnStory(active: Bool) {
+        Task {
+            _ = try? await webView.callAsyncJavaScript(
+                "if (window.__unreelSetOwnStory) { window.__unreelSetOwnStory(active); }",
+                arguments: ["active": active],
+                contentWorld: .defaultClient
+            )
+        }
+    }
+
+    func reload() {
+        webView.reload()
     }
 
     private func handleNavMessage(_ body: Any) {
@@ -439,16 +493,22 @@ extension WebTab: WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         logPageEnvironment()
+        // A reloaded Home page starts without the story state; hand it over again.
+        if tab == .home, let active = store.ownStoryActive {
+            setOwnStory(active: active)
+        }
         showPage()
         finishRefreshing()
     }
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        hideRefreshCover()
         showPage()
         finishRefreshing()
     }
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        hideRefreshCover()
         showPage()
         finishRefreshing()
     }

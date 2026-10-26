@@ -22,6 +22,10 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window.makeKeyAndVisible()
         self.window = window
     }
+
+    func sceneWillEnterForeground(_ scene: UIScene) {
+        store.refreshOwnStoryState()
+    }
 }
 
 // Hidden debug tool trigger that works on every screen, incl. DMs and stories (until Phase 7).

@@ -28,13 +28,13 @@
     "leaves": false
   },
   "dm-inbox.html": {
-    "hidden": [],
+    "hidden": ["[role=\"navigation\"] [role=\"button\"]:has(> div > span > svg polyline)"],
     "visible": ["a[href=\"/direct/new/\"]", "a[href=\"/direct/requests/\"]"],
     "leaves": false
   },
   "dm-thread.html": {
     "hidden": ["div[role=\"article\"]:has(svg path[d^=\"M22.942 7.464\"])"],
-    "visible": ["textarea"],
+    "visible": ["textarea", "[role=\"button\"]:has(svg polyline[points^=\"9.276 4.726\"]):not([role=\"navigation\"] *)"],
     "inLayout": ["div[role=\"article\"]:has(svg path[d^=\"M22.942 7.464\"])"],
     "counts": {"div[role=\"article\"]:has(svg path[d^=\"M22.942 7.464\"])": 2},
     "leaves": false
@@ -79,12 +79,20 @@
     "hidden": ["a[href*=\"/reel/\"]", "[role=\"tablist\"] a[href$=\"/reels/\"]"],
     "visible": ["main", "a[href^=\"/me/p/\"]", "[role=\"tablist\"] a[href=\"/me/tagged/\"]", "header h1 [role=\"button\"]"],
     "counts": {"[data-unreel-your-story]": 0},
-    "leaves": false
+    "leaves": false,
+    "ownStory": true
   },
   "create-style.html": {
     "hidden": [],
     "visible": ["header", "img"],
     "counts": {"[data-unreel-hidden]": 0},
     "leaves": false
+  },
+  "profile-me-no-story.html": {
+    "hidden": ["[role=\"tablist\"] a[href$=\"/reels/\"]"],
+    "visible": ["main", "main header button:has(img)"],
+    "counts": {"[data-unreel-your-story]": 0},
+    "leaves": false,
+    "ownStory": false
   }
 }

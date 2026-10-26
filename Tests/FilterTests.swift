@@ -13,6 +13,8 @@ final class FilterTests: XCTestCase {
         let counts: [String: Int]?
         // Optional: hidden list items that must stay in the layout (infinite scroll needs them).
         let inLayout: [String]?
+        // Optional: the story state reported on your own profile.
+        let ownStory: Bool?
         let leaves: Bool
     }
 
@@ -25,11 +27,17 @@ final class FilterTests: XCTestCase {
         }
     }
 
-    private final class LeaveRecorder: NSObject, WKScriptMessageHandler {
+    private final class MessageRecorder: NSObject, WKScriptMessageHandler {
         var didLeave = false
+        var ownStory: Bool?
 
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-            didLeave = true
+            guard let body = message.body as? [String: Any] else { return }
+            switch body["type"] as? String ?? "" {
+            case "leave": didLeave = true
+            case "ownStory": ownStory = body["active"] as? Bool
+            default: break
+            }
         }
     }
 
@@ -85,7 +93,7 @@ final class FilterTests: XCTestCase {
             contentController.add(ruleList)
         }
         contentController.addUserScript(filters.userScript)
-        let recorder = LeaveRecorder()
+        let recorder = MessageRecorder()
         contentController.add(recorder, contentWorld: .defaultClient, name: FilterEngine.messageName)
         defer { contentController.removeAllScriptMessageHandlers() }
 
@@ -150,6 +158,9 @@ final class FilterTests: XCTestCase {
         var errors = result as? [String] ?? ["no result"]
         if recorder.didLeave != expectation.leaves {
             errors.append("leaves: expected \(expectation.leaves)")
+        }
+        if let ownStory = expectation.ownStory, recorder.ownStory != ownStory {
+            errors.append("ownStory: expected \(ownStory), got \(String(describing: recorder.ownStory))")
         }
         return errors
     }

@@ -45,10 +45,46 @@ const fixedAncestor = function (node) {
 };
 
 // "leave": this page is a reel the route rules can't see (e.g. a /p/ URL); the app goes back.
-const leave = function (rule) {
+const postToApp = function (body) {
   const handler = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.unreelFilter;
   if (handler) {
-    handler.postMessage({ type: "leave", rule: rule.id, path: location.pathname });
+    handler.postMessage(body);
+  }
+};
+
+const leave = function (rule) {
+  postToApp({ type: "leave", rule: rule.id, path: location.pathname });
+};
+
+// "ownStory": on your own profile, tells the app whether you have an active story (avatar button
+// with a story ring canvas) or not (plain avatar button); the app passes it to Home's circle.
+let reportedOwnStory = null;
+const ownStory = function (rule) {
+  const me = ownUsername();
+  if (!me || location.pathname !== "/" + me + "/") {
+    return;
+  }
+  const active = document.querySelector(rule.selector) ? true : (document.querySelector(rule.none) ? false : null);
+  if (active === null || active === reportedOwnStory) {
+    return;
+  }
+  reportedOwnStory = active;
+  postToApp({ type: "ownStory", active: active });
+};
+
+// Pull-to-refresh: the app covers the page with a snapshot of the old one until the new page shows
+// real content (a loaded image in main), not Instagram's grey skeleton.
+let contentReadySent = false;
+const reportContentReady = function () {
+  if (contentReadySent) {
+    return;
+  }
+  for (const image of document.querySelectorAll("main img")) {
+    if (image.complete && image.naturalWidth > 0) {
+      contentReadySent = true;
+      postToApp({ type: "contentReady" });
+      return;
+    }
   }
 };
 
@@ -86,11 +122,37 @@ const click = function (rule) {
 
 // "yourStory": Instagram's tray has no "Your story" item, so ours is the first circle: your avatar
 // (from your profile link in Instagram's hidden bottom nav) with a "+" badge, sized like the native
-// items. The "+" badge opens Instagram's own "+" menu (Post / Story); you pick Story there, so the
-// file picker opens from your own tap. The avatar opens /stories/<you>/; if Instagram sends you
-// back to "/" within 15 s (no active story), the "+" menu opens instead.
+// items. The "+" badge opens Instagram's own "+" menu (Post / Story). The avatar: with an active
+// story (reported by the Profile tab) it opens /stories/<you>/ and the circle gets the story ring;
+// without one it opens the story photo picker directly from the tap; while unknown it tries
+// /stories/<you>/ and opens the "+" menu if Instagram sends you back to "/" within 15 s.
 const YOUR_STORY = "data-unreel-your-story";
 const OWN_STORY_ATTEMPT = "unreel.ownStoryAttempt";
+const STORY_RING = "linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5)";
+let ownStoryActive = null;
+
+window.__unreelSetOwnStory = function (active) {
+  ownStoryActive = active;
+  for (const item of document.querySelectorAll("[" + YOUR_STORY + "]")) {
+    applyStoryRing(item);
+  }
+};
+
+const applyStoryRing = function (item) {
+  const circle = item.firstElementChild;
+  if (circle) {
+    circle.style.background = ownStoryActive === true ? STORY_RING : "transparent";
+  }
+};
+
+const openStoryPicker = function (rule) {
+  const input = document.querySelector(rule.upload);
+  if (input) {
+    input.click();
+  } else {
+    openPlusMenu(rule);
+  }
+};
 
 const openPlusMenu = function (rule) {
   const menu = document.querySelector(rule.menu);
@@ -111,7 +173,7 @@ const openOwnStory = function (rule) {
   location.assign("/stories/" + me + "/");
 };
 
-// Runs on "/" only: back on Home shortly after trying your story means there was none.
+// Runs on "/" only: back on Home shortly after trying your story (state unknown) means there was none.
 const finishOwnStoryAttempt = function (rule) {
   let startedAt = 0;
   try {
@@ -148,10 +210,10 @@ const makeYourStoryItem = function (rule) {
   item.style.cssText = "display:flex;flex-direction:column;align-items:center;flex:0 0 auto;width:102px;cursor:pointer;";
 
   const circle = document.createElement("div");
-  circle.style.cssText = "position:relative;width:87px;height:87px;display:flex;align-items:center;justify-content:center;";
+  circle.style.cssText = "position:relative;width:87px;height:87px;border-radius:50%;display:flex;align-items:center;justify-content:center;";
   const picture = document.createElement("img");
   picture.alt = "";
-  picture.style.cssText = "width:79px;height:79px;border-radius:50%;object-fit:cover;background:rgba(128,128,128,0.3);";
+  picture.style.cssText = "width:81px;height:81px;box-sizing:border-box;border:3px solid " + background + ";border-radius:50%;object-fit:cover;background-color:rgba(128,128,128,0.3);";
   const source = ownAvatarSource();
   if (source) {
     picture.src = source;
@@ -176,10 +238,13 @@ const makeYourStoryItem = function (rule) {
     event.stopPropagation();
     if (event.target.closest("[" + YOUR_STORY + "-plus]")) {
       openPlusMenu(rule);
+    } else if (ownStoryActive === false) {
+      openStoryPicker(rule);
     } else {
       openOwnStory(rule);
     }
   });
+  applyStoryRing(item);
   return item;
 };
 
@@ -221,6 +286,7 @@ const processed = new WeakSet();
 
 const applyObserverRules = function () {
   const batchStart = config.measure ? performance.now() : 0;
+  reportContentReady();
   for (const rule of observerRules) {
     const ruleStart = config.measure ? performance.now() : 0;
     applyObserverRule(rule);
@@ -257,6 +323,10 @@ const applyObserverRule = function (rule) {
   }
   if (rule.action === "yourStory") {
     yourStory(rule);
+    return;
+  }
+  if (rule.action === "ownStory") {
+    ownStory(rule);
     return;
   }
   for (const match of document.querySelectorAll(rule.selector)) {

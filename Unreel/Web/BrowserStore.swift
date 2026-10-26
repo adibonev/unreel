@@ -19,6 +19,9 @@ final class BrowserStore {
     private(set) var webTabs: [Tab: WebTab] = [:]
     private(set) var username: String? = UserDefaults.standard.string(forKey: usernameKey)
 
+    // Whether you have an active story; read from your profile in the Profile tab, nil until then.
+    @ObservationIgnored private(set) var ownStoryActive: Bool?
+
     @ObservationIgnored private(set) var filters: FilterEngine?
 
     // Nil only until the filters are ready, so no page ever loads unfiltered.
@@ -95,6 +98,19 @@ final class BrowserStore {
         UserDefaults.standard.set(newUsername, forKey: Self.usernameKey)
         webTabs[.profile]?.load(path: "/\(newUsername)/")
         preloadNextTab()
+    }
+
+    func didReadOwnStory(active: Bool) {
+        guard active != ownStoryActive else { return }
+        ownStoryActive = active
+        webTabs[.home]?.setOwnStory(active: active)
+    }
+
+    // After coming back to the app or posting a story: the Profile tab reloads in the background
+    // (not while you're looking at it) and reports the story state again.
+    func refreshOwnStoryState() {
+        guard selectedTab != .profile else { return }
+        webTabs[.profile]?.reload()
     }
 
     func didShowFirstPage() {
