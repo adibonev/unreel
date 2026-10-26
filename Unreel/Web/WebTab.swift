@@ -172,10 +172,12 @@ final class WebTab: NSObject {
     @ObservationIgnored private var leftPath: String?
     @ObservationIgnored private var lastFeedCorrection: Date?
     @ObservationIgnored private var refreshCover: UIView?
+    @ObservationIgnored private var pendingNavigationReason: String?
+    @ObservationIgnored private var needsReloadAfterTermination = false
     // Debug tool (until Phase 7): every URL change and navigation decision, newest last.
     @ObservationIgnored private(set) var urlLog: [String] = []
 
-    init(tab: BrowserStore.Tab, path: String, store: BrowserStore, filters: FilterEngine) {
+    init(tab: BrowserStore.Tab, path: String, store: BrowserStore, filters: FilterEngine, reason: String) {
         self.tab = tab
         self.path = path
         self.store = store
@@ -266,10 +268,13 @@ final class WebTab: NSObject {
             }
         }
 
-        load(path: path)
+        load(path: path, reason: reason)
     }
 
-    func load(path: String) {
+    // Every load we start carries a reason for the URL log; loads Instagram or WebKit start are
+    // logged with their navigation type instead.
+    func load(path: String, reason: String) {
+        pendingNavigationReason = reason
         guard let url = URL(string: path, relativeTo: Self.instagramURL) else { return }
         webView.load(URLRequest(url: url.absoluteURL))
     }
@@ -312,6 +317,26 @@ final class WebTab: NSObject {
         }
     }
 
+    // Debug tool (until Phase 7): why a main-frame navigation happens.
+    private func navigationReason(_ action: WKNavigationAction) -> String {
+        if let reason = pendingNavigationReason {
+            pendingNavigationReason = nil
+            return reason
+        }
+        switch action.navigationType {
+        case .linkActivated: return "link"
+        case .backForward: return "back/forward"
+        case .reload: return "reload"
+        case .formSubmitted, .formResubmitted: return "form"
+        default: return "page script"
+        }
+    }
+
+    // Debug tool (until Phase 7): app lifecycle in every tab's URL log.
+    func logEvent(_ event: String) {
+        log(event, nil)
+    }
+
     // Debug tool (until Phase 7): what Instagram's own code sees of us.
     private func logPageEnvironment() {
         Task {
@@ -328,7 +353,7 @@ final class WebTab: NSObject {
         if webView.canGoBack {
             webView.goBack()
         } else if let rootPath = store.rootPath(of: tab) {
-            load(path: rootPath)
+            load(path: rootPath, reason: "blocked route")
         }
     }
 
@@ -351,7 +376,7 @@ final class WebTab: NSObject {
 
     private func loadFollowingFeed() {
         if let rootPath = store.rootPath(of: tab) {
-            load(path: rootPath)
+            load(path: rootPath, reason: "following correction")
         }
     }
 
@@ -366,7 +391,7 @@ final class WebTab: NSObject {
     @objc private func handlePullToRefresh() {
         showRefreshCover()
         finishRefreshing()
-        webView.reload()
+        reload(reason: "pull-to-refresh")
     }
 
     private func showRefreshCover() {
@@ -421,7 +446,7 @@ final class WebTab: NSObject {
         store.open(owner, path: path)
         // A tab that was showing the login page (e.g. logged in here) returns to its own start page.
         if BrowserStore.loggedOutPaths.contains(where: { self.path.hasPrefix($0) }), let rootPath = store.rootPath(of: tab) {
-            load(path: rootPath)
+            load(path: rootPath, reason: "after login elsewhere")
         }
         return true
     }
@@ -462,8 +487,16 @@ final class WebTab: NSObject {
         }
     }
 
-    func reload() {
+    func reload(reason: String) {
+        pendingNavigationReason = reason
         webView.reload()
+    }
+
+    // A hidden tab whose web content process iOS killed reloads only when it is shown again.
+    func reloadIfTerminated() {
+        guard needsReloadAfterTermination else { return }
+        needsReloadAfterTermination = false
+        reload(reason: "web content process terminated while hidden")
     }
 
     private func handleNavMessage(_ body: Any) {
@@ -532,8 +565,15 @@ extension WebTab: WKNavigationDelegate {
         finishRefreshing()
     }
 
+    // iOS kills web content processes (e.g. in the background, under memory pressure). The visible
+    // tab reloads at once (it would stay blank); a hidden one waits until it is shown.
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
-        webView.reload()
+        log("web content process terminated (iOS)", webView.url)
+        if store.selectedTab == tab {
+            reload(reason: "web content process terminated")
+        } else {
+            needsReloadAfterTermination = true
+        }
     }
 
     func webView(
@@ -563,7 +603,7 @@ extension WebTab: WKNavigationDelegate {
             return
         }
 
-        log("navigate", url)
+        log("navigate (\(navigationReason(navigationAction)))", url)
 
         guard isInstagram(url: url) else {
             UIApplication.shared.open(url)

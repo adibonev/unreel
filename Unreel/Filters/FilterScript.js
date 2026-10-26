@@ -412,8 +412,13 @@ schedule();
 // 50 ms between frames is a main-thread stall; each is kept with its time and path.
 if (config.measure) {
   let lastFrame = 0;
+  // Frames stop while the page is hidden or the app is in the background: start over then, and
+  // never count a gap over 5 s (a suspension, not a stall).
+  document.addEventListener("visibilitychange", function () {
+    lastFrame = 0;
+  });
   const tick = function (now) {
-    if (lastFrame && document.visibilityState === "visible") {
+    if (lastFrame && document.visibilityState === "visible" && now - lastFrame <= 5000) {
       const frameMs = now - lastFrame;
       perf.frames += 1;
       if (frameMs > 34) perf.slowFrames += 1;

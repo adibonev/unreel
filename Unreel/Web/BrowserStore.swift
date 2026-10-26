@@ -24,7 +24,7 @@ final class BrowserStore {
     @ObservationIgnored private(set) var ownStoryActive: Bool?
     // Set when the state may be outdated (back in the app); the Profile tab reloads when you open it.
     @ObservationIgnored private var ownStoryStale = false
-    @ObservationIgnored private var preloadTask: Task<Void, Never>?
+    @ObservationIgnored private var preloadScheduled = false
 
     @ObservationIgnored private(set) var filters: FilterEngine?
 
@@ -57,7 +57,7 @@ final class BrowserStore {
         Task {
             let filters = await FilterEngine.load()
             self.filters = filters
-            webTabs[.home] = WebTab(tab: .home, path: rootPath(of: .home)!, store: self, filters: filters)
+            webTabs[.home] = WebTab(tab: .home, path: rootPath(of: .home)!, store: self, filters: filters, reason: "start")
         }
     }
 
@@ -70,7 +70,7 @@ final class BrowserStore {
         // The only re-check of your story state that reloads a page: when you open Profile anyway.
         if tab == .profile, ownStoryStale {
             ownStoryStale = false
-            webTabs[.profile]?.reload()
+            webTabs[.profile]?.reload(reason: "story check (opened Profile)")
         }
     }
 
@@ -78,11 +78,13 @@ final class BrowserStore {
     func open(_ tab: Tab, path: String?) {
         if let webTab = webTabs[tab] {
             if let path, path != webTab.path {
-                webTab.load(path: path)
+                webTab.load(path: path, reason: "opened from another tab")
+            } else {
+                webTab.reloadIfTerminated()
             }
         } else {
             guard let filters, let path = path ?? rootPath(of: tab) else { return }
-            webTabs[tab] = WebTab(tab: tab, path: path, store: self, filters: filters)
+            webTabs[tab] = WebTab(tab: tab, path: path, store: self, filters: filters, reason: "opened")
         }
         selectedTab = tab
     }
@@ -105,7 +107,7 @@ final class BrowserStore {
         guard newUsername != username else { return }
         username = newUsername
         UserDefaults.standard.set(newUsername, forKey: Self.usernameKey)
-        webTabs[.profile]?.load(path: "/\(newUsername)/")
+        webTabs[.profile]?.load(path: "/\(newUsername)/", reason: "username changed")
         schedulePreload()
     }
 
@@ -134,16 +136,29 @@ final class BrowserStore {
     }
 
     // Loads the other tabs in the background one at a time after Home: each starts 2 s after the
-    // previous one has drawn, and only while you're not touching or scrolling the current tab.
-    private func schedulePreload() {
-        guard preloadTask == nil else { return }
-        preloadTask = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(2))
-            while let self, self.isUserScrolling {
-                try? await Task.sleep(for: .seconds(1))
+    // previous one has drawn, and only while you're not touching or scrolling the current tab
+    // (then it checks again every second). A main-queue timer: build 36's Task.sleep didn't wait.
+    private func schedulePreload(after delay: TimeInterval = 2) {
+        guard !preloadScheduled else { return }
+        preloadScheduled = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.preloadScheduled = false
+                if self.isUserScrolling {
+                    self.selectedWebTab?.logEvent("preload waits: you are scrolling")
+                    self.schedulePreload(after: 1)
+                } else {
+                    self.preloadNextTab()
+                }
             }
-            self?.preloadTask = nil
-            self?.preloadNextTab()
+        }
+    }
+
+    // Debug tool (until Phase 7): app lifecycle in every tab's URL log.
+    func logEvent(_ event: String) {
+        for webTab in createdWebTabs {
+            webTab.logEvent(event)
         }
     }
 
@@ -160,7 +175,7 @@ final class BrowserStore {
                 continue
             }
             guard let path = rootPath(of: tab) else { return }
-            webTabs[tab] = WebTab(tab: tab, path: path, store: self, filters: filters)
+            webTabs[tab] = WebTab(tab: tab, path: path, store: self, filters: filters, reason: "preload")
             return
         }
     }

@@ -24,7 +24,12 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     func sceneWillEnterForeground(_ scene: UIScene) {
+        store.logEvent("app foreground")
         store.markOwnStoryStale()
+    }
+
+    func sceneDidEnterBackground(_ scene: UIScene) {
+        store.logEvent("app background")
     }
 }
 
