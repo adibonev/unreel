@@ -1,0 +1,56 @@
+== home ==
+00:04:18,629 url https://www.instagram.com/?variant=following
+00:04:18,719 navigate https://www.instagram.com/?variant=following
+00:04:21,608 first draw https://www.instagram.com/?variant=following
+00:04:21,660 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+00:04:24,174 perf / | observer 9 runs (1.8/s), 6 ms, max 1 ms | top yourStory 5, appBanner 1, silenceHiddenReels 0 | nav 6 runs, 0 ms | mutations 1141 | stalls 13: 75ms@0.4s /, 151ms@0.6s /, 85ms@2.4s /, 83ms@2.6s /, 79ms@2.8s /, 72ms@2.9s /, 65ms@2.9s /, 75ms@3s /, 52ms@3.2s /, 55ms@4.1s /, 56ms@4.7s /, 79ms@4.8s /, 60ms@4.9s / -
+00:04:29,174 perf / | observer 10 runs (2/s), 11 ms, max 3 ms | top yourStory 6, appBanner 3, silenceHiddenReels 2 | nav 10 runs, 0 ms | mutations 55 | stalls 9: 150ms@5.2s /, 58ms@5.3s /, 201ms@5.5s /, 84ms@5.6s /, 111ms@5.8s /, 76ms@5.9s /, 73ms@6.1s /, 55ms@7.3s /, 70ms@8s / -
+00:04:34,174 perf / | observer 22 runs (4.4/s), 17 ms, max 2 ms | top yourStory 12, appBanner 5, silenceHiddenReels 0 | nav 22 runs, 0 ms | mutations 75 | stalls 2: 64ms@10.6s /, 53ms@12.1s / -
+00:04:34,636 url https://www.instagram.com/stories/garyvee/
+00:04:37,493 url https://www.instagram.com/stories/garyvee/4016493342636476681/
+00:04:38,031 url https://www.instagram.com/stories/garyvee/4016509419487562651/
+00:04:38,647 url https://www.instagram.com/stories/garyvee/4016591921018344929/
+00:04:39,236 url https://www.instagram.com/?variant=following
+00:04:39,284 perf / | observer 17 runs (3.4/s), 8 ms, max 1 ms | top appBanner 4, silenceHiddenReels 3, yourStory 1 | nav 17 runs, 0 ms | mutations 44 | stalls 6: 57ms@15.6s /stories/garyvee/, 62ms@16.1s /stories/garyvee/, 56ms@16.7s /stories/garyvee/, 67ms@18.3s /stories/garyvee/4016493342636476681/, 91ms@19.9s /stories/garyvee/4016591921018344929/, 166ms@20.1s / -
+00:04:44,284 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 4 | stalls 3: 56ms@21.4s /, 52ms@21.9s /, 52ms@24.4s / -
+00:04:49,285 perf / | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 5: 76ms@25.5s /, 54ms@25.8s /, 240ms@26.4s /, 53ms@26.6s /, 55ms@28.3s / -
+00:05:15,404 perf / | observer 2 runs (0.4/s), 2 ms, max 1 ms | top yourStory 2, appBanner 0, silenceHiddenReels 0 | nav 2 runs, 0 ms | mutations 3 | stalls 5: 17229ms@51.3s /, 79ms@51.4s /, 229ms@51.6s /, 63ms@51.7s /, 61ms@55.4s / -
+00:05:19,068 navigate https://www.instagram.com/?variant=following
+00:05:22,078 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+00:05:24,407 perf / | observer 11 runs (2.2/s), 5 ms, max 2 ms | top yourStory 4, appBanner 0, silenceHiddenReels 0 | nav 5 runs, 0 ms | mutations 1169 | stalls 5: 78ms@0.6s /, 63ms@0.9s /, 65ms@2.9s /, 64ms@3s /, 73ms@3.2s / -
+
+== search ==
+00:04:22,522 url https://www.instagram.com/explore/search/
+00:04:22,623 navigate https://www.instagram.com/explore/search/
+00:04:23,228 first draw https://www.instagram.com/explore/search/
+00:04:23,262 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+00:04:27,982 perf /explore/search/ | observer 9 runs (1.8/s), 2 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 6 runs, 1 ms | mutations 366 | stalls 10: 155ms@0.5s /explore/search/, 128ms@0.6s /explore/search/, 116ms@0.7s /explore/search/, 238ms@1s /explore/search/, 138ms@1.1s /explore/search/, 177ms@1.4s /explore/search/, 102ms@1.5s /explore/search/, 117ms@1.6s /explore/search/, 51ms@2s /explore/search/, 63ms@4.4s /explore/search/ -
+00:04:37,983 perf /explore/search/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 1: 51ms@12.7s /explore/search/ -
+00:04:47,984 perf /explore/search/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 5: 52ms@20.6s /explore/search/, 57ms@22s /explore/search/, 239ms@22.6s /explore/search/, 53ms@22.8s /explore/search/, 55ms@24.5s /explore/search/ -
+00:05:15,594 perf /explore/search/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 0 | stalls 2: 17396ms@47.7s /explore/search/, 168ms@47.8s /explore/search/ -
+
+== messages ==
+00:04:21,616 url https://www.instagram.com/direct/inbox/
+00:04:21,685 navigate https://www.instagram.com/direct/inbox/
+00:04:22,513 first draw https://www.instagram.com/direct/inbox/
+00:04:22,542 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+00:04:27,174 perf /direct/inbox/ | observer 7 runs (1.4/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 352 | stalls 12: 125ms@0.6s /direct/inbox/, 111ms@0.7s /direct/inbox/, 61ms@1.1s /direct/inbox/, 170ms@1.3s /direct/inbox/, 107ms@1.4s /direct/inbox/, 57ms@1.7s /direct/inbox/, 62ms@1.8s /direct/inbox/, 74ms@1.9s /direct/inbox/, 150ms@2.2s /direct/inbox/, 130ms@2.4s /direct/inbox/, 56ms@2.5s /direct/inbox/, 56ms@4.1s /direct/inbox/ -
+00:04:37,164 perf /direct/inbox/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 1: 51ms@13.5s /direct/inbox/ -
+00:04:42,165 perf /direct/inbox/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 52ms@19s /direct/inbox/ -
+00:04:47,165 perf /direct/inbox/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 4: 53ms@21.4s /direct/inbox/, 58ms@22.8s /direct/inbox/, 238ms@23.5s /direct/inbox/, 56ms@23.6s /direct/inbox/ -
+00:04:52,165 perf /direct/inbox/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 55ms@25.3s /direct/inbox/ -
+00:05:15,544 perf /direct/inbox/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 0 | stalls 2: 17320ms@48.4s /direct/inbox/, 213ms@48.7s /direct/inbox/ -
+
+== profile ==
+00:04:23,239 url https://www.instagram.com/adibonev/
+00:04:23,398 navigate https://www.instagram.com/adibonev/
+00:04:24,511 first draw https://www.instagram.com/adibonev/
+00:04:24,560 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+00:04:28,869 perf /adibonev/ | observer 10 runs (2/s), 3 ms, max 1 ms | top appBanner 2, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 6 runs, 0 ms | mutations 380 | stalls 11: 85ms@0.8s /adibonev/, 196ms@1s /adibonev/, 106ms@1.1s /adibonev/, 154ms@1.3s /adibonev/, 62ms@1.5s /adibonev/, 78ms@1.6s /adibonev/, 56ms@2.2s /adibonev/, 142ms@2.5s /adibonev/, 233ms@2.7s /adibonev/, 214ms@2.9s /adibonev/, 161ms@3.4s /adibonev/ -
+00:04:38,871 perf /adibonev/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top ownStoryState 1, appBanner 0, silenceHiddenReels 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+00:04:43,871 perf /adibonev/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 2: 52ms@17.3s /adibonev/, 52ms@19.7s /adibonev/ -
+00:04:48,872 perf /adibonev/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 4: 57ms@21.1s /adibonev/, 238ms@21.8s /adibonev/, 53ms@21.9s /adibonev/, 55ms@23.6s /adibonev/ -
+00:05:10,684 navigate https://www.instagram.com/adibonev/
+00:05:11,460 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+00:05:16,076 perf /adibonev/ | observer 10 runs (2/s), 3 ms, max 1 ms | top ownStoryState 2, appBanner 0, silenceHiddenReels 0 | nav 4 runs, 1 ms | mutations 380 | stalls 8: 100ms@0.6s /adibonev/, 86ms@0.7s /adibonev/, 96ms@0.9s /adibonev/, 64ms@2.2s /adibonev/, 61ms@2.3s /adibonev/, 170ms@2.5s /adibonev/, 113ms@2.6s /adibonev/, 52ms@4.4s /adibonev/ -
+00:05:26,077 perf /adibonev/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
