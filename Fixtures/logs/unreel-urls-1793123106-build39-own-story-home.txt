@@ -1,0 +1,45 @@
+== home ==
+19:44:04,971 url https://www.instagram.com/?variant=following
+19:44:05,074 navigate (start) https://www.instagram.com/?variant=following
+19:44:07,831 first draw https://www.instagram.com/?variant=following
+19:44:07,903 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+19:44:11,138 url https://www.instagram.com/stories/adibonev/
+19:44:11,138 own story (in-page) https://www.instagram.com/stories/adibonev/
+19:44:13,636 own story (document load fallback) https://www.instagram.com/stories/adibonev/
+19:44:13,637 navigate (page script) https://www.instagram.com/stories/adibonev/
+19:44:14,199 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/stories/adibonev/
+19:44:16,306 url https://www.instagram.com/
+19:44:16,307 back to following (no reload) https://www.instagram.com/?variant=following
+19:44:16,308 url https://www.instagram.com/?variant=following
+19:44:19,909 url https://www.instagram.com/stories/adibonev/
+19:44:19,910 own story (in-page) https://www.instagram.com/stories/adibonev/
+19:44:22,413 own story (document load fallback) https://www.instagram.com/stories/adibonev/
+19:44:22,416 navigate (page script) https://www.instagram.com/stories/adibonev/
+19:44:22,963 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/stories/adibonev/
+19:44:25,443 url https://www.instagram.com/
+19:44:56,807 app background -
+19:44:58,466 app foreground -
+
+== search ==
+19:44:12,552 url https://www.instagram.com/explore/search/
+19:44:12,647 navigate (preload) https://www.instagram.com/explore/search/
+19:44:13,563 first draw https://www.instagram.com/explore/search/
+19:44:13,565 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+19:44:56,807 app background -
+19:44:58,466 app foreground -
+
+== messages ==
+19:44:09,947 url https://www.instagram.com/direct/inbox/
+19:44:10,018 navigate (preload) https://www.instagram.com/direct/inbox/
+19:44:10,534 first draw https://www.instagram.com/direct/inbox/
+19:44:10,559 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+19:44:56,807 app background -
+19:44:58,466 app foreground -
+
+== profile ==
+19:44:15,669 url https://www.instagram.com/adibonev/
+19:44:15,743 navigate (preload) https://www.instagram.com/adibonev/
+19:44:16,222 first draw https://www.instagram.com/adibonev/
+19:44:16,251 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+19:44:56,807 app background -
+19:44:58,466 app foreground -
