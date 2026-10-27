@@ -25,6 +25,8 @@ final class BrowserStore {
     // Set when the state may be outdated (back in the app); the Profile tab reloads when you open it.
     @ObservationIgnored private var ownStoryStale = false
     @ObservationIgnored private var preloadScheduled = false
+    // Your story is open in the Profile tab because you tapped Home's circle; back to Home when it closes.
+    @ObservationIgnored private var ownStoryFromCircle = false
 
     @ObservationIgnored private(set) var filters: FilterEngine?
 
@@ -129,6 +131,39 @@ final class BrowserStore {
         ownStoryActive = nil
         ownStoryStale = true
         webTabs[.home]?.setOwnStory(active: nil)
+    }
+
+    // Home's circle (active or unknown story): Instagram only plays your story as part of its own
+    // flow, so it opens in the Profile tab with Instagram's avatar story button; Home isn't navigated.
+    func openOwnStoryViaProfile() {
+        guard let username else { return }
+        webTabs[.home]?.logEvent("own story (via profile)")
+        select(.profile)
+        guard let profile = webTabs[.profile] else { return }
+        ownStoryFromCircle = true
+        profile.openOwnStory(at: "/\(username)/") { [weak self] result in
+            self?.didTryOwnStory(result)
+        }
+    }
+
+    // No story button on your profile: back to Home with the "+" menu open (the file picker can't
+    // open without a fresh tap).
+    private func didTryOwnStory(_ result: String) {
+        webTabs[.profile]?.logEvent("own story button: \(result)")
+        guard result != "opened" else { return }
+        ownStoryFromCircle = false
+        if result == "none" {
+            didReadOwnStory(active: false)
+        }
+        open(.home, path: nil)
+        webTabs[.home]?.openPlusMenu()
+    }
+
+    func didLeaveStories(in tab: Tab) {
+        guard tab == .profile, ownStoryFromCircle else { return }
+        ownStoryFromCircle = false
+        webTabs[.home]?.logEvent("own story closed → home")
+        open(.home, path: nil)
     }
 
     func didShowFirstPage() {

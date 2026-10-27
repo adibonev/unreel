@@ -143,13 +143,12 @@ const click = function (rule) {
 
 // "yourStory": Instagram's tray has no "Your story" item, so ours is the first circle: your avatar
 // (from your profile link in Instagram's hidden bottom nav) with a "+" badge, sized like the native
-// items. The "+" badge opens Instagram's own "+" menu (Post / Story). The avatar: with an active
-// story (reported by the Profile tab) it opens /stories/<you>/ and the circle gets the story ring;
-// without one it opens the story photo picker directly from the tap; while unknown it tries
-// /stories/<you>/ and, if Instagram sends you back to "/" within 15 s, opens the "+" menu and the
-// app learns there is no active story.
+// items. The "+" badge opens Instagram's own "+" menu (Post / Story). The avatar: without an active
+// story it opens the story photo picker directly from the tap; with one (the circle then has the
+// story ring) or while unknown, the app opens it in the Profile tab with Instagram's own avatar
+// story button (Instagram's router ignores in-page navigation started by us, and a document load
+// plays as a standalone page), then comes back to Home when it closes.
 const YOUR_STORY = "data-unreel-your-story";
-const OWN_STORY_ATTEMPT = "unreel.ownStoryAttempt";
 const STORY_RING = "linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5)";
 let ownStoryActive = null;
 
@@ -183,67 +182,41 @@ const openPlusMenu = function (rule) {
   }
 };
 
-// Opens your story in-page, the way Instagram's router opens other stories (a document load has no
-// user gesture, so its video couldn't start). If the viewer hasn't appeared after 2.5 s, the page
-// is loaded instead. The marker remembers whether the story state was unknown at the tap.
-const openOwnStory = function (rule) {
-  const me = ownUsername();
-  if (!me) {
+// Called by the app in the Profile tab (Home's circle): clicks Instagram's own avatar story button
+// on your profile, waiting up to 8 s for the page. "none" = plain avatar (no active story).
+window.__unreelOpenOwnStory = function () {
+  const rule = config.observer.find(function (candidate) { return candidate.action === "ownStory"; });
+  const started = performance.now();
+  return new Promise(function (resolve) {
+    const attempt = function () {
+      const me = ownUsername();
+      if (rule && me && location.pathname === "/" + me + "/") {
+        const button = document.querySelector(rule.selector);
+        if (button) {
+          button.click();
+          resolve("opened");
+          return;
+        }
+        if (document.querySelector(rule.none)) {
+          resolve("none");
+          return;
+        }
+      }
+      if (performance.now() - started > 8000) {
+        resolve("timeout");
+        return;
+      }
+      setTimeout(attempt, 200);
+    };
+    attempt();
+  });
+};
+
+// Called by the app on Home when your story couldn't be opened from your profile.
+window.__unreelOpenPlusMenu = function () {
+  const rule = config.observer.find(function (candidate) { return candidate.action === "yourStory"; });
+  if (rule) {
     openPlusMenu(rule);
-    return;
-  }
-  try {
-    sessionStorage.setItem(OWN_STORY_ATTEMPT, JSON.stringify({ at: Date.now(), unknown: ownStoryActive === null }));
-  } catch (error) {}
-  const target = "/stories/" + me + "/";
-  history.pushState(null, "", target);
-  window.dispatchEvent(new PopStateEvent("popstate", { state: null }));
-  postToApp({ type: "log", text: "own story (in-page)" });
-  setTimeout(function () {
-    if (location.pathname === target && !document.querySelector(rule.viewer)) {
-      postToApp({ type: "log", text: "own story (document load fallback)" });
-      location.assign(target);
-    }
-  }, 2500);
-};
-
-const readOwnStoryAttempt = function () {
-  try {
-    const attempt = JSON.parse(sessionStorage.getItem(OWN_STORY_ATTEMPT) || "null");
-    return attempt && typeof attempt.at === "number" ? attempt : null;
-  } catch (error) {
-    return null;
-  }
-};
-
-// "ownStoryOpened": your own story viewer is open (its tap areas, or a media id in the URL), so you
-// have an active story.
-const ownStoryOpened = function (rule) {
-  const me = ownUsername();
-  if (!me || !readOwnStoryAttempt() || !location.pathname.startsWith("/stories/" + me + "/")) {
-    return;
-  }
-  if (document.querySelector(rule.selector) || /^\/stories\/[^/]+\/\d+\/$/.test(location.pathname)) {
-    sessionStorage.removeItem(OWN_STORY_ATTEMPT);
-    postToApp({ type: "ownStory", active: true });
-  }
-};
-
-// Runs on "/" only: back on Home shortly after trying your story means there was none, but only if
-// the state was unknown at the tap (with a known active story, closing the viewer also lands here).
-const finishOwnStoryAttempt = function (rule) {
-  const attempt = readOwnStoryAttempt();
-  if (!attempt) {
-    return;
-  }
-  if (!attempt.unknown || Date.now() - attempt.at > 15000) {
-    sessionStorage.removeItem(OWN_STORY_ATTEMPT);
-    return;
-  }
-  if (document.querySelector(rule.menu)) {
-    sessionStorage.removeItem(OWN_STORY_ATTEMPT);
-    openPlusMenu(rule);
-    postToApp({ type: "ownStory", active: false });
   }
 };
 
@@ -294,7 +267,7 @@ const makeYourStoryItem = function (rule) {
     } else if (ownStoryActive === false) {
       openStoryPicker(rule);
     } else {
-      openOwnStory(rule);
+      postToApp({ type: "openOwnStory" });
     }
   });
   applyStoryRing(item);
@@ -304,7 +277,6 @@ const makeYourStoryItem = function (rule) {
 // Keeps our item first in the tray (re-added if Instagram re-renders it) and fills in the avatar
 // once Instagram has loaded it.
 const yourStory = function (rule) {
-  finishOwnStoryAttempt(rule);
   if (rule.nativeItem && document.querySelector(rule.nativeItem)) {
     for (const ours of document.querySelectorAll("[" + YOUR_STORY + "]")) {
       ours.remove();
@@ -385,10 +357,6 @@ const applyObserverRule = function (rule) {
   }
   if (rule.action === "ownStory") {
     ownStory(rule);
-    return;
-  }
-  if (rule.action === "ownStoryOpened") {
-    ownStoryOpened(rule);
     return;
   }
   for (const match of document.querySelectorAll(rule.selector)) {

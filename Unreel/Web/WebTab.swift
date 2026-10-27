@@ -171,6 +171,8 @@ final class WebTab: NSObject {
     @ObservationIgnored private var urlObservation: NSKeyValueObservation?
     @ObservationIgnored private var leftPath: String?
     @ObservationIgnored private var lastFeedCorrection: Date?
+    @ObservationIgnored private var feedCorrectionScheduled = false
+    @ObservationIgnored private var pendingOwnStory: ((String) -> Void)?
     @ObservationIgnored private var refreshCover: UIView?
     @ObservationIgnored private var pendingNavigationReason: String?
     @ObservationIgnored private var needsReloadAfterTermination = false
@@ -254,17 +256,11 @@ final class WebTab: NSObject {
                 // change on "/": Instagram's story editor changes the URL on "/" and a reload killed it.
                 // The ways into "For you" (feed picker, the "<" in the Following header) are locked
                 // structurally in filters.json instead.
-                if previousPath != "/", self.shouldCorrectFeed(url) {
-                    // Closing your own story lands on "/": go back to the Following entry instead of
-                    // reloading (same page after the in-page open, back-forward cache otherwise).
-                    if let username = self.store.username, previousPath.hasPrefix("/stories/\(username)/"),
-                       let following = webView.backForwardList.backList.last(where: { self.isFollowingFeed($0.url) }) {
-                        self.log("back to following (no reload)", following.url)
-                        webView.go(to: following)
-                    } else {
-                        self.log("correct feed", url)
-                        self.loadFollowingFeed()
-                    }
+                if previousPath != "/", self.isForYouFeed(url) {
+                    self.returnToFollowing(url)
+                }
+                if previousPath.hasPrefix("/stories/"), !self.path.hasPrefix("/stories/") {
+                    self.store.didLeaveStories(in: self.tab)
                 }
                 if self.isInstagram(url: url), self.filters.blocksRoute(self.path) {
                     self.leaveBlockedRoute()
@@ -368,21 +364,42 @@ final class WebTab: NSObject {
         }
     }
 
-    // Home shows the Following feed; plain "/" (e.g. via Instagram's feed picker) is "For you".
-    // Corrected at most once per 10 s, so we never fight Instagram in a reload loop if it rewrites the URL itself.
-    private func shouldCorrectFeed(_ url: URL) -> Bool {
-        guard
-            !DebugSwitches.feedCorrectionOff,
-            tab == .home,
-            isInstagram(url: url),
-            url.path(percentEncoded: true) == "/",
-            !(url.query ?? "").contains("variant=following")
-        else { return false }
-        if let lastFeedCorrection, Date().timeIntervalSince(lastFeedCorrection) < 10 {
-            return false
+    // Home shows the Following feed; plain "/" (e.g. after closing a story, or after login) is "For you".
+    private func isForYouFeed(_ url: URL) -> Bool {
+        !DebugSwitches.feedCorrectionOff
+            && tab == .home
+            && isInstagram(url: url)
+            && url.path(percentEncoded: true) == "/"
+            && !(url.query ?? "").contains("variant=following")
+    }
+
+    // Never leaves Home on "For you": back to an earlier Following entry if there is one (no reload,
+    // same place); otherwise a load, at most once per 10 s so we never fight Instagram in a reload
+    // loop. A load inside that window waits for it to end instead of being skipped.
+    private func returnToFollowing(_ url: URL) {
+        if let following = webView.backForwardList.backList.last(where: { isFollowingFeed($0.url) }) {
+            log("back to following (no reload)", following.url)
+            webView.go(to: following)
+            return
         }
-        lastFeedCorrection = Date()
-        return true
+        let wait = lastFeedCorrection.map { 10 - Date().timeIntervalSince($0) } ?? 0
+        if wait <= 0 {
+            lastFeedCorrection = Date()
+            log("correct feed", url)
+            loadFollowingFeed()
+        } else if !feedCorrectionScheduled {
+            feedCorrectionScheduled = true
+            log("correct feed in \(Int(wait.rounded(.up))) s (throttle)", url)
+            DispatchQueue.main.asyncAfter(deadline: .now() + wait) { [weak self] in
+                MainActor.assumeIsolated {
+                    guard let self else { return }
+                    self.feedCorrectionScheduled = false
+                    if let current = self.webView.url, self.isForYouFeed(current) {
+                        self.returnToFollowing(current)
+                    }
+                }
+            }
+        }
     }
 
     private func isFollowingFeed(_ url: URL) -> Bool {
@@ -494,6 +511,8 @@ final class WebTab: NSObject {
             if let text = body["text"] as? String {
                 log(text, webView.url)
             }
+        case "openOwnStory":
+            store.openOwnStoryViaProfile()
         default:
             break
         }
@@ -505,6 +524,40 @@ final class WebTab: NSObject {
             _ = try? await webView.callAsyncJavaScript(
                 "if (window.__unreelSetOwnStory) { window.__unreelSetOwnStory(active); }",
                 arguments: ["active": active.map { $0 as Any } ?? NSNull()],
+                contentWorld: .defaultClient
+            )
+        }
+    }
+
+    // Profile tab: opens your story with Instagram's own avatar button on your profile, loading
+    // `rootPath` first if the tab is elsewhere and waiting while it loads. Result: "opened", "none"
+    // (no active story), "timeout" or "error".
+    func openOwnStory(at rootPath: String, completion: @escaping (String) -> Void) {
+        if path != rootPath {
+            pendingOwnStory = completion
+            load(path: rootPath, reason: "own story")
+        } else if webView.isLoading {
+            pendingOwnStory = completion
+        } else {
+            clickOwnStoryButton(completion)
+        }
+    }
+
+    private func clickOwnStoryButton(_ completion: @escaping (String) -> Void) {
+        Task {
+            let result = try? await webView.callAsyncJavaScript(
+                "return await window.__unreelOpenOwnStory();",
+                contentWorld: .defaultClient
+            )
+            completion(result as? String ?? "error")
+        }
+    }
+
+    // Home tab: opens Instagram's "+" (Post / Story) menu.
+    func openPlusMenu() {
+        Task {
+            _ = try? await webView.callAsyncJavaScript(
+                "if (window.__unreelOpenPlusMenu) { window.__unreelOpenPlusMenu(); }",
                 contentWorld: .defaultClient
             )
         }
@@ -568,6 +621,10 @@ extension WebTab: WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         logPageEnvironment()
+        if let pending = pendingOwnStory {
+            pendingOwnStory = nil
+            clickOwnStoryButton(pending)
+        }
         // A reloaded Home page starts without the story state; hand it over again.
         if tab == .home, let active = store.ownStoryActive {
             setOwnStory(active: active)
@@ -635,10 +692,10 @@ extension WebTab: WKNavigationDelegate {
         }
 
         // Full loads of "For you" (e.g. Instagram's redirect after login) become Following.
-        if shouldCorrectFeed(url) {
-            log("correct feed (load)", url)
+        if isForYouFeed(url) {
+            log("for you load stopped", url)
             decisionHandler(.cancel)
-            loadFollowingFeed()
+            returnToFollowing(url)
             return
         }
 
