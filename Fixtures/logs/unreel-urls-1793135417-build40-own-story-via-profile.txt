@@ -1,0 +1,61 @@
+== home ==
+23:09:22,627 url https://www.instagram.com/?variant=following
+23:09:22,703 navigate (start) https://www.instagram.com/?variant=following
+23:09:25,758 first draw https://www.instagram.com/?variant=following
+23:09:25,961 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+23:09:30,647 preload waits: you are scrolling -
+23:09:31,695 preload waits: you are scrolling -
+23:09:32,744 preload waits: you are scrolling -
+23:09:33,791 preload waits: you are scrolling -
+23:09:34,839 preload waits: you are scrolling -
+23:09:35,377 own story (via profile) -
+23:09:41,299 own story closed → home -
+23:09:42,462 own story (via profile) -
+23:09:43,335 own story closed → home -
+23:09:44,248 url https://www.instagram.com/stories/tradingelder/
+23:09:45,370 url https://www.instagram.com/stories/tradingelder/4017267710392993897/
+23:09:52,301 url https://www.instagram.com/?variant=following
+23:09:55,011 own story (via profile) -
+23:09:55,955 own story closed → home -
+23:09:56,838 own story (via profile) -
+23:09:57,521 own story closed → home -
+23:09:58,106 own story (via profile) -
+23:09:58,670 own story closed → home -
+23:10:12,099 own story (via profile) -
+23:10:12,735 own story closed → home -
+
+== search ==
+23:09:35,870 url https://www.instagram.com/explore/search/
+23:09:35,947 navigate (preload) https://www.instagram.com/explore/search/
+23:09:36,821 first draw https://www.instagram.com/explore/search/
+23:09:36,840 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+
+== messages ==
+23:09:27,790 url https://www.instagram.com/direct/inbox/
+23:09:27,856 navigate (preload) https://www.instagram.com/direct/inbox/
+23:09:28,548 first draw https://www.instagram.com/direct/inbox/
+23:09:28,567 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+
+== profile ==
+23:09:35,382 url https://www.instagram.com/adibonev/
+23:09:35,444 navigate (story check (opened Profile)) https://www.instagram.com/adibonev/
+23:09:35,864 first draw https://www.instagram.com/adibonev/
+23:09:35,872 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+23:09:37,094 url https://www.instagram.com/stories/adibonev/
+23:09:37,096 own story button: opened -
+23:09:41,298 url https://www.instagram.com/adibonev/
+23:09:42,471 url https://www.instagram.com/stories/adibonev/
+23:09:42,478 own story button: opened -
+23:09:43,335 url https://www.instagram.com/adibonev/
+23:09:55,023 url https://www.instagram.com/stories/adibonev/
+23:09:55,025 own story button: opened -
+23:09:55,955 url https://www.instagram.com/adibonev/
+23:09:56,850 url https://www.instagram.com/stories/adibonev/
+23:09:56,851 own story button: opened -
+23:09:57,521 url https://www.instagram.com/adibonev/
+23:09:58,111 url https://www.instagram.com/stories/adibonev/
+23:09:58,111 own story button: opened -
+23:09:58,670 url https://www.instagram.com/adibonev/
+23:10:12,105 url https://www.instagram.com/stories/adibonev/
+23:10:12,105 own story button: opened -
+23:10:12,734 url https://www.instagram.com/adibonev/
