@@ -1,0 +1,123 @@
+== home ==
+23:40:59,907 url https://www.instagram.com/?variant=following
+23:40:59,907 own story at start: unknown (no read in the last 24 h) -
+23:40:59,962 navigate (start) https://www.instagram.com/?variant=following
+23:41:02,626 first draw https://www.instagram.com/?variant=following
+23:41:02,645 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+23:41:12,368 own story read in Profile: active -
+23:41:26,672 app background -
+23:42:37,940 app foreground -
+23:43:10,035 app background -
+23:43:47,958 app foreground -
+23:43:53,250 own story (via profile) -
+23:43:55,936 own story (via profile) -
+23:43:55,936 own story closed → home -
+23:43:57,081 own story (via profile) -
+23:43:58,698 own story closed → home -
+23:44:02,180 url https://www.instagram.com/stories/fabriziorom/
+23:44:04,382 url https://www.instagram.com/stories/fabriziorom/4016736154770602709/
+23:44:05,078 url https://www.instagram.com/stories/fabriziorom/4016738098293623795/
+23:44:05,272 url https://www.instagram.com/stories/fabriziorom/4016738221757119129/
+23:44:05,457 url https://www.instagram.com/stories/fabriziorom/4016744460138175776/
+23:44:05,648 url https://www.instagram.com/stories/fabriziorom/4016752330690907613/
+23:44:06,578 url https://www.instagram.com/?variant=following
+23:44:07,164 own story (via profile) -
+23:44:07,165 own story closed → home -
+23:44:08,868 own story (via profile) -
+23:44:08,869 own story closed → home -
+23:44:10,301 app background -
+23:44:28,500 app foreground -
+23:44:32,281 own story (via profile) -
+23:44:32,282 own story closed → home -
+23:44:34,119 own story (via profile) -
+23:44:34,119 own story closed → home -
+23:44:35,598 navigate (pull-to-refresh) https://www.instagram.com/?variant=following
+23:44:38,428 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+23:44:39,160 own story (via profile) -
+23:44:39,161 own story closed → home -
+23:44:40,581 own story (via profile) -
+23:44:52,283 app background -
+23:44:55,282 app foreground -
+
+== search ==
+23:41:07,540 url https://www.instagram.com/explore/search/
+23:41:07,609 navigate (preload) https://www.instagram.com/explore/search/
+23:41:08,347 first draw https://www.instagram.com/explore/search/
+23:41:08,361 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+23:41:26,672 app background -
+23:42:37,940 app foreground -
+23:43:10,035 app background -
+23:43:47,958 app foreground -
+23:44:10,301 app background -
+23:44:28,500 app foreground -
+23:44:52,283 app background -
+23:44:55,282 app foreground -
+
+== messages ==
+23:41:04,742 url https://www.instagram.com/direct/inbox/
+23:41:04,807 navigate (preload) https://www.instagram.com/direct/inbox/
+23:41:05,425 first draw https://www.instagram.com/direct/inbox/
+23:41:05,483 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+23:41:26,672 app background -
+23:42:37,940 app foreground -
+23:43:10,035 app background -
+23:43:47,958 app foreground -
+23:44:10,301 app background -
+23:44:28,500 app foreground -
+23:44:52,283 app background -
+23:44:55,282 app foreground -
+
+== profile ==
+23:41:10,455 url https://www.instagram.com/adibonev/
+23:41:10,523 navigate (preload) https://www.instagram.com/adibonev/
+23:41:11,130 first draw https://www.instagram.com/adibonev/
+23:41:11,180 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+23:41:26,672 app background -
+23:42:37,940 app foreground -
+23:43:10,035 app background -
+23:43:47,958 app foreground -
+23:43:53,260 navigate (story check (opened Profile)) https://www.instagram.com/adibonev/
+23:43:53,922 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+23:43:55,146 url https://www.instagram.com/stories/adibonev/
+23:43:55,146 own story button: opened -
+23:43:55,936 url https://www.instagram.com/adibonev/
+23:43:55,936 navigate (own story) https://www.instagram.com/adibonev/
+23:43:56,424 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+23:43:57,459 url https://www.instagram.com/stories/adibonev/
+23:43:57,461 own story button: opened -
+23:43:58,698 url https://www.instagram.com/adibonev/
+23:43:58,799 url https://www.instagram.com/stories/adibonev/
+23:43:58,801 own story button: opened -
+23:44:07,165 url https://www.instagram.com/adibonev/
+23:44:07,167 navigate (own story) https://www.instagram.com/adibonev/
+23:44:07,722 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+23:44:08,762 url https://www.instagram.com/stories/adibonev/
+23:44:08,766 own story button: opened -
+23:44:08,869 url https://www.instagram.com/adibonev/
+23:44:08,869 navigate (own story) https://www.instagram.com/adibonev/
+23:44:09,448 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+23:44:10,258 url https://www.instagram.com/stories/adibonev/
+23:44:10,260 own story button: opened -
+23:44:10,301 app background -
+23:44:28,500 app foreground -
+23:44:32,282 url https://www.instagram.com/adibonev/
+23:44:32,283 url https://www.instagram.com/stories/adibonev/
+23:44:32,283 navigate (own story) https://www.instagram.com/stories/adibonev/
+23:44:32,283 navigate (page script) https://www.instagram.com/adibonev/
+23:44:32,285 url https://www.instagram.com/adibonev/
+23:44:32,815 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+23:44:33,892 url https://www.instagram.com/stories/adibonev/
+23:44:33,894 own story button: opened -
+23:44:34,119 url https://www.instagram.com/adibonev/
+23:44:34,120 navigate (own story) https://www.instagram.com/adibonev/
+23:44:34,457 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+23:44:35,523 url https://www.instagram.com/stories/adibonev/
+23:44:35,524 own story button: opened -
+23:44:39,161 url https://www.instagram.com/adibonev/
+23:44:39,162 navigate (own story) https://www.instagram.com/adibonev/
+23:44:39,492 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+23:44:42,583 url https://www.instagram.com/stories/adibonev/
+23:44:42,584 own story button: opened -
+23:44:48,736 own story button: timeout -
+23:44:52,283 app background -
+23:44:55,282 app foreground -
