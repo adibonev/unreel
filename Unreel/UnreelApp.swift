@@ -23,12 +23,20 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         self.window = window
     }
 
+    // Also called once at launch; only a return from the background can leave your story state
+    // outdated (a cold start's Profile preload is fresh).
+    private var wasInBackground = false
+
     func sceneWillEnterForeground(_ scene: UIScene) {
         store.logEvent("app foreground")
-        store.markOwnStoryStale()
+        if wasInBackground {
+            wasInBackground = false
+            store.markOwnStoryStale()
+        }
     }
 
     func sceneDidEnterBackground(_ scene: UIScene) {
+        wasInBackground = true
         store.logEvent("app background")
     }
 }

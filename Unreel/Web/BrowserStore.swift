@@ -32,6 +32,8 @@ final class BrowserStore {
     @ObservationIgnored private var preloadScheduled = false
     // Your story is open in the Profile tab because you tapped Home's circle; back to Home when it closes.
     @ObservationIgnored private var ownStoryFromCircle = false
+    // Debug tool (until Phase 7): whether Profile has been opened since launch (for the URL log).
+    @ObservationIgnored private var profileOpened = false
 
     @ObservationIgnored private(set) var filters: FilterEngine?
 
@@ -82,16 +84,21 @@ final class BrowserStore {
     }
 
     func select(_ tab: Tab) {
+        let wasPreloaded = webTabs[tab] != nil
         if tab == selectedTab {
             selectedWebTab?.scrollToTop()
         } else {
             open(tab, path: nil)
         }
+        guard tab == .profile else { return }
         // The only re-check of your story state that reloads a page: when you open Profile anyway.
-        if tab == .profile, ownStoryStale {
+        if ownStoryStale {
             ownStoryStale = false
             webTabs[.profile]?.reload(reason: "story check (opened Profile)")
+        } else if !profileOpened, wasPreloaded {
+            webTabs[.profile]?.logEvent("story check skipped (fresh)")
         }
+        profileOpened = true
     }
 
     // Selects `tab`, creating it if needed; a `path` is loaded unless the tab already shows it.
