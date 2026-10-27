@@ -1,0 +1,35 @@
+== home ==
+19:13:15,994 url https://www.instagram.com/?variant=following
+19:13:16,229 navigate (start) https://www.instagram.com/?variant=following
+19:13:19,865 first draw https://www.instagram.com/?variant=following
+19:13:20,351 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+19:13:23,990 url https://www.instagram.com/stories/velislav.minkov/
+19:13:32,890 url https://www.instagram.com/stories/gracepacerace/4016600799865490670/
+19:13:33,846 url https://www.instagram.com/stories/velislav.minkov/4017313807386667333/
+19:13:42,061 url https://www.instagram.com/?variant=following
+19:13:43,219 navigate (page script) https://www.instagram.com/stories/adibonev/
+19:13:43,220 url https://www.instagram.com/stories/adibonev/
+19:13:43,855 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/stories/adibonev/
+19:13:54,000 url https://www.instagram.com/
+19:13:54,000 correct feed https://www.instagram.com/
+19:13:54,001 url https://www.instagram.com/?variant=following
+19:13:54,007 navigate (following correction) https://www.instagram.com/?variant=following
+19:13:57,235 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+
+== search ==
+19:13:24,836 url https://www.instagram.com/explore/search/
+19:13:24,951 navigate (preload) https://www.instagram.com/explore/search/
+19:13:26,082 first draw https://www.instagram.com/explore/search/
+19:13:26,108 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+
+== messages ==
+19:13:21,980 url https://www.instagram.com/direct/inbox/
+19:13:22,057 navigate (preload) https://www.instagram.com/direct/inbox/
+19:13:22,724 first draw https://www.instagram.com/direct/inbox/
+19:13:22,747 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+
+== profile ==
+19:13:28,199 url https://www.instagram.com/adibonev/
+19:13:28,278 navigate (preload) https://www.instagram.com/adibonev/
+19:13:28,999 first draw https://www.instagram.com/adibonev/
+19:13:29,029 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
