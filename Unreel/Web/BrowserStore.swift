@@ -30,8 +30,11 @@ final class BrowserStore {
     // Set when the state may be outdated (back in the app); the Profile tab reloads when you open it.
     @ObservationIgnored private var ownStoryStale = false
     @ObservationIgnored private var preloadScheduled = false
-    // Your story is open in the Profile tab because you tapped Home's circle; back to Home when it closes.
+    // Your story is open in the Profile tab because you tapped Home's circle; back to Home when you
+    // close it. Set only once it opened, so our own loads of Profile never count as closing it.
     @ObservationIgnored private var ownStoryFromCircle = false
+    // While a tap on the circle is opening your story (until the result, at most 8 s), more taps are ignored.
+    @ObservationIgnored private var ownStoryOpeningSince: Date?
     // Debug tool (until Phase 7): whether Profile has been opened since launch (for the URL log).
     @ObservationIgnored private var profileOpened = false
 
@@ -114,6 +117,11 @@ final class BrowserStore {
             webTabs[tab] = WebTab(tab: tab, path: path, store: self, filters: filters, reason: "opened")
         }
         selectedTab = tab
+        // Never a story left playing in a hidden Profile tab.
+        if tab != .profile, let username {
+            ownStoryFromCircle = false
+            webTabs[.profile]?.leaveStories(to: "/\(username)/")
+        }
     }
 
     // The tab that owns an Instagram path when it's opened from another tab.
@@ -167,10 +175,22 @@ final class BrowserStore {
     // flow, so it opens in the Profile tab with Instagram's avatar story button; Home isn't navigated.
     func openOwnStoryViaProfile() {
         guard let username else { return }
+        if let since = ownStoryOpeningSince, Date().timeIntervalSince(since) < 8 {
+            webTabs[.home]?.logEvent("own story tap ignored (opening)")
+            return
+        }
+        // Already showing your story: just switch to it (no reload, no story check).
+        if let profile = webTabs[.profile], profile.path.hasPrefix("/stories/\(username)/") {
+            webTabs[.home]?.logEvent("own story (already open in profile)")
+            open(.profile, path: nil)
+            ownStoryFromCircle = true
+            return
+        }
         webTabs[.home]?.logEvent("own story (via profile)")
+        ownStoryFromCircle = false
+        ownStoryOpeningSince = Date()
         select(.profile)
         guard let profile = webTabs[.profile] else { return }
-        ownStoryFromCircle = true
         profile.openOwnStory(at: "/\(username)/") { [weak self] result in
             self?.didTryOwnStory(result)
         }
@@ -179,9 +199,17 @@ final class BrowserStore {
     // No story button on your profile: back to Home with the "+" menu open (the file picker can't
     // open without a fresh tap).
     private func didTryOwnStory(_ result: String) {
+        ownStoryOpeningSince = nil
         webTabs[.profile]?.logEvent("own story button: \(result)")
-        guard result != "opened" else { return }
-        ownStoryFromCircle = false
+        if result == "opened" {
+            if selectedTab == .profile {
+                ownStoryFromCircle = true
+            } else if let username {
+                // You left Profile before it opened: don't leave it playing hidden.
+                webTabs[.profile]?.leaveStories(to: "/\(username)/")
+            }
+            return
+        }
         if result == "none" {
             didReadOwnStory(active: false)
         }

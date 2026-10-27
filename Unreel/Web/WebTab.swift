@@ -547,6 +547,19 @@ final class WebTab: NSObject {
         }
     }
 
+    // A hidden Profile tab on a story goes back to your profile without any "closed" handling:
+    // in-page back to that entry if there is one (no reload), a load otherwise.
+    func leaveStories(to rootPath: String) {
+        guard path.hasPrefix("/stories/") else { return }
+        pendingOwnStory = nil
+        if let entry = webView.backForwardList.backList.last(where: { $0.url.path(percentEncoded: true) == rootPath }) {
+            log("left hidden story (back, no reload)", entry.url)
+            webView.go(to: entry)
+        } else {
+            load(path: rootPath, reason: "left hidden story")
+        }
+    }
+
     private func clickOwnStoryButton(_ completion: @escaping (String) -> Void) {
         Task {
             let result = try? await webView.callAsyncJavaScript(
