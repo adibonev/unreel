@@ -1,0 +1,75 @@
+== home ==
+00:14:09,654 url https://www.instagram.com/?variant=following
+00:14:09,654 own story at start: active (read 32 min ago) -
+00:14:09,724 navigate (start) https://www.instagram.com/?variant=following
+00:14:12,510 first draw https://www.instagram.com/?variant=following
+00:14:12,779 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+00:14:14,069 own story (via profile) -
+00:14:17,561 own story closed → home -
+00:14:19,216 own story (via profile) -
+00:14:20,260 own story closed → home -
+00:14:21,493 own story (via profile) -
+00:14:22,449 own story closed → home -
+00:14:23,221 own story (via profile) -
+00:14:23,996 own story closed → home -
+00:14:24,598 navigate (pull-to-refresh) https://www.instagram.com/?variant=following
+00:14:28,508 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+00:14:31,551 own story (via profile) -
+00:14:32,594 own story closed → home -
+00:14:33,368 url https://www.instagram.com/stories/prokletajena/
+00:14:34,627 url https://www.instagram.com/?variant=following
+00:14:35,471 own story (via profile) -
+00:14:36,235 own story closed → home -
+00:14:50,698 own story (via profile) -
+00:14:51,655 own story closed → home -
+00:14:53,022 app background -
+00:14:53,624 app foreground -
+
+== search ==
+00:14:16,828 url https://www.instagram.com/explore/search/
+00:14:16,870 navigate (preload) https://www.instagram.com/explore/search/
+00:14:18,542 first draw https://www.instagram.com/explore/search/
+00:14:18,601 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+00:14:53,022 app background -
+00:14:53,624 app foreground -
+
+== messages ==
+00:14:14,517 url https://www.instagram.com/direct/inbox/
+00:14:14,560 navigate (preload) https://www.instagram.com/direct/inbox/
+00:14:14,968 first draw https://www.instagram.com/direct/inbox/
+00:14:14,986 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+00:14:53,022 app background -
+00:14:53,624 app foreground -
+
+== profile ==
+00:14:14,076 url https://www.instagram.com/adibonev/
+00:14:14,124 navigate (opened) https://www.instagram.com/adibonev/
+00:14:14,721 first draw https://www.instagram.com/adibonev/
+00:14:14,784 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+00:14:15,837 url https://www.instagram.com/stories/adibonev/
+00:14:15,839 own story button: opened -
+00:14:17,561 url https://www.instagram.com/adibonev/
+00:14:19,222 url https://www.instagram.com/stories/adibonev/
+00:14:19,223 own story button: opened -
+00:14:20,260 url https://www.instagram.com/adibonev/
+00:14:21,512 url https://www.instagram.com/stories/adibonev/
+00:14:21,514 own story button: opened -
+00:14:22,449 url https://www.instagram.com/adibonev/
+00:14:23,257 url https://www.instagram.com/stories/adibonev/
+00:14:23,258 own story button: opened -
+00:14:23,996 url https://www.instagram.com/adibonev/
+00:14:31,566 url https://www.instagram.com/stories/adibonev/
+00:14:31,572 own story button: opened -
+00:14:32,594 url https://www.instagram.com/adibonev/
+00:14:35,487 url https://www.instagram.com/stories/adibonev/
+00:14:35,487 own story button: opened -
+00:14:36,235 url https://www.instagram.com/adibonev/
+00:14:44,296 url https://www.instagram.com/stories/adibonev/
+00:14:45,355 url https://www.instagram.com/adibonev/
+00:14:46,234 url https://www.instagram.com/stories/adibonev/
+00:14:47,039 url https://www.instagram.com/adibonev/
+00:14:50,708 url https://www.instagram.com/stories/adibonev/
+00:14:50,709 own story button: opened -
+00:14:51,655 url https://www.instagram.com/adibonev/
+00:14:53,022 app background -
+00:14:53,624 app foreground -
