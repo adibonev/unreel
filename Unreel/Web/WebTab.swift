@@ -209,6 +209,9 @@ final class WebTab: NSObject {
         configuration.userContentController = contentController
         configuration.defaultWebpagePreferences.preferredContentMode = .mobile
         configuration.allowsInlineMediaPlayback = true
+        // Like Safari: muted video may start without a tap (e.g. your story opened from Home), sound
+        // still needs one. WebKit's iOS default (.all) left that story black.
+        configuration.mediaTypesRequiringUserActionForPlayback = .audio
         // Appended to WebKit's default user agent, which already carries the real iOS version.
         let iOSMajorVersion = UIDevice.current.systemVersion.split(separator: ".").first ?? "17"
         configuration.applicationNameForUserAgent = "Version/\(iOSMajorVersion).0 Mobile/15E148 Safari/604.1"
@@ -252,8 +255,16 @@ final class WebTab: NSObject {
                 // The ways into "For you" (feed picker, the "<" in the Following header) are locked
                 // structurally in filters.json instead.
                 if previousPath != "/", self.shouldCorrectFeed(url) {
-                    self.log("correct feed", url)
-                    self.loadFollowingFeed()
+                    // Closing your own story lands on "/": go back to the Following entry instead of
+                    // reloading (same page after the in-page open, back-forward cache otherwise).
+                    if let username = self.store.username, previousPath.hasPrefix("/stories/\(username)/"),
+                       let following = webView.backForwardList.backList.last(where: { self.isFollowingFeed($0.url) }) {
+                        self.log("back to following (no reload)", following.url)
+                        webView.go(to: following)
+                    } else {
+                        self.log("correct feed", url)
+                        self.loadFollowingFeed()
+                    }
                 }
                 if self.isInstagram(url: url), self.filters.blocksRoute(self.path) {
                     self.leaveBlockedRoute()
@@ -374,6 +385,10 @@ final class WebTab: NSObject {
         return true
     }
 
+    private func isFollowingFeed(_ url: URL) -> Bool {
+        url.path(percentEncoded: true) == "/" && (url.query ?? "").contains("variant=following")
+    }
+
     private func loadFollowingFeed() {
         if let rootPath = store.rootPath(of: tab) {
             load(path: rootPath, reason: "following correction")
@@ -474,6 +489,10 @@ final class WebTab: NSObject {
         case "perf":
             if let text = body["text"] as? String {
                 log("perf " + text, nil)
+            }
+        case "log":
+            if let text = body["text"] as? String {
+                log(text, webView.url)
             }
         default:
             break

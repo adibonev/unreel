@@ -49,6 +49,8 @@ final class FilterEngine {
             let menu: String?
             let upload: String?
             let nativeItem: String?
+            // "yourStory" only: the story viewer's tap areas (the viewer is open).
+            let viewer: String?
             // "ownStory" only: your profile avatar without an active story (`selector` = with one).
             let none: String?
         }

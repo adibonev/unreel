@@ -74,7 +74,14 @@
       "menu": "header a:has(svg path[d^=\"M21 11h-8\"])",
       "upload": "header input[type=\"file\"][accept=\"image/jpeg\"]",
       "nativeItem": "[data-pagelet=\"story_tray\"] [role=\"button\"]:has(> form[role=\"presentation\"])",
+      "viewer": "div[role=\"presentation\"] > div:empty + div:empty:last-child",
       "action": "yourStory"
+    },
+    {
+      "id": "ownStoryOpened",
+      "path": "^/stories/",
+      "selector": "div[role=\"presentation\"] > div:empty + div:empty:last-child",
+      "action": "ownStoryOpened"
     },
     {
       "id": "ownStoryState",

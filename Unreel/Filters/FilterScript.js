@@ -146,8 +146,8 @@ const click = function (rule) {
 // items. The "+" badge opens Instagram's own "+" menu (Post / Story). The avatar: with an active
 // story (reported by the Profile tab) it opens /stories/<you>/ and the circle gets the story ring;
 // without one it opens the story photo picker directly from the tap; while unknown it tries
-// /stories/<you>/. Whenever Instagram sends you back to "/" within 15 s of trying your story, the
-// "+" menu opens and the app learns there is no active story.
+// /stories/<you>/ and, if Instagram sends you back to "/" within 15 s, opens the "+" menu and the
+// app learns there is no active story.
 const YOUR_STORY = "data-unreel-your-story";
 const OWN_STORY_ATTEMPT = "unreel.ownStoryAttempt";
 const STORY_RING = "linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5)";
@@ -183,6 +183,9 @@ const openPlusMenu = function (rule) {
   }
 };
 
+// Opens your story in-page, the way Instagram's router opens other stories (a document load has no
+// user gesture, so its video couldn't start). If the viewer hasn't appeared after 2.5 s, the page
+// is loaded instead. The marker remembers whether the story state was unknown at the tap.
 const openOwnStory = function (rule) {
   const me = ownUsername();
   if (!me) {
@@ -190,30 +193,56 @@ const openOwnStory = function (rule) {
     return;
   }
   try {
-    sessionStorage.setItem(OWN_STORY_ATTEMPT, String(Date.now()));
+    sessionStorage.setItem(OWN_STORY_ATTEMPT, JSON.stringify({ at: Date.now(), unknown: ownStoryActive === null }));
   } catch (error) {}
-  location.assign("/stories/" + me + "/");
+  const target = "/stories/" + me + "/";
+  history.pushState(null, "", target);
+  window.dispatchEvent(new PopStateEvent("popstate", { state: null }));
+  postToApp({ type: "log", text: "own story (in-page)" });
+  setTimeout(function () {
+    if (location.pathname === target && !document.querySelector(rule.viewer)) {
+      postToApp({ type: "log", text: "own story (document load fallback)" });
+      location.assign(target);
+    }
+  }, 2500);
 };
 
-// Runs on "/" only: back on Home shortly after trying your story (state unknown) means there was none.
-const finishOwnStoryAttempt = function (rule) {
-  let startedAt = 0;
+const readOwnStoryAttempt = function () {
   try {
-    startedAt = Number(sessionStorage.getItem(OWN_STORY_ATTEMPT)) || 0;
+    const attempt = JSON.parse(sessionStorage.getItem(OWN_STORY_ATTEMPT) || "null");
+    return attempt && typeof attempt.at === "number" ? attempt : null;
   } catch (error) {
+    return null;
+  }
+};
+
+// "ownStoryOpened": your own story viewer is open (its tap areas, or a media id in the URL), so you
+// have an active story.
+const ownStoryOpened = function (rule) {
+  const me = ownUsername();
+  if (!me || !readOwnStoryAttempt() || !location.pathname.startsWith("/stories/" + me + "/")) {
     return;
   }
-  if (!startedAt) {
+  if (document.querySelector(rule.selector) || /^\/stories\/[^/]+\/\d+\/$/.test(location.pathname)) {
+    sessionStorage.removeItem(OWN_STORY_ATTEMPT);
+    postToApp({ type: "ownStory", active: true });
+  }
+};
+
+// Runs on "/" only: back on Home shortly after trying your story means there was none, but only if
+// the state was unknown at the tap (with a known active story, closing the viewer also lands here).
+const finishOwnStoryAttempt = function (rule) {
+  const attempt = readOwnStoryAttempt();
+  if (!attempt) {
     return;
   }
-  if (Date.now() - startedAt > 15000) {
+  if (!attempt.unknown || Date.now() - attempt.at > 15000) {
     sessionStorage.removeItem(OWN_STORY_ATTEMPT);
     return;
   }
   if (document.querySelector(rule.menu)) {
     sessionStorage.removeItem(OWN_STORY_ATTEMPT);
     openPlusMenu(rule);
-    // Instagram sent you back: there is no active story (also corrects an outdated "active").
     postToApp({ type: "ownStory", active: false });
   }
 };
@@ -356,6 +385,10 @@ const applyObserverRule = function (rule) {
   }
   if (rule.action === "ownStory") {
     ownStory(rule);
+    return;
+  }
+  if (rule.action === "ownStoryOpened") {
+    ownStoryOpened(rule);
     return;
   }
   for (const match of document.querySelectorAll(rule.selector)) {
