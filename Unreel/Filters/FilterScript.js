@@ -159,6 +159,10 @@ window.__unreelSetOwnStory = function (active) {
   }
 };
 
+// Asked as the page starts (Home answers), so the circle has its ring from the first draw; handed
+// over only when the load finished, it came up to 0.5 s after the first draw.
+postToApp({ type: "getOwnStory" });
+
 const applyStoryRing = function (item) {
   const circle = item.firstElementChild;
   if (circle) {

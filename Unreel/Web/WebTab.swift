@@ -513,6 +513,10 @@ final class WebTab: NSObject {
             }
         case "openOwnStory":
             store.openOwnStoryViaProfile()
+        case "getOwnStory":
+            if tab == .home {
+                setOwnStory(active: store.ownStoryActive)
+            }
         default:
             break
         }
@@ -625,7 +629,8 @@ extension WebTab: WKNavigationDelegate {
             pendingOwnStory = nil
             clickOwnStoryButton(pending)
         }
-        // A reloaded Home page starts without the story state; hand it over again.
+        // The page asks for the story state when it starts ("getOwnStory"); handed over again here,
+        // e.g. for a page restored from the back-forward cache, where our scripts don't run again.
         if tab == .home, let active = store.ownStoryActive {
             setOwnStory(active: active)
         }

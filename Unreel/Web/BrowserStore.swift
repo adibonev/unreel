@@ -14,6 +14,9 @@ final class BrowserStore {
     }
 
     private static let usernameKey = "username"
+    private static let ownStoryActiveKey = "ownStoryActive"
+    private static let ownStoryReadAtKey = "ownStoryReadAt"
+    private static let appGroupDefaults = UserDefaults(suiteName: "group.com.adi.unreel")
     private static let preloadOrder: [Tab] = [.messages, .search, .profile]
 
     private(set) var selectedTab: Tab = .home
@@ -21,6 +24,8 @@ final class BrowserStore {
     private(set) var username: String? = UserDefaults.standard.string(forKey: usernameKey)
 
     // Whether you have an active story; read from your profile in the Profile tab, nil while unknown.
+    // At launch it's the last read if that's under 24 h old (a story's lifetime), so Home's circle
+    // has its ring from the first draw; Profile corrects it when it loads (it may load minutes later).
     @ObservationIgnored private(set) var ownStoryActive: Bool?
     // Set when the state may be outdated (back in the app); the Profile tab reloads when you open it.
     @ObservationIgnored private var ownStoryStale = false
@@ -56,11 +61,24 @@ final class BrowserStore {
     }
 
     init() {
+        let lastRead = Self.lastOwnStoryRead()
+        ownStoryActive = lastRead?.active
         Task {
             let filters = await FilterEngine.load()
             self.filters = filters
             webTabs[.home] = WebTab(tab: .home, path: rootPath(of: .home)!, store: self, filters: filters, reason: "start")
+            webTabs[.home]?.logEvent(lastRead.map {
+                "own story at start: \($0.active ? "active" : "none") (read \(Int(-$0.readAt.timeIntervalSinceNow / 60)) min ago)"
+            } ?? "own story at start: unknown (no read in the last 24 h)")
         }
+    }
+
+    private static func lastOwnStoryRead() -> (active: Bool, readAt: Date)? {
+        guard let defaults = appGroupDefaults,
+              let active = defaults.object(forKey: ownStoryActiveKey) as? Bool,
+              let readAt = defaults.object(forKey: ownStoryReadAtKey) as? Date,
+              Date().timeIntervalSince(readAt) < 24 * 60 * 60 else { return nil }
+        return (active, readAt)
     }
 
     func select(_ tab: Tab) {
@@ -114,8 +132,11 @@ final class BrowserStore {
     }
 
     func didReadOwnStory(active: Bool) {
+        Self.appGroupDefaults?.set(active, forKey: Self.ownStoryActiveKey)
+        Self.appGroupDefaults?.set(Date(), forKey: Self.ownStoryReadAtKey)
         guard active != ownStoryActive else { return }
         ownStoryActive = active
+        webTabs[.home]?.logEvent("own story read in Profile: \(active ? "active" : "none")")
         webTabs[.home]?.setOwnStory(active: active)
     }
 
@@ -128,6 +149,8 @@ final class BrowserStore {
     // After the story editor (posted or cancelled): Home's circle tries your story and falls back to
     // the "+" menu, which is right either way, until Profile reports again.
     func setOwnStoryUnknown() {
+        Self.appGroupDefaults?.removeObject(forKey: Self.ownStoryActiveKey)
+        Self.appGroupDefaults?.removeObject(forKey: Self.ownStoryReadAtKey)
         ownStoryActive = nil
         ownStoryStale = true
         webTabs[.home]?.setOwnStory(active: nil)
