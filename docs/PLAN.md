@@ -25,3 +25,9 @@ fetch/GraphQL patching · own backend · RevenueCat · SwiftData · iOS 26 Swift
 - Does `continueInForeground` ask for confirmation when run from an automation?
 - Can a single `/reel/{id}` be locked against swiping to the next reel?
 - Does Instagram show a login checkpoint for a WKWebView login on a new account?
+
+## Backlog — owner ideas for after launch (not v1)
+- Story tray: friends' stories before pages'. Blocked on a structural friend/page signal; the tray DOM has none and per-profile requests are out for v1.
+- Feed switch Following / Favorites (`?variant=favorites`, Instagram's own list of up to 50 accounts). For you stays locked.
+
+Decided 2026-10-28: carousel posts with videos (`/p/` with `<video>`) stay visible; only Reels are hidden.
