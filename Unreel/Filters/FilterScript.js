@@ -309,6 +309,17 @@ const yourStory = function (rule) {
   list.insertBefore(makeYourStoryItem(rule), list.firstChild);
 };
 
+// Instagram's sheets and menus (Share, "+", post options) are [role="dialog"]; the app hides its
+// tab bar while one is open. Reported once per page and then on every change.
+let reportedDialog = null;
+const reportDialog = function () {
+  const open = document.querySelector('[role="dialog"]') !== null;
+  if (open !== reportedDialog) {
+    reportedDialog = open;
+    postToApp({ type: "dialog", open: open });
+  }
+};
+
 // Each matched element is handled once: walking ancestors with getComputedStyle forces a style
 // recalculation, and the feed mutates on every video frame.
 const processed = new WeakSet();
@@ -316,6 +327,7 @@ const processed = new WeakSet();
 const applyObserverRules = function () {
   const batchStart = config.measure ? performance.now() : 0;
   reportContentReady();
+  reportDialog();
   for (const rule of observerRules) {
     const ruleStart = config.measure ? performance.now() : 0;
     applyObserverRule(rule);
@@ -472,21 +484,40 @@ window.__unreelPageCounts = function () {
       return (rule.collapse || !rule.declarations) && (!rule.path || new RegExp(rule.path).test(location.pathname));
     }).map(function (rule) { return rule.selector; }))
     .concat(["[" + HIDDEN + "]"]);
-  const filtered = function (video) {
-    return selectors.some(function (selector) {
-      try {
-        return video.closest(selector) !== null;
-      } catch (error) {
-        return false;
+  const start = performance.now();
+  // Everything inside (or being) a filtered element, collected once per call.
+  const inFiltered = new Set();
+  for (const selector of selectors) {
+    let roots = [];
+    try {
+      roots = document.querySelectorAll(selector);
+    } catch (error) {}
+    for (const root of roots) {
+      inFiltered.add(root);
+      for (const element of root.querySelectorAll("video, img, article")) {
+        inFiltered.add(element);
       }
-    });
-  };
+    }
+  }
+  const filtered = function (element) { return inFiltered.has(element); };
   const videos = Array.from(document.querySelectorAll("video"));
   const loaded = function (video) { return video.readyState > 0; };
-  const inFiltered = videos.filter(filtered);
+  const filteredVideos = videos.filter(filtered);
+  const articles = Array.from(document.querySelectorAll("article"));
+  const images = Array.from(document.querySelectorAll("img"));
+  const decoded = function (image) { return image.complete && image.naturalWidth > 0; };
+  const megapixels = function (list) {
+    const pixels = list.filter(decoded).reduce(function (sum, image) { return sum + image.naturalWidth * image.naturalHeight; }, 0);
+    return Math.round(pixels / 1e5) / 10;
+  };
+  const filteredImages = images.filter(filtered);
   return "nodes " + document.getElementsByTagName("*").length +
+    " | articles " + articles.length + " (in filtered " + articles.filter(filtered).length + ")" +
+    " | img " + images.length + ", decoded " + images.filter(decoded).length + ", " + megapixels(images) + " MP" +
+    " (in filtered " + filteredImages.length + ", decoded " + filteredImages.filter(decoded).length + ", " + megapixels(filteredImages) + " MP)" +
     " | videos " + videos.length + " (media loaded " + videos.filter(loaded).length + ")" +
-    " | in filtered " + inFiltered.length + " (media loaded " + inFiltered.filter(loaded).length + ")";
+    " | in filtered " + filteredVideos.length + " (media loaded " + filteredVideos.filter(loaded).length + ")" +
+    " | " + Math.round(performance.now() - start) + " ms";
 };
 
 window.__unreelPerfReport = function () {

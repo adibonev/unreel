@@ -163,6 +163,8 @@ final class WebTab: NSObject {
     let tab: BrowserStore.Tab
     let webView: WKWebView
     private(set) var isPageVisible = false
+    // An Instagram sheet or menu ([role="dialog"]) is open; the tab bar hides so it doesn't cover it.
+    private(set) var isDialogOpen = false
     private(set) var path: String
 
     @ObservationIgnored private unowned let store: BrowserStore
@@ -507,6 +509,11 @@ final class WebTab: NSObject {
             }
         case "contentReady":
             hideRefreshCover()
+        case "dialog":
+            if let open = body["open"] as? Bool, open != isDialogOpen {
+                isDialogOpen = open
+                log(open ? "dialog open" : "dialog closed", webView.url)
+            }
         case "perf":
             if let text = body["text"] as? String {
                 log("perf " + text, nil)

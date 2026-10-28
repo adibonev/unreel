@@ -94,5 +94,12 @@
     "counts": {"[data-unreel-your-story]": 0},
     "leaves": false,
     "ownStory": false
+  },
+  "home-following-carousel-video.html": {
+    "hidden": ["article:has(a[href*=\"/reel/\"])"],
+    "visible": ["article:has(video):not(:has(a[href*=\"/reel/\"])):not(:has(a[href^=\"/reels/audio/\"]))", "article:has(a[href^=\"/p/\"]):not(:has(a[href*=\"/reel/\"]))"],
+    "inLayout": ["article:has(a[href*=\"/reel/\"])"],
+    "counts": {"article:has(a[href*=\"/reel/\"])": 16, "article:has(video):not(:has(a[href*=\"/reel/\"])):not(:has(a[href^=\"/reels/audio/\"]))": 2},
+    "leaves": false
   }
 }
