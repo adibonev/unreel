@@ -17,25 +17,21 @@ let recent = newRecent();
 
 // Items in Instagram's scrolling lists stay in the layout (1px, invisible, zero width in a row):
 // display:none on them stops infinite scroll, which waits for those items to come into view.
-// D is the default: normal width, 2px, invisible by opacity. With width 0 (A), Instagram's feed
-// never removed old posts (nodes 1000 → 16600 in 4 min, then iOS killed Home); with D it keeps
-// ~1100–1900 (build 46). B keeps the normal width, C also drops visibility:hidden, D is C at 2px;
-// the debug switch "Collapse variant" stays for build 47 only.
+// A is the default: with width 0 Instagram's feed never removes old posts (it never unmounts them),
+// so the layout stays stable; the memory that costs is bounded by releasing far images (below).
+// D (normal width, 2px, opacity 0) let Instagram remove old posts, but its remembered heights were
+// wrong for collapsed reels and the feed jumped (build 47). Debug switch "Collapse variant": A / D.
 const COLLAPSE_A = [
   "height: 1px", "min-height: 0", "max-height: 1px", "flex: 0 0 0px", "width: 0", "min-width: 0", "max-width: 0",
   "margin: 0", "padding: 0", "border: 0", "overflow: hidden", "visibility: hidden", "opacity: 0", "pointer-events: none"
 ];
-let collapseVariant = "D";
+let collapseVariant = "A";
 const collapseDeclarations = function () {
   let declarations = COLLAPSE_A;
-  if (collapseVariant !== "A") {
-    declarations = declarations.filter(function (declaration) { return !/^(flex|width|min-width|max-width):/.test(declaration); });
-  }
-  if (collapseVariant === "C" || collapseVariant === "D") {
-    declarations = declarations.filter(function (declaration) { return declaration !== "visibility: hidden"; });
-  }
   if (collapseVariant === "D") {
-    declarations = declarations.map(function (declaration) { return declaration.replace("1px", "2px"); });
+    declarations = declarations
+      .filter(function (declaration) { return !/^(flex|width|min-width|max-width|visibility):/.test(declaration); })
+      .map(function (declaration) { return declaration.replace("1px", "2px"); });
   }
   return declarations.map(function (declaration) { return declaration + " !important;"; }).join(" ");
 };
@@ -536,13 +532,16 @@ window.__unreelPageCounts = function () {
   const filteredVideos = videos.filter(filtered);
   const articles = Array.from(document.querySelectorAll("article"));
   const images = Array.from(document.querySelectorAll("img"));
-  const decoded = function (image) { return image.complete && image.naturalWidth > 0; };
+  const decoded = function (image) { return image.complete && image.naturalWidth > 0 && !image.hasAttribute(RELEASED_SRC); };
   const megapixels = function (list) {
     const pixels = list.filter(decoded).reduce(function (sum, image) { return sum + image.naturalWidth * image.naturalHeight; }, 0);
     return Math.round(pixels / 1e5) / 10;
   };
   const filteredImages = images.filter(filtered);
-  return "collapse " + collapseVariant + " | seen posts " + seenPosts.size + " | nodes " + document.getElementsByTagName("*").length +
+  return "collapse " + collapseVariant + " | seen posts " + seenPosts.size +
+    " | released " + imageMemory.released + ", restored " + imageMemory.restored + ", box changed " + imageMemory.boxChanged +
+    ", pass max " + Math.round(imageMemory.maxPassMs) + " ms" +
+    " | nodes " + document.getElementsByTagName("*").length +
     " | articles " + articles.length + " (in filtered " + articles.filter(filtered).length + ")" +
     " | img " + images.length + ", decoded " + images.filter(decoded).length + ", " + megapixels(images) + " MP" +
     " (in filtered " + filteredImages.length + ", decoded " + filteredImages.filter(decoded).length + ", " + megapixels(filteredImages) + " MP)" +
@@ -550,6 +549,129 @@ window.__unreelPageCounts = function () {
     " | in filtered " + filteredVideos.length + " (media loaded " + filteredVideos.filter(loaded).length + ")" +
     " | " + Math.round(performance.now() - start) + " ms";
 };
+
+// Home's feed never removes old posts (collapse A), so their decoded images would pile up until iOS
+// kills the page (build 46: 220 MP decoded). Images in articles more than 3 screen heights above or
+// below the viewport are released (src/srcset moved into data attributes, a 1x1 placeholder shown)
+// and restored within 2 screen heights. The image's rendered size is locked inline while released,
+// so the article keeps its height whatever Instagram sizes the media box by; the lock is removed
+// once the real image has loaded again. Videos are left alone (their media isn't loaded).
+const RELEASED_SRC = "data-unreel-src";
+const RELEASED_SRCSET = "data-unreel-srcset";
+const RELEASED_STYLE = "data-unreel-style";
+const PLACEHOLDER = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+// Debug counters (until Phase 7): images released / restored, articles whose height changed while
+// released (should stay 0), and the slowest pass.
+const imageMemory = { released: 0, restored: 0, boxChanged: 0, maxPassMs: 0 };
+(function () {
+  const heightAtRelease = new WeakMap();
+  // Original style of a restored image still loading (its size lock is removed once it has loaded).
+  const pendingStyle = new WeakMap();
+
+  const release = function (article) {
+    for (const image of article.querySelectorAll("img:not([" + RELEASED_SRC + "])")) {
+      const src = image.getAttribute("src");
+      if (!src || src === PLACEHOLDER) {
+        continue;
+      }
+      const rect = image.getBoundingClientRect();
+      image.setAttribute(RELEASED_SRC, src);
+      image.setAttribute(RELEASED_SRCSET, image.getAttribute("srcset") || "");
+      const style = pendingStyle.has(image) ? pendingStyle.get(image) : image.getAttribute("style");
+      pendingStyle.delete(image);
+      image.setAttribute(RELEASED_STYLE, style || "");
+      image.style.setProperty("width", rect.width + "px", "important");
+      image.style.setProperty("height", rect.height + "px", "important");
+      image.removeAttribute("srcset");
+      image.setAttribute("src", PLACEHOLDER);
+      imageMemory.released += 1;
+      if (!heightAtRelease.has(article)) {
+        heightAtRelease.set(article, article.getBoundingClientRect().height);
+      }
+    }
+  };
+
+  const unlock = function (image, style) {
+    if (style) {
+      image.setAttribute("style", style);
+    } else {
+      image.removeAttribute("style");
+    }
+  };
+
+  const restore = function (article) {
+    const height = heightAtRelease.get(article);
+    if (height !== undefined) {
+      heightAtRelease.delete(article);
+      if (Math.abs(article.getBoundingClientRect().height - height) > 1) {
+        imageMemory.boxChanged += 1;
+      }
+    }
+    for (const image of article.querySelectorAll("img[" + RELEASED_SRC + "]")) {
+      const src = image.getAttribute(RELEASED_SRC);
+      const srcset = image.getAttribute(RELEASED_SRCSET);
+      const style = image.getAttribute(RELEASED_STYLE);
+      image.removeAttribute(RELEASED_SRC);
+      image.removeAttribute(RELEASED_SRCSET);
+      image.removeAttribute(RELEASED_STYLE);
+      imageMemory.restored += 1;
+      // Instagram may have set a new image meanwhile: keep its own.
+      if (image.getAttribute("src") !== PLACEHOLDER) {
+        unlock(image, style);
+        continue;
+      }
+      if (srcset) {
+        image.setAttribute("srcset", srcset);
+      }
+      image.setAttribute("src", src);
+      if (image.complete) {
+        unlock(image, style);
+      } else {
+        pendingStyle.set(image, style);
+        const done = function () {
+          // Released again before it loaded: the lock stays (release kept the original style).
+          if (pendingStyle.get(image) === style && !image.hasAttribute(RELEASED_SRC)) {
+            pendingStyle.delete(image);
+            unlock(image, style);
+          }
+        };
+        image.addEventListener("load", done, { once: true });
+        image.addEventListener("error", done, { once: true });
+      }
+    }
+  };
+
+  const pass = function () {
+    if (location.pathname !== "/" || document.visibilityState !== "visible") {
+      return;
+    }
+    const start = performance.now();
+    const screen = window.innerHeight;
+    for (const article of document.querySelectorAll("article")) {
+      const rect = article.getBoundingClientRect();
+      if (rect.bottom < -3 * screen || rect.top > 4 * screen) {
+        release(article);
+      } else if (rect.bottom > -2 * screen && rect.top < 3 * screen && article.querySelector("img[" + RELEASED_SRC + "]")) {
+        restore(article);
+      }
+    }
+    imageMemory.maxPassMs = Math.max(imageMemory.maxPassMs, performance.now() - start);
+  };
+
+  // While scrolling at most every 200 ms, otherwise once a second (new posts load without scrolling).
+  let scheduled = false;
+  window.addEventListener("scroll", function () {
+    if (scheduled) {
+      return;
+    }
+    scheduled = true;
+    setTimeout(function () {
+      scheduled = false;
+      pass();
+    }, 200);
+  }, { passive: true });
+  setInterval(pass, 1000);
+})();
 
 // Debug tool (until Phase 7): the collapse experiment must keep infinite scroll working. Logged
 // once per stall when Home's feed gets no new article for 10 s of continuous scrolling.
