@@ -17,17 +17,38 @@ let recent = newRecent();
 
 // Items in Instagram's scrolling lists stay in the layout (1px, invisible, zero width in a row):
 // display:none on them stops infinite scroll, which waits for those items to come into view.
-const COLLAPSE = [
+// Experiment (debug switch "Collapse variant", until a winner is picked from device logs): with A,
+// Instagram's feed stops removing old posts (nodes 1000 → 16600 in 4 min, then iOS kills Home).
+// B keeps the normal width, C also drops visibility:hidden, D is C at 2px.
+const COLLAPSE_A = [
   "height: 1px", "min-height: 0", "max-height: 1px", "flex: 0 0 0px", "width: 0", "min-width: 0", "max-width: 0",
   "margin: 0", "padding: 0", "border: 0", "overflow: hidden", "visibility: hidden", "opacity: 0", "pointer-events: none"
-].map(function (declaration) { return declaration + " !important;"; }).join(" ");
+];
+let collapseVariant = "A";
+const collapseDeclarations = function () {
+  let declarations = COLLAPSE_A;
+  if (collapseVariant !== "A") {
+    declarations = declarations.filter(function (declaration) { return !/^(flex|width|min-width|max-width):/.test(declaration); });
+  }
+  if (collapseVariant === "C" || collapseVariant === "D") {
+    declarations = declarations.filter(function (declaration) { return declaration !== "visibility: hidden"; });
+  }
+  if (collapseVariant === "D") {
+    declarations = declarations.map(function (declaration) { return declaration.replace("1px", "2px"); });
+  }
+  return declarations.map(function (declaration) { return declaration + " !important;"; }).join(" ");
+};
 
 // CSS layer: one rule per selector, so an unsupported selector only drops its own rule. Only the
 // rules for the current path are in the stylesheet: WebKit re-checks every :has() selector on DOM
 // changes, and e.g. feed rules can never match in DMs. Rebuilt as soon as the path changes.
 const cssRules = config.css.map(function (rule) {
-  const declarations = rule.collapse ? COLLAPSE : (rule.declarations || "display: none !important;");
-  return { text: rule.selector + " { " + declarations + " }", pathPattern: rule.path ? new RegExp(rule.path) : null };
+  return {
+    selector: rule.selector,
+    collapse: rule.collapse,
+    declarations: rule.declarations || "display: none !important;",
+    pathPattern: rule.path ? new RegExp(rule.path) : null
+  };
 });
 const style = document.createElement("style");
 let stylePath = null;
@@ -36,9 +57,10 @@ const updateStyle = function () {
     return;
   }
   stylePath = location.pathname;
+  const collapse = collapseDeclarations();
   const text = cssRules
     .filter(function (rule) { return !rule.pathPattern || rule.pathPattern.test(stylePath); })
-    .map(function (rule) { return rule.text; })
+    .map(function (rule) { return rule.selector + " { " + (rule.collapse ? collapse : rule.declarations) + " }"; })
     .concat(["[" + HIDDEN + "] { display: none !important; }"])
     .join("\n");
   if (style.textContent !== text) {
@@ -71,6 +93,14 @@ const postToApp = function (body) {
     handler.postMessage(body);
   }
 };
+
+// The app answers at page start, so a new collapse variant applies on the next load (pull-to-refresh).
+window.__unreelSetCollapse = function (variant) {
+  collapseVariant = variant;
+  stylePath = null;
+  updateStyle();
+};
+postToApp({ type: "getCollapse" });
 
 const leave = function (rule) {
   postToApp({ type: "leave", rule: rule.id, path: location.pathname });
@@ -511,7 +541,7 @@ window.__unreelPageCounts = function () {
     return Math.round(pixels / 1e5) / 10;
   };
   const filteredImages = images.filter(filtered);
-  return "nodes " + document.getElementsByTagName("*").length +
+  return "collapse " + collapseVariant + " | nodes " + document.getElementsByTagName("*").length +
     " | articles " + articles.length + " (in filtered " + articles.filter(filtered).length + ")" +
     " | img " + images.length + ", decoded " + images.filter(decoded).length + ", " + megapixels(images) + " MP" +
     " (in filtered " + filteredImages.length + ", decoded " + filteredImages.filter(decoded).length + ", " + megapixels(filteredImages) + " MP)" +
@@ -519,6 +549,40 @@ window.__unreelPageCounts = function () {
     " | in filtered " + filteredVideos.length + " (media loaded " + filteredVideos.filter(loaded).length + ")" +
     " | " + Math.round(performance.now() - start) + " ms";
 };
+
+// Debug tool (until Phase 7): the collapse experiment must keep infinite scroll working. Logged
+// once per stall when Home's feed gets no new article for 10 s of continuous scrolling.
+(function () {
+  const seenArticles = new WeakSet();
+  let lastNewArticle = performance.now();
+  let lastScroll = -Infinity;
+  let scrollingSince = 0;
+  let stallLogged = false;
+  window.addEventListener("scroll", function () {
+    const now = performance.now();
+    if (now - lastScroll > 1000) {
+      scrollingSince = now;
+    }
+    lastScroll = now;
+  }, { passive: true });
+  setInterval(function () {
+    if (location.pathname !== "/" || document.visibilityState !== "visible") {
+      return;
+    }
+    const now = performance.now();
+    for (const article of document.querySelectorAll("article")) {
+      if (!seenArticles.has(article)) {
+        seenArticles.add(article);
+        lastNewArticle = now;
+        stallLogged = false;
+      }
+    }
+    if (!stallLogged && now - lastScroll < 1000 && now - scrollingSince > 10000 && now - lastNewArticle > 10000) {
+      stallLogged = true;
+      postToApp({ type: "log", text: "feed stalled (no new articles 10 s while scrolling)" });
+    }
+  }, 1000);
+})();
 
 window.__unreelPerfReport = function () {
   if (!config.measure) {

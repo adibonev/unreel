@@ -528,6 +528,14 @@ final class WebTab: NSObject {
             if tab == .home {
                 setOwnStory(active: store.ownStoryActive)
             }
+        case "getCollapse":
+            Task {
+                _ = try? await webView.callAsyncJavaScript(
+                    "if (window.__unreelSetCollapse) { window.__unreelSetCollapse(variant); }",
+                    arguments: ["variant": DebugSwitches.collapseVariant],
+                    contentWorld: .defaultClient
+                )
+            }
         default:
             break
         }
