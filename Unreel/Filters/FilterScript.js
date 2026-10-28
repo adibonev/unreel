@@ -17,18 +17,19 @@ let recent = newRecent();
 
 // Items in Instagram's scrolling lists stay in the layout (1px, invisible, zero width in a row):
 // display:none on them stops infinite scroll, which waits for those items to come into view.
-// D is the default (normal width, 2px, opacity 0): Instagram's feed removes old posts. With A
-// (width 0) it never does: 21k nodes after 2.5 min, and returning from comments remounted the whole
-// list until iOS killed Home (build 49). D's jumps (build 47) are being measured (feed diagnostics
-// below) before they're fixed. Debug switch "Collapse variant": A / D.
+// With A (width 0) Instagram's feed never removes old posts: 21k nodes after 2.5 min, and returning
+// from comments remounted the whole list until iOS killed Home (build 49). D (normal width, 2px,
+// opacity 0) lets it remove them, but the feed jumps (builds 47, 50). E, the default, is D with
+// every child of the hidden item display:none, so nothing inside it has a layout height (testing
+// whether Instagram measures something inside). Debug switch "Collapse variant": A / D / E.
 const COLLAPSE_A = [
   "height: 1px", "min-height: 0", "max-height: 1px", "flex: 0 0 0px", "width: 0", "min-width: 0", "max-width: 0",
   "margin: 0", "padding: 0", "border: 0", "overflow: hidden", "visibility: hidden", "opacity: 0", "pointer-events: none"
 ];
-let collapseVariant = "D";
+let collapseVariant = "E";
 const collapseDeclarations = function () {
   let declarations = COLLAPSE_A;
-  if (collapseVariant === "D") {
+  if (collapseVariant === "D" || collapseVariant === "E") {
     declarations = declarations
       .filter(function (declaration) { return !/^(flex|width|min-width|max-width|visibility):/.test(declaration); })
       .map(function (declaration) { return declaration.replace("1px", "2px"); });
@@ -47,6 +48,38 @@ const cssRules = config.css.map(function (rule) {
     pathPattern: rule.path ? new RegExp(rule.path) : null
   };
 });
+// Splits a selector list at its top-level commas (not those inside :has(…), [...] or quotes).
+const splitSelectorList = function (selector) {
+  const parts = [];
+  let depth = 0;
+  let quote = null;
+  let start = 0;
+  for (let i = 0; i < selector.length; i++) {
+    const c = selector[i];
+    if (quote) {
+      if (c === "\\") {
+        i++;
+      } else if (c === quote) {
+        quote = null;
+      }
+    } else if (c === '"' || c === "'") {
+      quote = c;
+    } else if (c === "(" || c === "[") {
+      depth++;
+    } else if (c === ")" || c === "]") {
+      depth--;
+    } else if (c === "," && depth === 0) {
+      parts.push(selector.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  parts.push(selector.slice(start).trim());
+  return parts;
+};
+const collapsedChildren = function (rule) {
+  return splitSelectorList(rule.selector).map(function (part) { return part + " > *"; }).join(", ") + " { display: none !important; }";
+};
+
 const style = document.createElement("style");
 let stylePath = null;
 const updateStyle = function () {
@@ -57,7 +90,10 @@ const updateStyle = function () {
   const collapse = collapseDeclarations();
   const text = cssRules
     .filter(function (rule) { return !rule.pathPattern || rule.pathPattern.test(stylePath); })
-    .map(function (rule) { return rule.selector + " { " + (rule.collapse ? collapse : rule.declarations) + " }"; })
+    .flatMap(function (rule) {
+      const text = rule.selector + " { " + (rule.collapse ? collapse : rule.declarations) + " }";
+      return rule.collapse && collapseVariant === "E" ? [text, collapsedChildren(rule)] : [text];
+    })
     .concat(["[" + HIDDEN + "] { display: none !important; }"])
     .join("\n");
   if (style.textContent !== text) {
@@ -600,10 +636,15 @@ window.__unreelPageCounts = function () {
     return Math.round(pixels / 1e5) / 10;
   };
   const filteredImages = images.filter(filtered);
-  const lateCollapses = feedStats.lateCollapses.slice().sort(function (a, b) { return a - b; });
+  const median = function (values) {
+    const sorted = values.slice().sort(function (a, b) { return a - b; });
+    return sorted.length ? Math.round(sorted[Math.floor(sorted.length / 2)]) : 0;
+  };
+  const lateCollapses = feedStats.lateCollapses;
   return "collapse " + collapseVariant + " | seen posts " + seenPosts.size +
     " | late collapse " + lateCollapses.length +
-    (lateCollapses.length ? " (median " + Math.round(lateCollapses[Math.floor(lateCollapses.length / 2)]) + " ms)" : "") +
+    (lateCollapses.length ? " (median " + median(lateCollapses) + " ms)" : "") +
+    ", hidden articles " + feedStats.hiddenFirstChild.length + " (first child median " + median(feedStats.hiddenFirstChild) + "px)" +
     ", list changes " + feedStats.listChanges + ", content shifts " + feedStats.contentShifts + ", scroll jumps " + feedStats.scrollJumps +
     " | released " + imageMemory.released + ", restored " + imageMemory.restored +
     ", restored by instagram " + imageMemory.restoredByInstagram + ", lost " + imageMemory.lost +
@@ -623,17 +664,21 @@ window.__unreelPageCounts = function () {
 // - every article's height when first laid out and later ("late collapse": first laid out at full
 //   height and collapsed later, with the delay),
 // - every change of the article list (Instagram removing or adding articles): the measured heights
-//   of the articles removed/added above and below the first visible one, the list's padding and
-//   its other children (whichever is the spacer), and how far the first visible article moved on
-//   screen beyond what scrolling explains ("content shift"),
+//   of the articles removed/added at the top and bottom of the list, the list's padding and its
+//   other children (whichever is the spacer), the spacer error (padding change minus those
+//   heights; the bottom padding also holds Instagram's estimate for posts never shown, so only the
+//   top is exact), and how far the first visible article moved on screen beyond what scrolling
+//   explains ("content shift"),
+// - each hidden (collapsed) article's first child and list item heights, once,
 // - scroll jumps: scrollY changing by more than half a screen between two scroll events (one
-//   frame) with no finger on the screen.
+//   frame) with no finger on the screen, with the page height before and after (a page that got
+//   shorter than the scroll position clamps it).
 // Detail lines are capped per page so the URL log keeps the rest.
-const feedStats = { lateCollapses: [], listChanges: 0, contentShifts: 0, scrollJumps: 0 };
+const feedStats = { lateCollapses: [], hiddenFirstChild: [], listChanges: 0, contentShifts: 0, scrollJumps: 0 };
 const watchFeedArticles = (function () {
   const COLLAPSED = 3;
   const SHIFT = 50;
-  const lineBudget = { list: 15, shift: 30, jump: 30 };
+  const lineBudget = { list: 15, shift: 30, jump: 30, hidden: 10 };
   const logLine = function (kind, text) {
     if (lineBudget[kind] > 0) {
       lineBudget[kind] -= 1;
@@ -701,21 +746,40 @@ const watchFeedArticles = (function () {
         continue;
       }
       const height = entry.contentRect.height;
-      const state = heights.get(article);
+      let state = heights.get(article);
       if (!state) {
-        heights.set(article, { first: height, firstAt: now, height: height });
-        continue;
+        state = { first: height, firstAt: now, height: height };
+        heights.set(article, state);
+      } else {
+        if (height <= COLLAPSED && state.height > COLLAPSED && state.first > COLLAPSED && !state.lateCollapse) {
+          state.lateCollapse = true;
+          feedStats.lateCollapses.push(now - state.firstAt);
+        }
+        state.height = height;
       }
-      if (height <= COLLAPSED && state.height > COLLAPSED && state.first > COLLAPSED && !state.lateCollapse) {
-        state.lateCollapse = true;
-        feedStats.lateCollapses.push(now - state.firstAt);
+      if (height <= COLLAPSED && !state.innerMeasured && onFeed()) {
+        state.innerMeasured = true;
+        measureHidden(article, height);
       }
-      state.height = height;
     }
     if (onFeed()) {
       checkShift("after a resize");
     }
   });
+  // A hidden article's first child and Instagram's list item holding it (the list's child that
+  // contains it, unless that's the article itself).
+  const measureHidden = function (article, height) {
+    const child = article.firstElementChild;
+    const childHeight = child ? child.getBoundingClientRect().height : 0;
+    feedStats.hiddenFirstChild.push(childHeight);
+    let item = article;
+    while (list && item.parentElement && item.parentElement !== list) {
+      item = item.parentElement;
+    }
+    const itemText = !list || item.parentElement !== list ? "not in the list" :
+      (item === article ? "the article itself" : px(item.getBoundingClientRect().height));
+    logLine("hidden", "hidden article " + postId(article) + ": " + px(height) + ", first child " + px(childHeight) + ", list item " + itemText);
+  };
   const measuredHeight = function (node) {
     const articles = node.tagName === "ARTICLE" ? [node] : Array.from(node.getElementsByTagName("article"));
     return articles.reduce(function (sum, article) {
@@ -744,8 +808,14 @@ const watchFeedArticles = (function () {
       return;
     }
     const shift = anchorShift();
-    const removed = { above: 0, aboveHeight: 0, below: 0, belowHeight: 0 };
-    const added = { above: 0, aboveHeight: 0, below: 0, belowHeight: 0 };
+    // Instagram adds and removes at the ends of the list: a record with no previous sibling is at
+    // the top, one with no next sibling at the bottom (the first visible article mislabelled items
+    // at the edge in build 50).
+    const removed = { top: 0, topHeight: 0, bottom: 0, bottomHeight: 0, middle: 0, middleHeight: 0 };
+    const added = { top: 0, topHeight: 0, bottom: 0, bottomHeight: 0, middle: 0, middleHeight: 0 };
+    const sideOf = function (record) {
+      return !record.previousSibling ? "top" : (!record.nextSibling ? "bottom" : "middle");
+    };
     const attributes = [];
     for (const record of records) {
       if (record.type === "attributes") {
@@ -753,13 +823,11 @@ const watchFeedArticles = (function () {
           JSON.stringify((list.getAttribute(record.attributeName) || "").slice(0, 80)));
         continue;
       }
+      const side = sideOf(record);
       for (const node of record.removedNodes) {
         if (node.nodeType !== 1) {
           continue;
         }
-        const next = record.nextSibling;
-        const above = anchor && next && (next === anchor || (anchor.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_PRECEDING));
-        const side = above ? "above" : "below";
         removed[side] += 1;
         removed[side + "Height"] += measuredHeight(node);
       }
@@ -767,8 +835,6 @@ const watchFeedArticles = (function () {
         if (node.nodeType !== 1) {
           continue;
         }
-        const above = anchor && anchor.isConnected && (anchor.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_PRECEDING);
-        const side = above ? "above" : "below";
         added[side] += 1;
         added[side + "Height"] += node.getBoundingClientRect().height;
       }
@@ -776,12 +842,18 @@ const watchFeedArticles = (function () {
     const before = listMetrics;
     listMetrics = metrics();
     feedStats.listChanges += 1;
+    const topError = (listMetrics.top - before.top) - (removed.topHeight - added.topHeight);
+    const bottomError = (listMetrics.bottom - before.bottom) - (removed.bottomHeight - added.bottomHeight);
+    const counts = function (change) {
+      return change.top + " at top (" + px(change.topHeight) + "), " + change.bottom + " at bottom (" + px(change.bottomHeight) + ")" +
+        (change.middle ? ", " + change.middle + " in the middle (" + px(change.middleHeight) + ")" : "");
+    };
     if (Math.abs(shift) > SHIFT) {
       feedStats.contentShifts += 1;
     }
     logLine(Math.abs(shift) > SHIFT ? "shift" : "list",
-      "feed list: removed " + removed.above + " above (" + px(removed.aboveHeight) + "), " + removed.below + " below (" + px(removed.belowHeight) + ")" +
-      ", added " + added.above + " above (" + px(added.aboveHeight) + "), " + added.below + " below (" + px(added.belowHeight) + ")" +
+      "feed list: removed " + counts(removed) + ", added " + counts(added) +
+      " | spacer error top " + px(topError) + ", bottom " + px(bottomError) +
       " | padding-top " + px(before.top) + " → " + px(listMetrics.top) + ", padding-bottom " + px(before.bottom) + " → " + px(listMetrics.bottom) +
       ", other children " + before.otherCount + " (" + px(before.others) + ") → " + listMetrics.otherCount + " (" + px(listMetrics.others) + ")" +
       (attributes.length ? " | " + attributes.join("; ") : "") +
@@ -807,6 +879,7 @@ const watchFeedArticles = (function () {
   let lastScrollY = window.scrollY;
   let lastAbove = 0;
   let lastFirst = null;
+  let lastPageHeight = 0;
   const articlesAbove = function () {
     let count = 0;
     for (const article of document.getElementsByTagName("article")) {
@@ -826,12 +899,16 @@ const watchFeedArticles = (function () {
     }
     const y = window.scrollY;
     const above = articlesAbove();
+    const pageHeight = document.documentElement.scrollHeight;
     checkShift("while scrolling");
     if (!touching && Math.abs(y - lastScrollY) > window.innerHeight / 2) {
       feedStats.scrollJumps += 1;
+      const maxY = pageHeight - window.innerHeight;
       logLine("jump", "scroll jump " + px(y - lastScrollY) + " at y " + px(lastScrollY) + ", articles above " + lastAbove + " → " + above +
-        ", first visible " + postId(lastFirst) + " → " + postId(anchor));
+        ", first visible " + postId(lastFirst) + " → " + postId(anchor) +
+        ", page height " + px(lastPageHeight) + " → " + px(pageHeight) + (y >= maxY - 1 ? " (at the end: clamped)" : ""));
     }
+    lastPageHeight = pageHeight;
     lastScrollY = y;
     lastAbove = above;
     lastFirst = anchor;
