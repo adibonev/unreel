@@ -306,16 +306,37 @@ const makeYourStoryItem = function (rule) {
 };
 
 // Keeps our item first in the tray (re-added if Instagram re-renders it) and fills in the avatar
-// once Instagram has loaded it.
+// once Instagram has loaded it. Only the tray is searched (whole-document queries cost 46–60 ms per
+// 5 s on a 13k-node feed, build 48), and only after it changed: a mutation observer on the tray
+// marks it; until then, with our item in place and its avatar set, there's nothing to do.
+let storyTray = null;
+let storyTrayChanged = true;
+const storyTrayObserver = new MutationObserver(function () {
+  storyTrayChanged = true;
+});
 const yourStory = function (rule) {
-  if (rule.nativeItem && document.querySelector(rule.nativeItem)) {
+  if (!storyTray || !storyTray.isConnected) {
+    storyTrayObserver.disconnect();
+    storyTray = document.querySelector(rule.tray);
+    if (!storyTray) {
+      return;
+    }
+    storyTrayObserver.observe(storyTray, { childList: true, subtree: true });
+    storyTrayChanged = true;
+  }
+  if (!storyTrayChanged) {
+    return;
+  }
+  storyTrayChanged = false;
+  if (rule.nativeItem && storyTray.querySelector(rule.nativeItem)) {
     for (const ours of document.querySelectorAll("[" + YOUR_STORY + "]")) {
       ours.remove();
     }
     return;
   }
-  const first = document.querySelector(rule.selector + ":not([" + YOUR_STORY + "])");
+  const first = storyTray.querySelector(rule.selector + ":not([" + YOUR_STORY + "])");
   if (!first) {
+    storyTrayChanged = true;
     return;
   }
   const list = first.parentElement;
@@ -326,6 +347,9 @@ const yourStory = function (rule) {
       const source = ownAvatarSource();
       if (source) {
         picture.src = source;
+      } else {
+        // Instagram hasn't loaded your avatar yet: look again on the next pass.
+        storyTrayChanged = true;
       }
     }
     return;
@@ -350,6 +374,37 @@ const reportDialog = function () {
 // Each matched element is handled once: walking ancestors with getComputedStyle forces a style
 // recalculation, and the feed mutates on every video frame.
 const processed = new WeakSet();
+
+// Videos for the "silence" rules: those added to the page (from the mutation records) and kept until
+// one of the rules matches or they leave the page (a reel's link can render after its video). The
+// whole document isn't searched again (a querySelectorAll per pass cost up to 32 ms per 5 s on a
+// 13k-node feed, build 48).
+const videoCandidates = new Set();
+const addVideoCandidates = function (node) {
+  if (node.nodeType !== 1) {
+    return;
+  }
+  if (node.tagName === "VIDEO") {
+    videoCandidates.add(node);
+  } else if (node.firstElementChild) {
+    for (const video of node.getElementsByTagName("video")) {
+      videoCandidates.add(video);
+    }
+  }
+};
+addVideoCandidates(document.documentElement);
+
+const silenceCandidates = function (rule) {
+  for (const video of videoCandidates) {
+    if (!video.isConnected || processed.has(video)) {
+      videoCandidates.delete(video);
+    } else if (video.matches(rule.selector)) {
+      processed.add(video);
+      videoCandidates.delete(video);
+      silence(video, rule.selector);
+    }
+  }
+};
 
 const applyObserverRules = function () {
   const batchStart = config.measure ? performance.now() : 0;
@@ -402,15 +457,15 @@ const applyObserverRule = function (rule) {
     ownStory(rule);
     return;
   }
+  if (rule.action === "silence") {
+    silenceCandidates(rule);
+    return;
+  }
   for (const match of document.querySelectorAll(rule.selector)) {
     if (processed.has(match)) {
       continue;
     }
     processed.add(match);
-    if (rule.action === "silence") {
-      silence(match, rule.selector);
-      continue;
-    }
     if (match.closest("[" + HIDDEN + "]")) {
       continue;
     }
@@ -444,6 +499,11 @@ const schedule = function () {
 document.addEventListener("visibilitychange", schedule);
 new MutationObserver(function (records) {
   updateStyle();
+  for (const record of records) {
+    for (const node of record.addedNodes) {
+      addVideoCandidates(node);
+    }
+  }
   if (config.measure) {
     perf.mutationCallbacks += 1;
     perf.mutationRecords += records.length;
@@ -532,14 +592,16 @@ window.__unreelPageCounts = function () {
   const filteredVideos = videos.filter(filtered);
   const articles = Array.from(document.querySelectorAll("article"));
   const images = Array.from(document.querySelectorAll("img"));
-  const decoded = function (image) { return image.complete && image.naturalWidth > 0 && !image.hasAttribute(RELEASED_SRC); };
+  const decoded = function (image) { return image.complete && image.naturalWidth > 0 && !releasedImages.has(image); };
   const megapixels = function (list) {
     const pixels = list.filter(decoded).reduce(function (sum, image) { return sum + image.naturalWidth * image.naturalHeight; }, 0);
     return Math.round(pixels / 1e5) / 10;
   };
   const filteredImages = images.filter(filtered);
   return "collapse " + collapseVariant + " | seen posts " + seenPosts.size +
-    " | released " + imageMemory.released + ", restored " + imageMemory.restored + ", box changed " + imageMemory.boxChanged +
+    " | released " + imageMemory.released + ", restored " + imageMemory.restored +
+    ", restored by instagram " + imageMemory.restoredByInstagram + ", lost " + imageMemory.lost +
+    ", marker lost " + imageMemory.markerLost + ", box changed " + imageMemory.boxChanged +
     ", pass max " + Math.round(imageMemory.maxPassMs) + " ms" +
     " | nodes " + document.getElementsByTagName("*").length +
     " | articles " + articles.length + " (in filtered " + articles.filter(filtered).length + ")" +
@@ -551,43 +613,55 @@ window.__unreelPageCounts = function () {
 };
 
 // Home's feed never removes old posts (collapse A), so their decoded images would pile up until iOS
-// kills the page (build 46: 220 MP decoded). Images in articles more than 3 screen heights above or
-// below the viewport are released (src/srcset moved into data attributes, a 1x1 placeholder shown)
-// and restored within 2 screen heights. The image's rendered size is locked inline while released,
-// so the article keeps its height whatever Instagram sizes the media box by; the lock is removed
-// once the real image has loaded again. Videos are left alone (their media isn't loaded).
+// kills the page (build 46: 220 MP decoded). Images in articles more than 3 screen heights above the
+// viewport are released (src/srcset kept in `releasedImages`, a 1x1 placeholder shown) and restored
+// once they're within 2 screen heights again. Nothing below the viewport is released: Instagram
+// renders articles well below it, and build 48 released those before they were ever seen.
+// Restore checks every released image by its own position on every pass, so it doesn't depend on
+// our marker attribute or the article still holding the image (build 48 restored none: 435
+// releases with only 246 images on the page, so Instagram replaced or re-rendered released images).
+// The image's rendered size is locked inline while released (the captures strip styles, so how
+// Instagram sizes the media box isn't known) and unlocked once the real image has loaded again.
+// The placeholder's own load event is kept from Instagram's code, which only expects its images.
+// Videos are left alone (their media isn't loaded).
 const RELEASED_SRC = "data-unreel-src";
-const RELEASED_SRCSET = "data-unreel-srcset";
-const RELEASED_STYLE = "data-unreel-style";
 const PLACEHOLDER = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
-// Debug counters (until Phase 7): images released / restored, articles whose height changed while
-// released (should stay 0), and the slowest pass.
-const imageMemory = { released: 0, restored: 0, boxChanged: 0, maxPassMs: 0 };
+const releasedImages = new Map();
+// Debug counters (until Phase 7): restored by us / by Instagram (it set its own src meanwhile),
+// lost (removed from the page while released), marker lost (our attribute removed while released),
+// articles whose height differed at restore (should stay 0), and the slowest pass.
+const imageMemory = { released: 0, restored: 0, restoredByInstagram: 0, lost: 0, markerLost: 0, boxChanged: 0, maxPassMs: 0 };
 (function () {
   const heightAtRelease = new WeakMap();
   // Original style of a restored image still loading (its size lock is removed once it has loaded).
   const pendingStyle = new WeakMap();
 
+  window.addEventListener("load", function (event) {
+    const target = event.target;
+    if (target && target.tagName === "IMG" && target.getAttribute("src") === PLACEHOLDER) {
+      event.stopImmediatePropagation();
+    }
+  }, true);
+
   const release = function (article) {
-    for (const image of article.querySelectorAll("img:not([" + RELEASED_SRC + "])")) {
+    for (const image of article.getElementsByTagName("img")) {
       const src = image.getAttribute("src");
-      if (!src || src === PLACEHOLDER) {
+      if (releasedImages.has(image) || !src || src === PLACEHOLDER) {
         continue;
       }
       const rect = image.getBoundingClientRect();
-      image.setAttribute(RELEASED_SRC, src);
-      image.setAttribute(RELEASED_SRCSET, image.getAttribute("srcset") || "");
       const style = pendingStyle.has(image) ? pendingStyle.get(image) : image.getAttribute("style");
       pendingStyle.delete(image);
-      image.setAttribute(RELEASED_STYLE, style || "");
+      releasedImages.set(image, { src: src, srcset: image.getAttribute("srcset"), style: style, article: article });
+      if (!heightAtRelease.has(article)) {
+        heightAtRelease.set(article, article.getBoundingClientRect().height);
+      }
+      image.setAttribute(RELEASED_SRC, "");
       image.style.setProperty("width", rect.width + "px", "important");
       image.style.setProperty("height", rect.height + "px", "important");
       image.removeAttribute("srcset");
       image.setAttribute("src", PLACEHOLDER);
       imageMemory.released += 1;
-      if (!heightAtRelease.has(article)) {
-        heightAtRelease.set(article, article.getBoundingClientRect().height);
-      }
     }
   };
 
@@ -599,46 +673,44 @@ const imageMemory = { released: 0, restored: 0, boxChanged: 0, maxPassMs: 0 };
     }
   };
 
-  const restore = function (article) {
-    const height = heightAtRelease.get(article);
+  // The size lock goes once the image shown now has loaded (at once if it already has).
+  const unlockAfterLoad = function (image, style) {
+    if (image.complete) {
+      unlock(image, style);
+      return;
+    }
+    pendingStyle.set(image, style);
+    const done = function () {
+      // Released again before it loaded: the lock stays (release kept the original style).
+      if (pendingStyle.get(image) === style && !releasedImages.has(image)) {
+        pendingStyle.delete(image);
+        unlock(image, style);
+      }
+    };
+    image.addEventListener("load", done, { once: true });
+    image.addEventListener("error", done, { once: true });
+  };
+
+  const finish = function (image, saved) {
+    releasedImages.delete(image);
+    image.removeAttribute(RELEASED_SRC);
+    const height = heightAtRelease.get(saved.article);
     if (height !== undefined) {
-      heightAtRelease.delete(article);
-      if (Math.abs(article.getBoundingClientRect().height - height) > 1) {
+      heightAtRelease.delete(saved.article);
+      if (Math.abs(saved.article.getBoundingClientRect().height - height) > 1) {
         imageMemory.boxChanged += 1;
       }
     }
-    for (const image of article.querySelectorAll("img[" + RELEASED_SRC + "]")) {
-      const src = image.getAttribute(RELEASED_SRC);
-      const srcset = image.getAttribute(RELEASED_SRCSET);
-      const style = image.getAttribute(RELEASED_STYLE);
-      image.removeAttribute(RELEASED_SRC);
-      image.removeAttribute(RELEASED_SRCSET);
-      image.removeAttribute(RELEASED_STYLE);
-      imageMemory.restored += 1;
-      // Instagram may have set a new image meanwhile: keep its own.
-      if (image.getAttribute("src") !== PLACEHOLDER) {
-        unlock(image, style);
-        continue;
-      }
-      if (srcset) {
-        image.setAttribute("srcset", srcset);
-      }
-      image.setAttribute("src", src);
-      if (image.complete) {
-        unlock(image, style);
-      } else {
-        pendingStyle.set(image, style);
-        const done = function () {
-          // Released again before it loaded: the lock stays (release kept the original style).
-          if (pendingStyle.get(image) === style && !image.hasAttribute(RELEASED_SRC)) {
-            pendingStyle.delete(image);
-            unlock(image, style);
-          }
-        };
-        image.addEventListener("load", done, { once: true });
-        image.addEventListener("error", done, { once: true });
-      }
+  };
+
+  const restore = function (image, saved) {
+    finish(image, saved);
+    imageMemory.restored += 1;
+    if (saved.srcset) {
+      image.setAttribute("srcset", saved.srcset);
     }
+    image.setAttribute("src", saved.src);
+    unlockAfterLoad(image, saved.style);
   };
 
   const pass = function () {
@@ -647,13 +719,33 @@ const imageMemory = { released: 0, restored: 0, boxChanged: 0, maxPassMs: 0 };
     }
     const start = performance.now();
     const screen = window.innerHeight;
-    for (const article of document.querySelectorAll("article")) {
-      const rect = article.getBoundingClientRect();
-      if (rect.bottom < -3 * screen || rect.top > 4 * screen) {
-        release(article);
-      } else if (rect.bottom > -2 * screen && rect.top < 3 * screen && article.querySelector("img[" + RELEASED_SRC + "]")) {
-        restore(article);
+    for (const [image, saved] of releasedImages) {
+      if (!image.isConnected) {
+        releasedImages.delete(image);
+        imageMemory.lost += 1;
+        continue;
       }
+      if (!saved.markerLost && !image.hasAttribute(RELEASED_SRC)) {
+        saved.markerLost = true;
+        imageMemory.markerLost += 1;
+      }
+      if (image.getAttribute("src") !== PLACEHOLDER) {
+        finish(image, saved);
+        imageMemory.restoredByInstagram += 1;
+        unlockAfterLoad(image, saved.style);
+        continue;
+      }
+      const rect = image.getBoundingClientRect();
+      if (rect.bottom > -2 * screen && rect.top < 3 * screen) {
+        restore(image, saved);
+      }
+    }
+    // Articles are in feed order: stop at the first one that isn't far above the viewport.
+    for (const article of document.getElementsByTagName("article")) {
+      if (article.getBoundingClientRect().bottom >= -3 * screen) {
+        break;
+      }
+      release(article);
     }
     imageMemory.maxPassMs = Math.max(imageMemory.maxPassMs, performance.now() - start);
   };

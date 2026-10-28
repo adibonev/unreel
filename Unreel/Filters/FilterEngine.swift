@@ -44,8 +44,10 @@ final class FilterEngine {
             let path: String?
             // "click" only: click while this selector matches.
             let when: String?
-            // "yourStory" only: Instagram's "+" (Post / Story) menu button, its story upload input,
-            // and Instagram's own "Your story" item (when it's there, ours steps aside).
+            // "yourStory" only: the story tray (searched instead of the whole page), Instagram's "+"
+            // (Post / Story) menu button, its story upload input, and Instagram's own "Your story"
+            // item (when it's there, ours steps aside).
+            let tray: String?
             let menu: String?
             let upload: String?
             let nativeItem: String?

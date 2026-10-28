@@ -70,6 +70,7 @@
     {
       "id": "yourStory",
       "path": "^/$",
+      "tray": "[data-pagelet=\"story_tray\"]",
       "selector": "[data-pagelet=\"story_tray\"] [role=\"button\"]",
       "menu": "header a:has(svg path[d^=\"M21 11h-8\"])",
       "upload": "header input[type=\"file\"][accept=\"image/jpeg\"]",
