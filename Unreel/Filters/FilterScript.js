@@ -17,15 +17,15 @@ let recent = newRecent();
 
 // Items in Instagram's scrolling lists stay in the layout (1px, invisible, zero width in a row):
 // display:none on them stops infinite scroll, which waits for those items to come into view.
-// A is the default: with width 0 Instagram's feed never removes old posts (it never unmounts them),
-// so the layout stays stable; the memory that costs is bounded by releasing far images (below).
-// D (normal width, 2px, opacity 0) let Instagram remove old posts, but its remembered heights were
-// wrong for collapsed reels and the feed jumped (build 47). Debug switch "Collapse variant": A / D.
+// D is the default (normal width, 2px, opacity 0): Instagram's feed removes old posts. With A
+// (width 0) it never does: 21k nodes after 2.5 min, and returning from comments remounted the whole
+// list until iOS killed Home (build 49). D's jumps (build 47) are being measured (feed diagnostics
+// below) before they're fixed. Debug switch "Collapse variant": A / D.
 const COLLAPSE_A = [
   "height: 1px", "min-height: 0", "max-height: 1px", "flex: 0 0 0px", "width: 0", "min-width: 0", "max-width: 0",
   "margin: 0", "padding: 0", "border: 0", "overflow: hidden", "visibility: hidden", "opacity: 0", "pointer-events: none"
 ];
-let collapseVariant = "A";
+let collapseVariant = "D";
 const collapseDeclarations = function () {
   let declarations = COLLAPSE_A;
   if (collapseVariant === "D") {
@@ -499,9 +499,11 @@ const schedule = function () {
 document.addEventListener("visibilitychange", schedule);
 new MutationObserver(function (records) {
   updateStyle();
+  checkReturnToFeed();
   for (const record of records) {
     for (const node of record.addedNodes) {
       addVideoCandidates(node);
+      watchFeedArticles(node);
     }
   }
   if (config.measure) {
@@ -598,7 +600,11 @@ window.__unreelPageCounts = function () {
     return Math.round(pixels / 1e5) / 10;
   };
   const filteredImages = images.filter(filtered);
+  const lateCollapses = feedStats.lateCollapses.slice().sort(function (a, b) { return a - b; });
   return "collapse " + collapseVariant + " | seen posts " + seenPosts.size +
+    " | late collapse " + lateCollapses.length +
+    (lateCollapses.length ? " (median " + Math.round(lateCollapses[Math.floor(lateCollapses.length / 2)]) + " ms)" : "") +
+    ", list changes " + feedStats.listChanges + ", content shifts " + feedStats.contentShifts + ", scroll jumps " + feedStats.scrollJumps +
     " | released " + imageMemory.released + ", restored " + imageMemory.restored +
     ", restored by instagram " + imageMemory.restoredByInstagram + ", lost " + imageMemory.lost +
     ", marker lost " + imageMemory.markerLost + ", box changed " + imageMemory.boxChanged +
@@ -612,6 +618,259 @@ window.__unreelPageCounts = function () {
     " | " + Math.round(performance.now() - start) + " ms";
 };
 
+// Debug tool (until Phase 7): what Instagram's feed windowing does with collapse D, which jumped in
+// build 47 (black screens, repeated posts). Measured on Home only, nothing changed:
+// - every article's height when first laid out and later ("late collapse": first laid out at full
+//   height and collapsed later, with the delay),
+// - every change of the article list (Instagram removing or adding articles): the measured heights
+//   of the articles removed/added above and below the first visible one, the list's padding and
+//   its other children (whichever is the spacer), and how far the first visible article moved on
+//   screen beyond what scrolling explains ("content shift"),
+// - scroll jumps: scrollY changing by more than half a screen between two scroll events (one
+//   frame) with no finger on the screen.
+// Detail lines are capped per page so the URL log keeps the rest.
+const feedStats = { lateCollapses: [], listChanges: 0, contentShifts: 0, scrollJumps: 0 };
+const watchFeedArticles = (function () {
+  const COLLAPSED = 3;
+  const SHIFT = 50;
+  const lineBudget = { list: 15, shift: 30, jump: 30 };
+  const logLine = function (kind, text) {
+    if (lineBudget[kind] > 0) {
+      lineBudget[kind] -= 1;
+      postToApp({ type: "log", text: text });
+    }
+  };
+  const onFeed = function () {
+    return location.pathname === "/";
+  };
+  const postId = function (article) {
+    if (!article) {
+      return "-";
+    }
+    for (const link of article.querySelectorAll('a[href*="/p/"], a[href*="/reel/"]')) {
+      const match = /^\/(?:[^/]+\/)?(?:p|reel)\/([^/]+)\//.exec(link.getAttribute("href") || "");
+      if (match) {
+        return match[1];
+      }
+    }
+    return "?";
+  };
+  const px = function (value) {
+    return Math.round(value) + "px";
+  };
+
+  // The first visible (not collapsed) article and where it was on screen at the last check.
+  let anchor = null;
+  let anchorTop = 0;
+  let anchorScrollY = 0;
+  const pickAnchor = function () {
+    anchor = null;
+    for (const article of document.getElementsByTagName("article")) {
+      const rect = article.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.height > COLLAPSED) {
+        anchor = article;
+        anchorTop = rect.top;
+        anchorScrollY = window.scrollY;
+        return;
+      }
+    }
+  };
+  const anchorShift = function () {
+    if (!anchor || !anchor.isConnected) {
+      return 0;
+    }
+    return anchor.getBoundingClientRect().top - (anchorTop - (window.scrollY - anchorScrollY));
+  };
+  const checkShift = function (cause) {
+    const shift = anchorShift();
+    if (Math.abs(shift) > SHIFT) {
+      feedStats.contentShifts += 1;
+      logLine("shift", "content shift " + px(shift) + " " + cause + " at y " + px(window.scrollY) + ", first visible " + postId(anchor));
+    }
+    pickAnchor();
+    return shift;
+  };
+
+  const heights = new WeakMap();
+  const resizeObserver = new ResizeObserver(function (entries) {
+    const now = performance.now();
+    for (const entry of entries) {
+      const article = entry.target;
+      if (!article.isConnected) {
+        resizeObserver.unobserve(article);
+        continue;
+      }
+      const height = entry.contentRect.height;
+      const state = heights.get(article);
+      if (!state) {
+        heights.set(article, { first: height, firstAt: now, height: height });
+        continue;
+      }
+      if (height <= COLLAPSED && state.height > COLLAPSED && state.first > COLLAPSED && !state.lateCollapse) {
+        state.lateCollapse = true;
+        feedStats.lateCollapses.push(now - state.firstAt);
+      }
+      state.height = height;
+    }
+    if (onFeed()) {
+      checkShift("after a resize");
+    }
+  });
+  const measuredHeight = function (node) {
+    const articles = node.tagName === "ARTICLE" ? [node] : Array.from(node.getElementsByTagName("article"));
+    return articles.reduce(function (sum, article) {
+      const state = heights.get(article);
+      return sum + (state ? state.height : 0);
+    }, 0);
+  };
+
+  // The element holding the articles (in the captures they're its direct children).
+  let list = null;
+  let listMetrics = null;
+  const metrics = function () {
+    const style = getComputedStyle(list);
+    let others = 0;
+    let otherCount = 0;
+    for (const child of list.children) {
+      if (child.tagName !== "ARTICLE" && child.getElementsByTagName("article").length === 0) {
+        others += child.getBoundingClientRect().height;
+        otherCount += 1;
+      }
+    }
+    return { top: parseFloat(style.paddingTop) || 0, bottom: parseFloat(style.paddingBottom) || 0, others: others, otherCount: otherCount };
+  };
+  const listChanged = function (records) {
+    if (!onFeed() || !list) {
+      return;
+    }
+    const shift = anchorShift();
+    const removed = { above: 0, aboveHeight: 0, below: 0, belowHeight: 0 };
+    const added = { above: 0, aboveHeight: 0, below: 0, belowHeight: 0 };
+    const attributes = [];
+    for (const record of records) {
+      if (record.type === "attributes") {
+        attributes.push(record.attributeName + " " + JSON.stringify((record.oldValue || "").slice(0, 80)) + " → " +
+          JSON.stringify((list.getAttribute(record.attributeName) || "").slice(0, 80)));
+        continue;
+      }
+      for (const node of record.removedNodes) {
+        if (node.nodeType !== 1) {
+          continue;
+        }
+        const next = record.nextSibling;
+        const above = anchor && next && (next === anchor || (anchor.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_PRECEDING));
+        const side = above ? "above" : "below";
+        removed[side] += 1;
+        removed[side + "Height"] += measuredHeight(node);
+      }
+      for (const node of record.addedNodes) {
+        if (node.nodeType !== 1) {
+          continue;
+        }
+        const above = anchor && anchor.isConnected && (anchor.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_PRECEDING);
+        const side = above ? "above" : "below";
+        added[side] += 1;
+        added[side + "Height"] += node.getBoundingClientRect().height;
+      }
+    }
+    const before = listMetrics;
+    listMetrics = metrics();
+    feedStats.listChanges += 1;
+    if (Math.abs(shift) > SHIFT) {
+      feedStats.contentShifts += 1;
+    }
+    logLine(Math.abs(shift) > SHIFT ? "shift" : "list",
+      "feed list: removed " + removed.above + " above (" + px(removed.aboveHeight) + "), " + removed.below + " below (" + px(removed.belowHeight) + ")" +
+      ", added " + added.above + " above (" + px(added.aboveHeight) + "), " + added.below + " below (" + px(added.belowHeight) + ")" +
+      " | padding-top " + px(before.top) + " → " + px(listMetrics.top) + ", padding-bottom " + px(before.bottom) + " → " + px(listMetrics.bottom) +
+      ", other children " + before.otherCount + " (" + px(before.others) + ") → " + listMetrics.otherCount + " (" + px(listMetrics.others) + ")" +
+      (attributes.length ? " | " + attributes.join("; ") : "") +
+      " | content shift " + px(shift) + " at y " + px(window.scrollY) + ", first visible " + postId(anchor));
+    pickAnchor();
+  };
+  const listObserver = new MutationObserver(listChanged);
+  const watchList = function (article) {
+    const parent = article.parentElement;
+    if (!parent || parent === list) {
+      return;
+    }
+    listObserver.disconnect();
+    list = parent;
+    listObserver.observe(list, { childList: true, attributes: true, attributeOldValue: true, attributeFilter: ["style", "class"] });
+    listMetrics = metrics();
+    logLine("list", "feed list found: " + list.children.length + " children, " + list.getElementsByTagName("article").length + " articles" +
+      ", padding-top " + px(listMetrics.top) + ", padding-bottom " + px(listMetrics.bottom) + ", other children " + listMetrics.otherCount + " (" + px(listMetrics.others) + ")");
+  };
+
+  // Scroll jumps: no finger on the screen and more than half a screen in one scroll event.
+  let touching = false;
+  let lastScrollY = window.scrollY;
+  let lastAbove = 0;
+  let lastFirst = null;
+  const articlesAbove = function () {
+    let count = 0;
+    for (const article of document.getElementsByTagName("article")) {
+      if (article.getBoundingClientRect().bottom > 0) {
+        break;
+      }
+      count += 1;
+    }
+    return count;
+  };
+  window.addEventListener("touchstart", function () { touching = true; }, { passive: true, capture: true });
+  window.addEventListener("touchend", function () { touching = false; }, { passive: true, capture: true });
+  window.addEventListener("touchcancel", function () { touching = false; }, { passive: true, capture: true });
+  window.addEventListener("scroll", function () {
+    if (!onFeed()) {
+      return;
+    }
+    const y = window.scrollY;
+    const above = articlesAbove();
+    checkShift("while scrolling");
+    if (!touching && Math.abs(y - lastScrollY) > window.innerHeight / 2) {
+      feedStats.scrollJumps += 1;
+      logLine("jump", "scroll jump " + px(y - lastScrollY) + " at y " + px(lastScrollY) + ", articles above " + lastAbove + " → " + above +
+        ", first visible " + postId(lastFirst) + " → " + postId(anchor));
+    }
+    lastScrollY = y;
+    lastAbove = above;
+    lastFirst = anchor;
+  }, { passive: true });
+
+  // Called with every node added to the page.
+  return function (node) {
+    if (node.nodeType !== 1) {
+      return;
+    }
+    const articles = node.tagName === "ARTICLE" ? [node] : (node.firstElementChild ? node.getElementsByTagName("article") : []);
+    for (const article of articles) {
+      resizeObserver.observe(article);
+      if (onFeed()) {
+        watchList(article);
+      }
+    }
+  };
+})();
+
+watchFeedArticles(document.documentElement);
+
+// Debug tool (until Phase 7): a "page" line 1 s after returning to the feed from another in-page
+// route (comments, a profile, a post), when Instagram remounts the feed.
+let feedPathname = location.pathname;
+const checkReturnToFeed = function () {
+  const pathname = location.pathname;
+  if (pathname === feedPathname) {
+    return;
+  }
+  const from = feedPathname;
+  feedPathname = pathname;
+  if (pathname === "/") {
+    setTimeout(function () {
+      postToApp({ type: "log", text: "page 1 s after returning from " + from + ": " + window.__unreelPageCounts() });
+    }, 1000);
+  }
+};
+
 // Home's feed never removes old posts (collapse A), so their decoded images would pile up until iOS
 // kills the page (build 46: 220 MP decoded). Images in articles more than 3 screen heights above the
 // viewport are released (src/srcset kept in `releasedImages`, a 1x1 placeholder shown) and restored
@@ -623,7 +882,8 @@ window.__unreelPageCounts = function () {
 // The image's rendered size is locked inline while released (the captures strip styles, so how
 // Instagram sizes the media box isn't known) and unlocked once the real image has loaded again.
 // The placeholder's own load event is kept from Instagram's code, which only expects its images.
-// Videos are left alone (their media isn't loaded).
+// Videos are left alone (their media isn't loaded). Only with collapse A: with D, Instagram removes
+// old posts itself.
 const RELEASED_SRC = "data-unreel-src";
 const PLACEHOLDER = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const releasedImages = new Map();
@@ -714,7 +974,7 @@ const imageMemory = { released: 0, restored: 0, restoredByInstagram: 0, lost: 0,
   };
 
   const pass = function () {
-    if (location.pathname !== "/" || document.visibilityState !== "visible") {
+    if (collapseVariant !== "A" || location.pathname !== "/" || document.visibilityState !== "visible") {
       return;
     }
     const start = performance.now();
