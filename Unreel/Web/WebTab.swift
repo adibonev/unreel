@@ -176,6 +176,10 @@ final class WebTab: NSObject {
     @ObservationIgnored private var refreshCover: UIView?
     @ObservationIgnored private var pendingNavigationReason: String?
     @ObservationIgnored private var needsReloadAfterTermination = false
+    // The page's path while it's replaced by about:blank to free memory; reopening goes back to it.
+    @ObservationIgnored private(set) var unloadedPath: String?
+    // Debug tool (until Phase 7): the last page counts, logged again when iOS kills the page.
+    @ObservationIgnored private var lastPageCounts: (text: String, at: Date)?
     // Debug tool (until Phase 7): every URL change and navigation decision, newest last.
     @ObservationIgnored private(set) var urlLog: [String] = []
 
@@ -587,9 +591,44 @@ final class WebTab: NSObject {
 
     // A hidden tab whose web content process iOS killed reloads only when it is shown again.
     func reloadIfTerminated() {
+        if let unloadedPath {
+            self.unloadedPath = nil
+            needsReloadAfterTermination = false
+            pendingNavigationReason = "unloaded (memory warning)"
+            if webView.canGoBack {
+                webView.goBack()
+            } else {
+                load(path: unloadedPath, reason: "unloaded (memory warning)")
+            }
+            return
+        }
         guard needsReloadAfterTermination else { return }
         needsReloadAfterTermination = false
         reload(reason: "web content process terminated while hidden")
+    }
+
+    // A hidden tab frees its page on a memory warning (about:blank, a back entry away) and comes
+    // back like a tab terminated while hidden: when it's opened. False if there's nothing to free.
+    func unload() -> Bool {
+        guard unloadedPath == nil, !needsReloadAfterTermination, let url = webView.url, isInstagram(url: url) else { return false }
+        unloadedPath = path
+        pendingOwnStory = nil
+        webView.load(URLRequest(url: URL(string: "about:blank")!))
+        return true
+    }
+
+    // Debug tool (until Phase 7): DOM and video counts of the page, every 30 s while visible.
+    func logPageCounts() {
+        guard unloadedPath == nil, !needsReloadAfterTermination else { return }
+        Task {
+            let result = try? await webView.callAsyncJavaScript(
+                "return window.__unreelPageCounts ? window.__unreelPageCounts() : null;",
+                contentWorld: .defaultClient
+            )
+            guard let text = result as? String else { return }
+            lastPageCounts = (text, Date())
+            log("page " + text, webView.url)
+        }
     }
 
     private func handleNavMessage(_ body: Any) {
@@ -667,6 +706,10 @@ extension WebTab: WKNavigationDelegate {
     // tab reloads at once (it would stay blank); a hidden one waits until it is shown.
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         log("web content process terminated (iOS)", webView.url)
+        // The page is gone, so its last counts (every 30 s while visible) are what's left.
+        if let last = lastPageCounts {
+            log("last page counts, \(Int(-last.at.timeIntervalSinceNow)) s before: \(last.text)", nil)
+        }
         if store.selectedTab == tab {
             reload(reason: "web content process terminated")
         } else {

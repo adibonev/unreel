@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import UIKit
 import WebKit
 
 // Owns one long-lived WebTab per native tab; tabs are created on first selection.
@@ -66,6 +67,18 @@ final class BrowserStore {
     }
 
     init() {
+        NotificationCenter.default.addObserver(forName: UIApplication.didReceiveMemoryWarningNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.didReceiveMemoryWarning()
+            }
+        }
+        // Debug tool (until Phase 7): the visible tab's page counts in the URL log.
+        Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self, UIApplication.shared.applicationState == .active else { return }
+                self.selectedWebTab?.logPageCounts()
+            }
+        }
         let lastRead = Self.lastOwnStoryRead()
         ownStoryActive = lastRead?.active
         Task {
@@ -88,6 +101,8 @@ final class BrowserStore {
 
     func select(_ tab: Tab) {
         let wasPreloaded = webTabs[tab] != nil
+        // An unloaded tab is going back to its page; a reload now would reload about:blank instead.
+        let wasUnloaded = webTabs[tab]?.unloadedPath != nil
         if tab == selectedTab {
             selectedWebTab?.scrollToTop()
         } else {
@@ -95,7 +110,7 @@ final class BrowserStore {
         }
         guard tab == .profile else { return }
         // The only re-check of your story state that reloads a page: when you open Profile anyway.
-        if ownStoryStale {
+        if ownStoryStale, !wasUnloaded {
             ownStoryStale = false
             webTabs[.profile]?.reload(reason: "story check (opened Profile)")
         } else if !profileOpened, wasPreloaded {
@@ -222,6 +237,14 @@ final class BrowserStore {
         ownStoryFromCircle = false
         webTabs[.home]?.logEvent("own story closed → home")
         open(.home, path: nil)
+    }
+
+    // Hidden tabs free their pages and reload when opened; the visible one keeps its place.
+    private func didReceiveMemoryWarning() {
+        logEvent("memory warning")
+        let unloaded = Tab.allCases.filter { $0 != selectedTab && webTabs[$0]?.unload() == true }
+        selectedWebTab?.logEvent("unloaded hidden tabs (memory warning): \(unloaded.isEmpty ? "none" : unloaded.map(\.rawValue).joined(separator: ", "))")
+        selectedWebTab?.logPageCounts()
     }
 
     func didShowFirstPage() {

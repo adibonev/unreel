@@ -464,6 +464,31 @@ if (config.measure) {
   }, 5000);
 }
 
+// Debug tool (until Phase 7): page size for the URL log (memory). "Filtered" videos are inside an
+// element our filters hide or collapse (content rules, CSS rules for this path, observer-hidden).
+window.__unreelPageCounts = function () {
+  const selectors = config.contentRuleSelectors.map(function (rule) { return rule.selector; })
+    .concat(config.css.filter(function (rule) {
+      return (rule.collapse || !rule.declarations) && (!rule.path || new RegExp(rule.path).test(location.pathname));
+    }).map(function (rule) { return rule.selector; }))
+    .concat(["[" + HIDDEN + "]"]);
+  const filtered = function (video) {
+    return selectors.some(function (selector) {
+      try {
+        return video.closest(selector) !== null;
+      } catch (error) {
+        return false;
+      }
+    });
+  };
+  const videos = Array.from(document.querySelectorAll("video"));
+  const loaded = function (video) { return video.readyState > 0; };
+  const inFiltered = videos.filter(filtered);
+  return "nodes " + document.getElementsByTagName("*").length +
+    " | videos " + videos.length + " (media loaded " + videos.filter(loaded).length + ")" +
+    " | in filtered " + inFiltered.length + " (media loaded " + inFiltered.filter(loaded).length + ")";
+};
+
 window.__unreelPerfReport = function () {
   if (!config.measure) {
     return "Measure performance is off.";
