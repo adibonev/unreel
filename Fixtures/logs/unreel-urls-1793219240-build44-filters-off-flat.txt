@@ -1,0 +1,53 @@
+== home ==
+22:26:02,375 url https://www.instagram.com/?variant=following
+22:26:02,376 own story at start: none (read 0 min ago) -
+22:26:02,457 navigate (start) https://www.instagram.com/?variant=following
+22:26:05,361 first draw https://www.instagram.com/?variant=following
+22:26:05,366 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+22:26:07,460 preload waits: you are scrolling -
+22:26:07,732 perf / | observer 9 runs (1.8/s), 2 ms, max 1 ms | top - | nav 5 runs, 2 ms | mutations 1136 | stalls 6: 75ms@0.4s /, 137ms@0.6s /, 60ms@1.1s /, 70ms@2.6s /, 68ms@2.8s /, 59ms@2.9s / -
+22:26:11,087 preload waits: you are scrolling -
+22:26:12,732 perf / | observer 10 runs (2/s), 0 ms, max 0 ms | top - | nav 10 runs, 0 ms | mutations 52 | stalls 6: 59ms@5.6s /, 70ms@5.7s /, 53ms@6.8s /, 65ms@6.9s /, 63ms@9.1s /, 73ms@9.1s / -
+22:26:17,732 perf / | observer 17 runs (3.4/s), 1 ms, max 1 ms | top - | nav 17 runs, 0 ms | mutations 72 | stalls 4: 246ms@10.5s /, 59ms@10.7s /, 91ms@12.4s /, 70ms@14.7s / -
+22:26:22,732 perf / | observer 20 runs (4/s), 0 ms, max 0 ms | top - | nav 20 runs, 0 ms | mutations 97 | stalls 2: 83ms@16s /, 76ms@18.5s / -
+22:26:27,732 perf / | observer 13 runs (2.6/s), 0 ms, max 0 ms | top - | nav 13 runs, 0 ms | mutations 52 | stalls 2: 59ms@22.1s /, 59ms@22.1s / -
+22:26:32,744 perf / | observer 17 runs (3.4/s), 2 ms, max 1 ms | top - | nav 17 runs, 0 ms | mutations 92 | stalls 4: 55ms@25.4s /, 70ms@25.4s /, 66ms@25.5s /, 61ms@28.9s / -
+22:26:34,190 page nodes 1213 | videos 1 (media loaded 0) | in filtered 0 (media loaded 0) https://www.instagram.com/?variant=following
+22:26:37,749 perf / | observer 17 runs (3.4/s), 0 ms, max 0 ms | top - | nav 17 runs, 0 ms | mutations 61 | stalls 4: 66ms@31.9s /, 53ms@32.2s /, 78ms@33.2s /, 53ms@34.3s / -
+22:26:42,751 perf / | observer 21 runs (4.2/s), 0 ms, max 0 ms | top - | nav 21 runs, 0 ms | mutations 96 | stalls 4: 61ms@35.4s /, 70ms@35.5s /, 53ms@38.6s /, 60ms@39.9s / -
+22:26:47,755 perf / | observer 12 runs (2.4/s), 0 ms, max 0 ms | top - | nav 12 runs, 0 ms | mutations 48 | stalls 2: 57ms@41.9s /, 58ms@42s / -
+22:26:52,758 perf / | observer 17 runs (3.4/s), 0 ms, max 0 ms | top - | nav 17 runs, 0 ms | mutations 85 | stalls 5: 81ms@45.4s /, 59ms@46.1s /, 69ms@46.2s /, 60ms@48.8s /, 53ms@48.8s / -
+22:26:57,793 perf / | observer 18 runs (3.6/s), 0 ms, max 0 ms | top - | nav 18 runs, 0 ms | mutations 75 | stalls 4: 55ms@52.3s /, 56ms@54.6s /, 64ms@55s /, 56ms@55s / -
+22:27:02,795 perf / | observer 23 runs (4.6/s), 1 ms, max 1 ms | top - | nav 23 runs, 0 ms | mutations 86 | stalls 3: 57ms@55.4s /, 72ms@58.5s /, 58ms@58.6s / -
+22:27:03,293 page nodes 1205 | videos 2 (media loaded 0) | in filtered 0 (media loaded 0) https://www.instagram.com/?variant=following
+22:27:07,799 perf / | observer 6 runs (1.2/s), 0 ms, max 0 ms | top - | nav 6 runs, 0 ms | mutations 30 | stalls 4: 51ms@61.4s /, 54ms@61.5s /, 53ms@62.7s /, 74ms@64.8s / -
+22:27:12,803 perf / | observer 10 runs (2/s), 0 ms, max 0 ms | top - | nav 10 runs, 0 ms | mutations 58 | stalls 1: 51ms@68.9s / -
+22:27:17,807 perf / | observer 19 runs (3.8/s), 0 ms, max 0 ms | top - | nav 19 runs, 0 ms | mutations 98 | stalls 6: 59ms@70.2s /, 60ms@70.3s /, 107ms@70.5s /, 56ms@70.5s /, 74ms@73s /, 57ms@73s / -
+
+== search ==
+22:26:12,144 url https://www.instagram.com/explore/search/
+22:26:12,208 navigate (preload) https://www.instagram.com/explore/search/
+22:26:12,736 first draw https://www.instagram.com/explore/search/
+22:26:12,772 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+22:26:17,539 perf /explore/search/ | observer 9 runs (1.8/s), 2 ms, max 1 ms | top - | nav 6 runs, 1 ms | mutations 371 | stalls 7: 76ms@0.3s /explore/search/, 62ms@0.4s /explore/search/, 307ms@0.7s /explore/search/, 51ms@0.7s /explore/search/, 101ms@0.9s /explore/search/, 94ms@1s /explore/search/, 61ms@4.2s /explore/search/ -
+22:26:27,540 perf /explore/search/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top - | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+22:26:42,543 perf /explore/search/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 68ms@27.9s /explore/search/ -
+22:27:12,565 perf /explore/search/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 2: 51ms@59.1s /explore/search/, 51ms@59.3s /explore/search/ -
+
+== messages ==
+22:26:08,499 url https://www.instagram.com/direct/inbox/
+22:26:08,563 navigate (preload) https://www.instagram.com/direct/inbox/
+22:26:09,071 first draw https://www.instagram.com/direct/inbox/
+22:26:09,100 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+22:26:13,891 perf /direct/inbox/ | observer 7 runs (1.4/s), 0 ms, max 0 ms | top - | nav 3 runs, 1 ms | mutations 353 | stalls 7: 109ms@0.3s /direct/inbox/, 172ms@0.5s /direct/inbox/, 54ms@0.7s /direct/inbox/, 81ms@0.8s /direct/inbox/, 52ms@0.8s /direct/inbox/, 57ms@4.1s /direct/inbox/, 78ms@4.2s /direct/inbox/ -
+22:26:23,892 perf /direct/inbox/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top - | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+
+== profile ==
+22:26:14,849 url https://www.instagram.com/adibonev/
+22:26:14,924 navigate (preload) https://www.instagram.com/adibonev/
+22:26:15,527 first draw https://www.instagram.com/adibonev/
+22:26:15,588 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+22:26:20,175 perf /adibonev/ | observer 10 runs (2/s), 3 ms, max 1 ms | top - | nav 5 runs, 1 ms | mutations 386 | stalls 11: 69ms@0.4s /adibonev/, 68ms@0.6s /adibonev/, 74ms@0.8s /adibonev/, 55ms@1.3s /adibonev/, 51ms@1.3s /adibonev/, 74ms@1.5s /adibonev/, 185ms@1.7s /adibonev/, 176ms@1.9s /adibonev/, 58ms@2s /adibonev/, 54ms@2.2s /adibonev/, 142ms@2.8s /adibonev/ -
+22:26:30,178 perf /adibonev/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top - | nav 1 runs, 0 ms | mutations 1 | stalls 1: 69ms@14.1s /adibonev/ -
+22:26:55,188 perf /adibonev/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 52ms@35.6s /adibonev/ -
+22:27:15,205 perf /adibonev/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 56ms@56.5s /adibonev/ -
