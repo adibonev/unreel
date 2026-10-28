@@ -1,0 +1,72 @@
+== home ==
+22:06:49,356 url https://www.instagram.com/?variant=following
+22:06:49,357 own story at start: none (read 801 min ago) -
+22:06:49,569 navigate (start) https://www.instagram.com/?variant=following
+22:06:53,790 first draw https://www.instagram.com/?variant=following
+22:06:53,800 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+22:07:19,188 page nodes 1040 | videos 0 (media loaded 0) | in filtered 0 (media loaded 0) https://www.instagram.com/?variant=following
+22:07:32,288 app background -
+22:07:57,574 app foreground -
+22:08:49,188 page nodes 2134 | videos 7 (media loaded 0) | in filtered 5 (media loaded 0) https://www.instagram.com/?variant=following
+22:09:19,191 page nodes 2746 | videos 9 (media loaded 2) | in filtered 5 (media loaded 0) https://www.instagram.com/?variant=following
+22:09:46,188 app background -
+22:10:30,784 app foreground -
+22:10:33,611 navigate (pull-to-refresh) https://www.instagram.com/?variant=following
+22:10:36,966 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+22:11:01,535 page nodes 4537 | videos 12 (media loaded 0) | in filtered 11 (media loaded 0) https://www.instagram.com/?variant=following
+22:11:19,187 page nodes 6371 | videos 19 (media loaded 0) | in filtered 16 (media loaded 0) https://www.instagram.com/?variant=following
+22:11:49,186 page nodes 6371 | videos 19 (media loaded 0) | in filtered 16 (media loaded 0) https://www.instagram.com/?variant=following
+22:12:19,186 page nodes 6590 | videos 19 (media loaded 0) | in filtered 16 (media loaded 0) https://www.instagram.com/?variant=following
+22:12:49,187 page nodes 6734 | videos 19 (media loaded 0) | in filtered 16 (media loaded 0) https://www.instagram.com/?variant=following
+22:13:14,400 app background -
+22:13:19,247 app foreground -
+22:13:49,641 page nodes 8951 | videos 32 (media loaded 0) | in filtered 29 (media loaded 0) https://www.instagram.com/?variant=following
+22:14:26,459 page nodes 12585 | videos 48 (media loaded 1) | in filtered 45 (media loaded 0) https://www.instagram.com/?variant=following
+22:14:49,475 page nodes 16598 | videos 66 (media loaded 1) | in filtered 59 (media loaded 0) https://www.instagram.com/?variant=following
+22:14:51,617 web content process terminated (iOS) https://www.instagram.com/?variant=following
+22:14:51,617 last page counts, 2 s before: nodes 16598 | videos 66 (media loaded 1) | in filtered 59 (media loaded 0) -
+22:14:51,850 navigate (web content process terminated) https://www.instagram.com/?variant=following
+22:14:54,743 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+22:15:19,187 page nodes 996 | videos 2 (media loaded 0) | in filtered 2 (media loaded 0) https://www.instagram.com/?variant=following
+
+== search ==
+22:06:58,657 url https://www.instagram.com/explore/search/
+22:06:58,728 navigate (preload) https://www.instagram.com/explore/search/
+22:07:00,113 first draw https://www.instagram.com/explore/search/
+22:07:00,141 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+22:07:32,288 app background -
+22:07:57,574 app foreground -
+22:09:46,188 app background -
+22:10:30,784 app foreground -
+22:13:14,400 app background -
+22:13:19,247 app foreground -
+
+== messages ==
+22:06:55,899 url https://www.instagram.com/direct/inbox/
+22:06:55,988 navigate (preload) https://www.instagram.com/direct/inbox/
+22:06:56,546 first draw https://www.instagram.com/direct/inbox/
+22:06:56,575 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+22:07:32,288 app background -
+22:07:57,574 app foreground -
+22:09:46,188 app background -
+22:10:30,784 app foreground -
+22:13:14,400 app background -
+22:13:19,247 app foreground -
+
+== profile ==
+22:07:02,228 url https://www.instagram.com/adibonev/
+22:07:02,305 navigate (preload) https://www.instagram.com/adibonev/
+22:07:02,860 first draw https://www.instagram.com/adibonev/
+22:07:02,888 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+22:07:32,288 app background -
+22:07:57,574 app foreground -
+22:08:14,213 navigate (story check (opened Profile)) https://www.instagram.com/adibonev/
+22:08:14,837 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+22:08:20,074 page nodes 900 | videos 0 (media loaded 0) | in filtered 0 (media loaded 0) https://www.instagram.com/adibonev/
+22:08:30,985 url https://www.instagram.com/adibonev/saved/
+22:08:32,886 url https://www.instagram.com/adibonev/reposts/
+22:08:35,583 url https://www.instagram.com/adibonev/tagged/
+22:09:46,188 app background -
+22:10:30,784 app foreground -
+22:13:14,400 app background -
+22:13:19,247 app foreground -
