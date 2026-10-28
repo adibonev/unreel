@@ -17,14 +17,15 @@ let recent = newRecent();
 
 // Items in Instagram's scrolling lists stay in the layout (1px, invisible, zero width in a row):
 // display:none on them stops infinite scroll, which waits for those items to come into view.
-// Experiment (debug switch "Collapse variant", until a winner is picked from device logs): with A,
-// Instagram's feed stops removing old posts (nodes 1000 → 16600 in 4 min, then iOS kills Home).
-// B keeps the normal width, C also drops visibility:hidden, D is C at 2px.
+// D is the default: normal width, 2px, invisible by opacity. With width 0 (A), Instagram's feed
+// never removed old posts (nodes 1000 → 16600 in 4 min, then iOS killed Home); with D it keeps
+// ~1100–1900 (build 46). B keeps the normal width, C also drops visibility:hidden, D is C at 2px;
+// the debug switch "Collapse variant" stays for build 47 only.
 const COLLAPSE_A = [
   "height: 1px", "min-height: 0", "max-height: 1px", "flex: 0 0 0px", "width: 0", "min-width: 0", "max-width: 0",
   "margin: 0", "padding: 0", "border: 0", "overflow: hidden", "visibility: hidden", "opacity: 0", "pointer-events: none"
 ];
-let collapseVariant = "A";
+let collapseVariant = "D";
 const collapseDeclarations = function () {
   let declarations = COLLAPSE_A;
   if (collapseVariant !== "A") {
@@ -541,7 +542,7 @@ window.__unreelPageCounts = function () {
     return Math.round(pixels / 1e5) / 10;
   };
   const filteredImages = images.filter(filtered);
-  return "collapse " + collapseVariant + " | nodes " + document.getElementsByTagName("*").length +
+  return "collapse " + collapseVariant + " | seen posts " + seenPosts.size + " | nodes " + document.getElementsByTagName("*").length +
     " | articles " + articles.length + " (in filtered " + articles.filter(filtered).length + ")" +
     " | img " + images.length + ", decoded " + images.filter(decoded).length + ", " + megapixels(images) + " MP" +
     " (in filtered " + filteredImages.length + ", decoded " + filteredImages.filter(decoded).length + ", " + megapixels(filteredImages) + " MP)" +
@@ -552,6 +553,9 @@ window.__unreelPageCounts = function () {
 
 // Debug tool (until Phase 7): the collapse experiment must keep infinite scroll working. Logged
 // once per stall when Home's feed gets no new article for 10 s of continuous scrolling.
+// "seen posts" counts distinct post ids ever linked from an article on this page (reels included),
+// so it keeps growing while Instagram removes old articles.
+const seenPosts = new Set();
 (function () {
   const seenArticles = new WeakSet();
   let lastNewArticle = performance.now();
@@ -570,6 +574,12 @@ window.__unreelPageCounts = function () {
       return;
     }
     const now = performance.now();
+    for (const link of document.querySelectorAll('article a[href*="/p/"], article a[href*="/reel/"]')) {
+      const match = /^\/(?:[^/]+\/)?(?:p|reel)\/([^/]+)\//.exec(link.getAttribute("href") || "");
+      if (match) {
+        seenPosts.add(match[1]);
+      }
+    }
     for (const article of document.querySelectorAll("article")) {
       if (!seenArticles.has(article)) {
         seenArticles.add(article);

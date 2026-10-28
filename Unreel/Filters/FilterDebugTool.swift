@@ -37,12 +37,13 @@ enum DebugSwitches {
         set { defaults.set(newValue, forKey: "debug.measurePerformance") }
     }
 
-    // Experiment: how hidden feed posts are collapsed (A = current, see FilterScript.js). Read at
+    // Experiment: how hidden feed posts are collapsed (D = default, see FilterScript.js). Read at
     // every page start, so a change applies on the next load (pull-to-refresh), no force quit.
     static let collapseVariants = ["A", "B", "C", "D"]
     static var collapseVariant: String {
-        get { defaults.string(forKey: "debug.collapseVariant") ?? "A" }
-        set { defaults.set(newValue, forKey: "debug.collapseVariant") }
+        // New key in build 47: the build-46 test left "A" stored, and D is now the default.
+        get { defaults.string(forKey: "debug.collapseVariant47") ?? "D" }
+        set { defaults.set(newValue, forKey: "debug.collapseVariant47") }
     }
 
     static var summary: String {
@@ -52,7 +53,7 @@ enum DebugSwitches {
             disabledRules.isEmpty ? nil : "rules OFF: " + disabledRules.sorted().joined(separator: ", "),
             feedCorrectionOff ? "following correction OFF" : nil,
             preloadOff ? "preload OFF" : nil,
-            collapseVariant == "A" ? nil : "collapse " + collapseVariant,
+            collapseVariant == "D" ? nil : "collapse " + collapseVariant,
         ].compactMap { $0 }.joined(separator: "; ").ifEmpty("all filters ON, preload ON")
     }
 }

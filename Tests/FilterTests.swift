@@ -123,8 +123,9 @@ final class FilterTests: XCTestCase {
 
         let result = try await webView.callAsyncJavaScript(
             """
-            // Collapsed list items keep a 1px box but are invisible.
-            const isHidden = el => el.getClientRects().length === 0 || getComputedStyle(el).visibility === "hidden";
+            // Collapsed list items keep a 2px box but are invisible (opacity 0 on them or an ancestor).
+            const transparent = el => { for (let n = el; n; n = n.parentElement) { if (getComputedStyle(n).opacity === "0") return true; } return false; };
+            const isHidden = el => el.getClientRects().length === 0 || getComputedStyle(el).visibility === "hidden" || transparent(el);
             const errors = [];
             for (const selector of hidden) {
               const elements = [...document.querySelectorAll(selector)];
