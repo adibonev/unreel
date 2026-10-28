@@ -1,0 +1,84 @@
+== home ==
+23:06:57,435 url https://www.instagram.com/?variant=following
+23:06:57,437 own story at start: none (read 11 min ago) -
+23:06:57,545 navigate (start) https://www.instagram.com/?variant=following
+23:07:00,439 first draw https://www.instagram.com/?variant=following
+23:07:00,882 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+23:07:03,038 perf / | observer 10 runs (2/s), 8 ms, max 1 ms | top yourStory 2, appBanner 1, silenceHiddenReels 1 | nav 6 runs, 2 ms | mutations 1121 | stalls 6: 87ms@0.5s /, 136ms@0.7s /, 60ms@2.6s /, 60ms@2.6s /, 103ms@2.9s /, 77ms@4.9s / -
+23:07:08,039 perf / | observer 2 runs (0.4/s), 1 ms, max 1 ms | top yourStory 1, appBanner 0, silenceHiddenReels 0 | nav 2 runs, 0 ms | mutations 3 | stalls 3: 60ms@5.7s /, 103ms@5.9s /, 73ms@6.3s / -
+23:07:13,046 perf / | observer 4 runs (0.8/s), 3 ms, max 1 ms | top yourStory 2, silenceHiddenReels 1, appBanner 0 | nav 4 runs, 0 ms | mutations 18 | stalls 2: 66ms@13.6s /, 113ms@14.9s / -
+23:07:18,084 perf / | observer 9 runs (1.8/s), 10 ms, max 2 ms | top yourStory 6, appBanner 2, silenceHiddenReels 1 | nav 9 runs, 0 ms | mutations 40 | stalls 4: 53ms@18.4s /, 74ms@18.5s /, 114ms@18.6s /, 143ms@18.8s / -
+23:07:23,102 perf / | observer 10 runs (2/s), 16 ms, max 3 ms | top silenceHiddenReels 7, yourStory 4, appBanner 1 | nav 10 runs, 0 ms | mutations 67 | stalls 7: 94ms@20.2s /, 77ms@21.8s /, 67ms@21.9s /, 62ms@24.7s /, 93ms@24.8s /, 62ms@24.9s /, 67ms@24.9s / -
+23:07:28,030 page collapse A | seen posts 34 | released 49, restored 0, box changed 0, pass max 3 ms | nodes 4602 | articles 28 (in filtered 17) | img 77, decoded 47, 44.4 MP (in filtered 38, decoded 12, 9.6 MP) | videos 17 (media loaded 0) | in filtered 17 (media loaded 0) | 4 ms https://www.instagram.com/?variant=following
+23:07:28,104 perf / | observer 12 runs (2.4/s), 25 ms, max 5 ms | top yourStory 12, silenceHiddenReels 4, appBanner 2 | nav 12 runs, 0 ms | mutations 41 | stalls 2: 64ms@27.3s /, 71ms@27.9s / -
+23:07:33,106 perf / | observer 7 runs (1.4/s), 9 ms, max 2 ms | top yourStory 5, appBanner 2, silenceHiddenReels 2 | nav 7 runs, 0 ms | mutations 19 | stalls 4: 52ms@33s /, 56ms@34.4s /, 51ms@35s /, 54ms@35s / -
+23:07:38,115 perf / | observer 8 runs (1.6/s), 12 ms, max 2 ms | top yourStory 5, silenceHiddenReels 3, appBanner 2 | nav 8 runs, 0 ms | mutations 24 | stalls 0 -
+23:07:43,119 perf / | observer 8 runs (1.6/s), 11 ms, max 2 ms | top yourStory 6, silenceHiddenReels 2, appBanner 1 | nav 8 runs, 0 ms | mutations 24 | stalls 1: 68ms@40.4s / -
+23:07:48,122 perf / | observer 1 runs (0.2/s), 4 ms, max 4 ms | top yourStory 2, silenceHiddenReels 1, appBanner 0 | nav 1 runs, 0 ms | mutations 2 | stalls 0 -
+23:07:51,689 dialog open https://www.instagram.com/?variant=following
+23:07:53,127 perf / | observer 7 runs (1.4/s), 13 ms, max 4 ms | top yourStory 5, silenceHiddenReels 4, appBanner 1 | nav 7 runs, 0 ms | mutations 19 | stalls 5: 82ms@53.6s /, 56ms@53.7s /, 61ms@53.7s /, 69ms@53.9s /, 63ms@54.1s / -
+23:07:54,438 dialog closed https://www.instagram.com/?variant=following
+23:07:58,172 page collapse A | seen posts 47 | released 97, restored 0, box changed 0, pass max 3 ms | nodes 5146 | articles 31 (in filtered 10) | img 95, decoded 34, 17.3 MP (in filtered 24, decoded 5, 3.1 MP) | videos 10 (media loaded 0) | in filtered 10 (media loaded 0) | 7 ms https://www.instagram.com/?variant=following
+23:07:58,204 perf / | observer 6 runs (1.2/s), 10 ms, max 2 ms | top yourStory 4, silenceHiddenReels 2, appBanner 1 | nav 6 runs, 0 ms | mutations 32 | stalls 3: 59ms@56.3s /, 51ms@57.4s /, 122ms@60.1s / -
+23:08:03,206 perf / | observer 20 runs (4/s), 45 ms, max 6 ms | top yourStory 17, silenceHiddenReels 9, appBanner 8 | nav 20 runs, 0 ms | mutations 79 | stalls 7: 65ms@60.2s /, 73ms@60.3s /, 77ms@60.6s /, 103ms@63.4s /, 76ms@63.5s /, 64ms@63.6s /, 62ms@63.8s / -
+23:08:08,211 perf / | observer 6 runs (1.2/s), 18 ms, max 4 ms | top yourStory 9, appBanner 4, silenceHiddenReels 2 | nav 6 runs, 0 ms | mutations 51 | stalls 6: 123ms@66.3s /, 191ms@66.5s /, 71ms@68.9s /, 51ms@69.3s /, 107ms@69.5s /, 60ms@69.5s / -
+23:08:13,215 perf / | observer 7 runs (1.4/s), 20 ms, max 5 ms | top yourStory 9, appBanner 4, silenceHiddenReels 4 | nav 7 runs, 0 ms | mutations 32 | stalls 7: 55ms@70.3s /, 92ms@70.8s /, 57ms@73s /, 144ms@73.2s /, 84ms@73.3s /, 61ms@73.3s /, 77ms@73.4s / -
+23:08:18,218 perf / | observer 9 runs (1.8/s), 25 ms, max 4 ms | top yourStory 9, silenceHiddenReels 6, appBanner 5 | nav 9 runs, 0 ms | mutations 47 | stalls 3: 55ms@78.4s /, 124ms@79.7s /, 58ms@79.8s / -
+23:08:23,222 perf / | observer 10 runs (2/s), 26 ms, max 4 ms | top yourStory 12, silenceHiddenReels 5, appBanner 4 | nav 10 runs, 0 ms | mutations 25 | stalls 2: 58ms@80.3s /, 107ms@80.6s / -
+23:08:27,932 page collapse A | seen posts 103 | released 237, restored 0, box changed 0, pass max 4 ms | nodes 9310 | articles 59 (in filtered 29) | img 165, decoded 51, 33.2 MP (in filtered 63, decoded 11, 11.2 MP) | videos 32 (media loaded 1) | in filtered 29 (media loaded 0) | 8 ms https://www.instagram.com/?variant=following
+23:08:28,226 perf / | observer 18 runs (3.6/s), 56 ms, max 4 ms | top yourStory 22, silenceHiddenReels 13, appBanner 6 | nav 18 runs, 0 ms | mutations 76 | stalls 11: 58ms@86.5s /, 71ms@86.8s /, 61ms@87.2s /, 158ms@87.3s /, 95ms@87.4s /, 61ms@87.6s /, 52ms@87.9s /, 51ms@89.7s /, 161ms@89.8s /, 74ms@89.9s /, 51ms@90s / -
+23:08:33,232 perf / | observer 15 runs (3/s), 51 ms, max 4 ms | top yourStory 22, silenceHiddenReels 10, appBanner 6 | nav 15 runs, 0 ms | mutations 68 | stalls 7: 130ms@90.3s /, 56ms@90.9s /, 51ms@91s /, 184ms@93.6s /, 76ms@93.6s /, 57ms@93.7s /, 53ms@94.5s / -
+23:08:38,235 perf / | observer 11 runs (2.2/s), 42 ms, max 5 ms | top yourStory 20, silenceHiddenReels 9, appBanner 4 | nav 11 runs, 0 ms | mutations 41 | stalls 6: 51ms@96.7s /, 176ms@96.9s /, 55ms@96.9s /, 51ms@97.3s /, 63ms@99.8s /, 129ms@99.9s / -
+23:08:43,238 perf / | observer 6 runs (1.2/s), 29 ms, max 6 ms | top yourStory 13, silenceHiddenReels 7, appBanner 4 | nav 6 runs, 0 ms | mutations 19 | stalls 5: 100ms@101s /, 66ms@102.5s /, 67ms@102.7s /, 68ms@103.9s /, 61ms@104s / -
+23:08:48,242 perf / | observer 20 runs (4/s), 71 ms, max 5 ms | top yourStory 33, silenceHiddenReels 13, appBanner 12 | nav 20 runs, 0 ms | mutations 53 | stalls 0 -
+23:08:53,254 perf / | observer 11 runs (2.2/s), 50 ms, max 6 ms | top yourStory 19, silenceHiddenReels 12, appBanner 6 | nav 11 runs, 0 ms | mutations 76 | stalls 13: 57ms@110.7s /, 187ms@110.9s /, 167ms@111.1s /, 138ms@111.2s /, 105ms@111.4s /, 80ms@112.3s /, 59ms@113.6s /, 190ms@113.8s /, 108ms@113.9s /, 57ms@114s /, 154ms@114.5s /, 67ms@114.9s /, 53ms@114.9s / -
+23:08:58,390 perf / | observer 10 runs (2/s), 44 ms, max 5 ms | top yourStory 17, silenceHiddenReels 9, appBanner 5 | nav 10 runs, 0 ms | mutations 63 | stalls 9: 59ms@115.9s /, 86ms@116.7s /, 238ms@116.9s /, 122ms@117s /, 65ms@117.1s /, 77ms@117.2s /, 60ms@119.8s /, 291ms@120.1s /, 177ms@120.3s / -
+23:09:00,973 page collapse A | seen posts 167 | released 435, restored 0, box changed 0, pass max 7 ms | nodes 13415 | articles 85 (in filtered 38) | img 246, decoded 36, 15.6 MP (in filtered 99, decoded 12, 5.2 MP) | videos 43 (media loaded 1) | in filtered 38 (media loaded 0) | 11 ms https://www.instagram.com/?variant=following
+23:09:03,386 perf / | observer 9 runs (1.8/s), 45 ms, max 7 ms | top yourStory 20, silenceHiddenReels 9, appBanner 4 | nav 9 runs, 0 ms | mutations 57 | stalls 5: 126ms@120.4s /, 63ms@123.1s /, 270ms@123.4s /, 90ms@123.5s /, 205ms@123.7s / -
+23:09:08,427 perf / | observer 9 runs (1.8/s), 40 ms, max 5 ms | top yourStory 18, silenceHiddenReels 10, appBanner 5 | nav 9 runs, 0 ms | mutations 35 | stalls 4: 54ms@128.1s /, 55ms@128.3s /, 78ms@130.1s /, 268ms@130.4s / -
+23:09:13,428 perf / | observer 12 runs (2.4/s), 69 ms, max 8 ms | top yourStory 28, silenceHiddenReels 20, appBanner 5 | nav 12 runs, 0 ms | mutations 54 | stalls 11: 113ms@130.5s /, 107ms@130.6s /, 61ms@130.9s /, 55ms@131s /, 191ms@131.3s /, 71ms@133.1s /, 224ms@133.4s /, 102ms@133.5s /, 56ms@133.6s /, 71ms@133.9s /, 74ms@134s / -
+23:09:18,432 perf / | observer 9 runs (1.8/s), 66 ms, max 20 ms | top yourStory 32, silenceHiddenReels 12, appBanner 9 | nav 9 runs, 0 ms | mutations 58 | stalls 12: 80ms@136.3s /, 299ms@136.6s /, 111ms@136.8s /, 76ms@136.8s /, 76ms@137.9s /, 72ms@138.9s /, 93ms@139.5s /, 368ms@139.9s /, 149ms@140s /, 72ms@140.1s /, 68ms@140.3s /, 62ms@140.4s / -
+23:09:23,453 perf / | observer 15 runs (3/s), 101 ms, max 10 ms | top yourStory 46, silenceHiddenReels 20, appBanner 14 | nav 15 runs, 0 ms | mutations 68 | stalls 20: 95ms@140.5s /, 55ms@140.6s /, 61ms@141.8s /, 64ms@142.1s /, 203ms@142.3s /, 83ms@142.4s /, 66ms@142.7s /, 108ms@142.9s /, 229ms@143.1s /, 62ms@143.1s /, 51ms@143.2s /, 98ms@143.3s /, 64ms@143.4s /, 65ms@143.5s /, 77ms@143.7s /, 51ms@143.8s /, 76ms@143.8s /, 106ms@144s /, 100ms@144.3s /, 61ms@144.6s / -
+23:09:28,566 perf / | observer 18 runs (3.6/s), 137 ms, max 11 ms | top yourStory 60, silenceHiddenReels 32, appBanner 20 | nav 18 runs, 0 ms | mutations 119 | stalls 20: 56ms@145.4s /, 111ms@145.5s /, 56ms@145.6s /, 53ms@145.7s /, 102ms@145.8s /, 103ms@145.9s /, 191ms@146.1s /, 70ms@146.2s /, 67ms@146.2s /, 96ms@146.3s /, 54ms@146.5s /, 55ms@146.5s /, 79ms@146.7s /, 88ms@146.8s /, 85ms@146.9s /, 136ms@147s /, 108ms@147.1s /, 146ms@147.3s /, 67ms@147.3s /, 127ms@147.5s / -
+23:09:33,584 perf / | observer 20 runs (4/s), 131 ms, max 9 ms | top yourStory 57, silenceHiddenReels 30, appBanner 17 | nav 19 runs, 0 ms | mutations 70 | stalls 20: 78ms@150.6s /, 71ms@150.9s /, 73ms@150.9s /, 54ms@151.4s /, 72ms@151.7s /, 73ms@152.6s /, 51ms@152.7s /, 55ms@153.1s /, 57ms@153.1s /, 74ms@153.5s /, 66ms@153.7s /, 81ms@153.9s /, 59ms@154.1s /, 101ms@154.2s /, 73ms@154.3s /, 69ms@154.6s /, 68ms@155s /, 53ms@155.1s /, 58ms@155.2s /, 68ms@155.4s / -
+
+== search ==
+23:07:05,347 url https://www.instagram.com/explore/search/
+23:07:05,415 navigate (preload) https://www.instagram.com/explore/search/
+23:07:06,355 first draw https://www.instagram.com/explore/search/
+23:07:06,365 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+23:07:10,803 perf /explore/search/ | observer 11 runs (2.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 5 runs, 1 ms | mutations 372 | stalls 7: 82ms@0.3s /explore/search/, 127ms@0.5s /explore/search/, 66ms@0.6s /explore/search/, 53ms@0.6s /explore/search/, 67ms@0.9s /explore/search/, 62ms@1.2s /explore/search/, 55ms@4s /explore/search/ -
+23:07:20,803 perf /explore/search/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+23:07:35,805 perf /explore/search/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 52ms@27.2s /explore/search/ -
+23:08:40,856 perf /explore/search/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 2: 57ms@94.7s /explore/search/, 95ms@94.9s /explore/search/ -
+23:09:10,880 perf /explore/search/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 66ms@122.3s /explore/search/ -
+23:09:25,891 perf /explore/search/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 52ms@139.2s /explore/search/ -
+23:09:30,895 perf /explore/search/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 2: 104ms@141.6s /explore/search/, 53ms@142.1s /explore/search/ -
+23:09:35,898 perf /explore/search/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 55ms@145.4s /explore/search/ -
+
+== messages ==
+23:07:02,552 url https://www.instagram.com/direct/inbox/
+23:07:02,624 navigate (preload) https://www.instagram.com/direct/inbox/
+23:07:03,240 first draw https://www.instagram.com/direct/inbox/
+23:07:03,274 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+23:07:08,036 perf /direct/inbox/ | observer 8 runs (1.6/s), 3 ms, max 1 ms | top silenceDmSharedReel 1, appBanner 0, silenceHiddenReels 0 | nav 4 runs, 0 ms | mutations 355 | stalls 8: 131ms@0.4s /direct/inbox/, 125ms@0.5s /direct/inbox/, 83ms@0.6s /direct/inbox/, 54ms@0.8s /direct/inbox/, 113ms@0.9s /direct/inbox/, 105ms@1s /direct/inbox/, 83ms@1.3s /direct/inbox/, 69ms@1.4s /direct/inbox/ -
+23:07:18,040 perf /direct/inbox/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+23:07:33,042 perf /direct/inbox/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 52ms@30s /direct/inbox/ -
+23:08:43,096 perf /direct/inbox/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 3: 51ms@97.5s /direct/inbox/, 60ms@97.6s /direct/inbox/, 64ms@97.7s /direct/inbox/ -
+23:08:53,104 perf /direct/inbox/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 55ms@106.2s /direct/inbox/ -
+23:09:08,116 perf /direct/inbox/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 67ms@125.1s /direct/inbox/ -
+23:09:28,132 perf /direct/inbox/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 2: 86ms@144.3s /direct/inbox/, 57ms@144.9s /direct/inbox/ -
+23:09:38,139 perf /direct/inbox/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 66ms@154.1s /direct/inbox/ -
+
+== profile ==
+23:07:08,464 url https://www.instagram.com/adibonev/
+23:07:08,537 navigate (preload) https://www.instagram.com/adibonev/
+23:07:09,934 first draw https://www.instagram.com/adibonev/
+23:07:09,942 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+23:07:14,005 perf /adibonev/ | observer 9 runs (1.8/s), 4 ms, max 1 ms | top appBanner 2, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 4 runs, 1 ms | mutations 380 | stalls 8: 76ms@0.4s /adibonev/, 78ms@0.8s /adibonev/, 55ms@1.3s /adibonev/, 51ms@1.6s /adibonev/, 72ms@1.6s /adibonev/, 144ms@1.8s /adibonev/, 117ms@1.9s /adibonev/, 55ms@2.6s /adibonev/ -
+23:07:24,006 perf /adibonev/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 1: 57ms@14.1s /adibonev/ -
+23:08:44,057 perf /adibonev/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 2: 51ms@91.5s /adibonev/, 95ms@91.7s /adibonev/ -
+23:08:49,061 perf /adibonev/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 53ms@100.1s /adibonev/ -
+23:08:54,066 perf /adibonev/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 54ms@100.2s /adibonev/ -
+23:09:09,078 perf /adibonev/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 66ms@119.1s /adibonev/ -
+23:09:29,093 perf /adibonev/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 2: 106ms@138.4s /adibonev/, 54ms@138.9s /adibonev/ -
