@@ -30,6 +30,80 @@ final class WebTab: NSObject {
     })();
     """
 
+    // Debug tool (until Phase 7): who moves the page's scroll position (Home's feed jumps ~620 px up
+    // right after Instagram unmounts posts, builds 50–51). Runs in the page's own world, where
+    // Instagram's code calls these, and wraps every API that can move the page: window.scrollTo,
+    // scroll and scrollBy, the same and the scrollTop setter on the page's scrolling element (html or
+    // body), and scrollIntoView(IfNeeded) and focus() on any element (both scroll it into view).
+    // Calls on inner scrollers (e.g. the story tray) can't move the page and aren't reported. Each
+    // call goes to the filter script (isolated world, the only one that can reach the app) as an
+    // "unreel-scroll-call" event on document, at most 30 per page, with the scroll position before
+    // and after and the first 3 stack frames of the caller.
+    private static let scrollProbeScript = #"""
+    (function() {
+      let budget = 30;
+      const isPage = function(element) {
+        return element === document.scrollingElement || element === document.documentElement || element === document.body;
+      };
+      const describe = function(element) {
+        const role = element.getAttribute("role");
+        return element.tagName.toLowerCase() + (role ? "[role=" + role + "]" : "");
+      };
+      // Calls `original`; reported while the budget lasts unless `api` is null.
+      const call = function(original, self, args, api) {
+        if (budget <= 0 || !api) {
+          return original.apply(self, args);
+        }
+        const before = window.scrollY;
+        const result = original.apply(self, args);
+        budget -= 1;
+        // Skips this function and the wrapper; script URLs shortened to the file name.
+        const frames = (new Error().stack || "").split("\n").slice(2, 5).map(function(frame) {
+          return frame.replace(/https?:\/\/\S*\//, "");
+        });
+        const value = Array.prototype.map.call(args, function(arg) {
+          return typeof arg === "object" && arg !== null ? JSON.stringify(arg) : String(arg);
+        }).join(", ");
+        document.dispatchEvent(new CustomEvent("unreel-scroll-call", { detail:
+          api + " " + (value || "()") + " at y " + Math.round(before) + " → " + Math.round(window.scrollY) + " | " + frames.join(" < ")
+        }));
+        return result;
+      };
+
+      for (const name of ["scrollTo", "scroll", "scrollBy"]) {
+        const onWindow = window[name];
+        window[name] = function() {
+          return call(onWindow, this, arguments, "window." + name);
+        };
+        const onElement = Element.prototype[name];
+        Element.prototype[name] = function() {
+          return call(onElement, this, arguments, isPage(this) ? describe(this) + "." + name : null);
+        };
+      }
+      for (const name of ["scrollIntoView", "scrollIntoViewIfNeeded"]) {
+        const original = Element.prototype[name];
+        if (original) {
+          Element.prototype[name] = function() {
+            return call(original, this, arguments, describe(this) + "." + name);
+          };
+        }
+      }
+      const focus = HTMLElement.prototype.focus;
+      HTMLElement.prototype.focus = function(options) {
+        return call(focus, this, arguments, options && options.preventScroll ? null : describe(this) + ".focus");
+      };
+      const scrollTop = Object.getOwnPropertyDescriptor(Element.prototype, "scrollTop");
+      Object.defineProperty(Element.prototype, "scrollTop", {
+        configurable: true,
+        enumerable: scrollTop.enumerable,
+        get: scrollTop.get,
+        set: function(value) {
+          call(scrollTop.set, this, [value], isPage(this) ? describe(this) + ".scrollTop =" : null);
+        }
+      });
+    })();
+    """#
+
     // Hides Instagram's bottom nav, reads the username from it and sends links that belong
     // to another native tab to the app. Matches by href and structure only, never by text.
     private static func navScript(tab: BrowserStore.Tab, username: String?) -> String {
@@ -171,6 +245,8 @@ final class WebTab: NSObject {
     @ObservationIgnored private let filters: FilterEngine
     @ObservationIgnored private let refreshControl = UIRefreshControl()
     @ObservationIgnored private var urlObservation: NSKeyValueObservation?
+    // Debug tool (until Phase 7): content inset changes in the URL log (see logNativeScroll).
+    @ObservationIgnored private var insetObservation: NSKeyValueObservation?
     @ObservationIgnored private var leftPath: String?
     @ObservationIgnored private var lastFeedCorrection: Date?
     @ObservationIgnored private var feedCorrectionScheduled = false
@@ -211,6 +287,14 @@ final class WebTab: NSObject {
             forMainFrameOnly: true,
             in: .defaultClient
         ))
+        // Debug tool (until Phase 7): the only script in the page's world; it reaches the app only
+        // through the filter script.
+        contentController.addUserScript(WKUserScript(
+            source: Self.scrollProbeScript,
+            injectionTime: .atDocumentStart,
+            forMainFrameOnly: true,
+            in: .page
+        ))
 
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = .default()
@@ -243,6 +327,13 @@ final class WebTab: NSObject {
 
         refreshControl.addTarget(self, action: #selector(handlePullToRefresh), for: .valueChanged)
         webView.scrollView.refreshControl = refreshControl
+
+        insetObservation = webView.scrollView.observe(\.contentInset, options: [.old, .new]) { [weak self] _, change in
+            MainActor.assumeIsolated {
+                guard let self, let old = change.oldValue, let new = change.newValue, old != new else { return }
+                self.logNativeScroll("content inset top \(Int(old.top)) → \(Int(new.top)), bottom \(Int(old.bottom)) → \(Int(new.bottom))")
+            }
+        }
 
         // Instagram navigates in-page with pushState, which the navigation delegate doesn't see,
         // so blocked routes reached that way are left here.
@@ -294,7 +385,15 @@ final class WebTab: NSObject {
 
     func scrollToTop() {
         let scrollView = webView.scrollView
+        logNativeScroll("to the top (tab tapped again)")
         scrollView.setContentOffset(CGPoint(x: 0, y: -scrollView.adjustedContentInset.top), animated: true)
+    }
+
+    // Debug tool (until Phase 7): every change of the scroll view's position or insets made outside
+    // the page (ours, or UIKit's for the inset), so a scroll jump in the feed can be told apart from
+    // Instagram's scroll calls ("scroll call" lines) and WebKit's own.
+    private func logNativeScroll(_ change: String) {
+        log("native scroll: \(change) at y \(Int(webView.scrollView.contentOffset.y))", webView.url)
     }
 
     // Debug tool (until Phase 7).
@@ -429,6 +528,7 @@ final class WebTab: NSObject {
     @objc private func handlePullToRefresh() {
         // Back at the top first, so the snapshot sits exactly where the reloaded page will be
         // (taken while pulled down, it was shifted by the spinner's height).
+        logNativeScroll("pull-to-refresh (spinner ended, back to the top, snapshot cover)")
         refreshControl.endRefreshing()
         let scrollView = webView.scrollView
         scrollView.setContentOffset(CGPoint(x: 0, y: -scrollView.adjustedContentInset.top), animated: false)
@@ -469,6 +569,7 @@ final class WebTab: NSObject {
 
     private func finishRefreshing() {
         if refreshControl.isRefreshing {
+            logNativeScroll("refresh spinner ended (page loaded)")
             refreshControl.endRefreshing()
         }
     }

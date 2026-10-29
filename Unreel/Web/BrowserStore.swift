@@ -133,6 +133,10 @@ final class BrowserStore {
             guard let filters, let path = path ?? rootPath(of: tab) else { return }
             webTabs[tab] = WebTab(tab: tab, path: path, store: self, filters: filters, reason: "opened")
         }
+        // Debug tool (until Phase 7): a change without another reason logged just before is a tab bar tap.
+        if tab != selectedTab {
+            logEvent("tab \(selectedTab.rawValue) → \(tab.rawValue)")
+        }
         selectedTab = tab
         // Never a story left playing in a hidden Profile tab.
         if tab != .profile, let username {
@@ -219,10 +223,16 @@ final class BrowserStore {
         ownStoryOpeningSince = nil
         webTabs[.profile]?.logEvent("own story button: \(result)")
         if result == "opened" {
+            if selectedTab == .home {
+                // Back on Home while it was opening: it plays anyway. After a cold start the opening
+                // takes 2–3 s (Profile's first load, then its story ring), and build 51 left the story
+                // of a first tap hidden this way.
+                open(.profile, path: nil)
+            }
             if selectedTab == .profile {
                 ownStoryFromCircle = true
             } else if let username {
-                // You left Profile before it opened: don't leave it playing hidden.
+                // You went to another tab before it opened: don't leave it playing hidden.
                 webTabs[.profile]?.leaveStories(to: "/\(username)/")
             }
             return

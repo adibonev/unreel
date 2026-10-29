@@ -39,7 +39,7 @@ enum DebugSwitches {
 
     // Experiment: how hidden feed posts are collapsed (E = default, see FilterScript.js). Read at
     // every page start, so a change applies on the next load (pull-to-refresh), no force quit.
-    static let collapseVariants = ["A", "D", "E"]
+    static let collapseVariants = ["A", "D", "E", "F"]
     static var collapseVariant: String {
         // New key in build 51: build 50's "D" may be stored, and E is the default.
         get { defaults.string(forKey: "debug.collapseVariant51") ?? "E" }

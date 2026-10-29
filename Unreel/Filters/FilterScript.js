@@ -20,8 +20,10 @@ let recent = newRecent();
 // With A (width 0) Instagram's feed never removes old posts: 21k nodes after 2.5 min, and returning
 // from comments remounted the whole list until iOS killed Home (build 49). D (normal width, 2px,
 // opacity 0) lets it remove them, but the feed jumps (builds 47, 50). E, the default, is D with
-// every child of the hidden item display:none, so nothing inside it has a layout height (testing
-// whether Instagram measures something inside). Debug switch "Collapse variant": A / D / E.
+// every child of the hidden item display:none, so nothing inside it has a layout height; it still
+// jumped (build 51). F is A plus content-visibility: auto on every feed article: Instagram keeps
+// every post (no unmounting, no jumps) and WebKit skips layout and paint of those off screen
+// (testing whether memory and stalls stay bounded). Debug switch "Collapse variant": A / D / E / F.
 const COLLAPSE_A = [
   "height: 1px", "min-height: 0", "max-height: 1px", "flex: 0 0 0px", "width: 0", "min-width: 0", "max-width: 0",
   "margin: 0", "padding: 0", "border: 0", "overflow: hidden", "visibility: hidden", "opacity: 0", "pointer-events: none"
@@ -79,6 +81,9 @@ const splitSelectorList = function (selector) {
 const collapsedChildren = function (rule) {
   return splitSelectorList(rule.selector).map(function (part) { return part + " > *"; }).join(", ") + " { display: none !important; }";
 };
+// F, on Home's feed only: visible and hidden articles alike (a hidden one keeps its 1px height).
+// "auto" keeps an article's last rendered size while it's skipped; 700px until it was rendered.
+const SKIPPED_FEED_ARTICLES = "article { content-visibility: auto !important; contain-intrinsic-size: auto 700px !important; }";
 
 const style = document.createElement("style");
 let stylePath = null;
@@ -94,6 +99,7 @@ const updateStyle = function () {
       const text = rule.selector + " { " + (rule.collapse ? collapse : rule.declarations) + " }";
       return rule.collapse && collapseVariant === "E" ? [text, collapsedChildren(rule)] : [text];
     })
+    .concat(collapseVariant === "F" && stylePath === "/" ? [SKIPPED_FEED_ARTICLES] : [])
     .concat(["[" + HIDDEN + "] { display: none !important; }"])
     .join("\n");
   if (style.textContent !== text) {
@@ -893,6 +899,11 @@ const watchFeedArticles = (function () {
   window.addEventListener("touchstart", function () { touching = true; }, { passive: true, capture: true });
   window.addEventListener("touchend", function () { touching = false; }, { passive: true, capture: true });
   window.addEventListener("touchcancel", function () { touching = false; }, { passive: true, capture: true });
+  // Scroll API calls from Instagram's code, reported by WebTab's scroll probe in the page's world (at
+  // most 30 per page), so every jump can be matched with its caller; a jump without one is WebKit.
+  document.addEventListener("unreel-scroll-call", function (event) {
+    postToApp({ type: "log", text: "scroll call " + event.detail });
+  });
   window.addEventListener("scroll", function () {
     if (!onFeed()) {
       return;
@@ -948,19 +959,21 @@ const checkReturnToFeed = function () {
   }
 };
 
-// Home's feed never removes old posts (collapse A), so their decoded images would pile up until iOS
-// kills the page (build 46: 220 MP decoded). Images in articles more than 3 screen heights above the
-// viewport are released (src/srcset kept in `releasedImages`, a 1x1 placeholder shown) and restored
+// Home's feed never removes old posts (collapse A and F), so their decoded images would pile up
+// until iOS kills the page (build 46: 220 MP decoded). Images in articles more than 3 screen heights
+// above the viewport are released (src/srcset kept in `releasedImages`, a 1x1 placeholder shown) and restored
 // once they're within 2 screen heights again. Nothing below the viewport is released: Instagram
 // renders articles well below it, and build 48 released those before they were ever seen.
-// Restore checks every released image by its own position on every pass, so it doesn't depend on
-// our marker attribute or the article still holding the image (build 48 restored none: 435
-// releases with only 246 images on the page, so Instagram replaced or re-rendered released images).
+// Restore checks every released image on every pass by the position of the article holding it now,
+// so it doesn't depend on our marker attribute or the article it was released in (build 48 restored
+// none: 435 releases with only 246 images on the page, so Instagram replaced or re-rendered released
+// images). The article's box, not the image's: with F the article's contents are skipped while off
+// screen, and asking for a box inside them makes WebKit lay them out.
 // The image's rendered size is locked inline while released (the captures strip styles, so how
 // Instagram sizes the media box isn't known) and unlocked once the real image has loaded again.
 // The placeholder's own load event is kept from Instagram's code, which only expects its images.
-// Videos are left alone (their media isn't loaded). Only with collapse A: with D, Instagram removes
-// old posts itself.
+// Videos are left alone (their media isn't loaded). Only with collapse A and F: with D and E,
+// Instagram removes old posts itself.
 const RELEASED_SRC = "data-unreel-src";
 const PLACEHOLDER = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const releasedImages = new Map();
@@ -1051,7 +1064,7 @@ const imageMemory = { released: 0, restored: 0, restoredByInstagram: 0, lost: 0,
   };
 
   const pass = function () {
-    if (collapseVariant !== "A" || location.pathname !== "/" || document.visibilityState !== "visible") {
+    if ((collapseVariant !== "A" && collapseVariant !== "F") || location.pathname !== "/" || document.visibilityState !== "visible") {
       return;
     }
     const start = performance.now();
@@ -1072,7 +1085,7 @@ const imageMemory = { released: 0, restored: 0, restoredByInstagram: 0, lost: 0,
         unlockAfterLoad(image, saved.style);
         continue;
       }
-      const rect = image.getBoundingClientRect();
+      const rect = (image.closest("article") || image).getBoundingClientRect();
       if (rect.bottom > -2 * screen && rect.top < 3 * screen) {
         restore(image, saved);
       }
