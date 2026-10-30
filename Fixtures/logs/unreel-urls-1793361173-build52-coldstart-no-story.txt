@@ -1,0 +1,50 @@
+== home ==
+13:52:31,327 url https://www.instagram.com/?variant=following
+13:52:31,327 own story at start: none (read 5 min ago) -
+13:52:31,424 navigate (start) https://www.instagram.com/?variant=following
+13:52:34,443 scroll call window.scrollTo 0, 0 at y 0 → 0 | @psf5F6DmoPfMhKvGzO1dF0a2V53MRcvs5PbSH7a2SjazNvEUIMI9AvwDrSjK8euHGAHtnNpGnZigrO4E1HjmJ1NPJX1RE0v_5t_s3uJykzTCFpbUJCpNdX9_yYB3oeFfmFun_SusV-f5lgc_t-C-qBUu3RMm3F-oH2zh-MPOayiOwt5OU-UfwznudsQiZtZidOOQpAbyvuH1YRCgLPKvYU-xBjOCPuGyuZKrgzl-vLnkAjrCMoE0wWTNXk9i32mXAQsjvgsa.js:1691:2125 < @psf5F6DmoPfMhKvGzO1dF0a2V53MRcvs5PbSH7a2SjazNvEUIMI9AvwDrSjK8euHGAHtnNpGnZigrO4E1HjmJ1NPJX1RE0v_5t_s3uJykzTCFpbUJCpNdX9_yYB3oeFfmFun_SusV-f5lgc_t-C-qBUu3RMm3F-oH2zh-MPOayiOwt5OU-UfwznudsQiZtZidOOQpAbyvuH1YRCgLPKvYU-xBjOCPuGyuZKrgzl-vLnkAjrCMoE0wWTNXk9i32mXAQsjvgsa.js:1691:2205 < bs@psf5F6DmoPfMhKvGzO1dF0a2V53MRcvs5PbSH7a2SjazNvEUIMI9AvwDrSjK8euHGAHtnNpGnZigrO4E1HjmJ1NPJX1RE0v_5t_s3uJykzTCFpbUJCpNdX9_yYB3oeFfmFun_SusV-f5lgc_t-C-qBUu3RMm3F-oH2zh-MPOayiOwt5OU-UfwznudsQiZtZidOOQpAbyvuH1YRCgLPKvYU-xBjOCPuGyuZKrgzl-vLnkAjrCMoE0wWTNXk9i32mXAQsjvgsa.js:1192:102375 https://www.instagram.com/?variant=following
+13:52:34,469 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+13:52:34,613 first draw https://www.instagram.com/?variant=following
+13:52:34,761 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+13:52:34,770 hidden article DfHhFC1x5YT: 0px, first child 8px, list item the article itself https://www.instagram.com/?variant=following
+13:52:34,786 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (0px) | spacer error top 0px, bottom -800px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 0px; " → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfHhJ5dFveA https://www.instagram.com/?variant=following
+13:52:34,791 hidden article DfHhBXllYpA: 0px, first child 8px, list item the article itself https://www.instagram.com/?variant=following
+13:52:35,115 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+13:52:36,804 perf / | observer 7 runs (1.4/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 2 ms | mutations 1128 | stalls 1: 113ms@2.7s / -
+13:52:41,805 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top yourStory 1, appBanner 0, silenceHiddenReels 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+13:52:46,806 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+13:52:48,494 tab home → profile -
+13:52:51,440 tab profile → home -
+
+== search ==
+13:52:40,495 url https://www.instagram.com/explore/search/
+13:52:40,557 navigate (preload) https://www.instagram.com/explore/search/
+13:52:41,390 first draw https://www.instagram.com/explore/search/
+13:52:41,448 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+13:52:41,520 scroll call window.scrollTo 0, 0 at y 0 → 0 | @psf5F6DmoPfMhKvGzO1dF0a2V53MRcvs5PbSH7a2SjazNvEUIMI9AvwDrSjK8euHGAHtnNpGnZigrO4E1HjmJ1NPJX1RE0v_5t_s3uJykzTCFpbUJCpNdX9_y_SusV-f5lgc_t-C-qBUu3RMm3F-oH2zh-MPOayiOwt5OiZtZidOOQpAHM-2MxqkjHZ8UyWYjXuibIPKvYU-xBjOCPuGyuZKrgzl-vLnkAjrCMoE0wWTNXk9i3.js:1691:2125 < @psf5F6DmoPfMhKvGzO1dF0a2V53MRcvs5PbSH7a2SjazNvEUIMI9AvwDrSjK8euHGAHtnNpGnZigrO4E1HjmJ1NPJX1RE0v_5t_s3uJykzTCFpbUJCpNdX9_y_SusV-f5lgc_t-C-qBUu3RMm3F-oH2zh-MPOayiOwt5OiZtZidOOQpAHM-2MxqkjHZ8UyWYjXuibIPKvYU-xBjOCPuGyuZKrgzl-vLnkAjrCMoE0wWTNXk9i3.js:1691:2205 < bs@psf5F6DmoPfMhKvGzO1dF0a2V53MRcvs5PbSH7a2SjazNvEUIMI9AvwDrSjK8euHGAHtnNpGnZigrO4E1HjmJ1NPJX1RE0v_5t_s3uJykzTCFpbUJCpNdX9_y_SusV-f5lgc_t-C-qBUu3RMm3F-oH2zh-MPOayiOwt5OiZtZidOOQpAHM-2MxqkjHZ8UyWYjXuibIPKvYU-xBjOCPuGyuZKrgzl-vLnkAjrCMoE0wWTNXk9i3.js:1192:102375 https://www.instagram.com/explore/search/
+13:52:41,822 scroll call input.focus () at y 0 → 0 | Ps@psf5F6DmoPfMhKvGzO1dF0a2V53MRcvs5PbSH7a2SjazNvEUIMI9AvwDrSjK8euHGAHtnNpGnZigrO4E1HjmJ1NPJX1RE0v_5t_s3uJykzTCFpbUJCpNdX9_y_SusV-f5lgc_t-C-qBUu3RMm3F-oH2zh-MPOayiOwt5OiZtZidOOQpAHM-2MxqkjHZ8UyWYjXuibIPKvYU-xBjOCPuGyuZKrgzl-vLnkAjrCMoE0wWTNXk9i3.js:1192:104401 < Ku@psf5F6DmoPfMhKvGzO1dF0a2V53MRcvs5PbSH7a2SjazNvEUIMI9AvwDrSjK8euHGAHtnNpGnZigrO4E1HjmJ1NPJX1RE0v_5t_s3uJykzTCFpbUJCpNdX9_y_SusV-f5lgc_t-C-qBUu3RMm3F-oH2zh-MPOayiOwt5OiZtZidOOQpAHM-2MxqkjHZ8UyWYjXuibIPKvYU-xBjOCPuGyuZKrgzl-vLnkAjrCMoE0wWTNXk9i3.js:1192:129132 < Ku@psf5F6DmoPfMhKvGzO1dF0a2V53MRcvs5PbSH7a2SjazNvEUIMI9AvwDrSjK8euHGAHtnNpGnZigrO4E1HjmJ1NPJX1RE0v_5t_s3uJykzTCFpbUJCpNdX9_y_SusV-f5lgc_t-C-qBUu3RMm3F-oH2zh-MPOayiOwt5OiZtZidOOQpAHM-2MxqkjHZ8UyWYjXuibIPKvYU-xBjOCPuGyuZKrgzl-vLnkAjrCMoE0wWTNXk9i3.js:1192:128665 https://www.instagram.com/explore/search/
+13:52:46,082 perf /explore/search/ | observer 8 runs (1.6/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 1 ms | mutations 366 | stalls 1: 68ms@0.5s /explore/search/ -
+13:52:48,494 tab home → profile -
+13:52:51,440 tab profile → home -
+
+== messages ==
+13:52:36,728 url https://www.instagram.com/direct/inbox/
+13:52:36,794 navigate (preload) https://www.instagram.com/direct/inbox/
+13:52:38,385 first draw https://www.instagram.com/direct/inbox/
+13:52:38,405 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+13:52:38,485 scroll call window.scrollTo 0, 0 at y 0 → 0 | @PbSH7a2SjazNvEUIMI9AvwHtnNpGnZigrO4E1HjmJ1NPJX1RE0v_5t_s3uJykzTCFpbUJCpNdX9_y_SusV-f5lgcMm3F-oH2zh-1QaRbGuT6qBMPOayiOwt5OPuGyuZKrgzlE0wWTNXk9i3VmmdQWWdoo1CpHFmcFbvpfBhgGcWRtkF9fcw-LzFcc2yfYr6cwhjD-RBsDcnDtO_a2HK-qaZaHCuwaM0fK1BgAO6e0qnL2dG90HVJwQCE_czZvQ7mNyRtsIAk-Qx8lcabVTDOwgx-s7CoHnRWjhB3uyP1js0QitQkwhhWAdmh5DEndjkKeHWrECl3_n.js:353:2125 < @PbSH7a2SjazNvEUIMI9AvwHtnNpGnZigrO4E1HjmJ1NPJX1RE0v_5t_s3uJykzTCFpbUJCpNdX9_y_SusV-f5lgcMm3F-oH2zh-1QaRbGuT6qBMPOayiOwt5OPuGyuZKrgzlE0wWTNXk9i3VmmdQWWdoo1CpHFmcFbvpfBhgGcWRtkF9fcw-LzFcc2yfYr6cwhjD-RBsDcnDtO_a2HK-qaZaHCuwaM0fK1BgAO6e0qnL2dG90HVJwQCE_czZvQ7mNyRtsIAk-Qx8lcabVTDOwgx-s7CoHnRWjhB3uyP1js0QitQkwhhWAdmh5DEndjkKeHWrECl3_n.js:353:2205 < bs@PbSH7a2SjazNvEUIMI9AvwHtnNpGnZigrO4E1HjmJ1NPJX1RE0v_5t_s3uJykzTCFpbUJCpNdX9_y_SusV-f5lgcMm3F-oH2zh-1QaRbGuT6qBMPOayiOwt5OPuGyuZKrgzlE0wWTNXk9i3VmmdQWWdoo1CpHFmcFbvpfBhgGcWRtkF9fcw-LzFcc2yfYr6cwhjD-RBsDcnDtO_a2HK-qaZaHCuwaM0fK1BgAO6e0qnL2dG90HVJwQCE_czZvQ7mNyRtsIAk-Qx8lcabVTDOwgx-s7CoHnRWjhB3uyP1js0QitQkwhhWAdmh5DEndjkKeHWrECl3_n.js:31:102375 https://www.instagram.com/direct/inbox/
+13:52:42,050 perf /direct/inbox/ | observer 8 runs (1.6/s), 2 ms, max 1 ms | top closeDmReelPlayer 1, appBanner 0, silenceHiddenReels 0 | nav 3 runs, 0 ms | mutations 354 | stalls 0 -
+13:52:48,494 tab home → profile -
+13:52:51,440 tab profile → home -
+13:52:52,051 perf /direct/inbox/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+
+== profile ==
+13:52:43,500 url https://www.instagram.com/adibonev/
+13:52:43,561 navigate (preload) https://www.instagram.com/adibonev/
+13:52:44,076 scroll call window.scrollTo 0, 0 at y 0 → 0 | @psf5F6DmoPfMhKvGzO1dF0a2V53MRcvs5PbSH7a2SjazNvEUIMI9AvwDrSjK8euHGAHtnNpGnZigrO4E1HjmJ1NPJX1RE0v_5t_s3uJykzTCFpbUJCpNdX9_y_SusV-f5lgcMm3F-oH2zh-MPOayiOwt5OiZK1mzmtyGGiZtZidOOQpAVNC3Q1Ir6rrP3Ot3jC7-bFes52nqYb8IEPKvYU-xBjOCPuGyuZKrgzlpfDPFJUTK6G-vLnkAjrCMonjDgwcv6tGQE0wWTNXk9i32mXAQsjvgsaVmmdQWWdoo1u8NyD9NMw5T.js:1691:2125 < @psf5F6DmoPfMhKvGzO1dF0a2V53MRcvs5PbSH7a2SjazNvEUIMI9AvwDrSjK8euHGAHtnNpGnZigrO4E1HjmJ1NPJX1RE0v_5t_s3uJykzTCFpbUJCpNdX9_y_SusV-f5lgcMm3F-oH2zh-MPOayiOwt5OiZK1mzmtyGGiZtZidOOQpAVNC3Q1Ir6rrP3Ot3jC7-bFes52nqYb8IEPKvYU-xBjOCPuGyuZKrgzlpfDPFJUTK6G-vLnkAjrCMonjDgwcv6tGQE0wWTNXk9i32mXAQsjvgsaVmmdQWWdoo1u8NyD9NMw5T.js:1691:2205 < bs@psf5F6DmoPfMhKvGzO1dF0a2V53MRcvs5PbSH7a2SjazNvEUIMI9AvwDrSjK8euHGAHtnNpGnZigrO4E1HjmJ1NPJX1RE0v_5t_s3uJykzTCFpbUJCpNdX9_y_SusV-f5lgcMm3F-oH2zh-MPOayiOwt5OiZK1mzmtyGGiZtZidOOQpAVNC3Q1Ir6rrP3Ot3jC7-bFes52nqYb8IEPKvYU-xBjOCPuGyuZKrgzlpfDPFJUTK6G-vLnkAjrCMonjDgwcv6tGQE0wWTNXk9i32mXAQsjvgsaVmmdQWWdoo1u8NyD9NMw5T.js:1192:102375 https://www.instagram.com/adibonev/
+13:52:44,099 first draw https://www.instagram.com/adibonev/
+13:52:44,104 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+13:52:48,494 tab home → profile -
+13:52:48,494 story check skipped (fresh) -
+13:52:48,809 perf /adibonev/ | observer 8 runs (1.6/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 1 ms | mutations 379 | stalls 2: 67ms@1.2s /adibonev/, 84ms@3.7s /adibonev/ -
+13:52:51,440 tab profile → home -
