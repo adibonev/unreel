@@ -57,9 +57,11 @@ final class WebTab: NSObject {
         const before = window.scrollY;
         const result = original.apply(self, args);
         budget -= 1;
-        // Skips this function and the wrapper; script URLs shortened to the file name.
+        // Skips this function and the wrapper; each frame as function@…last 20 characters of the
+        // script URL:line:column (Instagram's file names are long hashes).
         const frames = (new Error().stack || "").split("\n").slice(2, 5).map(function(frame) {
-          return frame.replace(/https?:\/\/\S*\//, "");
+          const match = /^(.*?)@(.*):(\d+):(\d+)$/.exec(frame);
+          return match ? (match[1] || "(anonymous)") + "@…" + match[2].slice(-20) + ":" + match[3] + ":" + match[4] : frame;
         });
         const value = Array.prototype.map.call(args, function(arg) {
           return typeof arg === "object" && arg !== null ? JSON.stringify(arg) : String(arg);

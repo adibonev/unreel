@@ -19,22 +19,26 @@ let recent = newRecent();
 // display:none on them stops infinite scroll, which waits for those items to come into view.
 // With A (width 0) Instagram's feed never removes old posts: 21k nodes after 2.5 min, and returning
 // from comments remounted the whole list until iOS killed Home (build 49). D (normal width, 2px,
-// opacity 0) lets it remove them, but the feed jumps (builds 47, 50). E, the default, is D with
-// every child of the hidden item display:none, so nothing inside it has a layout height; it still
-// jumped (build 51). F is A plus content-visibility: auto on every feed article: Instagram keeps
-// every post (no unmounting, no jumps) and WebKit skips layout and paint of those off screen
-// (testing whether memory and stalls stay bounded). Debug switch "Collapse variant": A / D / E / F.
+// opacity 0) lets it remove them, but the feed jumps (builds 47, 50). E is D with every child of the
+// hidden item display:none, so nothing inside it has a layout height; it still jumped (builds 51,
+// 52), with no scroll API call from Instagram (build 52): most likely WebKit's own scroll anchoring,
+// new in iOS 27, which Instagram's exact spacer doesn't need. F is A plus content-visibility: auto on
+// every feed article: no jumps, but nodes and stalls still grow (build 52). G, the default, is E with
+// scroll anchoring off. Debug switch "Collapse variant": A / D / E / F / G.
 const COLLAPSE_A = [
   "height: 1px", "min-height: 0", "max-height: 1px", "flex: 0 0 0px", "width: 0", "min-width: 0", "max-width: 0",
   "margin: 0", "padding: 0", "border: 0", "overflow: hidden", "visibility: hidden", "opacity: 0", "pointer-events: none"
 ];
-let collapseVariant = "E";
+let collapseVariant = "G";
 const collapseDeclarations = function () {
   let declarations = COLLAPSE_A;
-  if (collapseVariant === "D" || collapseVariant === "E") {
+  if (collapseVariant === "D" || collapseVariant === "E" || collapseVariant === "G") {
     declarations = declarations
       .filter(function (declaration) { return !/^(flex|width|min-width|max-width|visibility):/.test(declaration); })
       .map(function (declaration) { return declaration.replace("1px", "2px"); });
+  }
+  if (collapseVariant === "G") {
+    declarations = declarations.concat(["overflow-anchor: none"]);
   }
   return declarations.map(function (declaration) { return declaration + " !important;"; }).join(" ");
 };
@@ -84,6 +88,10 @@ const collapsedChildren = function (rule) {
 // F, on Home's feed only: visible and hidden articles alike (a hidden one keeps its 1px height).
 // "auto" keeps an article's last rendered size while it's skipped; 700px until it was rendered.
 const SKIPPED_FEED_ARTICLES = "article { content-visibility: auto !important; contain-intrinsic-size: auto 700px !important; }";
+// G: no scroll anchoring on the page or Home's feed list (marked by the feed watcher below); the
+// collapsed items get it in their declarations.
+const FEED_LIST = "data-unreel-feed-list";
+const NO_SCROLL_ANCHORING = "html, body, [" + FEED_LIST + "] { overflow-anchor: none !important; }";
 
 const style = document.createElement("style");
 let stylePath = null;
@@ -97,9 +105,10 @@ const updateStyle = function () {
     .filter(function (rule) { return !rule.pathPattern || rule.pathPattern.test(stylePath); })
     .flatMap(function (rule) {
       const text = rule.selector + " { " + (rule.collapse ? collapse : rule.declarations) + " }";
-      return rule.collapse && collapseVariant === "E" ? [text, collapsedChildren(rule)] : [text];
+      return rule.collapse && (collapseVariant === "E" || collapseVariant === "G") ? [text, collapsedChildren(rule)] : [text];
     })
     .concat(collapseVariant === "F" && stylePath === "/" ? [SKIPPED_FEED_ARTICLES] : [])
+    .concat(collapseVariant === "G" ? [NO_SCROLL_ANCHORING] : [])
     .concat(["[" + HIDDEN + "] { display: none !important; }"])
     .join("\n");
   if (style.textContent !== text) {
@@ -140,6 +149,8 @@ window.__unreelSetCollapse = function (variant) {
   updateStyle();
 };
 postToApp({ type: "getCollapse" });
+// Debug tool (until Phase 7): G only works where WebKit knows the property (iOS 27 and later).
+postToApp({ type: "log", text: "overflow-anchor supported: " + CSS.supports("overflow-anchor", "none") });
 
 const leave = function (rule) {
   postToApp({ type: "leave", rule: rule.id, path: location.pathname });
@@ -874,6 +885,8 @@ const watchFeedArticles = (function () {
     }
     listObserver.disconnect();
     list = parent;
+    // For G's stylesheet rule (NO_SCROLL_ANCHORING).
+    list.setAttribute(FEED_LIST, "");
     listObserver.observe(list, { childList: true, attributes: true, attributeOldValue: true, attributeFilter: ["style", "class"] });
     listMetrics = metrics();
     logLine("list", "feed list found: " + list.children.length + " children, " + list.getElementsByTagName("article").length + " articles" +
