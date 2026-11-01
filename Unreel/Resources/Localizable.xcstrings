@@ -1,9 +1,39 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "**Run Immediately** is selected and **Notify When Run** is off." : {
+      "comment" : "Redirect test: thing to check. Bold: the Shortcuts app's own labels (as in the setup steps).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Избрано е **Изпълнение веднага**, а **Известяване при изпълнение** е изключено." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "**Sofort ausführen** ist ausgewählt und **Bei Ausführung mitteilen** ist aus." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "**Ejecutar inmediatamente** está elegido y **Notificar al ejecutar** está desactivado." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "**Exécuter immédiatement** est choisi et **Avertir lors de l’exécution** est désactivé." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "**Executar Imediatamente** está escolhido e **Notificar ao Executar** está desativado." } }
+      }
+    },
     "All filters off" : {
       "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
+    },
+    "Back in %@ s." : {
+      "comment" : "Redirect test result: seconds from the test start until the automation opened Unreel (e.g. 1.4).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Обратно след %@ с." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nach %@ s wieder da." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "De vuelta en %@ s." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "De retour en %@ s." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "De volta em %@ s." } }
+      }
+    },
+    "Check that:" : {
+      "comment" : "Redirect test result: header above the list of things to check.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Проверете следното:" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Prüfe Folgendes:" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Comprueba lo siguiente:" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vérifiez les points suivants :" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Verifique o seguinte:" } }
+      }
     },
     "Close" : {
       "comment" : "Debug tool action; removed before App Store submission.",
@@ -12,6 +42,26 @@
     "Content rules" : {
       "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
+    },
+    "Didn't work" : {
+      "comment" : "Redirect test result: the automation didn't bring you back within 3 s.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Не проработи" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Hat nicht funktioniert" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No funcionó" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ça n’a pas marché" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não funcionou" } }
+      }
+    },
+    "Done" : {
+      "comment" : "Redirect screen: closes the screen.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Готово" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Fertig" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "OK" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "OK" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "OK" } }
+      }
     },
     "Filter debug" : {
       "comment" : "Debug tool title; removed before App Store submission.",
@@ -29,6 +79,46 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Inicio" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Accueil" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Início" } }
+      }
+    },
+    "Instagram isn't installed" : {
+      "comment" : "Redirect test result: Instagram couldn't be opened.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram не е инсталиран" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram ist nicht installiert" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram no está instalado" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram n’est pas installé" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram não está instalado" } }
+      }
+    },
+    "Install Instagram from the App Store, then test again." : {
+      "comment" : "Redirect test result: what to do when Instagram isn't installed.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Инсталирайте Instagram от App Store и проверете отново." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Installiere Instagram aus dem App Store und teste dann erneut." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instala Instagram desde el App Store y vuelve a probar." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Installez Instagram depuis l’App Store, puis testez à nouveau." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Instale o Instagram pela App Store e teste de novo." } }
+      }
+    },
+    "Its action is **Open Unreel** from Unreel." : {
+      "comment" : "Redirect test: thing to check. Bold: Unreel's action name (as translated for \"Open Unreel\").",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Действието ѝ е **Отваряне на Unreel** от Unreel." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Ihre Aktion ist **Unreel öffnen** von Unreel." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Su acción es **Abrir Unreel** de Unreel." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Son action est **Ouvrir Unreel** de Unreel." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A ação dela é **Abrir Unreel**, do Unreel." } }
+      }
+    },
+    "Leave only **Is Opened** checked." : {
+      "comment" : "Redirect setup step 4. Bold: the Shortcuts app's own label in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Оставете отметнато само **Е отворено**." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Lass nur **Wird geöffnet** ausgewählt." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Deja marcado solo **Se abre**." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Laissez cochée uniquement l’option **Est ouverte**." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Deixe marcado apenas **For Aberto**." } }
       }
     },
     "Measure performance" : {
@@ -54,6 +144,26 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhum produto encontrado" } }
       }
     },
+    "Open Unreel" : {
+      "comment" : "Shortcuts action (App Intent) the Instagram automation runs; the setup steps name it.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отваряне на Unreel" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel öffnen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abrir Unreel" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrir Unreel" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abrir Unreel" } }
+      }
+    },
+    "Open the **Shortcuts** app and tap **Automation** at the bottom." : {
+      "comment" : "Redirect setup step 1. Bold: the Shortcuts app's own labels in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отворете приложението **Бързи команди** и докоснете **Автоматизация** долу." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Öffne die App **Kurzbefehle** und tippe unten auf **Automation**." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abre la app **Atajos** y toca **Automatización** en la parte inferior." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrez l’app **Raccourcis** et touchez **Automatisation** en bas." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abra o app **Atalhos** e toque em **Automação** na parte inferior." } }
+      }
+    },
     "Preload tabs" : {
       "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
@@ -68,6 +178,20 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Perfil" } }
       }
     },
+    "Redirect" : {
+      "comment" : "Redirect screen title: Unreel opens when you open Instagram.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Пренасочване" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Weiterleitung" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Redirección" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Redirection" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Redirecionamento" } }
+      }
+    },
+    "Redirect setup" : {
+      "comment" : "Debug tool action; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
     "Search" : {
       "comment" : "Tab bar: Instagram search.",
       "localizations" : {
@@ -76,6 +200,36 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Buscar" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Rechercher" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pesquisar" } }
+      }
+    },
+    "Search for **Unreel**, choose **Open Unreel**, then tap **Done**." : {
+      "comment" : "Redirect setup step 7. Bold: Unreel's action name (as translated for \"Open Unreel\") and the Shortcuts app's own label.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Потърсете **Unreel**, изберете **Отваряне на Unreel** и докоснете **Готово**." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Suche nach **Unreel**, wähle **Unreel öffnen** und tippe auf **Fertig**." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Busca **Unreel**, elige **Abrir Unreel** y toca **OK**." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Recherchez **Unreel**, choisissez **Ouvrir Unreel**, puis touchez **OK**." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Busque **Unreel**, escolha **Abrir Unreel** e toque em **OK**." } }
+      }
+    },
+    "Select **Run Immediately** and turn off **Notify When Run**. Tap **Next**." : {
+      "comment" : "Redirect setup step 5. Bold: the Shortcuts app's own labels in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Изберете **Изпълнение веднага** и изключете **Известяване при изпълнение**. Докоснете **Напред**." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wähle **Sofort ausführen** und deaktiviere **Bei Ausführung mitteilen**. Tippe auf **Weiter**." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige **Ejecutar inmediatamente** y desactiva **Notificar al ejecutar**. Toca **Siguiente**." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Choisissez **Exécuter immédiatement** et désactivez **Avertir lors de l’exécution**. Touchez **Suivant**." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolha **Executar Imediatamente** e desative **Notificar ao Executar**. Toque em **Seguinte**." } }
+      }
+    },
+    "Set up the automation" : {
+      "comment" : "Redirect screen: section header above the numbered steps.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Настройте автоматизацията" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Automation einrichten" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Configura la automatización" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Configurer l’automatisation" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Configure a automação" } }
       }
     },
     "Share URL log" : {
@@ -98,12 +252,132 @@
       "comment" : "Debug tool hint; removed before App Store submission.",
       "shouldTranslate" : false
     },
+    "Tap **+** (or **New Automation**), then choose **App**." : {
+      "comment" : "Redirect setup step 2. Bold: the Shortcuts app's own labels in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Докоснете **+** (или **Нова автоматизация**), след което изберете **Приложение**." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Tippe auf **+** (oder **Neue Automation**) und wähle dann **App**." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Toca **+** (o **Nueva automatización**) y elige **App**." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Touchez **+** (ou **Nouvelle automatisation**), puis choisissez **App**." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque em **+** (ou **Nova Automação**) e escolha **App**." } }
+      }
+    },
+    "Tap **Choose**, select **Instagram**, then tap **Done**." : {
+      "comment" : "Redirect setup step 3. Bold: the Shortcuts app's own labels in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Докоснете **Избор**, изберете **Instagram** и докоснете **Готово**." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Tippe auf **Auswählen**, wähle **Instagram** und tippe auf **Fertig**." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Toca **Elegir**, selecciona **Instagram** y toca **OK**." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Touchez **Choisir**, sélectionnez **Instagram**, puis touchez **OK**." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque em **Escolher**, selecione **Instagram** e toque em **OK**." } }
+      }
+    },
+    "Tap **New Blank Automation**, then **Add Action**." : {
+      "comment" : "Redirect setup step 6. Bold: the Shortcuts app's own labels in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Докоснете **Нова празна автоматизация**, след това **Добавяне на действие**." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Tippe auf **Neue leere Automation** und dann auf **Aktion hinzufügen**." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Toca **Nueva automatización en blanco** y después **Añadir acción**." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Touchez **Nouvelle automatisation vierge**, puis **Ajouter une action**." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque em **Nova Automação em Branco** e depois em **Adicionar Ação**." } }
+      }
+    },
+    "Test it" : {
+      "comment" : "Redirect screen: section header of the test.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Проверете" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Testen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Pruébalo" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Tester" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Teste" } }
+      }
+    },
+    "Test now" : {
+      "comment" : "Redirect screen: button that opens Instagram to test the automation.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Провери сега" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Jetzt testen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Probar ahora" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Tester maintenant" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Testar agora" } }
+      }
+    },
     "Test reel link" : {
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
     },
+    "Testing…" : {
+      "comment" : "Redirect screen: the test is running.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Проверява се…" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wird getestet …" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Probando…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Test en cours…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Testando…" } }
+      }
+    },
+    "The automation didn't open Unreel." : {
+      "comment" : "Redirect test result: you came back without the automation.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Автоматизацията не отвори Unreel." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Automation hat Unreel nicht geöffnet." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La automatización no abrió Unreel." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "L’automatisation n’a pas ouvert Unreel." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A automação não abriu o Unreel." } }
+      }
+    },
+    "The automation is for **Instagram** with **Is Opened**." : {
+      "comment" : "Redirect test: thing to check. Bold: the Shortcuts app's own label (as in the setup steps).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Автоматизацията е за **Instagram** с **Е отворено**." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Automation gilt für **Instagram** mit **Wird geöffnet**." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La automatización es para **Instagram** con **Se abre**." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "L’automatisation concerne **Instagram** avec **Est ouverte**." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A automação é para o **Instagram** com **For Aberto**." } }
+      }
+    },
     "Unreel" : {
       "shouldTranslate" : false
+    },
+    "Unreel opened only after %@ s; it should take under 3 s." : {
+      "comment" : "Redirect test result: seconds until the automation opened Unreel (e.g. 4.2).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel се отвори чак след %@ с, а трябва да е под 3 с." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel wurde erst nach %@ s geöffnet, es sollte unter 3 s dauern." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel se abrió después de %@ s; debería tardar menos de 3 s." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel ne s’est ouvert qu’après %@ s, alors qu’il faut moins de 3 s." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel só abriu depois de %@ s; deveria levar menos de 3 s." } }
+      }
+    },
+    "Unreel opens Instagram. If the automation works, you're back here within 3 seconds." : {
+      "comment" : "Redirect screen: explanation below the test button.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel отваря Instagram. Ако автоматизацията работи, ще се върнете тук до 3 секунди." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel öffnet Instagram. Wenn die Automation funktioniert, bist du innerhalb von 3 Sekunden wieder hier." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel abre Instagram. Si la automatización funciona, volverás aquí en menos de 3 segundos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel ouvre Instagram. Si l’automatisation fonctionne, vous revenez ici en moins de 3 secondes." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel abre o Instagram. Se a automação funcionar, você volta para cá em até 3 segundos." } }
+      }
+    },
+    "When you open Instagram, Unreel opens instead. Instagram stays on your iPhone, so its notifications keep coming." : {
+      "comment" : "Redirect screen: introduction.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Когато отворите Instagram, вместо него се отваря Unreel. Instagram остава на вашия iPhone, така че известията му продължават да идват." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wenn du Instagram öffnest, öffnet sich stattdessen Unreel. Instagram bleibt auf deinem iPhone, deshalb bekommst du weiterhin seine Mitteilungen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cuando abras Instagram, se abrirá Unreel en su lugar. Instagram sigue en tu iPhone, así que sus notificaciones siguen llegando." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Quand vous ouvrez Instagram, Unreel s’ouvre à la place. Instagram reste sur votre iPhone, vous recevez donc toujours ses notifications." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Quando você abre o Instagram, o Unreel abre no lugar. O Instagram continua no seu iPhone, então as notificações dele continuam chegando." } }
+      }
+    },
+    "Works!" : {
+      "comment" : "Redirect test result: the automation brought you back in time.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Работи!" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Funktioniert!" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¡Funciona!" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ça marche !" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Funciona!" } }
+      }
     },
     "Your story" : {
       "comment" : "Story tray: our own first circle to add or view your story.",

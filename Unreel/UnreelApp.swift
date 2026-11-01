@@ -35,6 +35,14 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
     }
 
+    func sceneDidBecomeActive(_ scene: UIScene) {
+        Redirect.shared.appDidBecomeActive()
+    }
+
+    func sceneWillResignActive(_ scene: UIScene) {
+        Redirect.shared.appWillResignActive()
+    }
+
     func sceneDidEnterBackground(_ scene: UIScene) {
         wasInBackground = true
         store.logEvent("app background")

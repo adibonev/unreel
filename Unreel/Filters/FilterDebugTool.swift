@@ -1,3 +1,4 @@
+import SwiftUI
 import UIKit
 
 // Hidden debug switches until Phase 7; read at launch, so changes apply after a force quit.
@@ -91,6 +92,12 @@ enum FilterDebugTool {
                 style: .default
             ) { _ in
                 Task { await webTab.testReelLinks() }
+            })
+            alert.addAction(UIAlertAction(
+                title: String(localized: "Redirect setup", comment: "Debug tool action; removed before App Store submission."),
+                style: .default
+            ) { _ in
+                topViewController()?.present(UIHostingController(rootView: RedirectView(redirect: .shared)), animated: true)
             })
             alert.addAction(UIAlertAction(
                 title: String(localized: "Switches", comment: "Debug tool action; removed before App Store submission."),
