@@ -13,7 +13,8 @@ struct RedirectView: View {
         "Leave only **Is Opened** checked.",
         "Select **Run Immediately** and turn off **Notify When Run**. Tap **Next**.",
         "Tap **New Blank Automation**, then **Add Action**.",
-        "Search for **Unreel**, choose **Open Unreel**, then tap **Done**.",
+        "Search for **Unreel**. In the Unreel section, choose **Open Unreel** with Unreel's icon, not the one with the arrow icon (that's Shortcuts' **Open App**).",
+        "Tap **Done**.",
     ]
 
     private let checks: [LocalizedStringKey] = [
@@ -89,6 +90,13 @@ struct RedirectView: View {
                         .font(.headline)
                         .foregroundStyle(.green)
                     Text("Back in \(seconds(milliseconds)) s.")
+                }
+            case .wrongAction:
+                VStack(alignment: .leading, spacing: 4) {
+                    Label("Wrong action", systemImage: "exclamationmark.triangle.fill")
+                        .font(.headline)
+                        .foregroundStyle(.orange)
+                    Text("Your automation opens Unreel with **Open App**. Replace it with the **Open Unreel** action under Unreel (Unreel's icon).")
                 }
             case .failed(let milliseconds):
                 VStack(alignment: .leading, spacing: 6) {

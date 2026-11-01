@@ -202,14 +202,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pesquisar" } }
       }
     },
-    "Search for **Unreel**, choose **Open Unreel**, then tap **Done**." : {
-      "comment" : "Redirect setup step 7. Bold: Unreel's action name (as translated for \"Open Unreel\") and the Shortcuts app's own label.",
+    "Search for **Unreel**. In the Unreel section, choose **Open Unreel** with Unreel's icon, not the one with the arrow icon (that's Shortcuts' **Open App**)." : {
+      "comment" : "Redirect setup step 7. Bold: Unreel's action name (as translated for \"Open Unreel\") and the name of Shortcuts' own Open App action in this language.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Потърсете **Unreel**, изберете **Отваряне на Unreel** и докоснете **Готово**." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Suche nach **Unreel**, wähle **Unreel öffnen** und tippe auf **Fertig**." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Busca **Unreel**, elige **Abrir Unreel** y toca **OK**." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Recherchez **Unreel**, choisissez **Ouvrir Unreel**, puis touchez **OK**." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Busque **Unreel**, escolha **Abrir Unreel** e toque em **OK**." } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Потърсете **Unreel**. В секцията Unreel изберете **Отваряне на Unreel** с иконата на Unreel, а не това с иконата със стрелка (то е **Отваряне на приложение** от Бързи команди)." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Suche nach **Unreel**. Wähle im Abschnitt „Unreel“ **Unreel öffnen** mit dem Unreel-Symbol, nicht die Aktion mit dem Pfeilsymbol (das ist **App öffnen** von Kurzbefehle)." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Busca **Unreel**. En la sección Unreel, elige **Abrir Unreel** con el icono de Unreel, no la que tiene el icono de flecha (esa es **Abrir app** de Atajos)." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Recherchez **Unreel**. Dans la section Unreel, choisissez **Ouvrir Unreel** avec l’icône d’Unreel, et non celle avec l’icône de flèche (c’est **Ouvrir l’app** de Raccourcis)." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Busque **Unreel**. Na seção Unreel, escolha **Abrir Unreel** com o ícone do Unreel, e não a que tem o ícone de seta (essa é **Abrir App** do Atalhos)." } }
       }
     },
     "Select **Run Immediately** and turn off **Notify When Run**. Tap **Next**." : {
@@ -270,6 +270,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Toca **Elegir**, selecciona **Instagram** y toca **OK**." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Touchez **Choisir**, sélectionnez **Instagram**, puis touchez **OK**." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque em **Escolher**, selecione **Instagram** e toque em **OK**." } }
+      }
+    },
+    "Tap **Done**." : {
+      "comment" : "Redirect setup step 8. Bold: the Shortcuts app's own label in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Докоснете **Готово**." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Tippe auf **Fertig**." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Toca **OK**." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Touchez **OK**." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque em **OK**." } }
       }
     },
     "Tap **New Blank Automation**, then **Add Action**." : {
@@ -377,6 +387,26 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "¡Funciona!" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ça marche !" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Funciona!" } }
+      }
+    },
+    "Wrong action" : {
+      "comment" : "Redirect test result: the automation brought you back, but with Shortcuts' Open App instead of Unreel's Open Unreel action.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Грешно действие" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Falsche Aktion" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Acción incorrecta" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Mauvaise action" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ação errada" } }
+      }
+    },
+    "Your automation opens Unreel with **Open App**. Replace it with the **Open Unreel** action under Unreel (Unreel's icon)." : {
+      "comment" : "Redirect test result: how to fix the wrong action. Bold: Shortcuts' Open App action and Unreel's action name, as in the setup steps.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Автоматизацията ви отваря Unreel с **Отваряне на приложение**. Заменете го с действието **Отваряне на Unreel** под Unreel (иконата на Unreel)." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Deine Automation öffnet Unreel mit **App öffnen**. Ersetze sie durch die Aktion **Unreel öffnen** unter Unreel (Unreel-Symbol)." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu automatización abre Unreel con **Abrir app**. Sustitúyela por la acción **Abrir Unreel** de Unreel (icono de Unreel)." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre automatisation ouvre Unreel avec **Ouvrir l’app**. Remplacez-la par l’action **Ouvrir Unreel** sous Unreel (icône d’Unreel)." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sua automação abre o Unreel com **Abrir App**. Substitua pela ação **Abrir Unreel** do Unreel (ícone do Unreel)." } }
       }
     },
     "Your story" : {

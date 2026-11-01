@@ -23,6 +23,9 @@ struct OpenUnreelIntent: AppIntent {
 final class Redirect {
     enum Outcome: Equatable {
         case works(milliseconds: Int)
+        // Back within 3 s, but not by our action: Shortcuts' own "Open App → Unreel" (it reads
+        // "Open Unreel" too; build 57).
+        case wrongAction
         // Nil: the automation didn't open Unreel (you came back by hand).
         case failed(milliseconds: Int?)
         case instagramMissing
@@ -49,6 +52,8 @@ final class Redirect {
     }
     @ObservationIgnored private var pendingLog: [String] = []
     @ObservationIgnored private var testLeftApp = false
+    // When Unreel was active again during the test.
+    @ObservationIgnored private var testBackAt: Date?
 
     private var redirectedAt: Date? {
         Self.defaults?.object(forKey: Self.redirectedAtKey) as? Date
@@ -93,10 +98,11 @@ final class Redirect {
     }
 
     // Back from Instagram, by the automation or by hand. The action may not have run yet: up to 1 s
-    // is left for it before the test fails.
+    // is left for it before the test ends without it.
     func appDidBecomeActive() {
         guard let startedAt = testStartedAt, testLeftApp || !isTesting else { return }
         testLeftApp = true
+        testBackAt = Date()
         if let redirectedAt, redirectedAt >= startedAt {
             finishTest()
             return
@@ -110,12 +116,21 @@ final class Redirect {
 
     private func finishTest() {
         guard let startedAt = testStartedAt else { return }
+        let backAt = testBackAt
         testStartedAt = nil
         isTesting = false
         testLeftApp = false
+        testBackAt = nil
         guard let redirectedAt, redirectedAt >= startedAt else {
-            outcome = .failed(milliseconds: nil)
-            write("redirect test: failed (not opened by the automation)")
+            // Back this fast without our action, the automation ran another one (coming back by hand
+            // takes longer).
+            if let backAt, backAt.timeIntervalSince(startedAt) * 1000 <= Double(Self.maxMilliseconds) {
+                outcome = .wrongAction
+                write("redirect test: works but wrong action (Open App)")
+            } else {
+                outcome = .failed(milliseconds: nil)
+                write("redirect test: failed (not opened by the automation)")
+            }
             return
         }
         let milliseconds = Int(redirectedAt.timeIntervalSince(startedAt) * 1000)
