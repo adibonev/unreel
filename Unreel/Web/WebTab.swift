@@ -260,6 +260,9 @@ final class WebTab: NSObject {
     @ObservationIgnored private(set) var unloadedPath: String?
     // Debug tool (until Phase 7): the last page counts, logged again when iOS kills the page.
     @ObservationIgnored private var lastPageCounts: (text: String, at: Date)?
+    // Debug tool (until Phase 7): the running "Test reel link" run (see testReelLinks).
+    @ObservationIgnored private var reelLinkTest: (id: Int, from: URL, left: Bool, done: CheckedContinuation<Bool, Never>)?
+    @ObservationIgnored private var reelLinkTestCount = 0
     // Debug tool (until Phase 7): every URL change and navigation decision, newest last.
     @ObservationIgnored private(set) var urlLog: [String] = []
 
@@ -343,6 +346,13 @@ final class WebTab: NSObject {
             MainActor.assumeIsolated {
                 guard let self, let url = webView.url else { return }
                 self.log("url", url)
+                if let test = self.reelLinkTest {
+                    if url != test.from {
+                        self.reelLinkTest?.left = true
+                    } else if test.left {
+                        self.endReelLinkTest(back: true)
+                    }
+                }
                 let previousPath = self.path
                 self.path = url.path(percentEncoded: true)
                 if previousPath.hasPrefix("/create/"), !self.path.hasPrefix("/create/") {
@@ -761,6 +771,55 @@ final class WebTab: NSObject {
         }
     }
 
+    // Debug tool (until Phase 7): "Test reel link" times the route guard, since no reel link is ever
+    // on screen to tap (the content rules hide them all). Three runs navigate this tab to a made-up
+    // reel the way the page would: Instagram's router (pushState, then popstate so it renders the
+    // route), a plain link click and a full document load. Each logs the time from its start until
+    // the tab is back on the page it was on: an in-page navigation ends in the URL observer (left,
+    // then back), a full load in the navigation policy (cancelled before it leaves the page).
+    private static let testReelPath = "/reel/DQx7kLmN2pA/"
+    private static let testReelScripts = [
+        ("pushState + popstate", #"history.pushState(null, "", path); window.dispatchEvent(new PopStateEvent("popstate", { state: null }));"#),
+        ("link click", #"const link = document.createElement("a"); link.href = path; document.body.appendChild(link); link.click(); link.remove();"#),
+        ("full load", "location.assign(path);"),
+    ]
+
+    func testReelLinks() async {
+        for (method, script) in Self.testReelScripts {
+            await testReelLink(method, script: script)
+            try? await Task.sleep(for: .milliseconds(500))
+        }
+    }
+
+    private func testReelLink(_ method: String, script: String) async {
+        guard reelLinkTest == nil, let from = webView.url else { return }
+        reelLinkTestCount += 1
+        let id = reelLinkTestCount
+        let start = ContinuousClock.now
+        let back = await withCheckedContinuation { continuation in
+            reelLinkTest = (id: id, from: from, left: false, done: continuation)
+            Task {
+                _ = try? await webView.callAsyncJavaScript(script, arguments: ["path": Self.testReelPath], contentWorld: .page)
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in
+                MainActor.assumeIsolated {
+                    if let self, self.reelLinkTest?.id == id {
+                        self.endReelLinkTest(back: false)
+                    }
+                }
+            }
+        }
+        let ms = Int((ContinuousClock.now - start) / .milliseconds(1))
+        log("reel link test (\(method)): " + (back ? "back in \(ms) ms" : "not back after \(ms) ms")
+            + ", landed on \(webView.url?.absoluteString ?? "-")", nil)
+    }
+
+    private func endReelLinkTest(back: Bool) {
+        guard let test = reelLinkTest else { return }
+        reelLinkTest = nil
+        test.done.resume(returning: back)
+    }
+
     private func handleNavMessage(_ body: Any) {
         guard let body = body as? [String: Any], let type = body["type"] as? String else { return }
 
@@ -892,6 +951,10 @@ extension WebTab: WKNavigationDelegate {
 
         if routeToOwner(url) || filters.blocksRoute(url.path(percentEncoded: true)) {
             decisionHandler(.cancel)
+            // Debug tool (until Phase 7): a cancelled full load never left the page.
+            if reelLinkTest != nil, url.path(percentEncoded: true) == Self.testReelPath {
+                endReelLinkTest(back: true)
+            }
             return
         }
 

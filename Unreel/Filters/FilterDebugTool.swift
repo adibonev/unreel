@@ -56,7 +56,7 @@ private extension String {
 
 // Hidden debug tool until Phase 7 (long-press the tab bar for 2 s, or shake the phone): shows how
 // many elements each filter rule matches, shares a structure-only copy of the page and the URL log,
-// and turns filter layers off one by one.
+// times the reel route guard, and turns filter layers off one by one.
 @MainActor
 enum FilterDebugTool {
     static func present(store: BrowserStore) {
@@ -85,6 +85,12 @@ enum FilterDebugTool {
                 style: .default
             ) { _ in
                 sharePerformanceReport(of: webTab)
+            })
+            alert.addAction(UIAlertAction(
+                title: String(localized: "Test reel link", comment: "Debug tool action; removed before App Store submission."),
+                style: .default
+            ) { _ in
+                Task { await webTab.testReelLinks() }
             })
             alert.addAction(UIAlertAction(
                 title: String(localized: "Switches", comment: "Debug tool action; removed before App Store submission."),

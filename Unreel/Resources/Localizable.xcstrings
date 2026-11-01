@@ -98,6 +98,10 @@
       "comment" : "Debug tool hint; removed before App Store submission.",
       "shouldTranslate" : false
     },
+    "Test reel link" : {
+      "comment" : "Debug tool action; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
     "Unreel" : {
       "shouldTranslate" : false
     },
