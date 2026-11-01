@@ -15,33 +15,17 @@ const newRecent = function () {
 };
 let recent = newRecent();
 
-// Items in Instagram's scrolling lists stay in the layout (1px, invisible, zero width in a row):
-// display:none on them stops infinite scroll, which waits for those items to come into view.
-// With A (width 0) Instagram's feed never removes old posts: 21k nodes after 2.5 min, and returning
-// from comments remounted the whole list until iOS killed Home (build 49). D (normal width, 2px,
-// opacity 0) lets it remove them, but the feed jumps (builds 47, 50). E is D with every child of the
-// hidden item display:none, so nothing inside it has a layout height; it still jumped (builds 51,
-// 52), with no scroll API call from Instagram (build 52): most likely WebKit's own scroll anchoring,
-// new in iOS 27, which Instagram's exact spacer doesn't need. F is A plus content-visibility: auto on
-// every feed article: no jumps, but nodes and stalls still grow (build 52). G, the default, is E with
-// scroll anchoring off. Debug switch "Collapse variant": A / D / E / F / G.
-const COLLAPSE_A = [
-  "height: 1px", "min-height: 0", "max-height: 1px", "flex: 0 0 0px", "width: 0", "min-width: 0", "max-width: 0",
-  "margin: 0", "padding: 0", "border: 0", "overflow: hidden", "visibility: hidden", "opacity: 0", "pointer-events: none"
-];
-let collapseVariant = "G";
-const collapseDeclarations = function () {
-  let declarations = COLLAPSE_A;
-  if (collapseVariant === "D" || collapseVariant === "E" || collapseVariant === "G") {
-    declarations = declarations
-      .filter(function (declaration) { return !/^(flex|width|min-width|max-width|visibility):/.test(declaration); })
-      .map(function (declaration) { return declaration.replace("1px", "2px"); });
-  }
-  if (collapseVariant === "G") {
-    declarations = declarations.concat(["overflow-anchor: none"]);
-  }
-  return declarations.map(function (declaration) { return declaration + " !important;"; }).join(" ");
-};
+// Items in Instagram's scrolling lists stay in the layout (2px, invisible) with every child
+// display:none: display:none on the item itself stops infinite scroll, which waits for those items
+// to come into view. Instagram's feed then removes old posts and keeps their space as exact top
+// padding. WebKit's scroll anchoring (new in iOS 27) moved the page back about a post each time
+// (builds 47–52: repeated posts), so it's off for the page, Home's feed list and every collapsed
+// item (build 53). Tried and dropped: zero width (Instagram never removes posts; iOS killed Home,
+// builds 46–49) and content-visibility on every post (nodes and stalls still grow, build 52).
+const COLLAPSE = [
+  "height: 2px", "min-height: 0", "max-height: 2px", "margin: 0", "padding: 0", "border: 0", "overflow: hidden",
+  "opacity: 0", "pointer-events: none", "overflow-anchor: none"
+].map(function (declaration) { return declaration + " !important;"; }).join(" ");
 
 // CSS layer: one rule per selector, so an unsupported selector only drops its own rule. Only the
 // rules for the current path are in the stylesheet: WebKit re-checks every :has() selector on DOM
@@ -85,13 +69,23 @@ const splitSelectorList = function (selector) {
 const collapsedChildren = function (rule) {
   return splitSelectorList(rule.selector).map(function (part) { return part + " > *"; }).join(", ") + " { display: none !important; }";
 };
-// F, on Home's feed only: visible and hidden articles alike (a hidden one keeps its 1px height).
-// "auto" keeps an article's last rendered size while it's skipped; 700px until it was rendered.
-const SKIPPED_FEED_ARTICLES = "article { content-visibility: auto !important; contain-intrinsic-size: auto 700px !important; }";
-// G: no scroll anchoring on the page or Home's feed list (marked by the feed watcher below); the
-// collapsed items get it in their declarations.
+// No scroll anchoring on the page and Home's feed list either (collapsed items: in COLLAPSE). The
+// feed list is the articles' parent (in the captures they're its direct children), marked as
+// articles are added, so a new list (e.g. when Instagram remounts the feed) is marked too.
 const FEED_LIST = "data-unreel-feed-list";
 const NO_SCROLL_ANCHORING = "html, body, [" + FEED_LIST + "] { overflow-anchor: none !important; }";
+const markFeedList = function (node) {
+  if (node.nodeType !== 1 || location.pathname !== "/") {
+    return;
+  }
+  const articles = node.tagName === "ARTICLE" ? [node] : (node.firstElementChild ? node.getElementsByTagName("article") : []);
+  for (const article of articles) {
+    const list = article.parentElement;
+    if (list && !list.hasAttribute(FEED_LIST)) {
+      list.setAttribute(FEED_LIST, "");
+    }
+  }
+};
 
 const style = document.createElement("style");
 let stylePath = null;
@@ -100,16 +94,13 @@ const updateStyle = function () {
     return;
   }
   stylePath = location.pathname;
-  const collapse = collapseDeclarations();
   const text = cssRules
     .filter(function (rule) { return !rule.pathPattern || rule.pathPattern.test(stylePath); })
     .flatMap(function (rule) {
-      const text = rule.selector + " { " + (rule.collapse ? collapse : rule.declarations) + " }";
-      return rule.collapse && (collapseVariant === "E" || collapseVariant === "G") ? [text, collapsedChildren(rule)] : [text];
+      const text = rule.selector + " { " + (rule.collapse ? COLLAPSE : rule.declarations) + " }";
+      return rule.collapse ? [text, collapsedChildren(rule)] : [text];
     })
-    .concat(collapseVariant === "F" && stylePath === "/" ? [SKIPPED_FEED_ARTICLES] : [])
-    .concat(collapseVariant === "G" ? [NO_SCROLL_ANCHORING] : [])
-    .concat(["[" + HIDDEN + "] { display: none !important; }"])
+    .concat([NO_SCROLL_ANCHORING, "[" + HIDDEN + "] { display: none !important; }"])
     .join("\n");
   if (style.textContent !== text) {
     style.textContent = text;
@@ -141,16 +132,6 @@ const postToApp = function (body) {
     handler.postMessage(body);
   }
 };
-
-// The app answers at page start, so a new collapse variant applies on the next load (pull-to-refresh).
-window.__unreelSetCollapse = function (variant) {
-  collapseVariant = variant;
-  stylePath = null;
-  updateStyle();
-};
-postToApp({ type: "getCollapse" });
-// Debug tool (until Phase 7): G only works where WebKit knows the property (iOS 27 and later).
-postToApp({ type: "log", text: "overflow-anchor supported: " + CSS.supports("overflow-anchor", "none") });
 
 const leave = function (rule) {
   postToApp({ type: "leave", rule: rule.id, path: location.pathname });
@@ -556,6 +537,7 @@ new MutationObserver(function (records) {
   for (const record of records) {
     for (const node of record.addedNodes) {
       addVideoCandidates(node);
+      markFeedList(node);
       watchFeedArticles(node);
     }
   }
@@ -647,26 +629,14 @@ window.__unreelPageCounts = function () {
   const filteredVideos = videos.filter(filtered);
   const articles = Array.from(document.querySelectorAll("article"));
   const images = Array.from(document.querySelectorAll("img"));
-  const decoded = function (image) { return image.complete && image.naturalWidth > 0 && !releasedImages.has(image); };
+  const decoded = function (image) { return image.complete && image.naturalWidth > 0; };
   const megapixels = function (list) {
     const pixels = list.filter(decoded).reduce(function (sum, image) { return sum + image.naturalWidth * image.naturalHeight; }, 0);
     return Math.round(pixels / 1e5) / 10;
   };
   const filteredImages = images.filter(filtered);
-  const median = function (values) {
-    const sorted = values.slice().sort(function (a, b) { return a - b; });
-    return sorted.length ? Math.round(sorted[Math.floor(sorted.length / 2)]) : 0;
-  };
-  const lateCollapses = feedStats.lateCollapses;
-  return "collapse " + collapseVariant + " | seen posts " + seenPosts.size +
-    " | late collapse " + lateCollapses.length +
-    (lateCollapses.length ? " (median " + median(lateCollapses) + " ms)" : "") +
-    ", hidden articles " + feedStats.hiddenFirstChild.length + " (first child median " + median(feedStats.hiddenFirstChild) + "px)" +
-    ", list changes " + feedStats.listChanges + ", content shifts " + feedStats.contentShifts + ", scroll jumps " + feedStats.scrollJumps +
-    " | released " + imageMemory.released + ", restored " + imageMemory.restored +
-    ", restored by instagram " + imageMemory.restoredByInstagram + ", lost " + imageMemory.lost +
-    ", marker lost " + imageMemory.markerLost + ", box changed " + imageMemory.boxChanged +
-    ", pass max " + Math.round(imageMemory.maxPassMs) + " ms" +
+  return "seen posts " + seenPosts.size +
+    " | list changes " + feedStats.listChanges + ", content shifts " + feedStats.contentShifts + ", scroll jumps " + feedStats.scrollJumps +
     " | nodes " + document.getElementsByTagName("*").length +
     " | articles " + articles.length + " (in filtered " + articles.filter(filtered).length + ")" +
     " | img " + images.length + ", decoded " + images.filter(decoded).length + ", " + megapixels(images) + " MP" +
@@ -676,31 +646,59 @@ window.__unreelPageCounts = function () {
     " | " + Math.round(performance.now() - start) + " ms";
 };
 
-// Debug tool (until Phase 7): what Instagram's feed windowing does with collapse D, which jumped in
-// build 47 (black screens, repeated posts). Measured on Home only, nothing changed:
-// - every article's height when first laid out and later ("late collapse": first laid out at full
-//   height and collapsed later, with the delay),
+// Debug tool (until Phase 7): what Instagram's feed windowing does around the short scroll wobbles
+// left with scroll anchoring off (build 53: 3 jumps in 0.3 s, twice in 2.5 min). Measured on Home
+// only, nothing changed:
 // - every change of the article list (Instagram removing or adding articles): the measured heights
 //   of the articles removed/added at the top and bottom of the list, the list's padding and its
 //   other children (whichever is the spacer), the spacer error (padding change minus those
 //   heights; the bottom padding also holds Instagram's estimate for posts never shown, so only the
 //   top is exact), and how far the first visible article moved on screen beyond what scrolling
 //   explains ("content shift"),
-// - each hidden (collapsed) article's first child and list item heights, once,
 // - scroll jumps: scrollY changing by more than half a screen between two scroll events (one
 //   frame) with no finger on the screen, with the page height before and after (a page that got
 //   shorter than the scroll position clamps it).
-// Detail lines are capped per page so the URL log keeps the rest.
-const feedStats = { lateCollapses: [], hiddenFirstChild: [], listChanges: 0, contentShifts: 0, scrollJumps: 0 };
+// Detail lines are capped per page so the URL log keeps the rest, except list lines within 500 ms
+// of a logged scroll jump: those before it are held back and logged with the jump.
+const feedStats = { listChanges: 0, contentShifts: 0, scrollJumps: 0 };
 const watchFeedArticles = (function () {
   const COLLAPSED = 3;
   const SHIFT = 50;
-  const lineBudget = { list: 15, shift: 30, jump: 30, hidden: 10 };
+  const NEAR_JUMP = 500;
+  const lineBudget = { list: 15, shift: 30, jump: 30 };
   const logLine = function (kind, text) {
     if (lineBudget[kind] > 0) {
       lineBudget[kind] -= 1;
       postToApp({ type: "log", text: text });
     }
+  };
+  // List lines over the cap from the last 500 ms ({at, text}), and when the last logged jump was.
+  let heldLines = [];
+  let lastJumpAt = -Infinity;
+  const logListLine = function (kind, text) {
+    const now = performance.now();
+    if (now - lastJumpAt <= NEAR_JUMP) {
+      postToApp({ type: "log", text: text + " (" + Math.round(now - lastJumpAt) + " ms after a scroll jump)" });
+    } else if (lineBudget[kind] > 0) {
+      logLine(kind, text);
+    } else {
+      heldLines = heldLines.filter(function (line) { return now - line.at <= NEAR_JUMP; });
+      heldLines.push({ at: now, text: text });
+    }
+  };
+  const logJump = function (text) {
+    if (lineBudget.jump <= 0) {
+      return;
+    }
+    const now = performance.now();
+    for (const line of heldLines) {
+      if (now - line.at <= NEAR_JUMP) {
+        postToApp({ type: "log", text: line.text + " (" + Math.round(now - line.at) + " ms before the next scroll jump)" });
+      }
+    }
+    heldLines = [];
+    lastJumpAt = now;
+    logLine("jump", text);
   };
   const onFeed = function () {
     return location.pathname === "/";
@@ -753,55 +751,24 @@ const watchFeedArticles = (function () {
     return shift;
   };
 
+  // Every article's last laid-out height (a removed one can't be measured anymore).
   const heights = new WeakMap();
   const resizeObserver = new ResizeObserver(function (entries) {
-    const now = performance.now();
     for (const entry of entries) {
-      const article = entry.target;
-      if (!article.isConnected) {
-        resizeObserver.unobserve(article);
+      if (!entry.target.isConnected) {
+        resizeObserver.unobserve(entry.target);
         continue;
       }
-      const height = entry.contentRect.height;
-      let state = heights.get(article);
-      if (!state) {
-        state = { first: height, firstAt: now, height: height };
-        heights.set(article, state);
-      } else {
-        if (height <= COLLAPSED && state.height > COLLAPSED && state.first > COLLAPSED && !state.lateCollapse) {
-          state.lateCollapse = true;
-          feedStats.lateCollapses.push(now - state.firstAt);
-        }
-        state.height = height;
-      }
-      if (height <= COLLAPSED && !state.innerMeasured && onFeed()) {
-        state.innerMeasured = true;
-        measureHidden(article, height);
-      }
+      heights.set(entry.target, entry.contentRect.height);
     }
     if (onFeed()) {
       checkShift("after a resize");
     }
   });
-  // A hidden article's first child and Instagram's list item holding it (the list's child that
-  // contains it, unless that's the article itself).
-  const measureHidden = function (article, height) {
-    const child = article.firstElementChild;
-    const childHeight = child ? child.getBoundingClientRect().height : 0;
-    feedStats.hiddenFirstChild.push(childHeight);
-    let item = article;
-    while (list && item.parentElement && item.parentElement !== list) {
-      item = item.parentElement;
-    }
-    const itemText = !list || item.parentElement !== list ? "not in the list" :
-      (item === article ? "the article itself" : px(item.getBoundingClientRect().height));
-    logLine("hidden", "hidden article " + postId(article) + ": " + px(height) + ", first child " + px(childHeight) + ", list item " + itemText);
-  };
   const measuredHeight = function (node) {
     const articles = node.tagName === "ARTICLE" ? [node] : Array.from(node.getElementsByTagName("article"));
     return articles.reduce(function (sum, article) {
-      const state = heights.get(article);
-      return sum + (state ? state.height : 0);
+      return sum + (heights.get(article) || 0);
     }, 0);
   };
 
@@ -868,7 +835,7 @@ const watchFeedArticles = (function () {
     if (Math.abs(shift) > SHIFT) {
       feedStats.contentShifts += 1;
     }
-    logLine(Math.abs(shift) > SHIFT ? "shift" : "list",
+    logListLine(Math.abs(shift) > SHIFT ? "shift" : "list",
       "feed list: removed " + counts(removed) + ", added " + counts(added) +
       " | spacer error top " + px(topError) + ", bottom " + px(bottomError) +
       " | padding-top " + px(before.top) + " → " + px(listMetrics.top) + ", padding-bottom " + px(before.bottom) + " → " + px(listMetrics.bottom) +
@@ -885,11 +852,9 @@ const watchFeedArticles = (function () {
     }
     listObserver.disconnect();
     list = parent;
-    // For G's stylesheet rule (NO_SCROLL_ANCHORING).
-    list.setAttribute(FEED_LIST, "");
     listObserver.observe(list, { childList: true, attributes: true, attributeOldValue: true, attributeFilter: ["style", "class"] });
     listMetrics = metrics();
-    logLine("list", "feed list found: " + list.children.length + " children, " + list.getElementsByTagName("article").length + " articles" +
+    logListLine("list", "feed list found: " + list.children.length + " children, " + list.getElementsByTagName("article").length + " articles" +
       ", padding-top " + px(listMetrics.top) + ", padding-bottom " + px(listMetrics.bottom) + ", other children " + listMetrics.otherCount + " (" + px(listMetrics.others) + ")");
   };
 
@@ -928,7 +893,7 @@ const watchFeedArticles = (function () {
     if (!touching && Math.abs(y - lastScrollY) > window.innerHeight / 2) {
       feedStats.scrollJumps += 1;
       const maxY = pageHeight - window.innerHeight;
-      logLine("jump", "scroll jump " + px(y - lastScrollY) + " at y " + px(lastScrollY) + ", articles above " + lastAbove + " → " + above +
+      logJump("scroll jump " + px(y - lastScrollY) + " at y " + px(lastScrollY) + ", articles above " + lastAbove + " → " + above +
         ", first visible " + postId(lastFirst) + " → " + postId(anchor) +
         ", page height " + px(lastPageHeight) + " → " + px(pageHeight) + (y >= maxY - 1 ? " (at the end: clamped)" : ""));
     }
@@ -972,163 +937,7 @@ const checkReturnToFeed = function () {
   }
 };
 
-// Home's feed never removes old posts (collapse A and F), so their decoded images would pile up
-// until iOS kills the page (build 46: 220 MP decoded). Images in articles more than 3 screen heights
-// above the viewport are released (src/srcset kept in `releasedImages`, a 1x1 placeholder shown) and restored
-// once they're within 2 screen heights again. Nothing below the viewport is released: Instagram
-// renders articles well below it, and build 48 released those before they were ever seen.
-// Restore checks every released image on every pass by the position of the article holding it now,
-// so it doesn't depend on our marker attribute or the article it was released in (build 48 restored
-// none: 435 releases with only 246 images on the page, so Instagram replaced or re-rendered released
-// images). The article's box, not the image's: with F the article's contents are skipped while off
-// screen, and asking for a box inside them makes WebKit lay them out.
-// The image's rendered size is locked inline while released (the captures strip styles, so how
-// Instagram sizes the media box isn't known) and unlocked once the real image has loaded again.
-// The placeholder's own load event is kept from Instagram's code, which only expects its images.
-// Videos are left alone (their media isn't loaded). Only with collapse A and F: with D and E,
-// Instagram removes old posts itself.
-const RELEASED_SRC = "data-unreel-src";
-const PLACEHOLDER = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
-const releasedImages = new Map();
-// Debug counters (until Phase 7): restored by us / by Instagram (it set its own src meanwhile),
-// lost (removed from the page while released), marker lost (our attribute removed while released),
-// articles whose height differed at restore (should stay 0), and the slowest pass.
-const imageMemory = { released: 0, restored: 0, restoredByInstagram: 0, lost: 0, markerLost: 0, boxChanged: 0, maxPassMs: 0 };
-(function () {
-  const heightAtRelease = new WeakMap();
-  // Original style of a restored image still loading (its size lock is removed once it has loaded).
-  const pendingStyle = new WeakMap();
-
-  window.addEventListener("load", function (event) {
-    const target = event.target;
-    if (target && target.tagName === "IMG" && target.getAttribute("src") === PLACEHOLDER) {
-      event.stopImmediatePropagation();
-    }
-  }, true);
-
-  const release = function (article) {
-    for (const image of article.getElementsByTagName("img")) {
-      const src = image.getAttribute("src");
-      if (releasedImages.has(image) || !src || src === PLACEHOLDER) {
-        continue;
-      }
-      const rect = image.getBoundingClientRect();
-      const style = pendingStyle.has(image) ? pendingStyle.get(image) : image.getAttribute("style");
-      pendingStyle.delete(image);
-      releasedImages.set(image, { src: src, srcset: image.getAttribute("srcset"), style: style, article: article });
-      if (!heightAtRelease.has(article)) {
-        heightAtRelease.set(article, article.getBoundingClientRect().height);
-      }
-      image.setAttribute(RELEASED_SRC, "");
-      image.style.setProperty("width", rect.width + "px", "important");
-      image.style.setProperty("height", rect.height + "px", "important");
-      image.removeAttribute("srcset");
-      image.setAttribute("src", PLACEHOLDER);
-      imageMemory.released += 1;
-    }
-  };
-
-  const unlock = function (image, style) {
-    if (style) {
-      image.setAttribute("style", style);
-    } else {
-      image.removeAttribute("style");
-    }
-  };
-
-  // The size lock goes once the image shown now has loaded (at once if it already has).
-  const unlockAfterLoad = function (image, style) {
-    if (image.complete) {
-      unlock(image, style);
-      return;
-    }
-    pendingStyle.set(image, style);
-    const done = function () {
-      // Released again before it loaded: the lock stays (release kept the original style).
-      if (pendingStyle.get(image) === style && !releasedImages.has(image)) {
-        pendingStyle.delete(image);
-        unlock(image, style);
-      }
-    };
-    image.addEventListener("load", done, { once: true });
-    image.addEventListener("error", done, { once: true });
-  };
-
-  const finish = function (image, saved) {
-    releasedImages.delete(image);
-    image.removeAttribute(RELEASED_SRC);
-    const height = heightAtRelease.get(saved.article);
-    if (height !== undefined) {
-      heightAtRelease.delete(saved.article);
-      if (Math.abs(saved.article.getBoundingClientRect().height - height) > 1) {
-        imageMemory.boxChanged += 1;
-      }
-    }
-  };
-
-  const restore = function (image, saved) {
-    finish(image, saved);
-    imageMemory.restored += 1;
-    if (saved.srcset) {
-      image.setAttribute("srcset", saved.srcset);
-    }
-    image.setAttribute("src", saved.src);
-    unlockAfterLoad(image, saved.style);
-  };
-
-  const pass = function () {
-    if ((collapseVariant !== "A" && collapseVariant !== "F") || location.pathname !== "/" || document.visibilityState !== "visible") {
-      return;
-    }
-    const start = performance.now();
-    const screen = window.innerHeight;
-    for (const [image, saved] of releasedImages) {
-      if (!image.isConnected) {
-        releasedImages.delete(image);
-        imageMemory.lost += 1;
-        continue;
-      }
-      if (!saved.markerLost && !image.hasAttribute(RELEASED_SRC)) {
-        saved.markerLost = true;
-        imageMemory.markerLost += 1;
-      }
-      if (image.getAttribute("src") !== PLACEHOLDER) {
-        finish(image, saved);
-        imageMemory.restoredByInstagram += 1;
-        unlockAfterLoad(image, saved.style);
-        continue;
-      }
-      const rect = (image.closest("article") || image).getBoundingClientRect();
-      if (rect.bottom > -2 * screen && rect.top < 3 * screen) {
-        restore(image, saved);
-      }
-    }
-    // Articles are in feed order: stop at the first one that isn't far above the viewport.
-    for (const article of document.getElementsByTagName("article")) {
-      if (article.getBoundingClientRect().bottom >= -3 * screen) {
-        break;
-      }
-      release(article);
-    }
-    imageMemory.maxPassMs = Math.max(imageMemory.maxPassMs, performance.now() - start);
-  };
-
-  // While scrolling at most every 200 ms, otherwise once a second (new posts load without scrolling).
-  let scheduled = false;
-  window.addEventListener("scroll", function () {
-    if (scheduled) {
-      return;
-    }
-    scheduled = true;
-    setTimeout(function () {
-      scheduled = false;
-      pass();
-    }, 200);
-  }, { passive: true });
-  setInterval(pass, 1000);
-})();
-
-// Debug tool (until Phase 7): the collapse experiment must keep infinite scroll working. Logged
+// Debug tool (until Phase 7): collapsing must keep infinite scroll working. Logged
 // once per stall when Home's feed gets no new article for 10 s of continuous scrolling.
 // "seen posts" counts distinct post ids ever linked from an article on this page (reels included),
 // so it keeps growing while Instagram removes old articles.

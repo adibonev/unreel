@@ -37,15 +37,6 @@ enum DebugSwitches {
         set { defaults.set(newValue, forKey: "debug.measurePerformance") }
     }
 
-    // Experiment: how hidden feed posts are collapsed (G = default, see FilterScript.js). Read at
-    // every page start, so a change applies on the next load (pull-to-refresh), no force quit.
-    static let collapseVariants = ["A", "D", "E", "F", "G"]
-    static var collapseVariant: String {
-        // New key in build 53: build 52's "F" may be stored, and G is the default.
-        get { defaults.string(forKey: "debug.collapseVariant53") ?? "G" }
-        set { defaults.set(newValue, forKey: "debug.collapseVariant53") }
-    }
-
     static var summary: String {
         [
             allFiltersOff ? "all filters OFF" : nil,
@@ -53,7 +44,6 @@ enum DebugSwitches {
             disabledRules.isEmpty ? nil : "rules OFF: " + disabledRules.sorted().joined(separator: ", "),
             feedCorrectionOff ? "following correction OFF" : nil,
             preloadOff ? "preload OFF" : nil,
-            collapseVariant == "G" ? nil : "collapse " + collapseVariant,
         ].compactMap { $0 }.joined(separator: "; ").ifEmpty("all filters ON, preload ON")
     }
 }
@@ -147,16 +137,6 @@ enum FilterDebugTool {
             DebugSwitches.preloadOff.toggle()
             reopen()
         }
-        let variant = DebugSwitches.collapseVariant
-        let variants = DebugSwitches.collapseVariants
-        let next = variants[((variants.firstIndex(of: variant) ?? 0) + 1) % variants.count]
-        alert.addAction(UIAlertAction(
-            title: String(localized: "Collapse variant", comment: "Debug switch; removed before App Store submission.") + ": " + variant + " → " + next,
-            style: .default
-        ) { _ in
-            DebugSwitches.collapseVariant = next
-            reopen()
-        })
         alert.addAction(closeAction())
         topViewController()?.present(alert, animated: true)
     }
