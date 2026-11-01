@@ -37,6 +37,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     func sceneDidBecomeActive(_ scene: UIScene) {
         Redirect.shared.appDidBecomeActive()
+        Protection.shared.refresh()
     }
 
     func sceneWillResignActive(_ scene: UIScene) {

@@ -100,6 +100,12 @@ enum FilterDebugTool {
                 topViewController()?.present(UIHostingController(rootView: RedirectView(redirect: .shared)), animated: true)
             })
             alert.addAction(UIAlertAction(
+                title: String(localized: "Protection", comment: "Protection screen title; also its entry in the debug menu until Phase 6."),
+                style: .default
+            ) { _ in
+                topViewController()?.present(UIHostingController(rootView: ProtectionView(protection: .shared)), animated: true)
+            })
+            alert.addAction(UIAlertAction(
                 title: String(localized: "Switches", comment: "Debug tool action; removed before App Store submission."),
                 style: .default
             ) { _ in

@@ -90,7 +90,7 @@ final class BrowserStore {
             webTabs[.home]?.logEvent(lastRead.map {
                 "own story at start: \($0.active ? "active" : "none") (read \(Int(-$0.readAt.timeIntervalSinceNow / 60)) min ago)"
             } ?? "own story at start: unknown (no read in the last 24 h)")
-            Redirect.shared.log = { [weak self] line in
+            HomeLog.sink = { [weak self] line in
                 self?.webTabs[.home]?.logEvent(line)
             }
         }

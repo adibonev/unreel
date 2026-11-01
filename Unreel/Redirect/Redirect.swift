@@ -45,15 +45,6 @@ final class Redirect {
     // From "Test now" until the outcome.
     private(set) var isTesting = false
 
-    // Lines for Home's URL log, kept until BrowserStore has created Home and set `log` (the
-    // automation can launch Unreel).
-    @ObservationIgnored var log: ((String) -> Void)? {
-        didSet {
-            pendingLog.forEach { log?($0) }
-            pendingLog = []
-        }
-    }
-    @ObservationIgnored private var pendingLog: [String] = []
     @ObservationIgnored private var testLeftApp = false
     // When Unreel was active again during the test.
     @ObservationIgnored private var testBackAt: Date?
@@ -144,10 +135,6 @@ final class Redirect {
     }
 
     private func write(_ line: String) {
-        if let log {
-            log(line)
-        } else {
-            pendingLog.append(line)
-        }
+        HomeLog.write(line)
     }
 }

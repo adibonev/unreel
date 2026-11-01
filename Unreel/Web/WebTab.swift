@@ -880,15 +880,25 @@ extension WebTab: WKNavigationDelegate {
     }
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        logNavigationError(error)
         hideRefreshCover()
         showPage()
         finishRefreshing()
     }
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        logNavigationError(error)
         hideRefreshCover()
         showPage()
         finishRefreshing()
+    }
+
+    // Debug tool (until Phase 7): e.g. a Screen Time block of instagram.com (Phase 4's browser-hole
+    // experiment). Our own cancelled navigations show up too (WebKitErrorDomain 102).
+    private func logNavigationError(_ error: Error) {
+        let error = error as NSError
+        log("navigation error \(error.domain) \(error.code): \(error.localizedDescription)",
+            error.userInfo[NSURLErrorFailingURLErrorKey] as? URL ?? webView.url)
     }
 
     // iOS kills web content processes (e.g. in the background, under memory pressure). The visible

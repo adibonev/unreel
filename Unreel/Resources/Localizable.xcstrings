@@ -1,6 +1,14 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "(a) Shield instagram.com" : {
+      "comment" : "Debug switch; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
+    "(b) Block instagram.com (web filter)" : {
+      "comment" : "Debug switch; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
     "**Run Immediately** is selected and **Notify When Run** is off." : {
       "comment" : "Redirect test: thing to check. Bold: the Shortcuts app's own labels (as in the setup steps).",
       "localizations" : {
@@ -11,9 +19,23 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "**Executar Imediatamente** está escolhido e **Notificar ao Executar** está desativado." } }
       }
     },
+    "After each change: open instagram.com in Safari, then pull to refresh Home." : {
+      "comment" : "Debug tool hint; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
     "All filters off" : {
       "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
+    },
+    "Allow Screen Time access" : {
+      "comment" : "Protection screen: button that asks iOS for Screen Time access.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Разрешете достъп до Екранно време" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Bildschirmzeit-Zugriff erlauben" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Permitir acceso a Tiempo de uso" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Autoriser l’accès à Temps d’écran" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Permitir acesso ao Tempo de Uso" } }
+      }
     },
     "Back in %@ s." : {
       "comment" : "Redirect test result: seconds from the test start until the automation opened Unreel (e.g. 1.4).",
@@ -25,6 +47,10 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "De volta em %@ s." } }
       }
     },
+    "Browser hole experiment" : {
+      "comment" : "Debug tool section; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
     "Check that:" : {
       "comment" : "Redirect test result: header above the list of things to check.",
       "localizations" : {
@@ -33,6 +59,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Comprueba lo siguiente:" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vérifiez les points suivants :" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Verifique o seguinte:" } }
+      }
+    },
+    "Choose Instagram and instagram.com" : {
+      "comment" : "Protection screen: button that opens Screen Time's app and website picker.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Изберете Instagram и instagram.com" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram und instagram.com auswählen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elegir Instagram e instagram.com" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Choisir Instagram et instagram.com" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolher Instagram e instagram.com" } }
       }
     },
     "Close" : {
@@ -51,6 +87,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "No funcionó" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ça n’a pas marché" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não funcionou" } }
+      }
+    },
+    "Don't select categories, only the Instagram app." : {
+      "comment" : "Protection screen: selection problem (a whole category was selected).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Не избирайте категории, само приложението Instagram." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wähle keine Kategorien, nur die App Instagram." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No selecciones categorías, solo la app Instagram." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ne sélectionnez pas de catégories, seulement l’app Instagram." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não selecione categorias, só o app Instagram." } }
       }
     },
     "Done" : {
@@ -188,6 +234,46 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Perfil" } }
       }
     },
+    "Protection" : {
+      "comment" : "Protection screen title; also its entry in the debug menu until Phase 6.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Защита" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Schutz" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Protección" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Protection" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Proteção" } }
+      }
+    },
+    "Protection is off" : {
+      "comment" : "Protection screen status: Screen Time access was turned off (in Settings) or refused.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Защитата е изключена" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Schutz ist aus" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La protección está desactivada" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "La protection est désactivée" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A proteção está desativada" } }
+      }
+    },
+    "Protection is on" : {
+      "comment" : "Protection screen status: Screen Time access allowed and Instagram selected.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Защитата е включена" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Schutz ist aktiv" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La protección está activada" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "La protection est activée" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A proteção está ativada" } }
+      }
+    },
+    "Protection isn't set up" : {
+      "comment" : "Protection screen status: Screen Time access or the Instagram selection is missing.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Защитата не е настроена" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Schutz ist nicht eingerichtet" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La protección no está configurada" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "La protection n’est pas configurée" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A proteção não está configurada" } }
+      }
+    },
     "Redirect" : {
       "comment" : "Redirect screen title: Unreel opens when you open Instagram.",
       "localizations" : {
@@ -201,6 +287,36 @@
     "Redirect setup" : {
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
+    },
+    "Screen Time" : {
+      "comment" : "Protection screen: section header; Apple's Screen Time feature, use its name in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Екранно време" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Bildschirmzeit" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tiempo de uso" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Temps d’écran" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tempo de Uso" } }
+      }
+    },
+    "Screen Time access for Unreel was turned off. Allow it again to turn protection back on." : {
+      "comment" : "Protection screen: explanation when protection is off.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Достъпът на Unreel до Екранно време е изключен. Разрешете го отново, за да включите защитата." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Der Bildschirmzeit-Zugriff für Unreel wurde deaktiviert. Erlaube ihn wieder, um den Schutz einzuschalten." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Se desactivó el acceso de Unreel a Tiempo de uso. Vuelve a permitirlo para activar la protección." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "L’accès d’Unreel à Temps d’écran a été désactivé. Autorisez-le à nouveau pour réactiver la protection." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O acesso do Unreel ao Tempo de Uso foi desativado. Permita de novo para reativar a proteção." } }
+      }
+    },
+    "Screen Time access is allowed." : {
+      "comment" : "Protection screen: Screen Time access was granted.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Достъпът до Екранно време е разрешен." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Bildschirmzeit-Zugriff ist erlaubt." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "El acceso a Tiempo de uso está permitido." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "L’accès à Temps d’écran est autorisé." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O acesso ao Tempo de Uso está permitido." } }
+      }
     },
     "Search" : {
       "comment" : "Tab bar: Instagram search.",
@@ -230,6 +346,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige **Ejecutar inmediatamente** y desactiva **Notificar al ejecutar**. Toca **Siguiente**." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Choisissez **Exécuter immédiatement** et désactivez **Avertir lors de l’exécution**. Touchez **Suivant**." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolha **Executar Imediatamente** e desative **Notificar ao Executar**. Toque em **Seguinte**." } }
+      }
+    },
+    "Select exactly one app: Instagram." : {
+      "comment" : "Protection screen: selection problem (none or several apps selected).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Изберете точно едно приложение: Instagram." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wähle genau eine App: Instagram." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Selecciona exactamente una app: Instagram." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Sélectionnez exactement une app : Instagram." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Selecione exatamente um app: Instagram." } }
       }
     },
     "Set up the automation" : {
@@ -356,6 +482,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A automação é para o **Instagram** com **For Aberto**." } }
       }
     },
+    "The instagram.com website is missing. In the picker, search for instagram.com and select it." : {
+      "comment" : "Protection screen: selection problem (no website selected).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Липсва уебсайтът instagram.com. В избора потърсете instagram.com и го изберете." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Website instagram.com fehlt. Suche in der Auswahl nach instagram.com und wähle sie aus." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Falta el sitio web instagram.com. En el selector, busca instagram.com y selecciónalo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Le site web instagram.com manque. Dans le sélecteur, recherchez instagram.com et sélectionnez-le." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Falta o site instagram.com. No seletor, busque instagram.com e selecione." } }
+      }
+    },
     "Unreel" : {
       "shouldTranslate" : false
     },
@@ -367,6 +503,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel abre Instagram. Si la automatización funciona, volverás aquí en menos de 3 segundos." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel ouvre Instagram. Si l’automatisation fonctionne, vous revenez ici en moins de 3 secondes." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel abre o Instagram. Se a automação funcionar, você volta para cá em até 3 segundos." } }
+      }
+    },
+    "Unreel uses Screen Time only to notice when the real Instagram is used." : {
+      "comment" : "Protection screen: why Unreel asks for Screen Time access.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel използва Екранно време само за да разбере кога се използва истинският Instagram." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel nutzt Bildschirmzeit nur, um zu erkennen, wann das echte Instagram genutzt wird." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel usa Tiempo de uso solo para detectar cuándo se usa el Instagram real." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel utilise Temps d’écran uniquement pour savoir quand le vrai Instagram est utilisé." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel usa o Tempo de Uso só para perceber quando o Instagram de verdade é usado." } }
       }
     },
     "When you open Instagram, Unreel opens instead. Instagram stays on your iPhone, so its notifications keep coming." : {
