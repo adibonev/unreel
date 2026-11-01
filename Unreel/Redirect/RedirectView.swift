@@ -90,6 +90,11 @@ struct RedirectView: View {
                         .font(.headline)
                         .foregroundStyle(.green)
                     Text("Back in \(seconds(milliseconds)) s.")
+                    if milliseconds > Redirect.slowMilliseconds {
+                        Text("Instagram took long to start. That's normal the first time.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
                 }
             case .wrongAction:
                 VStack(alignment: .leading, spacing: 4) {
@@ -98,16 +103,12 @@ struct RedirectView: View {
                         .foregroundStyle(.orange)
                     Text("Your automation opens Unreel with **Open App**. Replace it with the **Open Unreel** action under Unreel (Unreel's icon).")
                 }
-            case .failed(let milliseconds):
+            case .failed:
                 VStack(alignment: .leading, spacing: 6) {
                     Label("Didn't work", systemImage: "xmark.octagon.fill")
                         .font(.headline)
                         .foregroundStyle(.red)
-                    if let milliseconds {
-                        Text("Unreel opened only after \(seconds(milliseconds)) s; it should take under 3 s.")
-                    } else {
-                        Text("The automation didn't open Unreel.")
-                    }
+                    Text("The automation didn't open Unreel.")
                     Text("Check that:")
                         .padding(.top, 4)
                     ForEach(checks.indices, id: \.self) { index in

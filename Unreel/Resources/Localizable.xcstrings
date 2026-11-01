@@ -91,6 +91,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram não está instalado" } }
       }
     },
+    "Instagram took long to start. That's normal the first time." : {
+      "comment" : "Redirect test result: note under \"Works!\" when it took over 3 s (Instagram's own start is part of the time).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram се стартира бавно. Това е нормално първия път." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram hat lange zum Starten gebraucht. Das ist beim ersten Mal normal." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram tardó en iniciarse. Es normal la primera vez." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram a mis du temps à démarrer. C’est normal la première fois." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram demorou para abrir. Isso é normal na primeira vez." } }
+      }
+    },
     "Install Instagram from the App Store, then test again." : {
       "comment" : "Redirect test result: what to do when Instagram isn't installed.",
       "localizations" : {
@@ -348,16 +358,6 @@
     },
     "Unreel" : {
       "shouldTranslate" : false
-    },
-    "Unreel opened only after %@ s; it should take under 3 s." : {
-      "comment" : "Redirect test result: seconds until the automation opened Unreel (e.g. 4.2).",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel се отвори чак след %@ с, а трябва да е под 3 с." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel wurde erst nach %@ s geöffnet, es sollte unter 3 s dauern." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel se abrió después de %@ s; debería tardar menos de 3 s." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel ne s’est ouvert qu’après %@ s, alors qu’il faut moins de 3 s." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel só abriu depois de %@ s; deveria levar menos de 3 s." } }
-      }
     },
     "Unreel opens Instagram. If the automation works, you're back here within 3 seconds." : {
       "comment" : "Redirect screen: explanation below the test button.",
