@@ -361,7 +361,9 @@ final class WebTab: NSObject {
                 if previousPath.hasPrefix("/stories/"), !self.path.hasPrefix("/stories/") {
                     self.store.didLeaveStories(in: self.tab)
                 }
-                if self.isInstagram(url: url), self.filters.blocksRoute(self.path) {
+                if self.isInstagram(url: url), previousPath == "/explore/search/", self.path == "/explore/" {
+                    self.cancelSearch()
+                } else if self.isInstagram(url: url), self.filters.blocksRoute(self.path) {
                     self.leaveBlockedRoute()
                 } else if self.isInstagram(url: url), let owner = self.store.owner(ofPath: self.path), owner != self.tab {
                     // An in-page navigation left this tab's section (e.g. Messages → "/"): this tab goes
@@ -468,6 +470,24 @@ final class WebTab: NSObject {
             webView.goBack()
         } else if let rootPath = store.rootPath(of: tab) {
             load(path: rootPath, reason: "blocked route")
+        }
+    }
+
+    // Instagram's Cancel next to the search field opens the Explore grid (blocked). Bounced back
+    // alone, the search page came back as it was (Cancel looked dead, build 54): back, then the
+    // filter script empties the field and closes the keyboard.
+    private func cancelSearch() {
+        guard webView.canGoBack else {
+            leaveBlockedRoute()
+            return
+        }
+        webView.goBack()
+        Task {
+            let cleared = try? await webView.callAsyncJavaScript(
+                "return window.__unreelClearSearch ? await window.__unreelClearSearch() : false;",
+                contentWorld: .defaultClient
+            )
+            log("search cancel → " + ((cleared as? Bool) == true ? "cleared" : "no search field"), webView.url)
         }
     }
 

@@ -137,6 +137,38 @@ const leave = function (rule) {
   postToApp({ type: "leave", rule: rule.id, path: location.pathname });
 };
 
+// Instagram's Cancel next to the search field goes to the Explore grid (blocked); the app goes back
+// to the search page and calls this: the field emptied and the keyboard closed, so the page shows
+// recent searches. Instagram focuses its field when the search page mounts, so this waits for that
+// (at most 300 ms after the field is back) before blurring. Resolves whether the field was found.
+window.__unreelClearSearch = function () {
+  return new Promise(function (resolve) {
+    const start = performance.now();
+    let foundAt = null;
+    const check = function () {
+      const now = performance.now();
+      const input = location.pathname === "/explore/search/" ?
+        document.querySelector('input[type="search"], input[type="text"], input:not([type])') : null;
+      if (input && foundAt === null) {
+        foundAt = now;
+      }
+      if (input && (document.activeElement === input || now - foundAt >= 300)) {
+        // Set from this world, the value bypasses React's value tracker, so the input event reaches
+        // Instagram's onChange with the empty value.
+        input.value = "";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        input.blur();
+        resolve(true);
+      } else if (now - start > 1500) {
+        resolve(false);
+      } else {
+        requestAnimationFrame(check);
+      }
+    };
+    requestAnimationFrame(check);
+  });
+};
+
 // "ownStory": on your own profile, tells the app whether you have an active story (avatar button
 // with a story ring canvas) or not (plain avatar button); the app passes it to Home's circle.
 let reportedOwnStory = null;
