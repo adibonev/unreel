@@ -1,5 +1,33 @@
 import ManagedSettings
 import ManagedSettingsUI
+import UIKit
 
-/// Phase 0 placeholder. Custom shield screen comes in Phase 4.
-class ShieldConfigExtension: ShieldConfigurationDataSource {}
+// Phase 4b: the shield over the real Instagram.
+class ShieldConfigExtension: ShieldConfigurationDataSource {
+    override func configuration(shielding application: Application) -> ShieldConfiguration {
+        ShieldConfiguration(
+            backgroundBlurStyle: .systemMaterial,
+            title: ShieldConfiguration.Label(
+                text: String(localized: "Instagram is blocked", comment: "Shield over the real Instagram app: title."),
+                color: .label
+            ),
+            subtitle: ShieldConfiguration.Label(
+                text: String(localized: "Use Instagram in Unreel, without Reels.", comment: "Shield over the real Instagram app: text under the title."),
+                color: .secondaryLabel
+            ),
+            primaryButtonLabel: ShieldConfiguration.Label(
+                text: String(localized: "Open Unreel", comment: "Shield over the real Instagram app: main button, and the title of the notification it sends (tapping it opens Unreel)."),
+                color: .white
+            ),
+            primaryButtonBackgroundColor: .systemBlue,
+            secondaryButtonLabel: ShieldConfiguration.Label(
+                text: String(localized: "Close", comment: "Shield over the real Instagram app: second button; closes Instagram."),
+                color: .systemBlue
+            )
+        )
+    }
+
+    override func configuration(shielding application: Application, in category: ActivityCategory) -> ShieldConfiguration {
+        configuration(shielding: application)
+    }
+}

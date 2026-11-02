@@ -1,19 +1,24 @@
 import Combine
+import DeviceActivity
 import FamilyControls
 import Foundation
 import ManagedSettings
 import Observation
 import UIKit
+import UserNotifications
 
-// Phase 4a: Screen Time (FamilyControls, `.individual`) is only the penalty for using the real
-// Instagram. This part: the authorization, the selection of the Instagram app and instagram.com
-// (persisted in the App Group), and the browser-hole experiment: does blocking instagram.com for
-// Safari also block Unreel's own WKWebView?
+// Phase 4: Screen Time (FamilyControls, `.individual`) is only the penalty for using the real
+// Instagram. The authorization, the selection of the Instagram app and instagram.com (persisted in
+// the App Group), the web filter on instagram.com while Unreel isn't in the foreground (the browser
+// hole), and the monitor that shields the real Instagram (see Penalty).
 @MainActor
 @Observable
 final class Protection {
     // Raw values for the URL log.
     enum Status: String {
+        // Until Screen Time's answer settles: at launch it reports "not determined" for a moment
+        // before the real status (build 62: 6 ms), and nothing may react to that.
+        case checking
         case notSetUp = "not set up"
         case on
         // Screen Time access turned off (in Settings) or refused. Turned off in Settings, it comes back
@@ -23,32 +28,29 @@ final class Protection {
 
     static let shared = Protection()
 
-    private static let defaults = UserDefaults(suiteName: "group.com.adi.unreel")
-    private static let selectionKey = "protectionSelection"
+    private static let defaults = Penalty.defaults
     private static let wasApprovedKey = "protectionWasApproved"
-    private static let filtersWhileAwayKey = "filterWhileAwayExperiment"
-    // Debug tool (until Phase 7): its own store, so the experiment never mixes with the real settings.
-    private static let experimentStore = ManagedSettingsStore(named: .init("browserHoleExperiment"))
-    // Experiment (c), debug tool until Phase 7: its own store too, so (b) stays as it is.
-    private static let awayStore = ManagedSettingsStore(named: .init("filterWhileAwayExperiment"))
-    // instagram.com redirects to www, so the filter test blocks both.
+    private static let monitorLogReadKey = "monitorLogReadUpTo"
+    // The browser hole (builds 60–62): Screen Time's web content filter blocks instagram.com in Safari
+    // and Chrome but also in Unreel's own web view, so it's on only while Unreel isn't in the foreground.
+    private static let awayStore = ManagedSettingsStore(named: .init("awayFilter"))
+    // instagram.com redirects to www, so the filter blocks both.
     private static let instagramDomains: Set<WebDomain> = [WebDomain(domain: "instagram.com"), WebDomain(domain: "www.instagram.com")]
+    // Debug tool (until Phase 7): builds 60–62's experiment stores, cleared in case one was left on.
+    private static let experimentStoreNames = ["browserHoleExperiment", "filterWhileAwayExperiment"]
+    private static let settleDelay: TimeInterval = 2
 
     private(set) var authorization: AuthorizationStatus
+    // Screen Time gave a definite answer, or 2 s have passed since launch.
+    private(set) var isSettled: Bool
     private(set) var isRequestingAuthorization = false
     // Screen Time access was approved at least once (kept in the App Group).
     private(set) var wasApproved: Bool
     private(set) var selection: FamilyActivitySelection
-    // The browser-hole experiment: (a) Screen Time's shield on the selected instagram.com token,
-    // (b) the web content filter on instagram.com.
-    private(set) var shieldsWebDomains: Bool
-    private(set) var filtersWebContent: Bool
-    // (c) the web content filter on instagram.com only while Unreel isn't in the foreground (build 60:
-    // (b) blocks Unreel's own web view too).
-    private(set) var filtersWhileAway: Bool
 
     @ObservationIgnored private var authorizationUpdates: AnyCancellable?
     @ObservationIgnored private var loggedState: String?
+    @ObservationIgnored private var loggedMonitorState: String?
 
     // Tokens are opaque: only their counts can be checked.
     var hasOneApp: Bool { selection.applicationTokens.count == 1 }
@@ -59,18 +61,19 @@ final class Protection {
         switch authorization {
         case .approved: hasOneApp && !hasCategories && hasWebsite ? .on : .notSetUp
         case .denied: .off
-        default: wasApproved ? .off : .notSetUp
+        default: isSettled ? (wasApproved ? .off : .notSetUp) : .checking
         }
     }
 
     private init() {
-        authorization = AuthorizationCenter.shared.authorizationStatus
+        for name in Self.experimentStoreNames {
+            ManagedSettingsStore(named: .init(name)).clearAllSettings()
+        }
+        let authorization = AuthorizationCenter.shared.authorizationStatus
+        self.authorization = authorization
+        isSettled = authorization != .notDetermined
         wasApproved = Self.defaults?.bool(forKey: Self.wasApprovedKey) == true
-        selection = Self.defaults?.data(forKey: Self.selectionKey)
-            .flatMap { try? JSONDecoder().decode(FamilyActivitySelection.self, from: $0) } ?? FamilyActivitySelection()
-        shieldsWebDomains = Self.experimentStore.shield.webDomains != nil
-        filtersWebContent = Self.experimentStore.webContent.blockedByFilter != nil
-        filtersWhileAway = Self.defaults?.bool(forKey: Self.filtersWhileAwayKey) == true
+        selection = Penalty.selection ?? FamilyActivitySelection()
         // Besides the check on every foreground: the status can arrive late after launch.
         authorizationUpdates = AuthorizationCenter.shared.$authorizationStatus
             .receive(on: DispatchQueue.main)
@@ -79,9 +82,15 @@ final class Protection {
                     self?.update(status)
                 }
             }
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.settleDelay) { [weak self] in
+            MainActor.assumeIsolated {
+                self?.settle()
+            }
+        }
     }
 
-    // On every foreground: Screen Time access can be turned off in Settings meanwhile.
+    // On every foreground: Screen Time access can be turned off in Settings meanwhile, and the
+    // monitor may have run.
     func refresh() {
         update(AuthorizationCenter.shared.authorizationStatus)
     }
@@ -101,40 +110,23 @@ final class Protection {
 
     func save(_ newSelection: FamilyActivitySelection) {
         selection = newSelection
-        Self.defaults?.set(try? JSONEncoder().encode(newSelection), forKey: Self.selectionKey)
+        Self.defaults?.set(try? JSONEncoder().encode(newSelection), forKey: Penalty.selectionKey)
+        // The monitor starts again with the new app.
+        Self.defaults?.removeObject(forKey: Penalty.setupKey)
         HomeLog.write("protection: selected \(newSelection.applicationTokens.count) app(s), \(newSelection.categoryTokens.count) "
             + "categories, \(newSelection.webDomainTokens.count) website(s)")
-        logState()
+        statusMayHaveChanged()
     }
 
-    // Debug tool (until Phase 7): the browser-hole experiment, each reversible.
-    func setShieldsWebDomains(_ on: Bool) {
-        Self.experimentStore.shield.webDomains = on ? selection.webDomainTokens : nil
-        shieldsWebDomains = on
-        HomeLog.write("browser hole (a) shield.webDomains: " + (on ? "on (\(selection.webDomainTokens.count) website token(s))" : "off"))
-    }
-
-    func setFiltersWebContent(_ on: Bool) {
-        Self.experimentStore.webContent.blockedByFilter = on ? .specific(Self.instagramDomains) : nil
-        filtersWebContent = on
-        HomeLog.write("browser hole (b) webContent.blockedByFilter: " + (on ? "on (instagram.com, www.instagram.com)" : "off"))
-    }
-
-    func setFiltersWhileAway(_ on: Bool) {
-        filtersWhileAway = on
-        Self.defaults?.set(on, forKey: Self.filtersWhileAwayKey)
-        HomeLog.write("browser hole (c) filter while away: " + (on ? "enabled" : "disabled"))
-    }
-
-    // (c) is in effect: Unreel is in the foreground and has turned the filter off.
+    // Protection is on and Unreel (in the foreground) has turned the web filter off.
     var isAwayFilterOff: Bool {
-        filtersWhileAway && Self.awayStore.webContent.blockedByFilter == nil
+        status == .on && Self.awayStore.webContent.blockedByFilter == nil
     }
 
     // When Unreel goes to the background (or is quit), in a background task so it's applied before
     // iOS suspends the app.
     func turnOnAwayFilter(_ reason: String) {
-        guard filtersWhileAway, Self.awayStore.webContent.blockedByFilter == nil else { return }
+        guard status == .on, Self.awayStore.webContent.blockedByFilter == nil else { return }
         let task = UIApplication.shared.beginBackgroundTask(withName: "filter (c) on", expirationHandler: nil)
         let start = ContinuousClock.now
         Self.awayStore.webContent.blockedByFilter = .specific(Self.instagramDomains)
@@ -144,8 +136,8 @@ final class Protection {
         }
     }
 
-    // At launch and when Unreel comes back, before any page loads or resumes. Also when (c) was
-    // disabled meanwhile. True if it was on, so the tabs it blocked can load again.
+    // At launch and when Unreel comes back, before any page loads or resumes; also when protection
+    // was turned off meanwhile. True if it was on, so the tabs it blocked can load again.
     func turnOffAwayFilter(_ reason: String) -> Bool {
         guard Self.awayStore.webContent.blockedByFilter != nil else { return false }
         let start = ContinuousClock.now
@@ -154,17 +146,98 @@ final class Protection {
         return true
     }
 
+    // Debug tool (until Phase 7).
+    func shieldNow() {
+        HomeLog.write("shield now (debug): \(Penalty.shield()) app(s)")
+        logMonitorState()
+    }
+
+    // Debug tool (until Phase 7).
+    func liftShield() {
+        Penalty.lift()
+        HomeLog.write("shield lifted (debug)")
+        logMonitorState()
+    }
+
     private static func milliseconds(since start: ContinuousClock.Instant) -> Int {
         Int((ContinuousClock.now - start) / .milliseconds(1))
     }
 
+    private func settle() {
+        guard !isSettled else { return }
+        isSettled = true
+        statusMayHaveChanged()
+    }
+
     private func update(_ newAuthorization: AuthorizationStatus) {
         authorization = newAuthorization
+        if newAuthorization != .notDetermined {
+            isSettled = true
+        }
         if newAuthorization == .approved, !wasApproved {
             wasApproved = true
             Self.defaults?.set(true, forKey: Self.wasApprovedKey)
         }
+        statusMayHaveChanged()
+    }
+
+    private func statusMayHaveChanged() {
         logState()
+        updateMonitoring()
+        logMonitorState()
+    }
+
+    // The monitor runs while protection is on. Checked on every launch and foreground and when the
+    // status or the selection changes; starting it again would restart its count, so it starts only
+    // when it isn't running with the current setup.
+    private func updateMonitoring() {
+        let center = DeviceActivityCenter()
+        let isRunning = center.activities.contains(Penalty.activity)
+        switch status {
+        case .checking:
+            return
+        case .on:
+            guard !isRunning || Self.defaults?.string(forKey: Penalty.setupKey) != Penalty.setup else { return }
+            startMonitoring(center)
+        case .notSetUp, .off:
+            guard isRunning else { return }
+            center.stopMonitoring([Penalty.activity])
+            Self.defaults?.removeObject(forKey: Penalty.setupKey)
+            HomeLog.write("monitor: stopped (protection \(status.rawValue))")
+        }
+    }
+
+    private func startMonitoring(_ center: DeviceActivityCenter) {
+        let events = Dictionary(uniqueKeysWithValues: (1...Penalty.markCount).map { minute in
+            (Penalty.eventName(minute: minute), Self.event(applications: selection.applicationTokens, minutes: minute))
+        })
+        Penalty.clearMarks()
+        Self.defaults?.set(Date().timeIntervalSince1970, forKey: Penalty.startedAtKey)
+        do {
+            try center.startMonitoring(Penalty.activity, during: Penalty.schedule, events: events)
+            Self.defaults?.set(Penalty.setup, forKey: Penalty.setupKey)
+            HomeLog.write("monitor: started (\(Penalty.setup))")
+        } catch {
+            HomeLog.write("monitor: start failed: \(error)")
+        }
+        requestNotifications()
+    }
+
+    // Only Instagram's time after monitoring started counts.
+    private static func event(applications: Set<ApplicationToken>, minutes: Int) -> DeviceActivityEvent {
+        let threshold = DateComponents(minute: minutes)
+        if #available(iOS 17.4, *) {
+            return DeviceActivityEvent(applications: applications, threshold: threshold, includesPastActivity: false)
+        }
+        return DeviceActivityEvent(applications: applications, threshold: threshold)
+    }
+
+    // For the shield's "Open Unreel" notification; iOS asks only once.
+    private func requestNotifications() {
+        Task {
+            let allowed = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
+            HomeLog.write("notifications: " + (allowed ? "allowed" : "not allowed"))
+        }
     }
 
     // Every change of the authorization or the status, once.
@@ -178,6 +251,26 @@ final class Protection {
         let state = "protection: Screen Time \(authorizationName), \(status.rawValue)"
         guard state != loggedState else { return }
         loggedState = state
+        HomeLog.write(state)
+    }
+
+    // Debug tool (until Phase 7): the extensions' lines since the last look (at their own times),
+    // then the monitor's state when it changed.
+    private func logMonitorState() {
+        let entries = Penalty.logEntries(after: Self.defaults?.double(forKey: Self.monitorLogReadKey) ?? 0)
+        for entry in entries {
+            HomeLog.write(entry.line, at: Date(timeIntervalSince1970: entry.time))
+        }
+        if let last = entries.last {
+            Self.defaults?.set(last.time, forKey: Self.monitorLogReadKey)
+        }
+        let lastEvent = Penalty.lastEvent.map {
+            "last event \($0.minute) min at " + $0.time.formatted(.dateTime.month().day().hour().minute().second())
+        } ?? "no event yet"
+        let state = "monitor: " + (DeviceActivityCenter().activities.contains(Penalty.activity) ? "running" : "not running")
+            + ", shield " + (Penalty.isShielded ? "on" : "off") + ", " + lastEvent
+        guard state != loggedMonitorState else { return }
+        loggedMonitorState = state
         HomeLog.write(state)
     }
 }

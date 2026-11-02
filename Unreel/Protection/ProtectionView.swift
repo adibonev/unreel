@@ -1,8 +1,8 @@
 import FamilyControls
 import SwiftUI
 
-// Phase 4a: Screen Time access, the Instagram selection and the browser-hole experiment. Reached from
-// the debug menu until Phase 6's onboarding.
+// Phase 4: Screen Time access and the Instagram selection, plus debug buttons for the shield. Reached
+// from the debug menu until Phase 6's onboarding.
 struct ProtectionView: View {
     var protection: Protection
     @Environment(\.dismiss) private var dismiss
@@ -68,26 +68,16 @@ struct ProtectionView: View {
                         Text(verbatim: "Instagram")
                     }
 
-                    // Debug tool (until Phase 7): the browser-hole experiment. A toggle that's on can
-                    // always be turned off.
+                    // Debug tool (until Phase 7): the monitor's state is in Home's URL log.
                     Section {
-                        Toggle("(a) Shield instagram.com", isOn: Binding(
-                            get: { protection.shieldsWebDomains },
-                            set: { protection.setShieldsWebDomains($0) }
-                        ))
-                        .disabled(!protection.shieldsWebDomains && !protection.hasWebsite)
-                        Toggle("(b) Block instagram.com (web filter)", isOn: Binding(
-                            get: { protection.filtersWebContent },
-                            set: { protection.setFiltersWebContent($0) }
-                        ))
-                        Toggle("(c) Web filter only while Unreel isn't open", isOn: Binding(
-                            get: { protection.filtersWhileAway },
-                            set: { protection.setFiltersWhileAway($0) }
-                        ))
+                        Button("Shield now") {
+                            protection.shieldNow()
+                        }
+                        Button("Lift shield") {
+                            protection.liftShield()
+                        }
                     } header: {
-                        Text("Browser hole experiment")
-                    } footer: {
-                        Text("After each change: open instagram.com in Safari, then pull to refresh Home.")
+                        Text("Shield (debug)")
                     }
                 }
             }
@@ -112,6 +102,8 @@ struct ProtectionView: View {
     @ViewBuilder
     private var status: some View {
         switch protection.status {
+        case .checking:
+            ProgressView()
         case .notSetUp:
             Label("Protection isn't set up", systemImage: "shield")
                 .font(.headline)

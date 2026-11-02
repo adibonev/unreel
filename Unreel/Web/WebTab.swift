@@ -265,9 +265,9 @@ final class WebTab: NSObject {
     @ObservationIgnored private var reelLinkTestCount = 0
     // Debug tool (until Phase 7): every URL change and navigation decision, newest last.
     @ObservationIgnored private(set) var urlLog: [String] = []
-    // Experiment (c) (debug tool until Phase 7): the Instagram URL Screen Time's web content filter
-    // kept this tab from (WebKitErrorDomain 105, then WebKit's ContentFilterBlockedPage, build 60),
-    // loaded again once Unreel has turned the filter off; and the loads since then.
+    // The Instagram URL protection's web filter (on while Unreel isn't in the foreground) kept this
+    // tab from (WebKitErrorDomain 105, then WebKit's ContentFilterBlockedPage, build 60), loaded again
+    // once Unreel has turned the filter off; and the loads since then.
     @ObservationIgnored private var filterBlockedURL: URL?
     @ObservationIgnored private var filterReloads = 0
 
@@ -762,7 +762,7 @@ final class WebTab: NSObject {
         return true
     }
 
-    // Experiment (c): right after the filter is off (back in the foreground).
+    // Right after the web filter is off (back in the foreground).
     func filterDidTurnOff() {
         filterReloads = 0
         reloadFilterBlockedPage()

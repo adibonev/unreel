@@ -21,6 +21,7 @@ targets:
     platform: iOS
     sources:
       - Unreel
+      - Shared
     info:
       path: Config/App-Info.plist
       properties:
@@ -67,6 +68,7 @@ targets:
     platform: iOS
     sources:
       - Extensions/Monitor
+      - Shared
     info:
       path: Config/Monitor-Info.plist
       properties:
@@ -97,10 +99,12 @@ targets:
     platform: iOS
     sources:
       - Extensions/ShieldConfig
+      - Extensions/ShieldStrings
     info:
       path: Config/ShieldConfig-Info.plist
       properties:
         CFBundleDisplayName: Unreel Shield Config
+        CFBundleLocalizations: [en, bg, de, es, fr, pt-BR]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
@@ -127,10 +131,13 @@ targets:
     platform: iOS
     sources:
       - Extensions/ShieldAction
+      - Extensions/ShieldStrings
+      - Shared
     info:
       path: Config/ShieldAction-Info.plist
       properties:
         CFBundleDisplayName: Unreel Shield Action
+        CFBundleLocalizations: [en, bg, de, es, fr, pt-BR]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:

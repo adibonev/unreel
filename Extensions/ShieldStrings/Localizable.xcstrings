@@ -1,0 +1,56 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Close" : {
+      "comment" : "Shield over the real Instagram app: second button; closes Instagram.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Затваряне" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Schließen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cerrar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Fermer" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fechar" } }
+      }
+    },
+    "Instagram is blocked" : {
+      "comment" : "Shield over the real Instagram app: title.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram е блокиран" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram ist gesperrt" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram está bloqueado" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram est bloqué" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram está bloqueado" } }
+      }
+    },
+    "Open Unreel" : {
+      "comment" : "Shield over the real Instagram app: main button, and the title of the notification it sends (tapping it opens Unreel).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отваряне на Unreel" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel öffnen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abrir Unreel" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrir Unreel" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abrir Unreel" } }
+      }
+    },
+    "Tap to use Instagram in Unreel." : {
+      "comment" : "Notification after the shield's main button: text.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Докоснете, за да използвате Instagram в Unreel." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Tippe, um Instagram in Unreel zu nutzen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Toca para usar Instagram en Unreel." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Touchez pour utiliser Instagram dans Unreel." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque para usar o Instagram no Unreel." } }
+      }
+    },
+    "Use Instagram in Unreel, without Reels." : {
+      "comment" : "Shield over the real Instagram app: text under the title.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Използвайте Instagram в Unreel, без Reels." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nutze Instagram in Unreel, ohne Reels." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Usa Instagram en Unreel, sin Reels." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Utilisez Instagram dans Unreel, sans Reels." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Use o Instagram no Unreel, sem Reels." } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

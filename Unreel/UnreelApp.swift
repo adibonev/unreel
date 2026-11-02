@@ -4,7 +4,7 @@ import UIKit
 // UIKit scene lifecycle: SwiftUI App without a scene manifest crashed WKWebView on iOS 27.
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
-    // Before the scene and its first page: experiment (c)'s filter may still be on from the last run.
+    // Before the scene and its first page: protection's web filter may still be on from the last run.
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         _ = Protection.shared.turnOffAwayFilter("launch")
         return true

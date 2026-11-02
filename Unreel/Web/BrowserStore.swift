@@ -286,7 +286,7 @@ final class BrowserStore {
         }
     }
 
-    // Experiment (c) (debug tool until Phase 7): right after Unreel turned the web content filter off.
+    // Right after Unreel turned protection's web filter off (back in the foreground).
     func filterDidTurnOff() {
         for webTab in createdWebTabs {
             webTab.filterDidTurnOff()

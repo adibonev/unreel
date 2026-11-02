@@ -1,18 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "(a) Shield instagram.com" : {
-      "comment" : "Debug switch; removed before App Store submission.",
-      "shouldTranslate" : false
-    },
-    "(b) Block instagram.com (web filter)" : {
-      "comment" : "Debug switch; removed before App Store submission.",
-      "shouldTranslate" : false
-    },
-    "(c) Web filter only while Unreel isn't open" : {
-      "comment" : "Debug switch; removed before App Store submission.",
-      "shouldTranslate" : false
-    },
     "**Run Immediately** is selected and **Notify When Run** is off." : {
       "comment" : "Redirect test: thing to check. Bold: the Shortcuts app's own labels (as in the setup steps).",
       "localizations" : {
@@ -22,10 +10,6 @@
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "**Exécuter immédiatement** est choisi et **Avertir lors de l’exécution** est désactivé." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "**Executar Imediatamente** está escolhido e **Notificar ao Executar** está desativado." } }
       }
-    },
-    "After each change: open instagram.com in Safari, then pull to refresh Home." : {
-      "comment" : "Debug tool hint; removed before App Store submission.",
-      "shouldTranslate" : false
     },
     "All filters off" : {
       "comment" : "Debug switch; removed before App Store submission.",
@@ -50,10 +34,6 @@
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "De retour en %@ s." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "De volta em %@ s." } }
       }
-    },
-    "Browser hole experiment" : {
-      "comment" : "Debug tool section; removed before App Store submission.",
-      "shouldTranslate" : false
     },
     "Check that:" : {
       "comment" : "Redirect test result: header above the list of things to check.",
@@ -180,6 +160,10 @@
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Laissez cochée uniquement l’option **Est ouverte**." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Deixe marcado apenas **For Aberto**." } }
       }
+    },
+    "Lift shield" : {
+      "comment" : "Debug tool action; removed before App Store submission.",
+      "shouldTranslate" : false
     },
     "Measure performance" : {
       "comment" : "Debug switch; removed before App Store submission.",
@@ -381,6 +365,14 @@
       "shouldTranslate" : false
     },
     "Share performance report" : {
+      "comment" : "Debug tool action; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
+    "Shield (debug)" : {
+      "comment" : "Debug tool section; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
+    "Shield now" : {
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
     },
