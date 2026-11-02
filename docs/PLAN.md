@@ -27,7 +27,10 @@ fetch/GraphQL patching · own backend · RevenueCat · SwiftData · iOS 26 Swift
 - Does Instagram show a login checkpoint for a WKWebView login on a new account?
 
 ## Backlog — owner ideas for after launch (not v1)
-- Story tray: friends' stories before pages'. Blocked on a structural friend/page signal; the tray DOM has none and per-profile requests are out for v1.
+- Story tray: friends' (personal accounts') stories before pages'. Owner, 2026-11-02: the native app shows personal accounts first, Unreel's tray (`/?variant=following`) shows a different order. First check whether the order comes from the Following variant (compare Safari's instagram.com For you tray with Unreel's). Blocked on a structural friend/page signal otherwise; the tray DOM has none and per-profile requests are out for v1.
 - Feed switch Following / Favorites (`?variant=favorites`, Instagram's own list of up to 50 accounts). For you stays locked.
+
+## Open v1 issue (owner, 2026-11-02)
+- No unread indicator for DMs inside Unreel: a message arrived and nothing in Unreel showed it. Instagram's own bottom nav (hidden by us) carries the unread badge; our native tab bar has none. Next: capture Home's page structure while a DM is unread, then mirror the badge structurally on the Messages tab.
 
 Decided 2026-10-28: carousel posts with videos (`/p/` with `<video>`) stay visible; only Reels are hidden.
