@@ -26,7 +26,7 @@ struct InstagramBrowserView: View {
             // Only the tab bar animates; the web views never take part in SwiftUI animations.
             VStack {
                 if !store.isTabBarHidden {
-                    InstagramTabBar(tabs: store.visibleTabs, selectedTab: store.selectedTab) { tab in
+                    InstagramTabBar(tabs: store.visibleTabs, selectedTab: store.selectedTab, messagesBadge: store.dmBadge) { tab in
                         store.select(tab)
                     }
                     // Hidden debug tool (until Phase 7).
@@ -51,6 +51,7 @@ struct InstagramBrowserView: View {
 struct InstagramTabBar: View {
     let tabs: [BrowserStore.Tab]
     let selectedTab: BrowserStore.Tab
+    let messagesBadge: BrowserStore.DMBadge
     let onSelect: (BrowserStore.Tab) -> Void
 
     var body: some View {
@@ -61,6 +62,11 @@ struct InstagramTabBar: View {
                 } label: {
                     Image(systemName: tab == selectedTab ? tab.selectedSymbol : tab.symbol)
                         .font(.system(size: 22, weight: tab == selectedTab ? .semibold : .regular))
+                        .overlay(alignment: .topTrailing) {
+                            if tab == .messages {
+                                DMBadgeView(badge: messagesBadge)
+                            }
+                        }
                         .frame(maxWidth: .infinity, minHeight: 54)
                         .contentShape(Rectangle())
                 }
@@ -74,6 +80,32 @@ struct InstagramTabBar: View {
         .tabBarBackground()
         .padding(.horizontal, 24)
         .padding(.bottom, 4)
+    }
+}
+
+// Instagram's unread DM count on the Messages tab, in Instagram's red: the number, or a dot when
+// Instagram shows something that isn't one.
+private struct DMBadgeView: View {
+    let badge: BrowserStore.DMBadge
+
+    var body: some View {
+        switch badge {
+        case .none:
+            EmptyView()
+        case .dot:
+            Circle()
+                .fill(Color.red)
+                .frame(width: 8, height: 8)
+                .offset(x: 3, y: -1)
+        case .count(let count):
+            Text(verbatim: count)
+                .font(.caption2.weight(.bold).monospacedDigit())
+                .foregroundStyle(.white)
+                .padding(.horizontal, 4)
+                .frame(minWidth: 17, minHeight: 17)
+                .background(Capsule().fill(Color.red))
+                .offset(x: 9, y: -7)
+        }
     }
 }
 

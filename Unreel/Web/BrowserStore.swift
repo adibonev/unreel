@@ -14,6 +14,13 @@ final class BrowserStore {
         case profile
     }
 
+    // Instagram's unread DM count for the Messages tab (see the filter script's reportDmBadge).
+    enum DMBadge: Equatable {
+        case none
+        case dot
+        case count(String)
+    }
+
     private static let usernameKey = "username"
     private static let ownStoryActiveKey = "ownStoryActive"
     private static let ownStoryReadAtKey = "ownStoryReadAt"
@@ -23,6 +30,9 @@ final class BrowserStore {
     private(set) var selectedTab: Tab = .home
     private(set) var webTabs: [Tab: WebTab] = [:]
     private(set) var username: String? = UserDefaults.standard.string(forKey: usernameKey)
+    // From the pages with Instagram's nav (Home, Search, Profile; the inbox and chats have none). Each
+    // page reports only its own changes, so the latest report wins.
+    private(set) var dmBadge = DMBadge.none
 
     // Whether you have an active story; read from your profile in the Profile tab, nil while unknown.
     // At launch it's the last read if that's under 24 h old (a story's lifetime), so Home's circle
@@ -168,6 +178,18 @@ final class BrowserStore {
         UserDefaults.standard.set(newUsername, forKey: Self.usernameKey)
         webTabs[.profile]?.load(path: "/\(newUsername)/", reason: "username changed")
         schedulePreload()
+    }
+
+    func didReadDMBadge(_ badge: String, from tab: Tab) {
+        webTabs[.home]?.logEvent("dm badge: \(badge) (\(tab.rawValue))")
+        let newBadge: DMBadge = switch badge {
+        case "none": .none
+        case "dot": .dot
+        default: .count(badge)
+        }
+        if newBadge != dmBadge {
+            dmBadge = newBadge
+        }
     }
 
     func didReadOwnStory(active: Bool) {

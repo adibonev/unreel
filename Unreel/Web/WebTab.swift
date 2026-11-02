@@ -668,6 +668,10 @@ final class WebTab: NSObject {
             if tab == .home {
                 setOwnStory(active: store.ownStoryActive)
             }
+        case "dmBadge":
+            if let badge = body["badge"] as? String {
+                store.didReadDMBadge(badge, from: tab)
+            }
         default:
             break
         }

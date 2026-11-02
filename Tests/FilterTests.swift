@@ -30,12 +30,14 @@ final class FilterTests: XCTestCase {
     private final class MessageRecorder: NSObject, WKScriptMessageHandler {
         var didLeave = false
         var ownStory: Bool?
+        var dmBadge: String?
 
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
             guard let body = message.body as? [String: Any] else { return }
             switch body["type"] as? String ?? "" {
             case "leave": didLeave = true
             case "ownStory": ownStory = body["active"] as? Bool
+            case "dmBadge": dmBadge = body["badge"] as? String
             default: break
             }
         }
@@ -130,6 +132,28 @@ final class FilterTests: XCTestCase {
         XCTAssertEqual(results["loaderOnScreen"] as? Bool, false, "loader right after the collapsed posts")
         XCTAssertEqual(results["short"] as? Bool, true, "all posts hidden, loader below the screen")
         XCTAssertEqual(results["filled"] as? Bool, false, "a post on show fills the screen")
+    }
+
+    // The Messages tab badge: Instagram's unread DM count in its hidden nav, read structurally. The
+    // capture masks the count as "x", so it reads as a dot; an unread count is reported to the app at
+    // once, a page's first "none" only after 3 s on screen.
+    func testDMBadge() async throws {
+        let filters = await FilterEngine.load()
+        let fixtures = try XCTUnwrap(Bundle(for: FilterTests.self).url(forResource: "Fixtures", withExtension: nil))
+        let baseURL = try XCTUnwrap(URL(string: "https://www.instagram.com/"))
+        let cases: [(name: String, badge: String, reported: String?)] = [
+            ("home-dm-unread.html", "dot", "dot"),
+            ("home-following-top.html", "none", nil),
+        ]
+        for (name, expected, reported) in cases {
+            let html = try String(contentsOf: fixtures.appendingPathComponent(name), encoding: .utf8)
+                .replacingOccurrences(of: #" data-unreel-hidden="[^"]*""#, with: "", options: .regularExpression)
+            let page = await load(html: html, baseURL: baseURL, filters: filters)
+            let badge = try await page.webView.callAsyncJavaScript("return window.__unreelDmBadge();", contentWorld: .defaultClient)
+            page.close()
+            XCTAssertEqual(badge as? String, expected, name)
+            XCTAssertEqual(page.recorder.dmBadge, reported, name)
+        }
     }
 
     @MainActor

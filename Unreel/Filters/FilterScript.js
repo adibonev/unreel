@@ -437,6 +437,47 @@ const reportDialog = function () {
   }
 };
 
+// Unreel's Messages tab badge: Instagram's own unread DM count, from its hidden nav's /direct/inbox/
+// link, structurally (Fixtures/home-dm-unread.html): an unread count adds a div with a span next to
+// the link's div[data-visualcompletion="ignore"]. The span's text is shown only if it's a number,
+// otherwise a dot. Pages without Instagram's nav (the inbox, a chat, stories) have no reading.
+// Each page reports only its own changes, so the app takes the latest report: a page that missed
+// a change (a chat read in another tab) never overrides one that saw it. Also every 2 s while
+// hidden: Home is always loaded and keeps the badge current while you're in Messages.
+const DM_LINK = '[data-unreel-nav] a[href="/direct/inbox/"]';
+window.__unreelDmBadge = function () {
+  const link = document.querySelector(DM_LINK);
+  if (!link) {
+    return null;
+  }
+  const badge = link.querySelector('div[data-visualcompletion="ignore"] ~ div span');
+  const text = badge ? badge.textContent.trim() : "";
+  return !text ? "none" : (/^\d+\+?$/.test(text) ? text : "dot");
+};
+const reportDmBadge = (function () {
+  let reported = "none";
+  let reportedOnce = false;
+  let shownSince = 0;
+  return function () {
+    const badge = window.__unreelDmBadge();
+    const now = performance.now();
+    shownSince = badge !== null && document.visibilityState === "visible" ? (shownSince || now) : 0;
+    if (badge === null) {
+      return;
+    }
+    // A page's first "none" can come before Instagram has its count: it's reported only after the
+    // page has been on screen with its nav for 3 s. So a reloaded page still clears a badge read
+    // elsewhere, and a hidden preloaded page never clears a real one.
+    if (badge === reported && (reportedOnce || !shownSince || now - shownSince < 3000)) {
+      return;
+    }
+    reported = badge;
+    reportedOnce = true;
+    postToApp({ type: "dmBadge", badge: badge });
+  };
+})();
+setInterval(reportDmBadge, 2000);
+
 // Each matched element is handled once: walking ancestors with getComputedStyle forces a style
 // recalculation, and the feed mutates on every video frame.
 const processed = new WeakSet();
@@ -476,6 +517,7 @@ const applyObserverRules = function () {
   const batchStart = config.measure ? performance.now() : 0;
   reportContentReady();
   reportDialog();
+  reportDmBadge();
   for (const rule of observerRules) {
     const ruleStart = config.measure ? performance.now() : 0;
     applyObserverRule(rule);
