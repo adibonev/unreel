@@ -21,6 +21,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram está bloqueado" } }
       }
     },
+    "Instagram's notifications are paused until the Unreel automation is back on." : {
+      "comment" : "Shield over the real Instagram app: text under the title. iOS mutes a blocked app's notifications; the block ends when the Unreel automation (in Apple's Shortcuts app) runs again.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Известията на Instagram са спрени, докато автоматизацията на Unreel не бъде включена отново." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Mitteilungen von Instagram sind pausiert, bis die Unreel-Automation wieder eingeschaltet ist." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Las notificaciones de Instagram están en pausa hasta que la automatización de Unreel vuelva a estar activada." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les notifications d’Instagram sont en pause jusqu’à ce que l’automatisation Unreel soit réactivée." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "As notificações do Instagram ficam pausadas até a automação do Unreel ser reativada." } }
+      }
+    },
     "Open Unreel" : {
       "comment" : "Shield over the real Instagram app: main button, and the title of the notification it sends (tapping it opens Unreel).",
       "localizations" : {
@@ -39,16 +49,6 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Toca para usar Instagram en Unreel." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Touchez pour utiliser Instagram dans Unreel." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque para usar o Instagram no Unreel." } }
-      }
-    },
-    "Use Instagram in Unreel, without Reels." : {
-      "comment" : "Shield over the real Instagram app: text under the title.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Използвайте Instagram в Unreel, без Reels." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nutze Instagram in Unreel, ohne Reels." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Usa Instagram en Unreel, sin Reels." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Utilisez Instagram dans Unreel, sans Reels." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Use o Instagram no Unreel, sem Reels." } }
       }
     }
   },

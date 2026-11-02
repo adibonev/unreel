@@ -47,6 +47,8 @@ final class Protection {
     // Screen Time access was approved at least once (kept in the App Group).
     private(set) var wasApproved: Bool
     private(set) var selection: FamilyActivitySelection
+    // The real Instagram is shielded: Unreel shows a banner until the automation is back.
+    private(set) var isShielded = Penalty.isShielded
 
     @ObservationIgnored private var authorizationUpdates: AnyCancellable?
     @ObservationIgnored private var loggedState: String?
@@ -146,17 +148,29 @@ final class Protection {
         return true
     }
 
+    // The automation ran "Open Unreel" (the OpenUnreelIntent): it's back, so the shield goes. Logged
+    // either way, which also shows whether the automation still fires on a shielded Instagram.
+    func automationDidRun() {
+        if Penalty.isShielded {
+            Penalty.lift()
+            HomeLog.write("redirect: ran while shielded → shield lifted")
+        } else {
+            HomeLog.write("redirect: ran, not shielded")
+        }
+        updateShieldState()
+    }
+
     // Debug tool (until Phase 7).
     func shieldNow() {
         HomeLog.write("shield now (debug): \(Penalty.shield()) app(s)")
-        logMonitorState()
+        updateShieldState()
     }
 
     // Debug tool (until Phase 7).
     func liftShield() {
         Penalty.lift()
         HomeLog.write("shield lifted (debug)")
-        logMonitorState()
+        updateShieldState()
     }
 
     private static func milliseconds(since start: ContinuousClock.Instant) -> Int {
@@ -184,6 +198,15 @@ final class Protection {
     private func statusMayHaveChanged() {
         logState()
         updateMonitoring()
+        updateShieldState()
+    }
+
+    // On every foreground too: the monitor may have shielded Instagram meanwhile.
+    private func updateShieldState() {
+        let shielded = Penalty.isShielded
+        if shielded != isShielded {
+            isShielded = shielded
+        }
         logMonitorState()
     }
 

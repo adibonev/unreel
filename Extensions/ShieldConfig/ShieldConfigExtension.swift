@@ -12,7 +12,7 @@ class ShieldConfigExtension: ShieldConfigurationDataSource {
                 color: .label
             ),
             subtitle: ShieldConfiguration.Label(
-                text: String(localized: "Use Instagram in Unreel, without Reels.", comment: "Shield over the real Instagram app: text under the title."),
+                text: String(localized: "Instagram's notifications are paused until the Unreel automation is back on.", comment: "Shield over the real Instagram app: text under the title. iOS mutes a blocked app's notifications; the block ends when the Unreel automation (in Apple's Shortcuts app) runs again."),
                 color: .secondaryLabel
             ),
             primaryButtonLabel: ShieldConfiguration.Label(

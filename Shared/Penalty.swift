@@ -2,6 +2,7 @@ import DeviceActivity
 import FamilyControls
 import Foundation
 import ManagedSettings
+import UserNotifications
 
 // Phase 4b, shared by the app and its extensions: the penalty for using the real Instagram.
 //
@@ -11,6 +12,10 @@ import ManagedSettings
 // comes at most 5 minutes after the previous one (or after the count started), i.e. 1 minute of
 // Instagram within 5 minutes (owner, 2026-11-02). Redirects would need 30 of them at 2 s (150 at
 // 0.4 s) within 5 minutes; real use does it after 1–2 minutes.
+//
+// iOS mutes a shielded app's notifications, so the shield's only job is to make you turn the
+// automation back on: its "Open Unreel" action lifts it (and the rule shields again if it's removed
+// again). Until then a notification and a banner in Unreel say so.
 enum Penalty {
     static let defaults = UserDefaults(suiteName: "group.com.adi.unreel")
     // Named stores are shared between the app and its extensions.
@@ -56,7 +61,27 @@ enum Penalty {
     static func shield() -> Int {
         let tokens = selection?.applicationTokens ?? []
         store.shield.applications = tokens.isEmpty ? nil : tokens
+        if !tokens.isEmpty {
+            postBlockedNotification()
+        }
         return tokens.count
+    }
+
+    // Tapping it opens Unreel. Waits for the result (at most 2 s): the monitor extension may end as
+    // soon as its callback returns.
+    private static func postBlockedNotification() {
+        let content = UNMutableNotificationContent()
+        content.title = String(localized: "Instagram is blocked", table: "Penalty",
+                               comment: "Notification when the real Instagram app gets blocked, and the banner in Unreel while it is: title.")
+        content.body = String(localized: "Its notifications are paused. Turn the Unreel automation back on in Shortcuts to get them back.", table: "Penalty",
+                              comment: "Notification when the real Instagram app gets blocked, and the banner in Unreel while it is: text. iOS mutes a blocked app's notifications; the block ends when the Unreel automation (in Apple's Shortcuts app, use its name in this language) runs again.")
+        let request = UNNotificationRequest(identifier: "instagramBlocked", content: content, trigger: nil)
+        let done = DispatchSemaphore(value: 0)
+        UNUserNotificationCenter.current().add(request) { error in
+            Penalty.log("shield: warning notification " + (error.map { "failed: \($0)" } ?? "posted"))
+            done.signal()
+        }
+        _ = done.wait(timeout: .now() + 2)
     }
 
     static func lift() {

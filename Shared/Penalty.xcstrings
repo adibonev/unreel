@@ -1,0 +1,36 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Instagram is blocked" : {
+      "comment" : "Notification when the real Instagram app gets blocked, and the banner in Unreel while it is: title.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram е блокиран" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram ist gesperrt" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram está bloqueado" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram est bloqué" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram está bloqueado" } }
+      }
+    },
+    "Its notifications are paused. Turn the Unreel automation back on in Shortcuts to get them back." : {
+      "comment" : "Notification when the real Instagram app gets blocked, and the banner in Unreel while it is: text. iOS mutes a blocked app's notifications; the block ends when the Unreel automation (in Apple's Shortcuts app, use its name in this language) runs again.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Известията му са спрени. Включете отново автоматизацията на Unreel в Бързи команди, за да ги получавате пак." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Seine Mitteilungen sind pausiert. Schalte die Unreel-Automation in Kurzbefehle wieder ein, um sie wieder zu bekommen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sus notificaciones están en pausa. Vuelve a activar la automatización de Unreel en Atajos para recibirlas de nuevo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ses notifications sont en pause. Réactivez l’automatisation Unreel dans Raccourcis pour les recevoir à nouveau." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "As notificações dele estão pausadas. Reative a automação do Unreel no app Atalhos para recebê-las de novo." } }
+      }
+    },
+    "Open Shortcuts" : {
+      "comment" : "Banner in Unreel while the real Instagram app is blocked: button that opens Apple's Shortcuts app (use its name in this language).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отваряне на Бързи команди" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Kurzbefehle öffnen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abrir Atajos" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrir Raccourcis" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abrir Atalhos" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -39,6 +39,12 @@ struct InstagramBrowserView: View {
             .animation(.easeInOut(duration: 0.2), value: store.isTabBarHidden)
             .ignoresSafeArea(.keyboard)
         }
+        // Above the pages, not over them: Instagram's header stays visible.
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if Protection.shared.isShielded {
+                ShieldBanner()
+            }
+        }
     }
 }
 

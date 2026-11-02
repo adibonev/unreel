@@ -11,6 +11,7 @@ struct OpenUnreelIntent: AppIntent {
     @MainActor
     func perform() async throws -> some IntentResult {
         Redirect.shared.didOpenByAutomation()
+        Protection.shared.automationDidRun()
         return .result()
     }
 }
