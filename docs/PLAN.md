@@ -21,7 +21,7 @@ fetch/GraphQL patching · own backend · RevenueCat · SwiftData · iOS 26 Swift
 - **Browser hole — answered (build 60, 2026-11-02):** does `ManagedSettingsStore().shield.webDomains` (instagram.com) also block instagram.com inside Unreel's own WKWebView? If NO → shield the domain whenever protection is on. If YES → don't shield it; instead monitor web-domain usage with DeviceActivity and, over the threshold, shield the browser apps (unlock with PIN).
   - (a) `shield.webDomains` with the picker's instagram.com token blocks **nothing**: Safari and Chrome open instagram.com, Unreel works.
   - (b) `webContent.blockedByFilter` (`.specific`: instagram.com, www.instagram.com) blocks Safari and Chrome ("Website Not Allowed") **and** Unreel's own WKWebView: `WebKitErrorDomain 105` "The URL was blocked by a content filter", then WebKit's `ContentFilterBlockedPage.html` (`Fixtures/logs/unreel-urls-1793644186-build60-b-blocks-unreel.txt`).
-  - So neither closes the hole as is. Next (build 61): experiment (c), the filter on only while Unreel isn't in the foreground.
+  - So neither closes the hole as is. Next (build 62): experiment (c), the filter on only while Unreel isn't in the foreground.
 - Does the Shortcuts automation still fire when Instagram is shielded?
 - Exactly which apps `denyAppRemoval` covers under `.individual`.
 - iOS 27 shared shortcut: does "Run Immediately" survive the import? Is bug FB24252363 fixed?
