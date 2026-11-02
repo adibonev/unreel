@@ -1,0 +1,37 @@
+== home ==
+20:50:54,524 url https://www.instagram.com/?variant=following
+20:50:54,525 own story at start: none (read 1 min ago) -
+20:50:54,393 filter (c) off (launch, 5 ms) -
+20:50:54,446 protection: Screen Time not determined, off -
+20:50:54,452 protection: Screen Time approved, on -
+20:50:54,649 navigate (start) https://www.instagram.com/?variant=following
+20:50:55,467 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…HaSbSVVmmdQWWdoo1.js:1399:2125 < (anonymous)@…HaSbSVVmmdQWWdoo1.js:1399:2205 < bs@…HaSbSVVmmdQWWdoo1.js:900:102375 https://www.instagram.com/?variant=following
+20:50:57,518 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+20:50:57,630 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+20:50:57,634 first draw https://www.instagram.com/?variant=following
+20:50:57,668 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (819px) | spacer error top 0px, bottom 19px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 0px; " → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible - https://www.instagram.com/?variant=following
+20:50:57,812 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+20:50:58,651 native scroll: content inset top 0 → 60, bottom 0 → 0 at y -157 https://www.instagram.com/?variant=following
+20:50:58,652 native scroll: pull-to-refresh (spinner ended, back to the top, snapshot cover) at y -157 https://www.instagram.com/?variant=following
+20:50:58,652 native scroll: content inset top 60 → 0, bottom 0 → 0 at y -157 https://www.instagram.com/?variant=following
+20:50:58,678 navigate (pull-to-refresh) https://www.instagram.com/?variant=following
+20:50:59,659 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…HaSbSVVmmdQWWdoo1.js:1399:2125 < (anonymous)@…HaSbSVVmmdQWWdoo1.js:1399:2205 < bs@…HaSbSVVmmdQWWdoo1.js:900:102375 https://www.instagram.com/?variant=following
+20:51:01,496 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+20:51:01,596 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (734px) | spacer error top 0px, bottom -66px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display:flex;flex-direction:column;padding-bottom:800px;padding-top:0;position:r" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible - https://www.instagram.com/?variant=following
+20:51:01,709 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+20:51:04,016 perf / | observer 13 runs (2.6/s), 4 ms, max 1 ms | top yourStory 1, appBanner 0, silenceHiddenReels 0 | nav 6 runs, 1 ms | mutations 1150 | stalls 4: 55ms@0.4s /, 61ms@0.9s /, 80ms@3s /, 56ms@4.3s / -
+
+== search ==
+20:51:02,302 url https://www.instagram.com/explore/search/
+20:51:02,359 navigate (preload) https://www.instagram.com/explore/search/
+20:51:02,962 first draw https://www.instagram.com/explore/search/
+20:51:03,044 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+20:51:03,253 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…UmhXjrPuGyuZKrgzl.js:1399:2125 < (anonymous)@…UmhXjrPuGyuZKrgzl.js:1399:2205 < bs@…UmhXjrPuGyuZKrgzl.js:900:102375 https://www.instagram.com/explore/search/
+20:51:03,481 scroll call input.focus () at y 0 → 0 | Ps@…UmhXjrPuGyuZKrgzl.js:900:104401 < Ku@…UmhXjrPuGyuZKrgzl.js:900:129132 < Ku@…UmhXjrPuGyuZKrgzl.js:900:128665 https://www.instagram.com/explore/search/
+
+== messages ==
+20:50:59,740 url https://www.instagram.com/direct/inbox/
+20:50:59,805 navigate (preload) https://www.instagram.com/direct/inbox/
+20:51:00,193 first draw https://www.instagram.com/direct/inbox/
+20:51:00,219 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+20:51:00,370 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…DEndjkKeHWrECl3_n.js:743:2125 < (anonymous)@…DEndjkKeHWrECl3_n.js:743:2205 < bs@…DEndjkKeHWrECl3_n.js:421:102375 https://www.instagram.com/direct/inbox/
