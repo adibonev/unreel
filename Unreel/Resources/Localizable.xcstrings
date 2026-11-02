@@ -9,6 +9,10 @@
       "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
     },
+    "(c) Web filter only while Unreel isn't open" : {
+      "comment" : "Debug switch; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
     "**Run Immediately** is selected and **Notify When Run** is off." : {
       "comment" : "Redirect test: thing to check. Bold: the Shortcuts app's own labels (as in the setup steps).",
       "localizations" : {

@@ -3,7 +3,18 @@ import UIKit
 
 // UIKit scene lifecycle: SwiftUI App without a scene manifest crashed WKWebView on iOS 27.
 @main
-final class AppDelegate: UIResponder, UIApplicationDelegate {}
+final class AppDelegate: UIResponder, UIApplicationDelegate {
+    // Before the scene and its first page: experiment (c)'s filter may still be on from the last run.
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        _ = Protection.shared.turnOffAwayFilter("launch")
+        return true
+    }
+
+    // Force quit from the app switcher may skip the background.
+    func applicationWillTerminate(_ application: UIApplication) {
+        Protection.shared.turnOnAwayFilter("quit")
+    }
+}
 
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
@@ -28,6 +39,10 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     private var wasInBackground = false
 
     func sceneWillEnterForeground(_ scene: UIScene) {
+        // First, before any page resumes or reloads.
+        if Protection.shared.turnOffAwayFilter("app foreground") {
+            store.filterDidTurnOff()
+        }
         store.logEvent("app foreground")
         if wasInBackground {
             wasInBackground = false
@@ -47,6 +62,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func sceneDidEnterBackground(_ scene: UIScene) {
         wasInBackground = true
         store.logEvent("app background")
+        Protection.shared.turnOnAwayFilter("app background")
     }
 }
 

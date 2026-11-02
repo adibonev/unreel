@@ -265,6 +265,11 @@ final class WebTab: NSObject {
     @ObservationIgnored private var reelLinkTestCount = 0
     // Debug tool (until Phase 7): every URL change and navigation decision, newest last.
     @ObservationIgnored private(set) var urlLog: [String] = []
+    // Experiment (c) (debug tool until Phase 7): the Instagram URL Screen Time's web content filter
+    // kept this tab from (WebKitErrorDomain 105, then WebKit's ContentFilterBlockedPage, build 60),
+    // loaded again once Unreel has turned the filter off; and the loads since then.
+    @ObservationIgnored private var filterBlockedURL: URL?
+    @ObservationIgnored private var filterReloads = 0
 
     init(tab: BrowserStore.Tab, path: String, store: BrowserStore, filters: FilterEngine, reason: String) {
         self.tab = tab
@@ -435,8 +440,8 @@ final class WebTab: NSObject {
         return result as? String
     }
 
-    private func log(_ event: String, _ url: URL?) {
-        let time = Date.now.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute().second().secondFraction(.fractional(3)))
+    private func log(_ event: String, _ url: URL?, at date: Date = .now) {
+        let time = date.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute().second().secondFraction(.fractional(3)))
         urlLog.append("\(time) \(event) \(url?.absoluteString ?? "-")")
         if urlLog.count > 200 {
             urlLog.removeFirst(urlLog.count - 200)
@@ -459,8 +464,8 @@ final class WebTab: NSObject {
     }
 
     // Debug tool (until Phase 7): app lifecycle in every tab's URL log.
-    func logEvent(_ event: String) {
-        log(event, nil)
+    func logEvent(_ event: String, at date: Date = .now) {
+        log(event, nil, at: date)
     }
 
     // Debug tool (until Phase 7): what Instagram's own code sees of us.
@@ -757,6 +762,34 @@ final class WebTab: NSObject {
         return true
     }
 
+    // Experiment (c): right after the filter is off (back in the foreground).
+    func filterDidTurnOff() {
+        filterReloads = 0
+        reloadFilterBlockedPage()
+    }
+
+    private func reloadFilterBlockedPage() {
+        guard let url = filterBlockedURL else { return }
+        filterBlockedURL = nil
+        filterReloads += 1
+        load(path: url.absoluteString, reason: "filter (c) off, page was blocked")
+    }
+
+    private func noteFilterBlock(_ error: Error) {
+        let error = error as NSError
+        guard error.domain == "WebKitErrorDomain", error.code == 105 else { return }
+        let failingURL = error.userInfo[NSURLErrorFailingURLErrorKey] as? URL
+        filterBlockedURL = failingURL.flatMap { isInstagram(url: $0) ? $0 : nil } ?? URL(string: path, relativeTo: Self.instagramURL)?.absoluteURL
+        // Blocked although Unreel has turned the filter off (it may take a moment to lift, or the
+        // load started just before): again after 1 s, at most 3 loads in all.
+        guard Protection.shared.isAwayFilterOff, filterReloads < 3 else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
+            MainActor.assumeIsolated {
+                self?.reloadFilterBlockedPage()
+            }
+        }
+    }
+
     // Debug tool (until Phase 7): DOM and video counts of the page, every 30 s while visible.
     func logPageCounts() {
         guard unloadedPath == nil, !needsReloadAfterTermination else { return }
@@ -881,6 +914,7 @@ extension WebTab: WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
         logNavigationError(error)
+        noteFilterBlock(error)
         hideRefreshCover()
         showPage()
         finishRefreshing()
@@ -888,6 +922,7 @@ extension WebTab: WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
         logNavigationError(error)
+        noteFilterBlock(error)
         hideRefreshCover()
         showPage()
         finishRefreshing()

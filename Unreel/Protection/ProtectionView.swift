@@ -33,6 +33,7 @@ struct ProtectionView: View {
                                 await protection.requestAuthorization()
                             }
                         }
+                        .disabled(protection.isRequestingAuthorization)
                     }
                 } header: {
                     Text("Screen Time")
@@ -78,6 +79,10 @@ struct ProtectionView: View {
                         Toggle("(b) Block instagram.com (web filter)", isOn: Binding(
                             get: { protection.filtersWebContent },
                             set: { protection.setFiltersWebContent($0) }
+                        ))
+                        Toggle("(c) Web filter only while Unreel isn't open", isOn: Binding(
+                            get: { protection.filtersWhileAway },
+                            set: { protection.setFiltersWhileAway($0) }
                         ))
                     } header: {
                         Text("Browser hole experiment")

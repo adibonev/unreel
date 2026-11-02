@@ -90,8 +90,8 @@ final class BrowserStore {
             webTabs[.home]?.logEvent(lastRead.map {
                 "own story at start: \($0.active ? "active" : "none") (read \(Int(-$0.readAt.timeIntervalSinceNow / 60)) min ago)"
             } ?? "own story at start: unknown (no read in the last 24 h)")
-            HomeLog.sink = { [weak self] line in
-                self?.webTabs[.home]?.logEvent(line)
+            HomeLog.sink = { [weak self] line, time in
+                self?.webTabs[.home]?.logEvent(line, at: time)
             }
         }
     }
@@ -283,6 +283,13 @@ final class BrowserStore {
                     self.preloadNextTab()
                 }
             }
+        }
+    }
+
+    // Experiment (c) (debug tool until Phase 7): right after Unreel turned the web content filter off.
+    func filterDidTurnOff() {
+        for webTab in createdWebTabs {
+            webTab.filterDidTurnOff()
         }
     }
 
