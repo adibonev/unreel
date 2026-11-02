@@ -8,8 +8,9 @@ import ManagedSettings
 // The redirect itself puts Instagram in the foreground for 0.4–2 s each time (1–3 min a day at 100
 // redirects), so a daily threshold would catch it. Instead the monitor watches how fast Instagram's
 // foreground time grows: one event per minute of it today ("minute marks"), and a shield when a mark
-// comes less than 5 minutes after the mark 2 below it, i.e. 2 minutes of Instagram within 5 minutes.
-// Redirects can't do that (60 of them at 2 s within 5 minutes); real use does it after 2–3 minutes.
+// comes at most 5 minutes after the previous one (or after the count started), i.e. 1 minute of
+// Instagram within 5 minutes (owner, 2026-11-02). Redirects would need 30 of them at 2 s (150 at
+// 0.4 s) within 5 minutes; real use does it after 1–2 minutes.
 enum Penalty {
     static let defaults = UserDefaults(suiteName: "group.com.adi.unreel")
     // Named stores are shared between the app and its extensions.
@@ -22,14 +23,13 @@ enum Penalty {
     )
     // Marks for up to 30 minutes of Instagram a day; the redirects use 1–3 of them.
     static let markCount = 30
-    static let burstMinutes = 2
-    static let burstWindow: TimeInterval = 5 * 60
+    static let window: TimeInterval = 5 * 60
     // Also the log's description of the setup; a change restarts monitoring.
-    static let setup = "minute marks 1–\(markCount) a day, shield at \(burstMinutes) min within \(Int(burstWindow / 60)) min"
+    static let setup = "minute marks 1–\(markCount) a day, shield at 1 min within \(Int(window / 60)) min"
 
     static let selectionKey = "protectionSelection"
     static let setupKey = "monitorSetup"
-    static let startedAtKey = "monitorStartedAt"
+    private static let countStartedAtKey = "monitorCountStartedAt"
     private static let marksKey = "monitorMarks"
     private static let lastEventKey = "monitorLastEvent"
     private static let logKey = "monitorLog"
@@ -63,30 +63,31 @@ enum Penalty {
         store.shield.applications = nil
     }
 
-    static func clearMarks() {
+    // The count of Instagram's time starts: when the app starts monitoring, and every midnight (the
+    // monitor's new interval).
+    static func countDidStart(at now: Date = Date()) {
         defaults?.removeObject(forKey: marksKey)
+        defaults?.set(now.timeIntervalSince1970, forKey: countStartedAtKey)
     }
 
-    // The monitor's rule (runs in UnreelMonitor). Marks in the first minute after monitoring
-    // (re)started are only recorded: thresholds already passed can fire at once then.
+    // The monitor's rule (runs in UnreelMonitor). Marks in the first minute after the count started
+    // are only recorded: thresholds already passed can fire at once then (1 min of use can't).
     static func reached(minute: Int, at now: Date = Date()) {
         var marks = defaults?.dictionary(forKey: marksKey) as? [String: Double] ?? [:]
-        let earlier = marks[String(minute - burstMinutes)].map { Date(timeIntervalSince1970: $0) }
+        let countStartedAt = defaults?.double(forKey: countStartedAtKey) ?? 0
+        let gap = Int(now.timeIntervalSince1970 - (marks[String(minute - 1)] ?? countStartedAt))
         marks[String(minute)] = now.timeIntervalSince1970
         defaults?.set(marks, forKey: marksKey)
         let lastEvent: [String: Any] = ["minute": minute, "time": now.timeIntervalSince1970]
         defaults?.set(lastEvent, forKey: lastEventKey)
 
-        let line = "monitor: \(minute) min of Instagram today"
-        let gap = earlier.map { Int(now.timeIntervalSince($0)) }
-        let startedAt = defaults?.double(forKey: startedAtKey) ?? 0
-        if now.timeIntervalSince1970 - startedAt < 60 {
-            log(line + " (only recorded: monitoring just started)")
-        } else if let gap, TimeInterval(gap) <= burstWindow {
-            let count = shield()
-            log(line + ", \(burstMinutes) min in \(gap) s → shielded (\(count) app(s))")
+        let line = "monitor: \(minute) min of Instagram today, 1 min in " + (gap < 600 ? "\(gap) s" : "\(gap / 60) min")
+        if now.timeIntervalSince1970 - countStartedAt < 60 {
+            log(line + " (only recorded: the count just started)")
+        } else if TimeInterval(gap) <= window {
+            log(line + " → shielded (\(shield()) app(s))")
         } else {
-            log(line + (gap.map { ", \(burstMinutes) min in \($0 / 60) min" } ?? ""))
+            log(line)
         }
     }
 

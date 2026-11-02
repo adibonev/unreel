@@ -211,8 +211,7 @@ final class Protection {
         let events = Dictionary(uniqueKeysWithValues: (1...Penalty.markCount).map { minute in
             (Penalty.eventName(minute: minute), Self.event(applications: selection.applicationTokens, minutes: minute))
         })
-        Penalty.clearMarks()
-        Self.defaults?.set(Date().timeIntervalSince1970, forKey: Penalty.startedAtKey)
+        Penalty.countDidStart()
         do {
             try center.startMonitoring(Penalty.activity, during: Penalty.schedule, events: events)
             Self.defaults?.set(Penalty.setup, forKey: Penalty.setupKey)
