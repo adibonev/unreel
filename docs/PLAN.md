@@ -37,4 +37,7 @@ fetch/GraphQL patching · own backend · RevenueCat · SwiftData · iOS 26 Swift
 ## Open v1 issue (owner, 2026-11-02)
 - No unread indicator for DMs inside Unreel: a message arrived and nothing in Unreel showed it. Instagram's own bottom nav (hidden by us) carries the unread badge; our native tab bar has none. Next: capture Home's page structure while a DM is unread, then mirror the badge structurally on the Messages tab.
 
+## Known Instagram issue (not ours)
+- The heart (likes/comments activity, `/notifications/`) shows Instagram's own error page in Unreel and also in Safari; the old `/accounts/activity/` fails the same way (owner check 2026-11-02, first seen build 33, `Fixtures/notifications-error.html`). Left as is: it works again if Instagram fixes it, and likes/comments still arrive as notifications from the real app. Recheck before launch.
+
 Decided 2026-10-28: carousel posts with videos (`/p/` with `<video>`) stay visible; only Reels are hidden.
