@@ -1,5 +1,6 @@
 import Combine
 import FamilyControls
+import Foundation
 import ManagedSettings
 import Observation
 
