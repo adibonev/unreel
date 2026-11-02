@@ -56,20 +56,21 @@ enum Penalty {
         store.shield.applications != nil
     }
 
-    // Returns the number of apps shielded (the selected Instagram app).
+    // Returns the number of apps shielded (the selected Instagram app). Only the monitor extension
+    // waits for the notification (it may end as soon as its callback returns); the app never blocks
+    // its main thread on it (build 65: unresponsive taps, then Unreel restarted).
     @discardableResult
-    static func shield() -> Int {
+    static func shield(waitingForNotification: Bool = false) -> Int {
         let tokens = selection?.applicationTokens ?? []
         store.shield.applications = tokens.isEmpty ? nil : tokens
         if !tokens.isEmpty {
-            postBlockedNotification()
+            postBlockedNotification(waiting: waitingForNotification)
         }
         return tokens.count
     }
 
-    // Tapping it opens Unreel. Waits for the result (at most 2 s): the monitor extension may end as
-    // soon as its callback returns.
-    private static func postBlockedNotification() {
+    // Tapping it opens Unreel. Waiting: for the result, at most 2 s.
+    private static func postBlockedNotification(waiting: Bool) {
         let content = UNMutableNotificationContent()
         content.title = String(localized: "Instagram is blocked", table: "Penalty",
                                comment: "Notification when the real Instagram app gets blocked, and the banner in Unreel while it is: title.")
@@ -81,7 +82,9 @@ enum Penalty {
             Penalty.log("shield: warning notification " + (error.map { "failed: \($0)" } ?? "posted"))
             done.signal()
         }
-        _ = done.wait(timeout: .now() + 2)
+        if waiting {
+            _ = done.wait(timeout: .now() + 2)
+        }
     }
 
     static func lift() {
@@ -110,7 +113,7 @@ enum Penalty {
         if now.timeIntervalSince1970 - countStartedAt < 60 {
             log(line + " (only recorded: the count just started)")
         } else if TimeInterval(gap) <= window {
-            log(line + " → shielded (\(shield()) app(s))")
+            log(line + " → shielded (\(shield(waitingForNotification: true)) app(s))")
         } else {
             log(line)
         }

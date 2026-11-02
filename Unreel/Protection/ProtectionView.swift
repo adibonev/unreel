@@ -29,8 +29,11 @@ struct ProtectionView: View {
                         Label("Screen Time access is allowed.", systemImage: "checkmark")
                     } else {
                         Button("Allow Screen Time access") {
+                            let start = ContinuousClock.now
+                            logTap("Allow Screen Time access", since: start)
                             Task {
                                 await protection.requestAuthorization()
+                                logTap("Allow Screen Time access, answered", since: start)
                             }
                         }
                         .disabled(protection.isRequestingAuthorization)
@@ -44,7 +47,9 @@ struct ProtectionView: View {
                 if protection.authorization == .approved {
                     Section {
                         Button("Choose Instagram and instagram.com") {
-                            isPickerPresented = true
+                            tap("Choose Instagram and instagram.com") {
+                                isPickerPresented = true
+                            }
                         }
                         ForEach(Array(protection.selection.applicationTokens), id: \.self) { token in
                             Label(token)
@@ -70,11 +75,22 @@ struct ProtectionView: View {
 
                     // Debug tool (until Phase 7): the monitor's state is in Home's URL log.
                     Section {
+                        if protection.isShielded {
+                            Label("Shield is on", systemImage: "lock.fill")
+                                .foregroundStyle(.orange)
+                        } else {
+                            Label("Shield is off", systemImage: "lock.open")
+                                .foregroundStyle(.secondary)
+                        }
                         Button("Shield now") {
-                            protection.shieldNow()
+                            tap("Shield now") {
+                                protection.shieldNow()
+                            }
                         }
                         Button("Lift shield") {
-                            protection.liftShield()
+                            tap("Lift shield") {
+                                protection.liftShield()
+                            }
                         }
                     } header: {
                         Text("Shield (debug)")
@@ -92,7 +108,9 @@ struct ProtectionView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") {
-                        dismiss()
+                        tap("Done") {
+                            dismiss()
+                        }
                     }
                 }
             }
@@ -117,6 +135,18 @@ struct ProtectionView: View {
                 .font(.headline)
                 .foregroundStyle(.red)
         }
+    }
+
+    // Debug tool (until Phase 7): every tap in Home's URL log with how long its action took (build 65:
+    // taps that seemed to do nothing).
+    private func tap(_ name: String, _ action: () -> Void) {
+        let start = ContinuousClock.now
+        action()
+        logTap(name, since: start)
+    }
+
+    private func logTap(_ name: String, since start: ContinuousClock.Instant) {
+        HomeLog.write("protection tap: \(name) (\(Int((ContinuousClock.now - start) / .milliseconds(1))) ms)")
     }
 
     private func problem(_ text: LocalizedStringKey) -> some View {

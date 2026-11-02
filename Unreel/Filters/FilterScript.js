@@ -1012,6 +1012,138 @@ const seenPosts = new Set();
   }, 1000);
 })();
 
+// Home's feed when hidden posts leave it shorter than the screen (build 65: the first 3 posts of
+// Following were all Reels, so nothing showed under the stories and Instagram never loaded more).
+// Instagram loads the next posts when its loader after the feed list comes into view, and the list's
+// bottom padding (its room for posts not shown yet) keeps that loader below the screen. So the page
+// scrolls down to the loader the way a user would, waits for new articles (at most 3 s) and scrolls
+// back. Only once the feed has been still for 2 s with no finger on the screen, at most 5 times per
+// page.
+const FEED_LOADER = '[role="progressbar"][data-visualcompletion="loading-state"]';
+(function () {
+  const MAX = 5;
+  const WAIT = 3000;
+  const SETTLE = 500;
+  let nudges = 0;
+  let capLogged = false;
+  let busy = false;
+  let touching = false;
+  let lastTouch = -Infinity;
+  let lastCount = -1;
+  let stillTicks = 0;
+  const touched = function (down) {
+    return function () {
+      touching = down;
+      lastTouch = performance.now();
+    };
+  };
+  window.addEventListener("touchstart", touched(true), { passive: true, capture: true });
+  window.addEventListener("touchend", touched(false), { passive: true, capture: true });
+  window.addEventListener("touchcancel", touched(false), { passive: true, capture: true });
+
+  // The feed list's articles, Instagram's loader after the list, and where the posts on show end in
+  // page coordinates (the list's top if none is on show).
+  const feed = function () {
+    if (location.pathname !== "/") {
+      return null;
+    }
+    const list = document.querySelector("[" + FEED_LIST + "]");
+    if (!list) {
+      return null;
+    }
+    const loader = Array.from(document.querySelectorAll(FEED_LOADER)).find(function (candidate) {
+      return !list.contains(candidate) && (list.compareDocumentPosition(candidate) & Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+    if (!loader) {
+      return null;
+    }
+    const articles = Array.from(list.getElementsByTagName("article"));
+    let contentBottom = list.getBoundingClientRect().top;
+    for (const article of articles) {
+      const rect = article.getBoundingClientRect();
+      if (rect.height > 3) {
+        contentBottom = Math.max(contentBottom, rect.bottom);
+      }
+    }
+    return { articles: articles, loader: loader, contentBottom: contentBottom + window.scrollY };
+  };
+  // At the top of the page the posts on show would end above the screen's bottom, and the loader is
+  // off screen (a hidden loader has no box: never short).
+  const isShort = function (state) {
+    if (!state || state.contentBottom >= window.innerHeight) {
+      return false;
+    }
+    return state.loader.getBoundingClientRect().top >= window.innerHeight;
+  };
+  // For the fixture test.
+  window.__unreelFeedNeedsMore = function () {
+    return isShort(feed());
+  };
+
+  const nudge = function (state) {
+    busy = true;
+    nudges += 1;
+    const number = nudges;
+    const before = new Set(state.articles);
+    const fromY = window.scrollY;
+    const start = performance.now();
+    window.scrollTo(0, fromY + state.loader.getBoundingClientRect().bottom - window.innerHeight + 1);
+    const scrolled = Math.round(window.scrollY - fromY);
+    let firstArrival = 0;
+    const poll = setInterval(function () {
+      const now = performance.now();
+      const current = feed();
+      const arrived = current ? current.articles.filter(function (article) { return !before.has(article); }) : [];
+      if (arrived.length && !firstArrival) {
+        firstArrival = now;
+      }
+      const userTookOver = touching || lastTouch > start;
+      const done = userTookOver || now - start >= WAIT || (firstArrival && now - firstArrival >= SETTLE);
+      if (!done) {
+        return;
+      }
+      clearInterval(poll);
+      if (!userTookOver) {
+        window.scrollTo(0, fromY);
+      }
+      const shown = arrived.filter(function (article) { return article.getBoundingClientRect().height > 3; }).length;
+      postToApp({ type: "log", text: "feed nudge " + number + "/" + MAX + ": scrolled " + scrolled + "px to Instagram's loader → " +
+        (arrived.length ? arrived.length + " new articles (" + shown + " shown)" : "no new articles") +
+        " after " + Math.round(now - start) + " ms" + (userTookOver ? " (a finger on the screen: left where it is)" : "") });
+      busy = false;
+      lastCount = -1;
+      stillTicks = 0;
+    }, 100);
+  };
+
+  setInterval(function () {
+    if (busy || document.visibilityState !== "visible" || touching || performance.now() - lastTouch < 1500) {
+      return;
+    }
+    if (nudges >= MAX) {
+      if (!capLogged && isShort(feed())) {
+        capLogged = true;
+        postToApp({ type: "log", text: "feed nudge: still short after " + MAX + " nudges, stopped" });
+      }
+      return;
+    }
+    const state = feed();
+    if (!state) {
+      return;
+    }
+    // Instagram adds its first posts in steps: wait until the count has held for 2 checks.
+    if (state.articles.length !== lastCount) {
+      lastCount = state.articles.length;
+      stillTicks = 0;
+      return;
+    }
+    stillTicks += 1;
+    if (stillTicks >= 2 && isShort(state)) {
+      nudge(state);
+    }
+  }, 1000);
+})();
+
 window.__unreelPerfReport = function () {
   if (!config.measure) {
     return "Measure performance is off.";

@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Check" : {
+      "comment" : "Banner in Unreel while the real Instagram app is blocked: button that opens Instagram to check the Unreel automation (if it's on, it brings you back to Unreel and the block ends).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Проверка" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Prüfen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Comprobar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vérifier" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Verificar" } }
+      }
+    },
     "Instagram is blocked" : {
       "comment" : "Notification when the real Instagram app gets blocked, and the banner in Unreel while it is: title.",
       "localizations" : {
@@ -29,6 +39,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Abrir Atajos" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrir Raccourcis" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abrir Atalhos" } }
+      }
+    },
+    "The automation didn't run. Is it on?" : {
+      "comment" : "Banner in Unreel while the real Instagram app is blocked: after Check, when the Unreel automation didn't bring you back.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Автоматизацията не се стартира. Включена ли е?" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Automation ist nicht gelaufen. Ist sie eingeschaltet?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La automatización no se ejecutó. ¿Está activada?" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "L’automatisation ne s’est pas exécutée. Est-elle activée ?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A automação não foi executada. Ela está ativada?" } }
       }
     }
   },

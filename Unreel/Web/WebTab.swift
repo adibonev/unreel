@@ -442,7 +442,9 @@ final class WebTab: NSObject {
 
     private func log(_ event: String, _ url: URL?, at date: Date = .now) {
         let time = date.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute().second().secondFraction(.fractional(3)))
-        urlLog.append("\(time) \(event) \(url?.absoluteString ?? "-")")
+        let line = "\(time) \(event) \(url?.absoluteString ?? "-")"
+        urlLog.append(line)
+        URLLogFile.append(tab: tab.rawValue, line: line)
         if urlLog.count > 200 {
             urlLog.removeFirst(urlLog.count - 200)
         }

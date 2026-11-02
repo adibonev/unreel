@@ -372,6 +372,14 @@
       "comment" : "Debug tool section; removed before App Store submission.",
       "shouldTranslate" : false
     },
+    "Shield is off" : {
+      "comment" : "Debug tool state; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
+    "Shield is on" : {
+      "comment" : "Debug tool state; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
     "Shield now" : {
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false

@@ -185,9 +185,10 @@ enum FilterDebugTool {
         }
     }
 
+    // This run's lines per tab, then the previous run's (kept in a file, see URLLogFile).
     private static func shareURLLog(of store: BrowserStore) {
-        let log = store.createdWebTabs
-            .map { "== \($0.tab.rawValue) ==\n" + $0.urlLog.joined(separator: "\n") }
+        let log = (store.createdWebTabs.map { "== \($0.tab.rawValue) ==\n" + $0.urlLog.joined(separator: "\n") }
+            + [URLLogFile.previousRun() ?? "=== previous run: none ==="])
             .joined(separator: "\n\n")
         share(log, fileName: "unreel-urls-\(Int(Date().timeIntervalSince1970)).txt")
     }

@@ -87,7 +87,67 @@ final class FilterTests: XCTestCase {
         }
     }
 
-    private func check(html: String, baseURL: URL, expectation: Expectation, filters: FilterEngine) async throws -> [String] {
+    // Build 65: the first posts of Following were all Reels, so nothing showed under the stories and
+    // Instagram never loaded more. The nudge's trigger: the posts on show end above the screen's bottom
+    // (at the top of the page) while Instagram's loader after the feed list is below it.
+    func testFeedNudgeTrigger() async throws {
+        let filters = await FilterEngine.load()
+        let fixtures = try XCTUnwrap(Bundle(for: FilterTests.self).url(forResource: "Fixtures", withExtension: nil))
+        let html = try String(contentsOf: fixtures.appendingPathComponent("home-following-top.html"), encoding: .utf8)
+            .replacingOccurrences(of: #" data-unreel-hidden="[^"]*""#, with: "", options: .regularExpression)
+        let baseURL = try XCTUnwrap(URL(string: "https://www.instagram.com/"))
+        let page = await load(html: html, baseURL: baseURL, filters: filters)
+        defer { page.close() }
+
+        let result = try await page.webView.callAsyncJavaScript(
+            """
+            // Without Instagram's CSS, svg, canvas and iframe default to 300x150: text only, so the
+            // positions are the structure's.
+            for (const element of document.querySelectorAll("svg, canvas, img, video, iframe")) element.style.display = "none";
+            // The story tray's layout isn't what's tested.
+            const tray = document.querySelector('[data-pagelet="story_tray"]');
+            if (tray) tray.style.display = "none";
+            const list = document.querySelector("[data-unreel-feed-list]");
+            if (!list) return { error: "no feed list" };
+            // Two Reels (collapsed by the filters) and one post: the post goes too.
+            const post = [...list.querySelectorAll("article")].find(a => !a.querySelector('a[href*="/reel/"]'));
+            if (!post) return { error: "no post" };
+            post.style.display = "none";
+            const loaderOnScreen = window.__unreelFeedNeedsMore();
+            // Instagram's padding for posts not shown yet puts its loader below the screen.
+            list.style.paddingBottom = "3000px";
+            const short = window.__unreelFeedNeedsMore();
+            // A post on show that reaches below the screen.
+            post.style.display = "block";
+            post.style.height = "2000px";
+            const filled = window.__unreelFeedNeedsMore();
+            return { loaderOnScreen: loaderOnScreen, short: short, filled: filled };
+            """,
+            contentWorld: .defaultClient
+        )
+        let results = try XCTUnwrap(result as? [String: Any])
+        XCTAssertNil(results["error"], "\(results)")
+        XCTAssertEqual(results["loaderOnScreen"] as? Bool, false, "loader right after the collapsed posts")
+        XCTAssertEqual(results["short"] as? Bool, true, "all posts hidden, loader below the screen")
+        XCTAssertEqual(results["filled"] as? Bool, false, "a post on show fills the screen")
+    }
+
+    @MainActor
+    private struct LoadedPage {
+        let webView: WKWebView
+        let window: UIWindow
+        let recorder: MessageRecorder
+        let contentController: WKUserContentController
+
+        func close() {
+            contentController.removeAllScriptMessageHandlers()
+            window.isHidden = true
+        }
+    }
+
+    // The fixture with the real filters, in a window (so layout and requestAnimationFrame run like on
+    // device), after 1 s for the observer passes (throttled to one every 125 ms).
+    private func load(html: String, baseURL: URL, filters: FilterEngine) async -> LoadedPage {
         let contentController = WKUserContentController()
         if let ruleList = filters.ruleList {
             contentController.add(ruleList)
@@ -95,18 +155,15 @@ final class FilterTests: XCTestCase {
         contentController.addUserScript(filters.userScript)
         let recorder = MessageRecorder()
         contentController.add(recorder, contentWorld: .defaultClient, name: FilterEngine.messageName)
-        defer { contentController.removeAllScriptMessageHandlers() }
 
         let configuration = WKWebViewConfiguration()
         configuration.userContentController = contentController
         configuration.websiteDataStore = .nonPersistent()
 
-        // In a window, so layout and requestAnimationFrame run like on device.
         let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
         let webView = WKWebView(frame: window.bounds, configuration: configuration)
         window.addSubview(webView)
         window.isHidden = false
-        defer { window.isHidden = true }
 
         let waiter = LoadWaiter()
         webView.navigationDelegate = waiter
@@ -114,12 +171,15 @@ final class FilterTests: XCTestCase {
             waiter.continuation = continuation
             webView.loadHTMLString(html, baseURL: baseURL)
         }
+        _ = try? await webView.callAsyncJavaScript("await new Promise(r => setTimeout(r, 1000));", contentWorld: .page)
+        return LoadedPage(webView: webView, window: window, recorder: recorder, contentController: contentController)
+    }
 
-        // Let the observer passes run (throttled to one every 125 ms).
-        _ = try await webView.callAsyncJavaScript(
-            "await new Promise(r => setTimeout(r, 1000));",
-            contentWorld: .page
-        )
+    private func check(html: String, baseURL: URL, expectation: Expectation, filters: FilterEngine) async throws -> [String] {
+        let page = await load(html: html, baseURL: baseURL, filters: filters)
+        defer { page.close() }
+        let webView = page.webView
+        let recorder = page.recorder
 
         let result = try await webView.callAsyncJavaScript(
             """
