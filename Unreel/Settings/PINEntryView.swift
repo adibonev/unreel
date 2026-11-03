@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 
 // Phase 5: the PIN for a less strict change, choosing a new PIN (twice), or both (changing it).
@@ -26,6 +27,8 @@ struct PINEntryView: View {
     @State private var digits = ""
     @State private var message: Text?
     @State private var isBusy = false
+    // For the lock: it ends while the screen may be open.
+    @State private var now = Date.now
     @FocusState private var isFocused: Bool
 
     private var pinLock: PINLock { PINLock.shared }
@@ -45,6 +48,23 @@ struct PINEntryView: View {
                 if step == .withoutPIN {
                     Section {
                         Text("Without the PIN, this change takes 48 hours. Coming in 5b.")
+                    }
+                } else if step == .check, let until = lockedUntil {
+                    // The whole hour, from the stored attempts: no field until it ends (build 70: the
+                    // lock was only noticed when the right PIN was refused).
+                    Section {
+                        Label {
+                            Text("Too many wrong attempts. Try again at \(until.formatted(date: .omitted, time: .shortened)).")
+                        } icon: {
+                            Image(systemName: "lock.fill")
+                        }
+                        .font(.headline)
+                        .foregroundStyle(.orange)
+                    } header: {
+                        title
+                    }
+                    Section {
+                        withoutPINButton
                     }
                 } else {
                     Section {
@@ -67,10 +87,7 @@ struct PINEntryView: View {
                     }
                     if step == .check {
                         Section {
-                            Button("I don't have the PIN") {
-                                HomeLog.write("pin: without the PIN")
-                                step = .withoutPIN
-                            }
+                            withoutPINButton
                         }
                     }
                 }
@@ -87,9 +104,19 @@ struct PINEntryView: View {
             .onAppear {
                 isFocused = true
                 if step == .check, let until = lockedUntil {
-                    message = lockedMessage(until)
+                    HomeLog.write("pin: opened while locked until " + until.formatted(date: .omitted, time: .shortened))
                 }
             }
+            .onReceive(Timer.publish(every: 15, on: .main, in: .common).autoconnect()) { date in
+                now = date
+            }
+        }
+    }
+
+    private var withoutPINButton: some View {
+        Button("I don't have the PIN") {
+            HomeLog.write("pin: without the PIN")
+            step = .withoutPIN
         }
     }
 
@@ -102,11 +129,7 @@ struct PINEntryView: View {
     }
 
     private var lockedUntil: Date? {
-        pinLock.record?.lockedUntil.flatMap { $0 > .now ? $0 : nil }
-    }
-
-    private func lockedMessage(_ until: Date) -> Text {
-        Text("Too many wrong attempts. Try again at \(until.formatted(date: .omitted, time: .shortened)).")
+        pinLock.record?.lockedUntil.flatMap { $0 > now ? $0 : nil }
     }
 
     private func entered(_ text: String) {
@@ -119,11 +142,7 @@ struct PINEntryView: View {
         digits = ""
         switch step {
         case .check:
-            if let until = lockedUntil {
-                message = lockedMessage(until)
-            } else {
-                Task { await check(pin) }
-            }
+            Task { await check(pin) }
         case .choose:
             message = nil
             step = .confirm(pin)
@@ -158,8 +177,10 @@ struct PINEntryView: View {
             }
         case .wrong(let attemptsLeft):
             message = Text("Wrong PIN. Attempts left: \(attemptsLeft)")
-        case .locked(let until):
-            message = lockedMessage(until)
+        case .locked:
+            // Shown from the stored lock instead.
+            now = .now
+            message = nil
         }
     }
 }

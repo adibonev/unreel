@@ -234,6 +234,49 @@ const click = function (rule) {
   }
 };
 
+// "toProfile" (Stories off): an avatar with a story ring opens the person's profile, like tapping
+// their name, instead of the story, so Instagram never pushes /stories/ (build 70 flashed the story
+// viewer; the route guard stays the safety net). On a profile itself the tap does nothing. Our
+// listeners are on window in the capture phase, ahead of Instagram's on its root, and also hold back
+// the press events in case Instagram opens the story on those rather than on the click.
+const PROFILE_PATH = /^\/[^/]+\/$/;
+const storyAvatar = function (rule, event) {
+  if (!(event.target instanceof Element) || (rule.pathPattern && !rule.pathPattern.test(location.pathname))) {
+    return null;
+  }
+  return event.target.closest(rule.selector);
+};
+const toProfile = function (rule) {
+  for (const type of ["pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend"]) {
+    window.addEventListener(type, function (event) {
+      if (storyAvatar(rule, event)) {
+        event.stopPropagation();
+      }
+    }, true);
+  }
+  window.addEventListener("click", function (event) {
+    const avatar = storyAvatar(rule, event);
+    if (!avatar) {
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    const container = rule.container ? avatar.closest(rule.container) : null;
+    const link = container && Array.from(container.querySelectorAll('a[href^="/"]')).find(function (a) {
+      return PROFILE_PATH.test(a.getAttribute("href"));
+    });
+    postToApp({ type: "log", text: "story avatar tap (stories off) → " + (link ? link.getAttribute("href") : "stays") });
+    if (link) {
+      link.click();
+    }
+  }, true);
+};
+for (const rule of observerRules) {
+  if (rule.action === "toProfile") {
+    toProfile(rule);
+  }
+}
+
 // "yourStory": Instagram's tray has no "Your story" item, so ours is the first circle: your avatar
 // (from your profile link in Instagram's hidden bottom nav) with a "+" badge, sized like the native
 // items. The "+" badge opens Instagram's own "+" menu (Post / Story). The avatar: without an active
@@ -567,6 +610,10 @@ const applyObserverRule = function (rule) {
   }
   if (rule.action === "silence") {
     silenceCandidates(rule);
+    return;
+  }
+  // Listeners only, installed once.
+  if (rule.action === "toProfile") {
     return;
   }
   for (const match of document.querySelectorAll(rule.selector)) {

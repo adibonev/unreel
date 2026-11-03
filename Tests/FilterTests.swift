@@ -101,11 +101,14 @@ final class FilterTests: XCTestCase {
             ("dm-thread.html", reelsInDMs, Expectation(
                 hidden: [], visible: [reelBubble, "textarea"], counts: [reelBubble: 2], inLayout: nil, ownStory: nil, leaves: false
             )),
+            // The story ring is hidden, the avatar in it isn't.
             ("home-following-top.html", storiesOff, Expectation(
-                hidden: [#"[data-pagelet="story_tray"]"#], visible: ["header"], counts: nil, inLayout: nil, ownStory: nil, leaves: false
+                hidden: [#"[data-pagelet="story_tray"]"#, #"article [role="button"] > canvas"#],
+                visible: ["header", #"article [role="button"] > span[role="link"]"#], counts: nil, inLayout: nil, ownStory: nil, leaves: false
             )),
             ("profile.html", storiesOff, Expectation(
-                hidden: [#"a[href^="/stories/highlights/"]"#], visible: ["main", #"a[href^="/user/p/"]"#],
+                hidden: [#"a[href^="/stories/highlights/"]"#, #"main header [role="button"] > canvas"#],
+                visible: ["main", #"a[href^="/user/p/"]"#, #"main header [role="button"] > span[role="link"]"#],
                 counts: nil, inLayout: nil, ownStory: nil, leaves: false
             )),
         ]
@@ -192,6 +195,47 @@ final class FilterTests: XCTestCase {
             page.close()
             XCTAssertEqual(badge as? String, expected, name)
             XCTAssertEqual(page.recorder.dmBadge, reported, name)
+        }
+    }
+
+    // Stories off: a tap on an avatar with a story ring opens the person's profile (a feed post: the
+    // link on their name) or does nothing (on the profile), and Instagram's own listeners (on its root,
+    // both phases) never see it, so it never opens the story. Stories on: Instagram gets the tap.
+    func testStoryAvatarTap() async throws {
+        let storiesOff = await FilterEngine.load(togglesOn: [])
+        let storiesOn = await FilterEngine.load()
+        let cases: [(name: String, filters: FilterEngine, opened: String?, instagramSees: Bool)] = [
+            ("home-following-top.html", storiesOff, "/user/", false),
+            ("profile.html", storiesOff, nil, false),
+            ("home-following-top.html", storiesOn, nil, true),
+        ]
+        for (name, filters, opened, instagramSees) in cases {
+            let (html, baseURL) = try fixture(name)
+            let page = await load(html: html, baseURL: baseURL, filters: filters)
+            let result = try await page.webView.callAsyncJavaScript(
+                """
+                const avatar = document.querySelector('article [role="button"]:has(> canvas), main header [role="button"]:has(> canvas)');
+                if (!avatar) return { error: "no avatar" };
+                let opened = null;
+                let instagramSees = false;
+                for (const link of document.querySelectorAll('a[href^="/"]')) {
+                  link.addEventListener("click", function (event) { opened = link.getAttribute("href"); event.preventDefault(); });
+                }
+                for (const type of ["pointerdown", "click"]) {
+                  document.addEventListener(type, function (event) { if (avatar.contains(event.target)) instagramSees = true; }, true);
+                }
+                const target = avatar.querySelector("img") || avatar;
+                target.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+                target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+                return { opened: opened, instagramSees: instagramSees };
+                """,
+                contentWorld: .page
+            )
+            page.close()
+            let results = try XCTUnwrap(result as? [String: Any], name)
+            XCTAssertNil(results["error"], name)
+            XCTAssertEqual(results["opened"] as? String, opened, name)
+            XCTAssertEqual(results["instagramSees"] as? Bool, instagramSees, name)
         }
     }
 

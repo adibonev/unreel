@@ -35,7 +35,8 @@
     {"id": "dmSuggestedReels", "selector": "[data-reel-type=\"suggested\"]", "path": "^/direct/"},
     {"id": "dmReelPlayerNext", "selector": "div:has(> [data-reel-type=\"reshared\"]) ~ div", "path": "^/direct/"},
     {"id": "storyTray", "selector": "[data-pagelet=\"story_tray\"]", "pinToggle": "stories", "path": "^/$"},
-    {"id": "profileHighlights", "selector": "section:has(> div[role=\"menu\"] a[href^=\"/stories/highlights/\"])", "pinToggle": "stories", "path": "^/(?!direct/|explore/|stories/|p/|reels?/|accounts/)[^/]+/"}
+    {"id": "storyRing", "selector": "article [role=\"button\"]:has(> span[role=\"link\"] img) > canvas, main header [role=\"button\"]:has(> span[role=\"link\"] img) > canvas", "declarations": "visibility: hidden !important;", "pinToggle": "stories", "path": "^/(?!direct/|stories/|explore/)"},
+    {"id": "profileHighlights","selector": "section:has(> div[role=\"menu\"] a[href^=\"/stories/highlights/\"])", "pinToggle": "stories", "path": "^/(?!direct/|explore/|stories/|p/|reels?/|accounts/)[^/]+/"}
   ],
   "observer": [
     {
@@ -69,6 +70,14 @@
       "when": "[data-reel-type]",
       "action": "click",
       "pinToggle": "reelsInDMs"
+    },
+    {
+      "id": "storyAvatarToProfile",
+      "path": "^/(?!direct/|stories/|explore/)",
+      "selector": "article [role=\"button\"]:has(> canvas):has(> span[role=\"link\"] img), main header [role=\"button\"]:has(> canvas):has(> span[role=\"link\"] img)",
+      "container": "article",
+      "action": "toProfile",
+      "pinToggle": "stories"
     },
     {
       "id": "yourStory",

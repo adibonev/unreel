@@ -48,6 +48,8 @@ final class FilterEngine {
             let pinToggle: String?
             // "click" only: click while this selector matches.
             let when: String?
+            // "toProfile" only: the post around the avatar, whose profile link a tap opens instead.
+            let container: String?
             // "yourStory" only: the story tray (searched instead of the whole page), Instagram's "+"
             // (Post / Story) menu button, its story upload input, and Instagram's own "Your story"
             // item (when it's there, ours steps aside).
