@@ -4,7 +4,7 @@ import Observation
 // Phase 5: what the PIN guards. Each toggle lifts the filters.json rules marked with its name
 // ("pinToggle") while it's on. Turning one off is stricter and always free; turning one on needs the
 // PIN, or without it takes 48 hours (5b). Reels everywhere else have no toggle.
-enum PINToggle: String, CaseIterable {
+enum PINToggle: String, CaseIterable, Codable {
     // A reel someone sends in a DM plays in Instagram's player as that one reel; the suggested reels
     // after it stay hidden, so there's nothing to swipe to.
     case reelsInDMs

@@ -2,14 +2,15 @@ import Combine
 import SwiftUI
 
 // Phase 5: the PIN for a less strict change, choosing a new PIN (twice), or both (changing it).
-// Opened from the Protection screen until Phase 6's settings screen.
+// Without the PIN the change waits 48 hours (5b). Opened from the Protection screen until Phase 6's
+// settings screen.
 struct PINEntryView: View {
     enum Purpose {
-        // A less strict change, made once the PIN is right.
-        case allow(@MainActor () -> Void)
+        // Made at once with the PIN.
+        case allow(LessStrictChange)
         // No PIN yet: free (stricter).
         case choose
-        // The current PIN, then the new one.
+        // The current PIN, then the new one. Without it: removed in 48 hours, then a new one.
         case change
     }
 
@@ -17,7 +18,7 @@ struct PINEntryView: View {
         case check
         case choose
         case confirm(String)
-        // "I don't have the PIN": the 48-hour path (5b).
+        // "I don't have the PIN": the 48-hour path.
         case withoutPIN
     }
 
@@ -27,7 +28,7 @@ struct PINEntryView: View {
     @State private var digits = ""
     @State private var message: Text?
     @State private var isBusy = false
-    // For the lock: it ends while the screen may be open.
+    // Read again every 15 s: the lock ends while the screen may be open.
     @State private var now = Date.now
     @FocusState private var isFocused: Bool
 
@@ -42,19 +43,35 @@ struct PINEntryView: View {
         }
     }
 
+    // What waits 48 hours without the PIN.
+    private var changeWithoutPIN: LessStrictChange {
+        if case .allow(let change) = purpose {
+            return change
+        }
+        return .removePIN
+    }
+
     var body: some View {
         NavigationStack {
             Form {
                 if step == .withoutPIN {
                     Section {
-                        Text("Without the PIN, this change takes 48 hours. Coming in 5b.")
+                        if changeWithoutPIN == .removePIN {
+                            Text("Without the PIN, it's removed in 48 hours. Then you can set a new one.")
+                        } else {
+                            Text("Without the PIN, this happens in 48 hours. You can cancel it until then.")
+                        }
+                        Button("Start the 48 hours") {
+                            PendingChanges.shared.start(changeWithoutPIN)
+                            dismiss()
+                        }
                     }
-                } else if step == .check, let until = lockedUntil {
+                } else if step == .check, let lockEnd {
                     // The whole hour, from the stored attempts: no field until it ends (build 70: the
                     // lock was only noticed when the right PIN was refused).
                     Section {
                         Label {
-                            Text("Too many wrong attempts. Try again at \(until.formatted(date: .omitted, time: .shortened)).")
+                            Text("Too many wrong attempts. Try again at \(lockEnd.formatted(date: .omitted, time: .shortened)).")
                         } icon: {
                             Image(systemName: "lock.fill")
                         }
@@ -103,8 +120,8 @@ struct PINEntryView: View {
             }
             .onAppear {
                 isFocused = true
-                if step == .check, let until = lockedUntil {
-                    HomeLog.write("pin: opened while locked until " + until.formatted(date: .omitted, time: .shortened))
+                if step == .check, let lockEnd {
+                    HomeLog.write("pin: opened while locked until " + lockEnd.formatted(date: .omitted, time: .shortened))
                 }
             }
             .onReceive(Timer.publish(every: 15, on: .main, in: .common).autoconnect()) { date in
@@ -128,8 +145,9 @@ struct PINEntryView: View {
         }
     }
 
-    private var lockedUntil: Date? {
-        pinLock.record?.lockedUntil.flatMap { $0 > now ? $0 : nil }
+    // When the lock ends, for display: the time left is trusted, the clock time shown is this phone's.
+    private var lockEnd: Date? {
+        pinLock.record?.lockRemaining(at: TrustedClock.shared.reading).map { now.addingTimeInterval($0) }
     }
 
     private func entered(_ text: String) {
@@ -169,7 +187,7 @@ struct PINEntryView: View {
         switch result {
         case .correct:
             if case .allow(let change) = purpose {
-                change()
+                PendingChanges.shared.apply(change)
                 dismiss()
             } else {
                 message = nil

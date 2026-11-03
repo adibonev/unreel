@@ -24,12 +24,16 @@ final class Protection {
         // Screen Time access turned off (in Settings) or refused. Turned off in Settings, it comes back
         // as "not determined" (build 60), so that counts as off once access was approved.
         case off
+        // "Stop protection" (5b): with the PIN, or after 48 hours. Unreel still hides Reels.
+        case stopped
     }
 
     static let shared = Protection()
 
     private static let defaults = Penalty.defaults
     private static let wasApprovedKey = "protectionWasApproved"
+    private static let stoppedKey = "protectionStopped"
+    private static let protectedSinceKey = "protectedSince"
     private static let monitorLogReadKey = "monitorLogReadUpTo"
     // The browser hole (builds 60–62): Screen Time's web content filter blocks instagram.com in Safari
     // and Chrome but also in Unreel's own web view, so it's on only while Unreel isn't in the foreground.
@@ -49,6 +53,9 @@ final class Protection {
     private(set) var selection: FamilyActivitySelection
     // The real Instagram is shielded: Unreel shows a banner until the automation is back.
     private(set) var isShielded = Penalty.isShielded
+    private(set) var isStopped: Bool
+    // The streak "days protected" counts the full days since then (App Group: a reinstall resets it).
+    private(set) var protectedSince: Date?
 
     @ObservationIgnored private var authorizationUpdates: AnyCancellable?
     @ObservationIgnored private var loggedState: String?
@@ -60,6 +67,9 @@ final class Protection {
     var hasWebsite: Bool { !selection.webDomainTokens.isEmpty }
 
     var status: Status {
+        if isStopped {
+            return .stopped
+        }
         switch authorization {
         case .approved: hasOneApp && !hasCategories && hasWebsite ? .on : .notSetUp
         case .denied: .off
@@ -75,6 +85,8 @@ final class Protection {
         self.authorization = authorization
         isSettled = authorization != .notDetermined
         wasApproved = Self.defaults?.bool(forKey: Self.wasApprovedKey) == true
+        isStopped = Self.defaults?.bool(forKey: Self.stoppedKey) == true
+        protectedSince = Self.defaults?.object(forKey: Self.protectedSinceKey) as? Date
         selection = Penalty.selection ?? FamilyActivitySelection()
         // Besides the check on every foreground: the status can arrive late after launch.
         authorizationUpdates = AuthorizationCenter.shared.$authorizationStatus
@@ -160,6 +172,31 @@ final class Protection {
         updateShieldState()
     }
 
+    // Full days protected so far.
+    var streakDays: Int {
+        Streak.days(since: protectedSince, now: .now, calendar: .current)
+    }
+
+    // "Stop protection" ends (with the PIN, or after 48 hours): the monitor stops, the shield and the
+    // web filter go, the streak resets (see statusMayHaveChanged). The screens then tell how to remove
+    // the automation; Unreel itself keeps hiding Reels.
+    func stop() {
+        isStopped = true
+        Self.defaults?.set(true, forKey: Self.stoppedKey)
+        Penalty.lift()
+        _ = turnOffAwayFilter("protection stopped")
+        HomeLog.write("protection: stopped")
+        statusMayHaveChanged()
+    }
+
+    // Stricter: free.
+    func resume() {
+        isStopped = false
+        Self.defaults?.removeObject(forKey: Self.stoppedKey)
+        HomeLog.write("protection: turned back on")
+        statusMayHaveChanged()
+    }
+
     // Debug tool (until Phase 7).
     func shieldNow() {
         HomeLog.write("shield now (debug): \(Penalty.shield()) app(s)")
@@ -199,6 +236,26 @@ final class Protection {
         logState()
         updateMonitoring()
         updateShieldState()
+        updateStreak()
+    }
+
+    // The streak runs while protection is on. It resets when protection is off at any look (stopped,
+    // Screen Time access turned off, Instagram no longer selected): when that happened isn't known.
+    private func updateStreak() {
+        switch status {
+        case .checking:
+            return
+        case .on:
+            guard protectedSince == nil else { return }
+            protectedSince = .now
+            Self.defaults?.set(protectedSince, forKey: Self.protectedSinceKey)
+            HomeLog.write("streak: counting from now")
+        case .notSetUp, .off, .stopped:
+            guard protectedSince != nil else { return }
+            HomeLog.write("streak: reset after \(streakDays) day(s) (protection \(status.rawValue))")
+            protectedSince = nil
+            Self.defaults?.removeObject(forKey: Self.protectedSinceKey)
+        }
     }
 
     // On every foreground too: the monitor may have shielded Instagram meanwhile.
@@ -225,7 +282,7 @@ final class Protection {
             guard !isRequestingAuthorization,
                   !isRunning || Self.defaults?.string(forKey: Penalty.setupKey) != Penalty.setup else { return }
             startMonitoring(center)
-        case .notSetUp, .off:
+        case .notSetUp, .off, .stopped:
             guard isRunning else { return }
             center.stopMonitoring([Penalty.activity])
             Self.defaults?.removeObject(forKey: Penalty.setupKey)

@@ -45,6 +45,48 @@ struct InstagramBrowserView: View {
                 ShieldBanner()
             }
         }
+        .alert(noticeTitle, isPresented: Binding(
+            get: { PendingChanges.shared.notice != nil },
+            set: { if !$0 { PendingChanges.shared.notice = nil } }
+        ), presenting: PendingChanges.shared.notice) { notice in
+            switch notice {
+            case .stillStop:
+                // The bold one.
+                Button("Keep protection", role: .cancel) {
+                    HomeLog.write("stop prompt: Keep protection")
+                    PendingChanges.shared.cancel(.stopProtection)
+                }
+                Button("Stop anyway") {
+                    HomeLog.write("stop prompt: Stop anyway")
+                }
+            case .stopped:
+                Button {
+                    HomeLog.write("stopped notice: Open Shortcuts")
+                    UIApplication.shared.open(URL(string: "shortcuts://")!)
+                } label: {
+                    Text("Open Shortcuts", tableName: "Penalty",
+                         comment: "Banner in Unreel while the real Instagram app is blocked: button that opens Apple's Shortcuts app (use its name in this language).")
+                }
+                Button("OK", role: .cancel) {}
+            }
+        } message: { notice in
+            switch notice {
+            case .stillStop: stillStopMessage
+            case .stopped: ProtectionView.stoppedText
+            }
+        }
+    }
+
+    private var noticeTitle: Text {
+        PendingChanges.shared.notice == .stopped ? Text("Protection is stopped") : Text("Still want to stop?")
+    }
+
+    // Phase 5b, on every open while "Stop protection" waits its 48 hours.
+    private var stillStopMessage: Text {
+        let streak = Protection.shared.streakDays
+        let remaining = PendingChanges.shared.remaining(.stopProtection) ?? 0
+        let stops = Text("Protection stops in \(Duration.seconds(remaining).formatted(.units(allowed: [.hours, .minutes], width: .wide))).")
+        return streak > 0 ? Text("You'll lose your \(streak)-day streak.") + Text(verbatim: " ") + stops : stops
     }
 }
 

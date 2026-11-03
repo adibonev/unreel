@@ -4,13 +4,14 @@ import Observation
 import Security
 
 // Phase 5: the optional 4-digit PIN, chosen by another person. Only a salted PBKDF2 hash is kept,
-// with the wrong attempts: 5 wrong → PIN entry locked for 1 hour (then 5 attempts again). Pure, so
-// the rules are tested with an injected now; PINLock keeps it in the Keychain.
+// with the wrong attempts: 5 wrong → PIN entry locked for 1 hour (then 5 attempts again), on trusted
+// time (5b), so changing the device clock doesn't shorten it. Pure, so the rules are tested with
+// injected clock readings; PINLock keeps it in the Keychain.
 struct PINRecord: Codable, Equatable {
     enum Check: Equatable {
         case correct
         case wrong(attemptsLeft: Int)
-        case locked(until: Date)
+        case locked(remaining: TimeInterval)
     }
 
     static let length = 4
@@ -22,7 +23,7 @@ struct PINRecord: Codable, Equatable {
     // Kept with the hash, so a later change of the default still checks older PINs.
     private(set) var rounds: UInt32
     private(set) var failures = 0
-    private(set) var lockedUntil: Date?
+    private(set) var lock: TrustedCountdown?
 
     init(pin: String) {
         salt = Data((0..<16).map { _ in UInt8.random(in: .min ... .max) })
@@ -30,16 +31,19 @@ struct PINRecord: Codable, Equatable {
         hash = Self.derivedKey(pin, salt: salt, rounds: rounds)
     }
 
-    func isLocked(now: Date) -> Bool {
-        lockedUntil.map { $0 > now } ?? false
+    // Nil when not locked.
+    func lockRemaining(at reading: ClockReading) -> TimeInterval? {
+        guard let remaining = lock?.remaining(at: reading), remaining > 0 else { return nil }
+        return remaining
     }
 
     // Locked: the PIN isn't even checked.
-    mutating func check(_ pin: String, now: Date) -> Check {
-        if let lockedUntil, lockedUntil > now {
-            return .locked(until: lockedUntil)
+    mutating func check(_ pin: String, at reading: ClockReading) -> Check {
+        if let remaining = lockRemaining(at: reading) {
+            lock?.checkpoint(at: reading)
+            return .locked(remaining: remaining)
         }
-        lockedUntil = nil
+        lock = nil
         if Self.derivedKey(pin, salt: salt, rounds: rounds) == hash {
             failures = 0
             return .correct
@@ -49,9 +53,8 @@ struct PINRecord: Codable, Equatable {
             return .wrong(attemptsLeft: Self.maxAttempts - failures)
         }
         failures = 0
-        let until = now.addingTimeInterval(Self.lockout)
-        lockedUntil = until
-        return .locked(until: until)
+        lock = TrustedCountdown(duration: Self.lockout, at: reading)
+        return .locked(remaining: Self.lockout)
     }
 
     private static func derivedKey(_ pin: String, salt: Data, rounds: UInt32) -> Data {
@@ -77,11 +80,22 @@ struct PINRecord: Codable, Equatable {
 final class PINLock {
     static let shared = PINLock()
 
+    // In the App Group, which goes with the app.
+    private static let installedKey = "installed"
+
     private(set) var record: PINRecord?
 
     var isSet: Bool { record != nil }
 
+    // Created at launch (AppDelegate). A reinstall starts over with full onboarding (owner,
+    // 2026-11-03), so a PIN and attempts the Keychain kept from an earlier install are deleted.
     private init() {
+        if let defaults = Penalty.defaults, !defaults.bool(forKey: Self.installedKey) {
+            let hadPIN = Keychain.read() != nil
+            _ = Keychain.write(nil)
+            defaults.set(true, forKey: Self.installedKey)
+            HomeLog.write("pin: fresh install" + (hadPIN ? ", PIN and attempts left by an earlier install deleted" : ""))
+        }
         record = Keychain.read()
     }
 
@@ -96,17 +110,17 @@ final class PINLock {
     // Never correct without a PIN: then a less strict change takes 48 hours.
     func check(_ pin: String) async -> PINRecord.Check {
         guard let current = record else { return .wrong(attemptsLeft: 0) }
-        let now = Date.now
+        let reading = TrustedClock.shared.reading
         let (result, checked) = await Task.detached {
             var checked = current
-            let result = checked.check(pin, now: now)
+            let result = checked.check(pin, at: reading)
             return (result, checked)
         }.value
         save(checked)
         let line = switch result {
         case .correct: "correct"
         case .wrong(let attemptsLeft): "wrong, \(attemptsLeft) attempt(s) left"
-        case .locked(let until): "locked until " + until.formatted(date: .omitted, time: .shortened)
+        case .locked(let remaining): "locked for \(Int(remaining / 60)) more min"
         }
         HomeLog.write("pin: " + line)
         return result

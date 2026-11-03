@@ -1,8 +1,10 @@
 import FamilyControls
 import SwiftUI
+import UIKit
 
 // Phase 4: Screen Time access and the Instagram selection, plus debug buttons for the shield. Phase 5:
-// the PIN toggles and the PIN. Reached from the debug menu until Phase 6's onboarding and settings.
+// the PIN toggles, the PIN, changes waiting 48 hours, Stop protection and the streak. Reached from the
+// debug menu until Phase 6's onboarding and settings.
 struct ProtectionView: View {
     private struct PINEntry: Identifiable {
         let id = UUID()
@@ -14,10 +16,17 @@ struct ProtectionView: View {
     @State private var isPickerPresented = false
     @State private var selection: FamilyActivitySelection
     @State private var pinEntry: PINEntry?
-    @State private var isWithoutPINShown = false
+    // A less strict change asked for with no PIN set: it waits 48 hours once confirmed.
+    @State private var withoutPIN: LessStrictChange?
 
     private var toggles: PINToggles { PINToggles.shared }
     private var pinLock: PINLock { PINLock.shared }
+    private var pending: PendingChanges { PendingChanges.shared }
+
+    // After "Stop protection": also over Instagram when the 48 hours end while Unreel is closed.
+    static var stoppedText: Text {
+        Text("Unreel still hides Reels. To open the real Instagram again, delete the Unreel automation: in Shortcuts, tap Automation, swipe left on it and tap Delete.")
+    }
 
     init(protection: Protection) {
         self.protection = protection
@@ -29,8 +38,40 @@ struct ProtectionView: View {
             List {
                 Section {
                     status
-                    if protection.status == .off {
+                    switch protection.status {
+                    case .on:
+                        Label("Days protected: \(protection.streakDays)", systemImage: "flame")
+                    case .off:
                         Text("Screen Time access for Unreel was turned off. Allow it again to turn protection back on.")
+                    case .stopped:
+                        Self.stoppedText
+                        Button {
+                            tap("Open Shortcuts") {
+                                UIApplication.shared.open(URL(string: "shortcuts://")!)
+                            }
+                        } label: {
+                            Text("Open Shortcuts", tableName: "Penalty",
+                                 comment: "Banner in Unreel while the real Instagram app is blocked: button that opens Apple's Shortcuts app (use its name in this language).")
+                        }
+                        Button("Turn protection back on") {
+                            tap("Turn protection back on") {
+                                protection.resume()
+                            }
+                        }
+                    case .checking, .notSetUp:
+                        EmptyView()
+                    }
+                }
+
+                if !pending.all.isEmpty {
+                    Section {
+                        ForEach(pending.all) { item in
+                            waiting(item.change)
+                        }
+                    } header: {
+                        Text("Waiting")
+                    } footer: {
+                        Text("Without the PIN, a change happens 48 hours after you ask for it. You can cancel it until then.")
                     }
                 }
 
@@ -126,7 +167,7 @@ struct ProtectionView: View {
                         }
                         Button("Remove PIN", role: .destructive) {
                             tap("Remove PIN") {
-                                pinEntry = PINEntry(purpose: .allow { PINLock.shared.remove() })
+                                pinEntry = PINEntry(purpose: .allow(.removePIN))
                             }
                         }
                     } else {
@@ -142,13 +183,34 @@ struct ProtectionView: View {
                 } footer: {
                     Text("Optional. Someone you trust chooses the PIN and keeps it.")
                 }
+
+                if protection.status == .on, !pending.isPending(.stopProtection) {
+                    Section {
+                        Button("Stop protection", role: .destructive) {
+                            tap("Stop protection") {
+                                askForLessStrict(.stopProtection)
+                            }
+                        }
+                    } footer: {
+                        Text("With the PIN, protection stops at once. Without it, it stops 48 hours later.")
+                    }
+                }
             }
             .sheet(item: $pinEntry) { entry in
                 PINEntryView(purpose: entry.purpose)
             }
-            .alert(Text("Takes 48 hours"), isPresented: $isWithoutPINShown) {
-            } message: {
-                Text("Without the PIN, this change takes 48 hours. Coming in 5b.")
+            .alert(Text("This takes 48 hours"), isPresented: Binding(
+                get: { withoutPIN != nil },
+                set: { if !$0 { withoutPIN = nil } }
+            ), presenting: withoutPIN) { change in
+                Button("Start the 48 hours") {
+                    tap("Start the 48 hours") {
+                        PendingChanges.shared.start(change)
+                    }
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: { _ in
+                Text("Without the PIN, this happens in 48 hours. You can cancel it until then.")
             }
             .familyActivityPicker(isPresented: $isPickerPresented, selection: $selection)
             .onChange(of: selection) { _, newSelection in
@@ -187,24 +249,59 @@ struct ProtectionView: View {
             Label("Protection is off", systemImage: "exclamationmark.shield.fill")
                 .font(.headline)
                 .foregroundStyle(.red)
+        case .stopped:
+            Label("Protection is stopped", systemImage: "shield.slash")
+                .font(.headline)
+                .foregroundStyle(.secondary)
         }
     }
 
-    // Turning a toggle off is stricter and always free; turning it on needs the PIN, or without one
-    // set takes 48 hours (5b). With a PIN set, "I don't have the PIN" leads to the 48 hours too.
+    // A change waiting its 48 hours: what, the time left (trusted, read every second) and Cancel.
+    private func waiting(_ change: LessStrictChange) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                switch change {
+                case .turnOn(.reelsInDMs): Text("Turn on Reels sent in DMs")
+                case .turnOn(.stories): Text("Turn on Stories")
+                case .removePIN: Text("Remove the PIN")
+                case .stopProtection: Text("Stop protection")
+                }
+                TimelineView(.periodic(from: .now, by: 1)) { _ in
+                    Text("Happens in \(Duration.seconds(pending.remaining(change) ?? 0).formatted(.time(pattern: .hourMinuteSecond)))")
+                        .font(.footnote.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
+            }
+            Spacer()
+            Button("Cancel") {
+                tap("Cancel \(change.logName)") {
+                    pending.cancel(change)
+                }
+            }
+            .buttonStyle(.borderless)
+        }
+    }
+
+    // A less strict change: the PIN, or without one set, 48 hours. With a PIN set, the PIN screen's
+    // "I don't have the PIN" leads to the 48 hours too.
+    private func askForLessStrict(_ change: LessStrictChange) {
+        if pinLock.isSet {
+            pinEntry = PINEntry(purpose: .allow(change))
+        } else {
+            withoutPIN = change
+        }
+    }
+
+    // Turning a toggle off is stricter and always free.
     private func toggle(_ toggle: PINToggle, _ title: LocalizedStringKey, _ description: LocalizedStringKey) -> some View {
         Toggle(isOn: Binding(
             get: { toggles.on.contains(toggle) },
             set: { isOn in
                 tap("\(toggle.rawValue) \(isOn ? "on" : "off")") {
-                    guard isOn else {
-                        toggles.set(toggle, isOn: false)
-                        return
-                    }
-                    if pinLock.isSet {
-                        pinEntry = PINEntry(purpose: .allow { PINToggles.shared.set(toggle, isOn: true) })
+                    if isOn {
+                        askForLessStrict(.turnOn(toggle))
                     } else {
-                        isWithoutPINShown = true
+                        toggles.set(toggle, isOn: false)
                     }
                 }
             }

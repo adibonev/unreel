@@ -66,7 +66,7 @@
       }
     },
     "Cancel" : {
-      "comment" : "PIN screen: closes it without changing anything.",
+      "comment" : "Cancels: closes the PIN screen or an alert without changing anything, or cancels a change waiting its 48 hours.",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отказ" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Abbrechen" } },
@@ -122,6 +122,16 @@
     "Content rules" : {
       "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
+    },
+    "Days protected: %lld" : {
+      "comment" : "Protection screen: the streak, full days in a row with protection on.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Дни със защита: %lld" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Geschützte Tage: %lld" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Días protegidos: %lld" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Jours protégés : %lld" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Dias protegidos: %lld" } }
+      }
     },
     "Didn't work" : {
       "comment" : "Redirect test result: the automation didn't bring you back within 3 s.",
@@ -191,6 +201,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entregue o celular a alguém de confiança: essa pessoa escolhe os 4 dígitos e os guarda." } }
       }
     },
+    "Happens in %@" : {
+      "comment" : "Protection screen: time left before a waiting change happens. %@ is a countdown like 47:59:59.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "След %@" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "In %@" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "En %@" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Dans %@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Em %@" } }
+      }
+    },
     "Home" : {
       "comment" : "Tab bar: Instagram home feed.",
       "localizations" : {
@@ -251,6 +271,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A ação dela é **Abrir Unreel**, do Unreel." } }
       }
     },
+    "Keep protection" : {
+      "comment" : "Alert while stopping protection waits: the main button, cancels the stop.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Запази защитата" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Schutz behalten" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Mantener la protección" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Garder la protection" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Manter a proteção" } }
+      }
+    },
     "Leave only **Is Opened** checked." : {
       "comment" : "Redirect setup step 4. Bold: the Shortcuts app's own label in this language.",
       "localizations" : {
@@ -296,6 +326,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "No se encontraron productos" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun produit trouvé" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhum produto encontrado" } }
+      }
+    },
+    "OK" : {
+      "comment" : "Alert button: closes it.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "OK" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "OK" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "OK" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "OK" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "OK" } }
       }
     },
     "Off hides the story tray, highlights and stories." : {
@@ -382,6 +422,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A proteção está ativada" } }
       }
     },
+    "Protection is stopped" : {
+      "comment" : "Protection screen status, and the alert title when stopping protection is done.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Защитата е спряна" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Schutz ist beendet" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La protección está detenida" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "La protection est arrêtée" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A proteção está parada" } }
+      }
+    },
     "Protection isn't set up" : {
       "comment" : "Protection screen status: Screen Time access or the Instagram selection is missing.",
       "localizations" : {
@@ -390,6 +440,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "La protección no está configurada" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "La protection n’est pas configurée" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A proteção não está configurada" } }
+      }
+    },
+    "Protection stops in %@." : {
+      "comment" : "Alert on every open while stopping protection waits: %@ is the time left, e.g. \"47 hours, 12 minutes\".",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Защитата спира след %@." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Der Schutz endet in %@." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La protección se detiene en %@." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "La protection s’arrête dans %@." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A proteção para em %@." } }
       }
     },
     "Redirect" : {
@@ -424,6 +484,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Quitar PIN" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Supprimer le code PIN" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Remover PIN" } }
+      }
+    },
+    "Remove the PIN" : {
+      "comment" : "Protection screen: a change waiting its 48 hours (the PIN is removed).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Премахване на ПИН кода" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "PIN entfernen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Quitar el PIN" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Supprimer le code PIN" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Remover o PIN" } }
       }
     },
     "Screen Time" : {
@@ -544,6 +614,46 @@
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
     },
+    "Start the 48 hours" : {
+      "comment" : "Protection and PIN screens: button that starts the 48-hour wait for a change made without the PIN.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Започни 48-те часа" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "48 Stunden starten" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Iniciar las 48 horas" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Lancer les 48 heures" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Iniciar as 48 horas" } }
+      }
+    },
+    "Still want to stop?" : {
+      "comment" : "Alert on every open of Unreel while stopping protection waits its 48 hours.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Все още ли искате да спрете?" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Möchtest du immer noch aufhören?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Aún quieres detenerla?" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Voulez-vous toujours arrêter ?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ainda quer parar?" } }
+      }
+    },
+    "Stop anyway" : {
+      "comment" : "Alert while stopping protection waits: closes the alert, the stop keeps waiting.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Спри въпреки това" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Trotzdem beenden" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Detener igualmente" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Arrêter quand même" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Parar mesmo assim" } }
+      }
+    },
+    "Stop protection" : {
+      "comment" : "Protection screen: button, and a change waiting its 48 hours. Stopping protection lets the real Instagram be used again.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Спиране на защитата" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Schutz beenden" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Detener la protección" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Arrêter la protection" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Parar a proteção" } }
+      }
+    },
     "Stories" : {
       "comment" : "Protection screen, PIN toggle: Instagram Stories (use Instagram's name for them in this language).",
       "localizations" : {
@@ -560,10 +670,6 @@
     },
     "Switches apply after you force quit Unreel." : {
       "comment" : "Debug tool hint; removed before App Store submission.",
-      "shouldTranslate" : false
-    },
-    "Takes 48 hours" : {
-      "comment" : "Placeholder until Phase 5b builds the 48-hour path; removed then.",
       "shouldTranslate" : false
     },
     "Tap **+** (or **New Automation**), then choose **App**." : {
@@ -680,6 +786,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Os dois PINs não coincidem. Escolha de novo." } }
       }
     },
+    "This takes 48 hours" : {
+      "comment" : "Protection screen: alert title when a less strict change is asked for and no PIN is set.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Това отнема 48 часа" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Das dauert 48 Stunden" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esto tarda 48 horas" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Cela prend 48 heures" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Isso leva 48 horas" } }
+      }
+    },
     "Too many wrong attempts. Try again at %@." : {
       "comment" : "PIN screen: after 5 wrong PINs the PIN can't be entered for 1 hour. %@ is a time of day, e.g. 15:42.",
       "localizations" : {
@@ -688,6 +804,36 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Demasiados intentos incorrectos. Vuelve a intentarlo a las %@." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Trop de tentatives erronées. Réessayez à %@." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Muitas tentativas erradas. Tente de novo às %@." } }
+      }
+    },
+    "Turn on Reels sent in DMs" : {
+      "comment" : "Protection screen: a change waiting its 48 hours (the \"Reels sent in DMs\" setting goes on).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Включване на Reels, изпратени в съобщения" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "In Nachrichten gesendete Reels einschalten" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Activar reels enviados por mensaje" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Activer les Reels envoyés en message" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ativar Reels enviados por mensagem" } }
+      }
+    },
+    "Turn on Stories" : {
+      "comment" : "Protection screen: a change waiting its 48 hours (the Stories setting goes on).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Включване на историите" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Stories einschalten" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Activar historias" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Activer les stories" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ativar stories" } }
+      }
+    },
+    "Turn protection back on" : {
+      "comment" : "Protection screen: button after protection was stopped (free, no PIN).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Включване на защитата отново" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Schutz wieder einschalten" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Volver a activar la protección" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Réactiver la protection" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reativar a proteção" } }
       }
     },
     "Turning something off works right away. Turning it back on needs the PIN, or takes 48 hours without it." : {
@@ -713,6 +859,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel abre o Instagram. Se a automação funcionar, você volta para cá em até 3 segundos." } }
       }
     },
+    "Unreel still hides Reels. To open the real Instagram again, delete the Unreel automation: in Shortcuts, tap Automation, swipe left on it and tap Delete." : {
+      "comment" : "After protection is stopped: how to remove the automation that sends the real Instagram app to Unreel. Shortcuts, Automation and Delete are Apple's names in the Shortcuts app; use them in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel продължава да скрива Reels. За да отваряте отново истинския Instagram, изтрийте автоматизацията на Unreel: в Бързи команди докоснете Автоматизация, плъзнете наляво върху нея и докоснете Изтрий." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel blendet Reels weiterhin aus. Um wieder das echte Instagram zu öffnen, lösche die Unreel-Automation: Tippe in Kurzbefehle auf Automation, wische darauf nach links und tippe auf Löschen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel sigue ocultando los reels. Para volver a abrir el Instagram real, elimina la automatización de Unreel: en Atajos, toca Automatización, desliza hacia la izquierda sobre ella y toca Eliminar." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel masque toujours les Reels. Pour rouvrir le vrai Instagram, supprimez l’automatisation Unreel : dans Raccourcis, touchez Automatisation, balayez-la vers la gauche et touchez Supprimer." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel continua ocultando os Reels. Para abrir o Instagram de verdade de novo, apague a automação do Unreel: no Atalhos, toque em Automação, deslize para a esquerda sobre ela e toque em Apagar." } }
+      }
+    },
     "Unreel uses Screen Time only to notice when the real Instagram is used." : {
       "comment" : "Protection screen: why Unreel asks for Screen Time access.",
       "localizations" : {
@@ -721,6 +877,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel usa Tiempo de uso solo para detectar cuándo se usa el Instagram real." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel utilise Temps d’écran uniquement pour savoir quand le vrai Instagram est utilisé." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel usa o Tempo de Uso só para perceber quando o Instagram de verdade é usado." } }
+      }
+    },
+    "Waiting" : {
+      "comment" : "Protection screen: section header for changes waiting their 48 hours.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Изчакващи" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Ausstehend" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "En espera" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En attente" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aguardando" } }
       }
     },
     "When you open Instagram, Unreel opens instead. Instagram stays on your iPhone, so its notifications keep coming." : {
@@ -733,9 +899,45 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Quando você abre o Instagram, o Unreel abre no lugar. O Instagram continua no seu iPhone, então as notificações dele continuam chegando." } }
       }
     },
-    "Without the PIN, this change takes 48 hours. Coming in 5b." : {
-      "comment" : "Placeholder until Phase 5b builds the 48-hour path; removed then.",
-      "shouldTranslate" : false
+    "With the PIN, protection stops at once. Without it, it stops 48 hours later." : {
+      "comment" : "Protection screen: footer of the Stop protection button.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "С ПИН кода защитата спира веднага. Без него спира след 48 часа." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Mit der PIN endet der Schutz sofort, ohne sie nach 48 Stunden." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Con el PIN, la protección se detiene al instante. Sin él, se detiene 48 horas después." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Avec le code PIN, la protection s’arrête immédiatement. Sans lui, elle s’arrête 48 heures plus tard." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Com o PIN, a proteção para na hora. Sem ele, para 48 horas depois." } }
+      }
+    },
+    "Without the PIN, a change happens 48 hours after you ask for it. You can cancel it until then." : {
+      "comment" : "Protection screen: footer of the changes waiting their 48 hours.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Без ПИН кода промяната става 48 часа след като я поискате. Дотогава можете да я отмените." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Ohne die PIN passiert eine Änderung 48 Stunden, nachdem du sie angefordert hast. Bis dahin kannst du sie abbrechen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin el PIN, un cambio ocurre 48 horas después de pedirlo. Puedes cancelarlo hasta entonces." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Sans le code PIN, un changement se fait 48 heures après votre demande. Vous pouvez l’annuler d’ici là." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem o PIN, uma mudança acontece 48 horas depois do pedido. Você pode cancelar até lá." } }
+      }
+    },
+    "Without the PIN, it's removed in 48 hours. Then you can set a new one." : {
+      "comment" : "PIN screen: changing or removing the PIN without knowing it removes it after 48 hours (\"it\" = the PIN).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Без ПИН кода той се премахва след 48 часа. След това можете да зададете нов." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Ohne die PIN wird sie in 48 Stunden entfernt. Danach kannst du eine neue festlegen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin el PIN, se quita en 48 horas. Después puedes configurar uno nuevo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Sans le code PIN, il est supprimé dans 48 heures. Vous pourrez ensuite en définir un nouveau." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem o PIN, ele é removido em 48 horas. Depois você pode definir um novo." } }
+      }
+    },
+    "Without the PIN, this happens in 48 hours. You can cancel it until then." : {
+      "comment" : "Protection and PIN screens: a less strict change (e.g. turning a setting back on, stopping protection) without the PIN waits 48 hours.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Без ПИН кода това става след 48 часа. Дотогава можете да го отмените." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Ohne die PIN passiert das in 48 Stunden. Bis dahin kannst du es abbrechen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin el PIN, esto ocurre en 48 horas. Puedes cancelarlo hasta entonces." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Sans le code PIN, cela se fera dans 48 heures. Vous pouvez l’annuler d’ici là." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem o PIN, isso acontece em 48 horas. Você pode cancelar até lá." } }
+      }
     },
     "Works!" : {
       "comment" : "Redirect test result: the automation brought you back in time.",
@@ -765,6 +967,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Acción incorrecta" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Mauvaise action" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ação errada" } }
+      }
+    },
+    "You'll lose your %lld-day streak." : {
+      "comment" : "Alert on every open while stopping protection waits its 48 hours: %lld is the streak, full days in a row with protection on (at least 1).",
+      "localizations" : {
+        "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Ще загубите поредицата си от %lld ден."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Ще загубите поредицата си от %lld дни."}}}}},
+        "de" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Du verlierst deine Serie von %lld Tag."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Du verlierst deine Serie von %lld Tagen."}}}}},
+        "es" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Perderás tu racha de %lld día."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Perderás tu racha de %lld días."}}}}},
+        "fr" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Vous perdrez votre série de %lld jour."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Vous perdrez votre série de %lld jours."}}}}},
+        "pt-BR" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Você vai perder sua sequência de %lld dia."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Você vai perder sua sequência de %lld dias."}}}}}
       }
     },
     "Your automation opens Unreel with **Open App**. Replace it with the **Open Unreel** action under Unreel (Unreel's icon)." : {

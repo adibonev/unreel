@@ -7,6 +7,8 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
     // Before the scene and its first page: protection's web filter may still be on from the last run.
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         _ = Protection.shared.turnOffAwayFilter("launch")
+        // A fresh install deletes a PIN the Keychain kept from an earlier one.
+        _ = PINLock.shared
         return true
     }
 
@@ -47,6 +49,14 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if wasInBackground {
             wasInBackground = false
             store.markOwnStoryStale()
+        }
+        // Phase 5b: changes whose 48 hours are over, and the stop prompt on every open; again once
+        // the server's time is known.
+        PendingChanges.shared.appDidOpen()
+        Task {
+            if await TrustedClock.shared.syncIfNeeded() {
+                PendingChanges.shared.update()
+            }
         }
     }
 
