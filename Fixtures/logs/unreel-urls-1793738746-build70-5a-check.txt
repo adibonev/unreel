@@ -1,0 +1,1257 @@
+== home ==
+22:42:22,597 url https://www.instagram.com/?variant=following
+22:42:22,601 own story at start: active (read 887 min ago) -
+22:42:22,521 filter (c) off (launch, 3 ms) -
+22:42:22,550 protection: Screen Time not determined, checking -
+22:42:22,556 monitor: running, shield off, last event 1 min at 2 Nov at 21:24:02 -
+22:42:22,560 protection: Screen Time approved, on -
+22:42:22,701 navigate (start) https://www.instagram.com/?variant=following
+22:42:23,495 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…7kejV2qmlv8a5ayJa.js:1667:2125 < (anonymous)@…7kejV2qmlv8a5ayJa.js:1667:2205 < bs@…7kejV2qmlv8a5ayJa.js:1073:102375 https://www.instagram.com/?variant=following
+22:42:27,008 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+22:42:27,135 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+22:42:27,159 first draw https://www.instagram.com/?variant=following
+22:42:27,185 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (2px) | spacer error top 0px, bottom -798px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 0px; " → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfSw-r4DPKo https://www.instagram.com/?variant=following
+22:42:27,659 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+22:42:27,984 perf / | observer 10 runs (2/s), 5 ms, max 1 ms | top appBanner 1, silenceHiddenReels 1, yourStory 1 | nav 5 runs, 0 ms | mutations 1205 | stalls 4: 106ms@0.5s /, 93ms@1.1s /, 63ms@4s /, 86ms@4.2s / -
+22:42:30,662 dm badge: none (home) -
+22:42:32,983 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+22:42:35,921 dm badge: none (search) -
+22:42:37,830 own story read in Profile: none -
+22:42:37,984 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+22:42:41,209 dm badge: none (profile) -
+22:42:49,443 app background -
+22:42:49,453 filter (c) on (app background, 9 ms) -
+22:43:09,760 filter (c) off (app foreground, 13 ms) -
+22:43:09,760 app foreground -
+22:43:14,768 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 0 | stalls 2: 120ms@47s /, 157ms@50.9s / -
+22:43:19,391 protection tap: Set PIN (0 ms) -
+22:43:19,771 perf / | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 169ms@56.6s / -
+22:43:22,337 pin: set -
+22:43:22,526 page seen posts 3 | list changes 1, content shifts 0, scroll jumps 0 | nodes 1011 | articles 3 (in filtered 1) | img 20, decoded 20, 9.5 MP (in filtered 2, decoded 2, 3.1 MP) | videos 1 (media loaded 0) | in filtered 1 (media loaded 0) | 0 ms https://www.instagram.com/?variant=following
+22:43:24,775 perf / | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 53ms@57.4s / -
+22:43:30,501 app background -
+22:43:30,512 filter (c) on (app background, 9 ms) -
+22:43:36,073 filter (c) off (app foreground, 13 ms) -
+22:43:36,073 app foreground -
+22:43:37,104 protection tap: reelsInDMs on (0 ms) -
+22:43:39,412 pin: correct -
+22:43:39,412 pin toggle: reelsInDMs on -
+22:43:39,454 navigate (pin toggles changed) https://www.instagram.com/?variant=following
+22:43:40,812 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…7kejV2qmlv8a5ayJa.js:1667:2125 < (anonymous)@…7kejV2qmlv8a5ayJa.js:1667:2205 < bs@…7kejV2qmlv8a5ayJa.js:1073:102375 https://www.instagram.com/?variant=following
+22:43:40,908 pin toggle: reelsInDMs off -
+22:43:40,908 protection tap: reelsInDMs off (0 ms) -
+22:43:40,952 navigate (pin toggles changed) https://www.instagram.com/?variant=following
+22:43:40,961 navigation error NSURLErrorDomain -999: The operation couldn’t be completed. (NSURLErrorDomain error -999.) https://www.instagram.com/?variant=following
+22:43:42,025 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…7kejV2qmlv8a5ayJa.js:1667:2125 < (anonymous)@…7kejV2qmlv8a5ayJa.js:1667:2205 < bs@…7kejV2qmlv8a5ayJa.js:1073:102375 https://www.instagram.com/?variant=following
+22:43:42,982 app background -
+22:43:42,990 filter (c) on (app background, 6 ms) -
+22:43:44,040 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+22:43:44,663 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+22:43:46,347 perf / | observer 9 runs (1.8/s), 3 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 1227 | stalls 1: 118ms@1.2s / -
+22:43:55,749 filter (c) off (app foreground, 14 ms) -
+22:43:55,749 app foreground -
+22:43:56,208 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (701px) | spacer error top 0px, bottom -99px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display:flex;flex-direction:column;padding-bottom:800px;padding-top:0;position:r" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfSw_DvEUuO https://www.instagram.com/?variant=following
+22:43:57,144 protection tap: reelsInDMs on (0 ms) -
+22:43:58,852 pin: correct -
+22:43:58,852 pin toggle: reelsInDMs on -
+22:43:58,903 navigate (pin toggles changed) https://www.instagram.com/?variant=following
+22:43:59,667 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…7kejV2qmlv8a5ayJa.js:1667:2125 < (anonymous)@…7kejV2qmlv8a5ayJa.js:1667:2205 < bs@…7kejV2qmlv8a5ayJa.js:1073:102375 https://www.instagram.com/?variant=following
+22:43:59,933 protection tap: Done (0 ms) -
+22:44:01,659 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+22:44:01,753 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (701px) | spacer error top 0px, bottom -99px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display:flex;flex-direction:column;padding-bottom:800px;padding-top:0;position:r" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfSw_DvEUuO https://www.instagram.com/?variant=following
+22:44:01,775 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+22:44:04,109 perf / | observer 12 runs (2.4/s), 5 ms, max 1 ms | top yourStory 2, appBanner 1, silenceDmSuggestedReels 1 | nav 5 runs, 0 ms | mutations 1262 | stalls 2: 66ms@0.4s /, 98ms@0.9s / -
+22:44:04,810 dm badge: none (home) -
+22:44:05,150 dm badge: none (profile) -
+22:44:06,655 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 3 at bottom (1455px) | spacer error top 0px, bottom 2255px | padding-top 0px → 0px, padding-bottom 0px → 800px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" → "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 0px; " | content shift 0px at y 376px, first visible DfSw_DvEUuO https://www.instagram.com/?variant=following
+22:44:07,172 dm badge: none (search) -
+22:44:08,455 tab home → messages -
+22:44:09,110 perf / | observer 3 runs (0.6/s), 2 ms, max 1 ms | top silenceHiddenReels 1, appBanner 0, silenceDmSuggestedReels 0 | nav 3 runs, 0 ms | mutations 14 | stalls 0 -
+22:44:09,423 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 0px, bottom 6400px | padding-top 0px → 0px, padding-bottom 800px → 7200px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 0px; " → "display: flex; flex-direction: column; padding-bottom: 7200px; padding-top: 0px;" | content shift 0px at y 389px, first visible DfSw_DvEUuO https://www.instagram.com/?variant=following
+22:44:14,110 perf / | observer 4 runs (0.8/s), 1 ms, max 1 ms | top silenceHiddenReels 1, appBanner 0, silenceDmSuggestedReels 0 | nav 4 runs, 0 ms | mutations 11 | stalls 0 -
+22:44:17,239 app background -
+22:44:17,263 filter (c) on (app background, 22 ms) -
+22:44:26,370 filter (c) off (app foreground, 13 ms) -
+22:44:26,371 app foreground -
+22:44:31,376 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 1 runs, 0 ms | mutations 0 | stalls 2: 67ms@27.6s /, 275ms@27.8s / -
+22:44:35,770 pin toggle: stories off -
+22:44:35,770 protection tap: stories off (1 ms) -
+22:44:35,788 navigate (pin toggles changed) https://www.instagram.com/?variant=following
+22:44:36,706 protection tap: Done (8 ms) -
+22:44:36,758 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…7kejV2qmlv8a5ayJa.js:1667:2125 < (anonymous)@…7kejV2qmlv8a5ayJa.js:1667:2205 < bs@…7kejV2qmlv8a5ayJa.js:1073:102375 https://www.instagram.com/?variant=following
+22:44:38,806 feed list found: 3 children, 1 articles, padding-top 0px, padding-bottom 800px, other children 2 (0px) https://www.instagram.com/?variant=following
+22:44:38,857 feed list: removed 0 at top (0px), 0 at bottom (0px), 2 in the middle (0px), added 0 at top (0px), 1 at bottom (860px) | spacer error top 0px, bottom 860px | padding-top 0px → 0px, padding-bottom 800px → 800px, other children 2 (0px) → 0 (0px) | content shift 0px at y 0px, first visible - https://www.instagram.com/?variant=following
+22:44:38,878 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (701px) | spacer error top 0px, bottom -99px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display:flex;flex-direction:column;padding-bottom:800px;padding-top:0;position:r" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfSw_DvEUuO https://www.instagram.com/?variant=following
+22:44:39,033 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+22:44:40,941 tab messages → home -
+22:44:41,133 perf / | observer 11 runs (2.2/s), 5 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 5 runs, 1 ms | mutations 1081 | stalls 1: 93ms@0.6s / -
+22:44:42,040 dm badge: none (home) -
+22:44:42,056 dm badge: none (profile) -
+22:44:42,206 native scroll: to the top (tab tapped again) at y -7 https://www.instagram.com/?variant=following
+22:44:43,156 native scroll: content inset top 0 → 60, bottom 0 → 0 at y -161 https://www.instagram.com/?variant=following
+22:44:43,156 native scroll: pull-to-refresh (spinner ended, back to the top, snapshot cover) at y -161 https://www.instagram.com/?variant=following
+22:44:43,156 native scroll: content inset top 60 → 0, bottom 0 → 0 at y -161 https://www.instagram.com/?variant=following
+22:44:43,179 navigate (pull-to-refresh) https://www.instagram.com/?variant=following
+22:44:44,041 dm badge: none (search) -
+22:44:44,155 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…7kejV2qmlv8a5ayJa.js:1667:2125 < (anonymous)@…7kejV2qmlv8a5ayJa.js:1667:2205 < bs@…7kejV2qmlv8a5ayJa.js:1073:102375 https://www.instagram.com/?variant=following
+22:44:46,558 feed list found: 3 children, 1 articles, padding-top 0px, padding-bottom 800px, other children 2 (0px) https://www.instagram.com/?variant=following
+22:44:46,587 feed list: removed 0 at top (0px), 0 at bottom (0px), 2 in the middle (0px), added 0 at top (0px), 1 at bottom (860px) | spacer error top 0px, bottom 860px | padding-top 0px → 0px, padding-bottom 800px → 800px, other children 2 (0px) → 0 (0px) | content shift 0px at y 0px, first visible - https://www.instagram.com/?variant=following
+22:44:46,603 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (701px) | spacer error top 0px, bottom -99px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display:flex;flex-direction:column;padding-bottom:800px;padding-top:0;position:r" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfSw_DvEUuO https://www.instagram.com/?variant=following
+22:44:46,679 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+22:44:47,474 url https://www.instagram.com/stories/fabriziorom/
+22:44:47,474 leave https://www.instagram.com/stories/fabriziorom/
+22:44:47,475 url https://www.instagram.com/?variant=following
+22:44:47,475 history.pushState /?variant=following → /stories/fabriziorom/ | (anonymous)@…/yC/r/8Uz7RLnklff.js:290:6678 < (anonymous)@…/yC/r/8Uz7RLnklff.js:290:3528 < a@…7kejV2qmlv8a5ayJa.js:713:296 at y 0 https://www.instagram.com/?variant=following
+22:44:47,495 popstate → /?variant=following at y 0 https://www.instagram.com/?variant=following
+22:44:48,491 perf / | observer 12 runs (2.4/s), 2 ms, max 1 ms | top yourStory 1, appBanner 0, silenceHiddenReels 0 | nav 6 runs, 0 ms | mutations 1054 | stalls 1: 65ms@4.3s / -
+22:44:48,665 content shift 124px while scrolling at y -15px, first visible DfSw_DvEUuO https://www.instagram.com/?variant=following
+22:44:48,796 native scroll: content inset top 0 → 60, bottom 0 → 0 at y -159 https://www.instagram.com/?variant=following
+22:44:48,797 native scroll: pull-to-refresh (spinner ended, back to the top, snapshot cover) at y -159 https://www.instagram.com/?variant=following
+22:44:48,797 native scroll: content inset top 60 → 0, bottom 0 → 0 at y -159 https://www.instagram.com/?variant=following
+22:44:48,817 navigate (pull-to-refresh) https://www.instagram.com/?variant=following
+22:44:49,783 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…7kejV2qmlv8a5ayJa.js:1667:2125 < (anonymous)@…7kejV2qmlv8a5ayJa.js:1667:2205 < bs@…7kejV2qmlv8a5ayJa.js:1073:102375 https://www.instagram.com/?variant=following
+22:44:51,868 feed list found: 3 children, 1 articles, padding-top 0px, padding-bottom 800px, other children 2 (0px) https://www.instagram.com/?variant=following
+22:44:51,914 feed list: removed 0 at top (0px), 0 at bottom (0px), 2 in the middle (0px), added 0 at top (0px), 1 at bottom (860px) | spacer error top 0px, bottom 860px | padding-top 0px → 0px, padding-bottom 800px → 800px, other children 2 (0px) → 0 (0px) | content shift 0px at y 0px, first visible - https://www.instagram.com/?variant=following
+22:44:51,930 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (701px) | spacer error top 0px, bottom -99px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display:flex;flex-direction:column;padding-bottom:800px;padding-top:0;position:r" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfSw_DvEUuO https://www.instagram.com/?variant=following
+22:44:52,392 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+22:44:52,530 page seen posts 3 | list changes 2, content shifts 0, scroll jumps 0 | nodes 1065 | articles 3 (in filtered 1) | img 18, decoded 18, 7.6 MP (in filtered 9, decoded 9, 0.7 MP) | videos 1 (media loaded 0) | in filtered 1 (media loaded 0) | 1 ms https://www.instagram.com/?variant=following
+22:44:53,132 url https://www.instagram.com/stories/fabriziorom/
+22:44:53,132 leave https://www.instagram.com/stories/fabriziorom/
+22:44:53,132 url https://www.instagram.com/?variant=following
+22:44:53,132 history.pushState /?variant=following → /stories/fabriziorom/ | (anonymous)@…/yC/r/8Uz7RLnklff.js:290:6678 < (anonymous)@…/yC/r/8Uz7RLnklff.js:290:3528 < a@…7kejV2qmlv8a5ayJa.js:713:296 at y 0 https://www.instagram.com/?variant=following
+22:44:53,149 popstate → /?variant=following at y 0 https://www.instagram.com/?variant=following
+22:44:54,116 perf / | observer 13 runs (2.6/s), 5 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 7 runs, 0 ms | mutations 1078 | stalls 1: 85ms@4.3s / -
+22:44:55,116 dm badge: none (home) -
+22:44:56,397 page 1 s after returning from /stories/fabriziorom/: seen posts 3 | list changes 2, content shifts 0, scroll jumps 0 | nodes 1113 | articles 3 (in filtered 1) | img 18, decoded 18, 7.1 MP (in filtered 9, decoded 9, 0.7 MP) | videos 1 (media loaded 0) | in filtered 1 (media loaded 0) | 1 ms https://www.instagram.com/?variant=following
+22:44:59,116 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 1 runs, 0 ms | mutations 2 | stalls 0 -
+22:44:59,581 app background -
+22:44:59,604 filter (c) on (app background, 21 ms) -
+22:45:12,062 filter (c) off (app foreground, 6 ms) -
+22:45:12,062 app foreground -
+22:45:17,075 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 1 runs, 0 ms | mutations 1 | stalls 2: 333ms@23.7s /, 97ms@26.8s / -
+22:45:19,110 pin toggle: reelsInDMs off -
+22:45:19,110 protection tap: reelsInDMs off (0 ms) -
+22:45:19,121 navigate (pin toggles changed) https://www.instagram.com/?variant=following
+22:45:20,092 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…7kejV2qmlv8a5ayJa.js:1667:2125 < (anonymous)@…7kejV2qmlv8a5ayJa.js:1667:2205 < bs@…7kejV2qmlv8a5ayJa.js:1073:102375 https://www.instagram.com/?variant=following
+22:45:20,253 protection tap: stories on (0 ms) -
+22:45:21,765 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+22:45:21,862 pin: wrong, 4 attempt(s) left -
+22:45:21,887 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (860px) | spacer error top 0px, bottom 60px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display:flex;flex-direction:column;padding-bottom:800px;padding-top:0;position:r" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfSxRjKEl65 https://www.instagram.com/?variant=following
+22:45:22,245 pin: wrong, 3 attempt(s) left -
+22:45:22,413 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+22:45:22,529 page seen posts 3 | list changes 1, content shifts 0, scroll jumps 0 | nodes 1035 | articles 3 (in filtered 1) | img 17, decoded 17, 16.3 MP (in filtered 9, decoded 9, 0.7 MP) | videos 1 (media loaded 0) | in filtered 1 (media loaded 0) | 1 ms https://www.instagram.com/?variant=following
+22:45:22,609 pin: wrong, 2 attempt(s) left -
+22:45:22,976 pin: wrong, 1 attempt(s) left -
+22:45:23,458 pin: locked until 23:45 -
+22:45:24,343 perf / | observer 14 runs (2.8/s), 4 ms, max 1 ms | top silenceHiddenReels 1, yourStory 1, appBanner 0 | nav 8 runs, 0 ms | mutations 1207 | stalls 6: 70ms@0.5s /, 79ms@0.6s /, 60ms@1s /, 174ms@1.3s /, 68ms@1.3s /, 71ms@2.7s / -
+22:45:25,344 dm badge: none (home) -
+22:45:25,378 dm badge: none (profile) -
+22:45:27,425 dm badge: none (search) -
+22:45:29,343 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+22:45:33,854 protection tap: stories on (0 ms) -
+22:45:34,345 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 1: 117ms@14.8s / -
+22:45:40,646 protection tap: Done (12 ms) -
+
+== search ==
+22:42:31,805 url https://www.instagram.com/explore/search/
+22:42:31,841 navigate (preload) https://www.instagram.com/explore/search/
+22:42:32,588 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…L3agItQHIdtWsKDDf.js:1667:2125 < (anonymous)@…L3agItQHIdtWsKDDf.js:1667:2205 < bs@…L3agItQHIdtWsKDDf.js:1073:102375 https://www.instagram.com/explore/search/
+22:42:32,656 first draw https://www.instagram.com/explore/search/
+22:42:32,682 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+22:42:32,890 scroll call input.focus () at y 0 → 0 | Ps@…L3agItQHIdtWsKDDf.js:1073:104401 < Ku@…L3agItQHIdtWsKDDf.js:1073:129132 < Ku@…L3agItQHIdtWsKDDf.js:1073:128665 https://www.instagram.com/explore/search/
+22:42:37,336 perf /explore/search/ | observer 7 runs (1.4/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 7 runs, 0 ms | mutations 361 | stalls 0 -
+22:42:47,337 perf /explore/search/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+22:42:49,443 app background -
+22:43:09,760 app foreground -
+22:43:14,837 perf /explore/search/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 0 | stalls 1: 157ms@41.5s /explore/search/ -
+22:43:19,837 perf /explore/search/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 169ms@47.2s /explore/search/ -
+22:43:24,839 perf /explore/search/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 53ms@48.1s /explore/search/ -
+22:43:30,501 app background -
+22:43:36,073 app foreground -
+22:43:39,455 navigate (pin toggles changed) https://www.instagram.com/explore/search/
+22:43:40,057 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…L3agItQHIdtWsKDDf.js:1667:2125 < (anonymous)@…L3agItQHIdtWsKDDf.js:1667:2205 < bs@…L3agItQHIdtWsKDDf.js:1073:102375 https://www.instagram.com/explore/search/
+22:43:40,086 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+22:43:40,323 scroll call input.focus () at y 0 → 0 | Ps@…L3agItQHIdtWsKDDf.js:1073:104401 < Ku@…L3agItQHIdtWsKDDf.js:1073:129132 < Ku@…L3agItQHIdtWsKDDf.js:1073:128665 https://www.instagram.com/explore/search/
+22:43:40,952 navigate (pin toggles changed) https://www.instagram.com/explore/search/
+22:43:41,613 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…L3agItQHIdtWsKDDf.js:1667:2125 < (anonymous)@…L3agItQHIdtWsKDDf.js:1667:2205 < bs@…L3agItQHIdtWsKDDf.js:1073:102375 https://www.instagram.com/explore/search/
+22:43:41,865 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+22:43:42,073 scroll call input.focus () at y 0 → 0 | Ps@…L3agItQHIdtWsKDDf.js:1073:104401 < Ku@…L3agItQHIdtWsKDDf.js:1073:129132 < Ku@…L3agItQHIdtWsKDDf.js:1073:128665 https://www.instagram.com/explore/search/
+22:43:42,982 app background -
+22:43:55,749 app foreground -
+22:43:56,210 perf /explore/search/ | observer 6 runs (1.2/s), 2 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 359 | stalls 1: 51ms@0.6s /explore/search/ -
+22:43:58,903 navigate (pin toggles changed) https://www.instagram.com/explore/search/
+22:43:59,548 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…L3agItQHIdtWsKDDf.js:1667:2125 < (anonymous)@…L3agItQHIdtWsKDDf.js:1667:2205 < bs@…L3agItQHIdtWsKDDf.js:1073:102375 https://www.instagram.com/explore/search/
+22:43:59,563 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+22:43:59,854 scroll call input.focus () at y 0 → 0 | Ps@…L3agItQHIdtWsKDDf.js:1073:104401 < Ku@…L3agItQHIdtWsKDDf.js:1073:129132 < Ku@…L3agItQHIdtWsKDDf.js:1073:128665 https://www.instagram.com/explore/search/
+22:44:04,165 perf /explore/search/ | observer 6 runs (1.2/s), 2 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 2 runs, 0 ms | mutations 359 | stalls 3: 89ms@0.6s /explore/search/, 85ms@0.7s /explore/search/, 65ms@0.7s /explore/search/ -
+22:44:08,455 tab home → messages -
+22:44:14,166 perf /explore/search/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+22:44:17,239 app background -
+22:44:26,371 app foreground -
+22:44:31,507 perf /explore/search/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 1 runs, 0 ms | mutations 0 | stalls 1: 212ms@27.8s /explore/search/ -
+22:44:35,789 navigate (pin toggles changed) https://www.instagram.com/explore/search/
+22:44:36,351 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…L3agItQHIdtWsKDDf.js:1667:2125 < (anonymous)@…L3agItQHIdtWsKDDf.js:1667:2205 < bs@…L3agItQHIdtWsKDDf.js:1073:102375 https://www.instagram.com/explore/search/
+22:44:36,473 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+22:44:36,655 scroll call input.focus () at y 0 → 0 | Ps@…L3agItQHIdtWsKDDf.js:1073:104401 < Ku@…L3agItQHIdtWsKDDf.js:1073:129132 < Ku@…L3agItQHIdtWsKDDf.js:1073:128665 https://www.instagram.com/explore/search/
+22:44:40,941 tab messages → home -
+22:44:41,040 perf /explore/search/ | observer 7 runs (1.4/s), 2 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 2 runs, 0 ms | mutations 361 | stalls 4: 72ms@0.4s /explore/search/, 89ms@0.6s /explore/search/, 69ms@0.6s /explore/search/, 56ms@1s /explore/search/ -
+22:44:51,042 perf /explore/search/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+22:44:56,042 perf /explore/search/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 82ms@17.3s /explore/search/ -
+22:44:59,581 app background -
+22:45:12,062 app foreground -
+22:45:17,216 perf /explore/search/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 1 runs, 0 ms | mutations 0 | stalls 2: 236ms@36.7s /explore/search/, 98ms@39.8s /explore/search/ -
+22:45:19,122 navigate (pin toggles changed) https://www.instagram.com/explore/search/
+22:45:19,807 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…L3agItQHIdtWsKDDf.js:1667:2125 < (anonymous)@…L3agItQHIdtWsKDDf.js:1667:2205 < bs@…L3agItQHIdtWsKDDf.js:1073:102375 https://www.instagram.com/explore/search/
+22:45:19,837 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+22:45:20,191 scroll call input.focus () at y 0 → 0 | Ps@…L3agItQHIdtWsKDDf.js:1073:104401 < Ku@…L3agItQHIdtWsKDDf.js:1073:129132 < Ku@…L3agItQHIdtWsKDDf.js:1073:128665 https://www.instagram.com/explore/search/
+22:45:24,423 perf /explore/search/ | observer 6 runs (1.2/s), 2 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 1 ms | mutations 361 | stalls 4: 106ms@0.7s /explore/search/, 112ms@0.9s /explore/search/, 84ms@1s /explore/search/, 219ms@1.3s /explore/search/ -
+22:45:34,424 perf /explore/search/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 1: 118ms@14.8s /explore/search/ -
+
+== messages ==
+22:42:29,274 url https://www.instagram.com/direct/inbox/
+22:42:29,336 navigate (preload) https://www.instagram.com/direct/inbox/
+22:42:29,700 first draw https://www.instagram.com/direct/inbox/
+22:42:29,758 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+22:42:29,795 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…DEndjkKeHWrECl3_n.js:874:2125 < (anonymous)@…DEndjkKeHWrECl3_n.js:874:2205 < bs@…DEndjkKeHWrECl3_n.js:430:102375 https://www.instagram.com/direct/inbox/
+22:42:34,563 perf /direct/inbox/ | observer 6 runs (1.2/s), 2 ms, max 1 ms | top silenceDmSharedReel 1, appBanner 0, silenceHiddenReels 0 | nav 3 runs, 0 ms | mutations 352 | stalls 1: 52ms@1s /direct/inbox/ -
+22:42:44,564 perf /direct/inbox/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+22:42:49,443 app background -
+22:43:09,760 app foreground -
+22:43:14,801 perf /direct/inbox/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top reelPostPage 1, appBanner 0, silenceHiddenReels 0 | nav 1 runs, 0 ms | mutations 0 | stalls 2: 110ms@40.4s /direct/inbox/, 157ms@44.3s /direct/inbox/ -
+22:43:19,805 perf /direct/inbox/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 169ms@50s /direct/inbox/ -
+22:43:24,809 perf /direct/inbox/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 53ms@50.9s /direct/inbox/ -
+22:43:30,501 app background -
+22:43:36,073 app foreground -
+22:43:39,455 navigate (pin toggles changed) https://www.instagram.com/direct/inbox/
+22:43:39,996 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…DEndjkKeHWrECl3_n.js:874:2125 < (anonymous)@…DEndjkKeHWrECl3_n.js:874:2205 < bs@…DEndjkKeHWrECl3_n.js:430:102375 https://www.instagram.com/direct/inbox/
+22:43:40,063 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+22:43:40,953 navigate (pin toggles changed) https://www.instagram.com/direct/inbox/
+22:43:41,331 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…DEndjkKeHWrECl3_n.js:874:2125 < (anonymous)@…DEndjkKeHWrECl3_n.js:874:2205 < bs@…DEndjkKeHWrECl3_n.js:430:102375 https://www.instagram.com/direct/inbox/
+22:43:41,359 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+22:43:42,982 app background -
+22:43:55,749 app foreground -
+22:43:56,210 perf /direct/inbox/ | observer 5 runs (1/s), 2 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 352 | stalls 1: 65ms@1.1s /direct/inbox/ -
+22:43:58,903 navigate (pin toggles changed) https://www.instagram.com/direct/inbox/
+22:43:59,300 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+22:43:59,331 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…DEndjkKeHWrECl3_n.js:874:2125 < (anonymous)@…DEndjkKeHWrECl3_n.js:874:2205 < bs@…DEndjkKeHWrECl3_n.js:430:102375 https://www.instagram.com/direct/inbox/
+22:44:04,083 perf /direct/inbox/ | observer 7 runs (1.4/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 3 runs, 0 ms | mutations 352 | stalls 3: 74ms@0.4s /direct/inbox/, 67ms@0.5s /direct/inbox/, 71ms@0.5s /direct/inbox/ -
+22:44:08,455 tab home → messages -
+22:44:10,155 url https://www.instagram.com/direct/t/121779965880883/
+22:44:10,156 history.pushState /direct/inbox/ → /direct/t/121779965880883/ | (anonymous)@…/yC/r/8Uz7RLnklff.js:290:6678 < (anonymous)@…/yC/r/8Uz7RLnklff.js:290:3528 < a@…DEndjkKeHWrECl3_n.js:70:296 at y 0 https://www.instagram.com/direct/t/121779965880883/
+22:44:14,085 perf /direct/t/121779965880883/ | observer 7 runs (1.4/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 3 runs, 0 ms | mutations 29 | stalls 1: 67ms@11.9s /direct/t/121779965880883/ -
+22:44:17,240 app background -
+22:44:26,371 app foreground -
+22:44:26,731 perf /direct/t/121779965880883/ | observer 3 runs (0.6/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 2 runs, 0 ms | mutations 2 | stalls 2: 150ms@15.2s /direct/t/121779965880883/, 64ms@18.2s /direct/t/121779965880883/ -
+22:44:31,475 perf /direct/t/121779965880883/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 1 runs, 0 ms | mutations 0 | stalls 1: 235ms@27.8s /direct/t/121779965880883/ -
+22:44:35,789 navigate (pin toggles changed) https://www.instagram.com/direct/t/121779965880883/
+22:44:36,537 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…DEndjkKeHWrECl3_n.js:874:2125 < (anonymous)@…DEndjkKeHWrECl3_n.js:874:2205 < bs@…DEndjkKeHWrECl3_n.js:430:102375 https://www.instagram.com/direct/t/121779965880883/
+22:44:37,067 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/t/121779965880883/
+22:44:38,550 url https://www.instagram.com/direct/inbox/
+22:44:38,551 history.pushState /direct/t/121779965880883/ → /direct/inbox/ | (anonymous)@…/yC/r/8Uz7RLnklff.js:290:6678 < (anonymous)@…/yC/r/8Uz7RLnklff.js:290:3528 < a@…DEndjkKeHWrECl3_n.js:70:296 at y 0 https://www.instagram.com/direct/inbox/
+22:44:38,584 scroll call div.focus {} at y 0 → 0 | d@…_GB-j/s5xwXEyVgxO.js:227:234 < C@…_GB-j/s5xwXEyVgxO.js:227:1351 < g@…_GB-j/s5xwXEyVgxO.js:227:1094 https://www.instagram.com/direct/inbox/
+22:44:40,941 tab messages → home -
+22:44:41,180 perf /direct/inbox/ | observer 16 runs (3.2/s), 2 ms, max 1 ms | top appBanner 1, silenceHiddenReels 1, silenceDmSuggestedReels 0 | nav 4 runs, 0 ms | mutations 418 | stalls 1: 102ms@1.3s /direct/t/121779965880883/ -
+22:44:51,181 perf /direct/inbox/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+22:44:56,182 perf /direct/inbox/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 83ms@17.3s /direct/inbox/ -
+22:44:59,581 app background -
+22:45:12,062 app foreground -
+22:45:17,132 perf /direct/inbox/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 1 runs, 0 ms | mutations 0 | stalls 3: 82ms@36.4s /direct/inbox/, 257ms@36.7s /direct/inbox/, 98ms@39.8s /direct/inbox/ -
+22:45:19,121 navigate (pin toggles changed) https://www.instagram.com/direct/inbox/
+22:45:19,460 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+22:45:19,593 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…DEndjkKeHWrECl3_n.js:874:2125 < (anonymous)@…DEndjkKeHWrECl3_n.js:874:2205 < bs@…DEndjkKeHWrECl3_n.js:430:102375 https://www.instagram.com/direct/inbox/
+22:45:24,285 perf /direct/inbox/ | observer 9 runs (1.8/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 357 | stalls 6: 86ms@0.4s /direct/inbox/, 111ms@0.5s /direct/inbox/, 51ms@0.6s /direct/inbox/, 73ms@0.9s /direct/inbox/, 159ms@1.3s /direct/inbox/, 68ms@1.3s /direct/inbox/ -
+22:45:34,286 perf /direct/inbox/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 1: 117ms@14.8s /direct/inbox/ -
+
+== profile ==
+22:42:34,763 url https://www.instagram.com/adibonev/
+22:42:34,801 navigate (preload) https://www.instagram.com/adibonev/
+22:42:35,432 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…JJiBq2QZGG_EHzp-B.js:1667:2125 < (anonymous)@…JJiBq2QZGG_EHzp-B.js:1667:2205 < bs@…JJiBq2QZGG_EHzp-B.js:1073:102375 https://www.instagram.com/adibonev/
+22:42:35,443 first draw https://www.instagram.com/adibonev/
+22:42:35,448 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+22:42:40,208 perf /adibonev/ | observer 8 runs (1.6/s), 2 ms, max 1 ms | top ownStoryState 1, appBanner 0, silenceHiddenReels 0 | nav 4 runs, 1 ms | mutations 380 | stalls 3: 72ms@2.6s /adibonev/, 64ms@2.7s /adibonev/, 56ms@2.7s /adibonev/ -
+22:42:49,443 app background -
+22:42:50,221 perf /adibonev/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+22:43:09,760 app foreground -
+22:43:14,914 perf /adibonev/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 0 | stalls 1: 156ms@38.7s /adibonev/ -
+22:43:19,915 perf /adibonev/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 170ms@44.4s /adibonev/ -
+22:43:24,917 perf /adibonev/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 54ms@45.2s /adibonev/ -
+22:43:30,501 app background -
+22:43:36,073 app foreground -
+22:43:39,455 navigate (pin toggles changed) https://www.instagram.com/adibonev/
+22:43:39,996 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…JJiBq2QZGG_EHzp-B.js:1667:2125 < (anonymous)@…JJiBq2QZGG_EHzp-B.js:1667:2205 < bs@…JJiBq2QZGG_EHzp-B.js:1073:102375 https://www.instagram.com/adibonev/
+22:43:40,168 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+22:43:40,962 navigate (pin toggles changed) https://www.instagram.com/adibonev/
+22:43:41,347 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…JJiBq2QZGG_EHzp-B.js:1667:2125 < (anonymous)@…JJiBq2QZGG_EHzp-B.js:1667:2205 < bs@…JJiBq2QZGG_EHzp-B.js:1073:102375 https://www.instagram.com/adibonev/
+22:43:41,452 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+22:43:42,982 app background -
+22:43:55,749 app foreground -
+22:43:56,210 perf /adibonev/ | observer 8 runs (1.6/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 379 | stalls 3: 117ms@1.4s /adibonev/, 135ms@1.5s /adibonev/, 89ms@1.6s /adibonev/ -
+22:43:58,904 navigate (pin toggles changed) https://www.instagram.com/adibonev/
+22:43:59,413 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…JJiBq2QZGG_EHzp-B.js:1667:2125 < (anonymous)@…JJiBq2QZGG_EHzp-B.js:1667:2205 < bs@…JJiBq2QZGG_EHzp-B.js:1073:102375 https://www.instagram.com/adibonev/
+22:43:59,477 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+22:44:04,146 perf /adibonev/ | observer 10 runs (2/s), 2 ms, max 2 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 4 runs, 1 ms | mutations 380 | stalls 5: 71ms@0.5s /adibonev/, 53ms@0.6s /adibonev/, 115ms@1.7s /adibonev/, 72ms@1.8s /adibonev/, 80ms@2.4s /adibonev/ -
+22:44:08,455 tab home → messages -
+22:44:14,147 perf /adibonev/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+22:44:17,240 app background -
+22:44:26,371 app foreground -
+22:44:31,524 perf /adibonev/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 1 runs, 0 ms | mutations 0 | stalls 1: 190ms@27.8s /adibonev/ -
+22:44:35,790 navigate (pin toggles changed) https://www.instagram.com/adibonev/
+22:44:36,389 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…JJiBq2QZGG_EHzp-B.js:1667:2125 < (anonymous)@…JJiBq2QZGG_EHzp-B.js:1667:2205 < bs@…JJiBq2QZGG_EHzp-B.js:1073:102375 https://www.instagram.com/adibonev/
+22:44:36,497 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+22:44:40,941 tab messages → home -
+22:44:41,056 perf /adibonev/ | observer 9 runs (1.8/s), 3 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 4 runs, 0 ms | mutations 379 | stalls 7: 91ms@0.6s /adibonev/, 53ms@0.6s /adibonev/, 73ms@0.7s /adibonev/, 69ms@0.9s /adibonev/, 52ms@1.5s /adibonev/, 80ms@1.6s /adibonev/, 59ms@1.6s /adibonev/ -
+22:44:51,057 perf /adibonev/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+22:44:56,057 perf /adibonev/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 82ms@17.3s /adibonev/ -
+22:44:59,581 app background -
+22:45:12,062 app foreground -
+22:45:17,241 perf /adibonev/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSuggestedReels 0 | nav 1 runs, 0 ms | mutations 0 | stalls 2: 214ms@36.7s /adibonev/, 98ms@39.8s /adibonev/ -
+22:45:19,122 navigate (pin toggles changed) https://www.instagram.com/adibonev/
+22:45:19,690 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…JJiBq2QZGG_EHzp-B.js:1667:2125 < (anonymous)@…JJiBq2QZGG_EHzp-B.js:1667:2205 < bs@…JJiBq2QZGG_EHzp-B.js:1073:102375 https://www.instagram.com/adibonev/
+22:45:19,893 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+22:45:24,377 perf /adibonev/ | observer 9 runs (1.8/s), 5 ms, max 2 ms | top appBanner 1, yourStory 1, ownStoryState 1 | nav 4 runs, 0 ms | mutations 380 | stalls 8: 55ms@0.6s /adibonev/, 79ms@0.8s /adibonev/, 73ms@1s /adibonev/, 184ms@1.3s /adibonev/, 66ms@1.3s /adibonev/, 120ms@1.7s /adibonev/, 65ms@1.8s /adibonev/, 58ms@2.3s /adibonev/ -
+22:45:34,378 perf /adibonev/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top ownStoryState 1, appBanner 0, silenceHiddenReels 0 | nav 1 runs, 0 ms | mutations 1 | stalls 1: 119ms@14.8s /adibonev/ -
+
+=== previous run: ended normally (last went to the background) ===
+
+== home ==
+07:54:48,808 url https://www.instagram.com/?variant=following
+07:54:48,810 own story at start: active (read 559 min ago) -
+07:54:48,698 filter (c) off (launch, 3 ms) -
+07:54:48,713 protection: Screen Time not determined, checking -
+23:59:02,620 monitor: interval ended -
+00:00:02,751 monitor: interval started -
+07:54:48,716 monitor: running, shield off, last event 1 min at 2 Nov at 21:24:02 -
+07:54:48,740 protection: Screen Time approved, on -
+07:54:48,916 app foreground -
+07:54:48,945 redirect: opened by automation -
+07:54:48,945 redirect: ran, not shielded -
+07:54:49,009 navigate (start) https://www.instagram.com/?variant=following
+07:54:50,022 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…_1lbbKsokhty3O_dI.js:1791:2125 < (anonymous)@…_1lbbKsokhty3O_dI.js:1791:2205 < bs@…_1lbbKsokhty3O_dI.js:953:102375 https://www.instagram.com/?variant=following
+07:54:51,929 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+07:54:52,000 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+07:54:52,044 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (769px) | spacer error top 0px, bottom -31px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 0px; " → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfRLMF6EbB0 https://www.instagram.com/?variant=following
+07:54:52,045 first draw https://www.instagram.com/?variant=following
+07:54:52,185 dm badge: 1 (home) -
+07:54:52,911 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+07:54:54,443 perf / | observer 12 runs (2.4/s), 4 ms, max 1 ms | top yourStory 2, appBanner 1, silenceHiddenReels 0 | nav 8 runs, 1 ms | mutations 1197 | stalls 4: 107ms@0.6s /, 109ms@0.9s /, 57ms@2.7s /, 82ms@3.1s / -
+07:54:54,560 url https://www.instagram.com/notifications/
+07:54:54,772 scroll call div.focus {} at y 0 → 0 | d@…_1lbbKsokhty3O_dI.js:664:234 < C@…_1lbbKsokhty3O_dI.js:664:1351 < g@…_1lbbKsokhty3O_dI.js:664:1094 https://www.instagram.com/notifications/
+07:54:54,774 scroll call window.scrollTo 0, 0 at y 0 → 0 | d@…_GB-j/r3_4xvPAnWq.js:6:1644 < bs@…_1lbbKsokhty3O_dI.js:953:102375 < Su@…_1lbbKsokhty3O_dI.js:953:113898 https://www.instagram.com/notifications/
+07:54:57,553 scroll call window.scrollTo 0, 0 at y 0 → 0 | m@…_GB-j/r3_4xvPAnWq.js:6:1680 < vs@…_1lbbKsokhty3O_dI.js:953:102641 < Mu@…_1lbbKsokhty3O_dI.js:953:119231 https://www.instagram.com/notifications/
+07:54:57,558 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…_1lbbKsokhty3O_dI.js:2098:1923 < bs@…_1lbbKsokhty3O_dI.js:953:102375 < Su@…_1lbbKsokhty3O_dI.js:953:113898 https://www.instagram.com/notifications/
+07:54:57,581 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 769px, other children 0 (0px) https://www.instagram.com/notifications/
+07:54:57,586 url https://www.instagram.com/?variant=following
+07:54:57,759 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (672px) | spacer error top 0px, bottom -96px | padding-top 0px → 0px, padding-bottom 769px → 0px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 768.5px; padding-top: 0px" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfRLMF6EbB0 https://www.instagram.com/?variant=following
+07:54:58,571 page 1 s after returning from /notifications/: seen posts 3 | list changes 2, content shifts 0, scroll jumps 0 | nodes 1012 | articles 3 (in filtered 1) | img 18, decoded 17, 30.7 MP (in filtered 2, decoded 2, 2.1 MP) | videos 1 (media loaded 0) | in filtered 1 (media loaded 0) | 1 ms https://www.instagram.com/?variant=following
+07:54:59,443 perf / | observer 8 runs (1.6/s), 2 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 5 runs, 0 ms | mutations 49 | stalls 4: 116ms@5.3s /notifications/, 65ms@5.3s /notifications/, 71ms@8.2s /, 194ms@8.4s / -
+07:54:59,796 tab home → messages -
+07:55:01,323 dm badge: 1 (search) -
+07:55:01,793 dm badge: none (home) -
+07:55:01,793 dm badge: none (search) -
+07:55:03,773 tab messages → home -
+07:55:04,443 perf / | observer 2 runs (0.4/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 2 | stalls 0 -
+07:55:05,389 own story (via profile) -
+07:55:05,389 tab home → profile -
+07:55:05,430 dm badge: none (profile) -
+07:55:09,444 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 2 | stalls 0 -
+07:55:13,896 own story closed → home -
+07:55:13,896 tab profile → home -
+07:55:14,444 perf / | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 85ms@20.4s / -
+07:55:17,102 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 3 at bottom (1364px) | spacer error top 0px, bottom 2164px | padding-top 0px → 0px, padding-bottom 0px → 800px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" → "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 0px; " | content shift 0px at y 209px, first visible DfRLMF6EbB0 https://www.instagram.com/?variant=following
+07:55:18,707 page seen posts 6 | list changes 3, content shifts 0, scroll jumps 0 | nodes 1356 | articles 6 (in filtered 2) | img 24, decoded 24, 35.8 MP (in filtered 4, decoded 4, 4.6 MP) | videos 2 (media loaded 0) | in filtered 2 (media loaded 0) | 3 ms https://www.instagram.com/?variant=following
+07:55:19,448 perf / | observer 3 runs (0.6/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 17 | stalls 1: 73ms@29.6s / -
+07:55:21,758 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 0px, bottom 6400px | padding-top 0px → 0px, padding-bottom 800px → 7200px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 0px; " → "display: flex; flex-direction: column; padding-bottom: 7200px; padding-top: 0px;" | content shift 0px at y 209px, first visible DfRLMF6EbB0 https://www.instagram.com/?variant=following
+07:55:24,452 perf / | observer 7 runs (1.4/s), 2 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 7 runs, 0 ms | mutations 12 | stalls 1: 56ms@32s / -
+07:55:29,457 perf / | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 58ms@37.5s / -
+07:55:36,586 app background -
+07:55:36,609 filter (c) on (app background, 22 ms) -
+08:05:12,241 filter (c) off (app foreground, 5 ms) -
+08:05:12,241 app foreground -
+08:05:13,048 redirect: opened by automation -
+08:05:13,049 redirect: ran, not shielded -
+08:05:14,368 native scroll: to the top (tab tapped again) at y 209 https://www.instagram.com/?variant=following
+08:05:15,787 native scroll: content inset top 0 → 60, bottom 0 → 0 at y -164 https://www.instagram.com/?variant=following
+08:05:15,790 native scroll: pull-to-refresh (spinner ended, back to the top, snapshot cover) at y -164 https://www.instagram.com/?variant=following
+08:05:15,791 native scroll: content inset top 60 → 0, bottom 0 → 0 at y -164 https://www.instagram.com/?variant=following
+08:05:15,818 navigate (pull-to-refresh) https://www.instagram.com/?variant=following
+08:05:16,626 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…_1lbbKsokhty3O_dI.js:1759:2125 < (anonymous)@…_1lbbKsokhty3O_dI.js:1759:2205 < bs@…_1lbbKsokhty3O_dI.js:921:102375 https://www.instagram.com/?variant=following
+08:05:18,546 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+08:05:18,671 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (701px) | spacer error top 0px, bottom -99px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display:flex;flex-direction:column;padding-bottom:800px;padding-top:0;position:r" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfRMYcJjbCb https://www.instagram.com/?variant=following
+08:05:18,700 page seen posts 0 | list changes 1, content shifts 0, scroll jumps 0 | nodes 934 | articles 3 (in filtered 1) | img 18, decoded 15, 2.4 MP (in filtered 1, decoded 1, 0 MP) | videos 1 (media loaded 0) | in filtered 0 (media loaded 0) | 1 ms https://www.instagram.com/?variant=following
+08:05:18,950 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+08:05:21,136 perf / | observer 9 runs (1.8/s), 2 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 5 runs, 2 ms | mutations 1150 | stalls 2: 53ms@2.8s /, 62ms@2.9s / -
+08:05:21,957 dm badge: none (home) -
+08:05:22,241 app background -
+08:05:22,311 filter (c) on (app background, 66 ms) -
+08:05:22,724 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 4 at bottom (591px) | spacer error top 0px, bottom 591px | padding-top 0px → 0px, padding-bottom 0px → 0px, other children 0 (0px) → 0 (0px) | content shift 0px at y 637px, first visible DfRMPuamyHw https://www.instagram.com/?variant=following
+09:51:37,949 web content process terminated (iOS) https://www.instagram.com/?variant=following
+09:51:37,949 last page counts, 6379 s before: seen posts 0 | list changes 1, content shifts 0, scroll jumps 0 | nodes 934 | articles 3 (in filtered 1) | img 18, decoded 15, 2.4 MP (in filtered 1, decoded 1, 0 MP) | videos 1 (media loaded 0) | in filtered 0 (media loaded 0) | 1 ms -
+09:51:37,977 filter (c) off (app foreground, 6 ms) -
+09:51:37,977 app foreground -
+09:51:38,020 navigate (web content process terminated) https://www.instagram.com/?variant=following
+09:51:38,936 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…_1lbbKsokhty3O_dI.js:1759:2125 < (anonymous)@…_1lbbKsokhty3O_dI.js:1759:2205 < bs@…_1lbbKsokhty3O_dI.js:921:102375 https://www.instagram.com/?variant=following
+09:51:40,749 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+09:51:40,881 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+09:51:40,947 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (2px) | spacer error top 0px, bottom -798px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display:flex;flex-direction:column;padding-bottom:800px;padding-top:0;position:r" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfRYeYKivWL https://www.instagram.com/?variant=following
+09:51:43,479 perf / | observer 10 runs (2/s), 4 ms, max 1 ms | top yourStory 3, silenceHiddenReels 1, appBanner 0 | nav 5 runs, 0 ms | mutations 1143 | stalls 1: 53ms@2.5s / -
+09:51:43,989 dm badge: none (home) -
+09:51:44,105 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 4 at bottom (2744px) | spacer error top 0px, bottom 2744px | padding-top 0px → 0px, padding-bottom 0px → 0px, other children 0 (0px) → 0 (0px) | content shift 0px at y 820px, first visible DfRYeYKivWL https://www.instagram.com/?variant=following
+09:51:48,479 perf / | observer 4 runs (0.8/s), 2 ms, max 1 ms | top ownStoryState 1, appBanner 0, silenceHiddenReels 0 | nav 4 runs, 0 ms | mutations 21 | stalls 1: 60ms@5.6s / -
+09:51:48,672 page seen posts 7 | list changes 2, content shifts 0, scroll jumps 0 | nodes 1565 | articles 7 (in filtered 1) | img 31, decoded 31, 17.7 MP (in filtered 2, decoded 2, 0.9 MP) | videos 1 (media loaded 0) | in filtered 1 (media loaded 0) | 5 ms https://www.instagram.com/?variant=following
+09:51:51,545 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 2 at bottom (4px) | spacer error top 0px, bottom 4804px | padding-top 0px → 0px, padding-bottom 0px → 4800px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" → "display: flex; flex-direction: column; padding-bottom: 4800px; padding-top: 0px;" | content shift 0px at y 2122px, first visible DfRX6omFOkC https://www.instagram.com/?variant=following
+09:51:53,479 perf / | observer 5 runs (1/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 5 runs, 0 ms | mutations 19 | stalls 0 -
+09:51:54,056 feed list: removed 0 at top (0px), 0 at bottom (0px), 1 in the middle (654px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 654px, bottom 0px | padding-top 0px → 654px, padding-bottom 4800px → 4800px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 4800px; padding-top: 0px;" → "display: flex; flex-direction: column; padding-bottom: 4800px; padding-top: 654." | content shift 0px at y 2240px, first visible DfRXhw5lSsr https://www.instagram.com/?variant=following
+09:51:54,185 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 0px, bottom 6400px | padding-top 654px → 654px, padding-bottom 4800px → 11200px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 4800px; padding-top: 654." → "display: flex; flex-direction: column; padding-bottom: 11200px; padding-top: 654" | content shift 0px at y 2487px, first visible DfRXhw5lSsr https://www.instagram.com/?variant=following
+09:51:54,344 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (712px) | spacer error top 0px, bottom -88px | padding-top 654px → 654px, padding-bottom 11200px → 10400px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 11200px; padding-top: 654" → "display: flex; flex-direction: column; padding-bottom: 10400px; padding-top: 654" | content shift 0px at y 2746px, first visible DfRXhw5lSsr https://www.instagram.com/?variant=following
+09:51:55,307 feed list: removed 0 at top (0px), 0 at bottom (0px), 1 in the middle (654px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 654px, bottom 0px | padding-top 654px → 1309px, padding-bottom 10400px → 10400px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 10400px; padding-top: 654" → "display: flex; flex-direction: column; padding-bottom: 10400px; padding-top: 130" | content shift 0px at y 2844px, first visible DfRXYBmCAyR https://www.instagram.com/?variant=following
+09:51:56,358 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (425px) | spacer error top 0px, bottom -375px | padding-top 1309px → 1309px, padding-bottom 10400px → 9600px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 10400px; padding-top: 130" → "display: flex; flex-direction: column; padding-bottom: 9600px; padding-top: 1308" | content shift 0px at y 3432px, first visible DfRXYBmCAyR https://www.instagram.com/?variant=following
+09:51:56,387 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (699px) | spacer error top 0px, bottom -101px | padding-top 1309px → 1309px, padding-bottom 9600px → 8800px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 9600px; padding-top: 1308" → "display: flex; flex-direction: column; padding-bottom: 8800px; padding-top: 1308" | content shift 0px at y 3434px, first visible DfRXYBmCAyR https://www.instagram.com/?variant=following
+09:51:56,400 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (694px) | spacer error top 0px, bottom -106px | padding-top 1309px → 1309px, padding-bottom 8800px → 8000px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 8800px; padding-top: 1308" → "display: flex; flex-direction: column; padding-bottom: 8000px; padding-top: 1308" | content shift 0px at y 3435px, first visible DfRXYBmCAyR https://www.instagram.com/?variant=following
+09:51:56,760 feed list: removed 0 at top (0px), 0 at bottom (0px), 1 in the middle (2px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 2px, bottom 0px | padding-top 1309px → 1311px, padding-bottom 8000px → 8000px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 8000px; padding-top: 1308" → "display: flex; flex-direction: column; padding-bottom: 8000px; padding-top: 1310" | content shift 0px at y 3561px, first visible DfRXXwFkTG5 https://www.instagram.com/?variant=following
+09:51:58,480 perf / | observer 9 runs (1.8/s), 3 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 9 runs, 0 ms | mutations 30 | stalls 1: 60ms@16.2s / -
+09:52:03,480 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 2 | stalls 0 -
+09:52:08,481 perf / | observer 2 runs (0.4/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 2 | stalls 1: 60ms@26.5s / -
+09:52:18,487 perf / | observer 2 runs (0.4/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 2 | stalls 0 -
+09:52:18,672 page seen posts 13 | list changes 11, content shifts 0, scroll jumps 0 | nodes 2052 | articles 10 (in filtered 2) | img 42, decoded 42, 27.7 MP (in filtered 4, decoded 4, 4.7 MP) | videos 2 (media loaded 0) | in filtered 2 (media loaded 0) | 6 ms https://www.instagram.com/?variant=following
+09:52:24,522 app background -
+09:52:24,535 filter (c) on (app background, 12 ms) -
+09:52:34,061 filter (c) off (app foreground, 6 ms) -
+09:52:34,061 app foreground -
+09:52:39,070 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top ownStoryState 1, appBanner 0, silenceHiddenReels 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+09:52:44,075 perf / | observer 2 runs (0.4/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 1 | stalls 0 -
+09:52:48,672 page seen posts 13 | list changes 11, content shifts 0, scroll jumps 0 | nodes 2041 | articles 10 (in filtered 2) | img 41, decoded 41, 26 MP (in filtered 4, decoded 4, 4.7 MP) | videos 2 (media loaded 0) | in filtered 2 (media loaded 0) | 5 ms https://www.instagram.com/?variant=following
+09:52:54,906 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (2px) | spacer error top 0px, bottom -798px | padding-top 1311px → 1311px, padding-bottom 8000px → 7200px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 8000px; padding-top: 1310" → "display: flex; flex-direction: column; padding-bottom: 7200px; padding-top: 1310" | content shift 0px at y 4223px, first visible DfRXXwFkTG5 https://www.instagram.com/?variant=following
+09:52:54,927 feed list: removed 0 at top (0px), 0 at bottom (0px), 3 in the middle (2017px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 2017px, bottom 0px | padding-top 1311px → 3327px, padding-bottom 7200px → 7200px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 7200px; padding-top: 1310" → "display: flex; flex-direction: column; padding-bottom: 7200px; padding-top: 3327" | content shift 0px at y 4374px, first visible DfRXBFDiGOy https://www.instagram.com/?variant=following
+09:52:55,104 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (701px) | spacer error top 0px, bottom -99px | padding-top 3327px → 3327px, padding-bottom 7200px → 6400px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 7200px; padding-top: 3327" → "display: flex; flex-direction: column; padding-bottom: 6400px; padding-top: 3327" | content shift 0px at y 4602px, first visible DfRXBFDiGOy https://www.instagram.com/?variant=following
+09:52:59,087 perf / | observer 9 runs (1.8/s), 4 ms, max 1 ms | top appBanner 1, silenceHiddenReels 1, silenceDmSharedReel 0 | nav 8 runs, 0 ms | mutations 30 | stalls 1: 78ms@76.4s / -
+09:53:04,090 perf / | observer 8 runs (1.6/s), 4 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 8 runs, 0 ms | mutations 14 | stalls 0 -
+09:53:09,097 perf / | observer 4 runs (0.8/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 4 runs, 0 ms | mutations 8 | stalls 1: 58ms@88.3s / -
+09:53:14,098 perf / | observer 4 runs (0.8/s), 2 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 4 runs, 0 ms | mutations 9 | stalls 1: 63ms@93.3s / -
+09:53:18,671 page seen posts 21 | list changes 27, content shifts 0, scroll jumps 0 | nodes 1783 | articles 8 (in filtered 2) | img 34, decoded 34, 36.6 MP (in filtered 4, decoded 4, 2.6 MP) | videos 3 (media loaded 1) | in filtered 2 (media loaded 0) | 5 ms https://www.instagram.com/?variant=following
+09:53:19,102 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 9 | stalls 0 -
+09:53:24,106 perf / | observer 2 runs (0.4/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 8 | stalls 0 -
+09:53:29,111 perf / | observer 5 runs (1/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 5 runs, 0 ms | mutations 31 | stalls 2: 59ms@107.8s /, 61ms@109s / -
+09:53:34,115 perf / | observer 7 runs (1.4/s), 5 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 7 runs, 0 ms | mutations 35 | stalls 1: 68ms@113.8s / -
+09:53:39,118 perf / | observer 13 runs (2.6/s), 2 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 13 runs, 0 ms | mutations 64 | stalls 2: 59ms@117.2s /, 70ms@119.3s / -
+09:53:44,123 perf / | observer 7 runs (1.4/s), 3 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 7 runs, 0 ms | mutations 33 | stalls 1: 51ms@121s / -
+09:53:48,671 page seen posts 49 | list changes 56, content shifts 0, scroll jumps 0 | nodes 1869 | articles 10 (in filtered 5) | img 33, decoded 33, 18.6 MP (in filtered 10, decoded 10, 9 MP) | videos 5 (media loaded 0) | in filtered 5 (media loaded 0) | 6 ms https://www.instagram.com/?variant=following
+09:53:49,126 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 2 | stalls 1: 59ms@126s / -
+09:53:54,130 perf / | observer 4 runs (0.8/s), 4 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 4 runs, 0 ms | mutations 14 | stalls 1: 55ms@133.8s / -
+09:53:55,149 app background -
+09:53:55,157 filter (c) on (app background, 6 ms) -
+09:55:01,646 filter (c) off (app foreground, 6 ms) -
+09:55:01,646 app foreground -
+09:55:01,704 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 12 | stalls 0 -
+09:55:06,654 perf / | observer 8 runs (1.6/s), 1 ms, max 1 ms | top silenceHiddenReels 1, appBanner 0, silenceDmSharedReel 0 | nav 8 runs, 0 ms | mutations 40 | stalls 2: 87ms@204.1s /, 69ms@204.6s / -
+09:55:11,657 perf / | observer 4 runs (0.8/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 12 | stalls 2: 75ms@208.5s /, 69ms@209.8s / -
+09:55:16,661 perf / | observer 4 runs (0.8/s), 2 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 4 runs, 0 ms | mutations 12 | stalls 0 -
+09:55:18,672 page seen posts 61 | list changes 75, content shifts 0, scroll jumps 0 | nodes 2091 | articles 11 (in filtered 5) | img 38, decoded 38, 26.2 MP (in filtered 11, decoded 11, 9.9 MP) | videos 5 (media loaded 0) | in filtered 5 (media loaded 0) | 6 ms https://www.instagram.com/?variant=following
+09:55:21,666 perf / | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 64ms@220.6s / -
+09:55:31,674 perf / | observer 2 runs (0.4/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 2 | stalls 0 -
+09:55:41,685 perf / | observer 2 runs (0.4/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 2 | stalls 0 -
+09:55:48,670 page seen posts 61 | list changes 75, content shifts 0, scroll jumps 0 | nodes 2091 | articles 11 (in filtered 5) | img 38, decoded 38, 26.2 MP (in filtered 11, decoded 11, 9.9 MP) | videos 5 (media loaded 0) | in filtered 5 (media loaded 0) | 5 ms https://www.instagram.com/?variant=following
+09:55:56,695 perf / | observer 2 runs (0.4/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 2 | stalls 0 -
+09:56:11,705 perf / | observer 2 runs (0.4/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 2 | stalls 0 -
+09:56:18,670 page seen posts 61 | list changes 75, content shifts 0, scroll jumps 0 | nodes 2091 | articles 11 (in filtered 5) | img 38, decoded 38, 26.2 MP (in filtered 11, decoded 11, 9.9 MP) | videos 5 (media loaded 0) | in filtered 5 (media loaded 0) | 6 ms https://www.instagram.com/?variant=following
+09:56:31,722 perf / | observer 2 runs (0.4/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 2 | stalls 0 -
+09:56:36,726 perf / | observer 2 runs (0.4/s), 2 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 2 | stalls 0 -
+09:56:48,670 page seen posts 61 | list changes 75, content shifts 0, scroll jumps 0 | nodes 2091 | articles 11 (in filtered 5) | img 38, decoded 38, 26.2 MP (in filtered 11, decoded 11, 9.9 MP) | videos 5 (media loaded 0) | in filtered 5 (media loaded 0) | 5 ms https://www.instagram.com/?variant=following
+09:56:51,737 perf / | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 59ms@310.6s / -
+09:56:56,741 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+09:57:01,745 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+09:57:11,753 perf / | observer 2 runs (0.4/s), 2 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 2 | stalls 0 -
+09:57:18,669 page seen posts 61 | list changes 75, content shifts 0, scroll jumps 0 | nodes 2080 | articles 11 (in filtered 5) | img 37, decoded 37, 24.7 MP (in filtered 11, decoded 11, 9.9 MP) | videos 5 (media loaded 0) | in filtered 5 (media loaded 0) | 5 ms https://www.instagram.com/?variant=following
+09:57:26,765 perf / | observer 5 runs (1/s), 1 ms, max 1 ms | top silenceHiddenReels 1, appBanner 0, silenceDmSharedReel 0 | nav 5 runs, 0 ms | mutations 21 | stalls 1: 52ms@346.3s / -
+09:57:31,769 perf / | observer 3 runs (0.6/s), 2 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 8 | stalls 2: 64ms@349.2s /, 57ms@350.6s / -
+09:57:36,774 perf / | observer 4 runs (0.8/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 4 runs, 0 ms | mutations 13 | stalls 0 -
+09:57:41,777 perf / | observer 7 runs (1.4/s), 2 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 7 runs, 0 ms | mutations 26 | stalls 1: 65ms@358.5s / -
+09:57:46,781 perf / | observer 4 runs (0.8/s), 2 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 4 runs, 0 ms | mutations 24 | stalls 2: 64ms@363.7s /, 78ms@364.2s / -
+09:57:48,673 page seen posts 76 | list changes 95, content shifts 0, scroll jumps 0 | nodes 2586 | articles 14 (in filtered 7) | img 44, decoded 44, 51.7 MP (in filtered 15, decoded 15, 7.6 MP) | videos 8 (media loaded 1) | in filtered 7 (media loaded 0) | 9 ms https://www.instagram.com/?variant=following
+09:57:51,785 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 2 | stalls 0 -
+09:57:56,790 perf / | observer 3 runs (0.6/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 42 | stalls 1: 60ms@377.6s / -
+09:58:18,670 page seen posts 76 | list changes 98, content shifts 0, scroll jumps 0 | nodes 2332 | articles 12 (in filtered 6) | img 40, decoded 40, 48.2 MP (in filtered 13, decoded 13, 5.6 MP) | videos 7 (media loaded 1) | in filtered 6 (media loaded 0) | 6 ms https://www.instagram.com/?variant=following
+09:58:26,813 perf / | observer 4 runs (0.8/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 4 runs, 0 ms | mutations 18 | stalls 0 -
+09:58:31,816 perf / | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 64ms@408.8s / -
+09:58:41,825 perf / | observer 6 runs (1.2/s), 3 ms, max 1 ms | top silenceHiddenReels 1, appBanner 0, silenceDmSharedReel 0 | nav 6 runs, 0 ms | mutations 6 | stalls 0 -
+09:58:46,828 perf / | observer 3 runs (0.6/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 22 | stalls 1: 74ms@423.8s / -
+09:58:48,698 page seen posts 77 | list changes 104, content shifts 0, scroll jumps 0 | nodes 2441 | articles 13 (in filtered 6) | img 42, decoded 42, 50.5 MP (in filtered 13, decoded 13, 5.6 MP) | videos 7 (media loaded 1) | in filtered 6 (media loaded 0) | 2 ms https://www.instagram.com/?variant=following
+09:58:51,832 perf / | observer 4 runs (0.8/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 4 runs, 0 ms | mutations 21 | stalls 3: 65ms@428.7s /, 62ms@430.2s /, 56ms@431.8s / -
+09:58:56,836 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 4 | stalls 0 -
+09:59:01,840 perf / | observer 3 runs (0.6/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 13 | stalls 1: 52ms@438.4s / -
+09:59:06,844 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 30 | stalls 0 -
+09:59:11,848 perf / | observer 7 runs (1.4/s), 3 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 7 runs, 0 ms | mutations 44 | stalls 2: 76ms@451.8s /, 64ms@453s / -
+09:59:16,853 perf / | observer 7 runs (1.4/s), 2 ms, max 1 ms | top silenceHiddenReels 1, appBanner 0, silenceDmSharedReel 0 | nav 7 runs, 0 ms | mutations 36 | stalls 2: 77ms@453.7s /, 59ms@458.1s / -
+09:59:21,365 page seen posts 96 | list changes 133, content shifts 0, scroll jumps 0 | nodes 2393 | articles 12 (in filtered 7) | img 44, decoded 44, 19.9 MP (in filtered 16, decoded 16, 5.7 MP) | videos 8 (media loaded 0) | in filtered 7 (media loaded 0) | 5 ms https://www.instagram.com/?variant=following
+09:59:21,856 perf / | observer 5 runs (1/s), 2 ms, max 1 ms | top silenceHiddenReels 1, appBanner 0, silenceDmSharedReel 0 | nav 5 runs, 0 ms | mutations 31 | stalls 3: 58ms@460.6s /, 57ms@461.9s /, 63ms@462.4s / -
+09:59:26,861 perf / | observer 2 runs (0.4/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 15 | stalls 2: 63ms@465s /, 66ms@467.4s / -
+09:59:31,864 perf / | observer 8 runs (1.6/s), 2 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 8 runs, 0 ms | mutations 11 | stalls 1: 64ms@469.8s / -
+09:59:36,868 perf / | observer 5 runs (1/s), 2 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 5 runs, 0 ms | mutations 23 | stalls 1: 63ms@478.2s / -
+09:59:41,874 perf / | observer 5 runs (1/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 5 runs, 0 ms | mutations 6 | stalls 1: 66ms@478.8s / -
+09:59:46,876 perf / | observer 5 runs (1/s), 2 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 5 runs, 0 ms | mutations 6 | stalls 0 -
+09:59:49,268 page seen posts 102 | list changes 142, content shifts 0, scroll jumps 0 | nodes 1652 | articles 7 (in filtered 2) | img 33, decoded 33, 17.7 MP (in filtered 5, decoded 5, 1.9 MP) | videos 2 (media loaded 0) | in filtered 2 (media loaded 0) | 4 ms https://www.instagram.com/?variant=following
+09:59:51,880 perf / | observer 3 runs (0.6/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 36 | stalls 1: 57ms@492.1s / -
+10:00:02,411 app background -
+10:00:02,423 filter (c) on (app background, 11 ms) -
+10:22:15,299 filter (c) off (app foreground, 7 ms) -
+10:22:15,300 app foreground -
+10:22:17,118 app background -
+10:22:17,143 filter (c) on (app background, 23 ms) -
+10:44:50,901 filter (c) off (app foreground, 10 ms) -
+10:44:50,902 app foreground -
+10:44:51,105 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 0 | stalls 0 -
+10:44:52,028 native scroll: to the top (tab tapped again) at y 36398 https://www.instagram.com/?variant=following
+10:44:52,085 scroll jump -2025px at y 36187px, articles above 3 → 0, first visible DfRFLkxiACV → DfRFzX1EZ5F, page height 47864px → 47864px https://www.instagram.com/?variant=following
+10:44:52,246 feed list: removed 0 at top (0px), 1 at bottom (701px), 4 in the middle (3032px), added 0 at top (0px), 0 at bottom (0px), 8 in the middle (1933px) | spacer error top -1932px, bottom 3032px | padding-top 35173px → 33241px, padding-bottom 7953px → 11686px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 7953px; padding-top: 3517" → "display: flex; flex-direction: column; padding-bottom: 11685.78125px; padding-to"; style "display: flex; flex-direction: column; padding-bottom: 11685.78125px; padding-to" → "display: flex; flex-direction: column; padding-bottom: 11685.78125px; padding-to" | content shift 0px at y 34162px, first visible DfRFzX1EZ5F (161 ms after a scroll jump) https://www.instagram.com/?variant=following
+10:44:52,344 scroll jump -34155px at y 34162px, articles above 0 → 0, first visible DfRFzX1EZ5F → DfRIaU1KshF, page height 47864px → 47864px https://www.instagram.com/?variant=following
+10:44:52,393 feed list: removed 0 at top (0px), 1 at bottom (2px), 9 in the middle (2634px), added 0 at top (0px), 5 at bottom (2626px) | spacer error top -33241px, bottom 35875px | padding-top 33241px → 0px, padding-bottom 11686px → 44937px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 11685.78125px; padding-to" → "display: flex; flex-direction: column; padding-bottom: 44936.578125px; padding-t"; style "display: flex; flex-direction: column; padding-bottom: 44936.578125px; padding-t" → "display: flex; flex-direction: column; padding-bottom: 44936.578125px; padding-t" | content shift 0px at y 0px, first visible DfRIaU1KshF (51 ms after a scroll jump) https://www.instagram.com/?variant=following
+10:44:54,278 native scroll: content inset top 0 → 60, bottom 0 → 0 at y -157 https://www.instagram.com/?variant=following
+10:44:54,280 native scroll: pull-to-refresh (spinner ended, back to the top, snapshot cover) at y -157 https://www.instagram.com/?variant=following
+10:44:54,280 native scroll: content inset top 60 → 0, bottom 0 → 0 at y -157 https://www.instagram.com/?variant=following
+10:44:54,306 navigate (pull-to-refresh) https://www.instagram.com/?variant=following
+10:44:55,085 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…_1lbbKsokhty3O_dI.js:1759:2125 < (anonymous)@…_1lbbKsokhty3O_dI.js:1759:2205 < bs@…_1lbbKsokhty3O_dI.js:921:102375 https://www.instagram.com/?variant=following
+10:44:57,030 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+10:44:57,136 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (459px) | spacer error top 0px, bottom -341px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display:flex;flex-direction:column;padding-bottom:800px;padding-top:0;position:r" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfReMR-oBij https://www.instagram.com/?variant=following
+10:44:57,465 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+10:44:59,513 perf / | observer 12 runs (2.4/s), 4 ms, max 1 ms | top appBanner 1, closeDmReelPlayer 1, yourStory 1 | nav 6 runs, 0 ms | mutations 1154 | stalls 1: 52ms@4.1s / -
+10:45:00,480 dm badge: none (home) -
+10:45:04,092 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 4 at bottom (1339px) | spacer error top 0px, bottom 1339px | padding-top 0px → 0px, padding-bottom 0px → 0px, other children 0 (0px) → 0 (0px) | content shift 0px at y 603px, first visible DfReMR-oBij https://www.instagram.com/?variant=following
+10:45:04,514 perf / | observer 3 runs (0.6/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 17 | stalls 1: 77ms@9.8s / -
+10:45:07,308 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 4 at bottom (700px) | spacer error top 0px, bottom 3900px | padding-top 0px → 0px, padding-bottom 0px → 3200px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" → "display: flex; flex-direction: column; padding-bottom: 3200px; padding-top: 0px;" | content shift 0px at y 1856px, first visible DfRd1DUobd_ https://www.instagram.com/?variant=following
+10:45:07,336 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 3 at bottom (680px) | spacer error top 0px, bottom -1720px | padding-top 0px → 0px, padding-bottom 3200px → 800px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 3200px; padding-top: 0px;" → "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 0px; " | content shift 0px at y 1856px, first visible DfRd1DUobd_ https://www.instagram.com/?variant=following
+10:45:09,514 perf / | observer 3 runs (0.6/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 26 | stalls 1: 58ms@13s / -
+10:45:11,344 feed list: removed 0 at top (0px), 0 at bottom (0px), 2 in the middle (635px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 635px, bottom 0px | padding-top 0px → 635px, padding-bottom 800px → 800px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 0px; " → "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 634.8" | content shift 0px at y 1966px, first visible DfReBLUF7VX https://www.instagram.com/?variant=following
+10:45:12,332 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (2px) | spacer error top 0px, bottom -798px | padding-top 635px → 635px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 634.8" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 634.859" | content shift 0px at y 2551px, first visible DfReBLUF7VX https://www.instagram.com/?variant=following
+10:45:12,376 feed list: removed 0 at top (0px), 0 at bottom (0px), 5 in the middle (1798px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 1798px, bottom 0px | padding-top 635px → 2433px, padding-bottom 0px → 0px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 634.859" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 2432.75" | content shift 0px at y 2629px, first visible DfRdXXNIMV5 https://www.instagram.com/?variant=following
+10:45:13,889 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (717px) | spacer error top 0px, bottom 6317px | padding-top 2433px → 2433px, padding-bottom 0px → 5600px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 2432.75" → "display: flex; flex-direction: column; padding-bottom: 5600px; padding-top: 2432" | content shift 0px at y 2697px, first visible DfRdXXNIMV5 https://www.instagram.com/?variant=following
+10:45:14,514 perf / | observer 7 runs (1.4/s), 6 ms, max 1 ms | top appBanner 3, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 7 runs, 0 ms | mutations 30 | stalls 0 -
+10:45:16,600 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 0 at bottom (0px), 3 in the middle (683px) | spacer error top -683px, bottom 0px | padding-top 2433px → 1750px, padding-bottom 5600px → 5600px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 5600px; padding-top: 2432" → "display: flex; flex-direction: column; padding-bottom: 5600px; padding-top: 1749" | content shift 0px at y 2602px, first visible DfRdXXNIMV5 https://www.instagram.com/?variant=following
+10:45:16,621 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 0 at bottom (0px), 2 in the middle (1115px) | spacer error top -1115px, bottom 0px | padding-top 1750px → 635px, padding-bottom 5600px → 5600px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 5600px; padding-top: 1749" → "display: flex; flex-direction: column; padding-bottom: 5600px; padding-top: 634." | content shift 0px at y 2594px, first visible DfReBLUF7VX https://www.instagram.com/?variant=following
+10:45:18,657 page seen posts 16 | list changes 10, content shifts 0, scroll jumps 0 | nodes 2514 | articles 14 (in filtered 8) | img 45, decoded 45, 24.9 MP (in filtered 16, decoded 16, 12.9 MP) | videos 8 (media loaded 0) | in filtered 8 (media loaded 0) | 7 ms https://www.instagram.com/?variant=following
+10:45:19,516 perf / | observer 4 runs (0.8/s), 3 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 4 runs, 0 ms | mutations 21 | stalls 1: 63ms@22.3s / -
+10:45:24,516 perf / | observer 6 runs (1.2/s), 4 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 6 runs, 0 ms | mutations 10 | stalls 0 -
+10:45:25,298 feed list: removed 0 at top (0px), 0 at bottom (0px), 5 in the middle (1798px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 1798px, bottom 0px | padding-top 635px → 2433px, padding-bottom 5600px → 5600px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 5600px; padding-top: 634." → "display: flex; flex-direction: column; padding-bottom: 5600px; padding-top: 2432" | content shift 0px at y 2652px, first visible DfRdXXNIMV5 https://www.instagram.com/?variant=following
+10:45:25,785 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 3 at bottom (702px) | spacer error top 0px, bottom -1698px | padding-top 2433px → 2433px, padding-bottom 5600px → 3200px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 5600px; padding-top: 2432" → "display: flex; flex-direction: column; padding-bottom: 3200px; padding-top: 2432" | content shift 0px at y 3192px, first visible DfRdXXNIMV5 https://www.instagram.com/?variant=following
+10:45:26,557 feed list: removed 0 at top (0px), 0 at bottom (0px), 2 in the middle (4px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 4px, bottom 0px | padding-top 2433px → 2437px, padding-bottom 3200px → 3200px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 3200px; padding-top: 2432" → "display: flex; flex-direction: column; padding-bottom: 3200px; padding-top: 2436" | content shift 0px at y 3364px, first visible DfRdM5YFd8M https://www.instagram.com/?variant=following
+10:45:27,425 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 2 at bottom (681px) | spacer error top 0px, bottom -919px | padding-top 2437px → 2437px, padding-bottom 3200px → 1600px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 3200px; padding-top: 2436" → "display: flex; flex-direction: column; padding-bottom: 1600px; padding-top: 2436" | content shift 0px at y 3948px, first visible DfRdM5YFd8M https://www.instagram.com/?variant=following
+10:45:29,516 perf / | observer 8 runs (1.6/s), 3 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 8 runs, 0 ms | mutations 41 | stalls 2: 53ms@31.5s /, 56ms@33.1s / -
+10:45:34,521 perf / | observer 2 runs (0.4/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 10 | stalls 1: 61ms@37.7s / -
+10:45:39,525 perf / | observer 2 runs (0.4/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 4 | stalls 0 -
+10:45:44,528 perf / | observer 7 runs (1.4/s), 3 ms, max 1 ms | top appBanner 1, silenceHiddenReels 1, silenceDmSharedReel 0 | nav 7 runs, 0 ms | mutations 45 | stalls 2: 54ms@47.3s /, 59ms@49.4s / -
+10:45:48,655 page seen posts 35 | list changes 30, content shifts 0, scroll jumps 0 | nodes 2074 | articles 11 (in filtered 5) | img 38, decoded 38, 25.1 MP (in filtered 11, decoded 11, 11.9 MP) | videos 6 (media loaded 0) | in filtered 5 (media loaded 0) | 6 ms https://www.instagram.com/?variant=following
+10:45:49,533 perf / | observer 5 runs (1/s), 2 ms, max 1 ms | top appBanner 2, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 5 runs, 0 ms | mutations 28 | stalls 1: 63ms@50.5s / -
+10:45:54,536 perf / | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 71ms@58.9s / -
+10:45:59,540 perf / | observer 11 runs (2.2/s), 6 ms, max 1 ms | top appBanner 3, silenceHiddenReels 1, closeDmReelPlayer 1 | nav 11 runs, 0 ms | mutations 33 | stalls 0 -
+10:46:04,545 perf / | observer 4 runs (0.8/s), 2 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 4 runs, 0 ms | mutations 10 | stalls 0 -
+10:46:09,548 perf / | observer 3 runs (0.6/s), 2 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 10 | stalls 0 -
+10:46:14,553 perf / | observer 5 runs (1/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 5 runs, 0 ms | mutations 15 | stalls 1: 70ms@77.2s / -
+10:46:18,652 page seen posts 41 | list changes 47, content shifts 0, scroll jumps 0 | nodes 1760 | articles 9 (in filtered 2) | img 33, decoded 33, 22.5 MP (in filtered 4, decoded 4, 4.2 MP) | videos 2 (media loaded 0) | in filtered 2 (media loaded 0) | 5 ms https://www.instagram.com/?variant=following
+10:46:19,557 perf / | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 75ms@85s / -
+10:46:29,566 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 7 | stalls 0 -
+10:46:31,493 app background -
+10:46:31,507 filter (c) on (app background, 13 ms) -
+11:03:17,775 filter (c) off (app foreground, 11 ms) -
+11:03:17,775 app foreground -
+11:03:17,830 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 0 | stalls 0 -
+11:03:18,652 page seen posts 42 | list changes 50, content shifts 0, scroll jumps 0 | nodes 1662 | articles 8 (in filtered 2) | img 33, decoded 33, 19.6 MP (in filtered 4, decoded 4, 4.2 MP) | videos 2 (media loaded 0) | in filtered 2 (media loaded 0) | 6 ms https://www.instagram.com/?variant=following
+11:03:19,866 app background -
+11:03:19,887 filter (c) on (app background, 19 ms) -
+11:48:26,751 filter (c) off (app foreground, 6 ms) -
+11:48:26,752 app foreground -
+11:48:27,061 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 0 | stalls 0 -
+11:48:27,073 redirect: opened by automation -
+11:48:27,073 redirect: ran, not shielded -
+11:48:28,845 native scroll: to the top (tab tapped again) at y 11444 https://www.instagram.com/?variant=following
+11:48:28,931 scroll jump -1642px at y 11142px, articles above 3 → 0, first visible DfRZ0v2k4og → DfRZxMwDLGN, page height 17754px → 17754px https://www.instagram.com/?variant=following
+11:48:29,084 feed list: removed 0 at top (0px), 1 at bottom (586px), 1 in the middle (708px), added 0 at top (0px), 0 at bottom (0px), 4 in the middle (2471px) | spacer error top -2471px, bottom 708px | padding-top 9388px → 6917px, padding-bottom 4000px → 5294px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 4000px; padding-top: 9387" → "display: flex; flex-direction: column; padding-bottom: 5294.0625px; padding-top:"; style "display: flex; flex-direction: column; padding-bottom: 5294.0625px; padding-top:" → "display: flex; flex-direction: column; padding-bottom: 5294.0625px; padding-top:" | content shift 0px at y 9500px, first visible DfRZxMwDLGN (153 ms after a scroll jump) https://www.instagram.com/?variant=following
+11:48:29,109 scroll jump -8659px at y 9500px, articles above 0 → 0, first visible DfRZxMwDLGN → DfRZ0X-kfcQ, page height 17754px → 17754px https://www.instagram.com/?variant=following
+11:48:29,198 feed list: removed 0 at top (0px), 1 at bottom (2px), 9 in the middle (5239px), added 0 at top (0px), 7 at bottom (2433px) | spacer error top -6917px, bottom 12156px | padding-top 6917px → 0px, padding-bottom 5294px → 15019px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 5294.0625px; padding-top:" → "display: flex; flex-direction: column; padding-bottom: 15019.203125px; padding-t"; style "display: flex; flex-direction: column; padding-bottom: 15019.203125px; padding-t" → "display: flex; flex-direction: column; padding-bottom: 15019.203125px; padding-t" | content shift 0px at y 841px, first visible DfRZ0X-kfcQ (89 ms after a scroll jump) https://www.instagram.com/?variant=following
+11:48:29,203 scroll jump -841px at y 841px, articles above 0 → 0, first visible DfRZ0X-kfcQ → DfReMR-oBij, page height 17754px → 17754px https://www.instagram.com/?variant=following
+11:48:29,225 feed list: removed 0 at top (0px), 1 at bottom (2px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 0px, bottom 0px | padding-top 0px → 0px, padding-bottom 15019px → 15021px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 15019.203125px; padding-t" → "display: flex; flex-direction: column; padding-bottom: 15021.203125px; padding-t" | content shift 0px at y 0px, first visible DfReMR-oBij (22 ms after a scroll jump) https://www.instagram.com/?variant=following
+11:48:29,615 native scroll: content inset top 0 → 60, bottom 0 → 0 at y -159 https://www.instagram.com/?variant=following
+11:48:29,615 native scroll: pull-to-refresh (spinner ended, back to the top, snapshot cover) at y -159 https://www.instagram.com/?variant=following
+11:48:29,616 native scroll: content inset top 60 → 0, bottom 0 → 0 at y -159 https://www.instagram.com/?variant=following
+11:48:29,644 navigate (pull-to-refresh) https://www.instagram.com/?variant=following
+11:48:30,336 scroll call window.scrollTo 0, 0 at y -1 → 0 | (anonymous)@…y3O_dIsmokCNvS0dE.js:1734:2125 < (anonymous)@…y3O_dIsmokCNvS0dE.js:1734:2205 < bs@…y3O_dIsmokCNvS0dE.js:896:102375 https://www.instagram.com/?variant=following
+11:48:34,166 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+11:48:34,344 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (2px) | spacer error top 0px, bottom -798px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display:flex;flex-direction:column;padding-bottom:800px;padding-top:0;position:r" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfRl8wYGJLF https://www.instagram.com/?variant=following
+11:48:34,347 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+11:48:34,919 perf / | observer 10 runs (2/s), 2 ms, max 1 ms | top yourStory 1, appBanner 0, silenceHiddenReels 0 | nav 5 runs, 1 ms | mutations 1190 | stalls 2: 51ms@1.4s /, 65ms@4.5s / -
+11:48:37,382 dm badge: none (home) -
+11:48:37,532 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 4 at bottom (2753px) | spacer error top 0px, bottom 2753px | padding-top 0px → 0px, padding-bottom 0px → 0px, other children 0 (0px) → 0 (0px) | content shift 0px at y 849px, first visible DfRl5nRjJW4 https://www.instagram.com/?variant=following
+11:48:39,603 feed list: removed 0 at top (0px), 0 at bottom (0px), 1 in the middle (658px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 658px, bottom 0px | padding-top 0px → 658px, padding-bottom 0px → 0px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 658.359" | content shift 0px at y 2223px, first visible DfRlsW0xGkP https://www.instagram.com/?variant=following
+11:48:39,919 perf / | observer 9 runs (1.8/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 9 runs, 0 ms | mutations 26 | stalls 2: 55ms@6.8s /, 51ms@7.9s / -
+11:48:40,005 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 2 at bottom (1354px) | spacer error top 0px, bottom 6154px | padding-top 658px → 658px, padding-bottom 0px → 4800px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 658.359" → "display: flex; flex-direction: column; padding-bottom: 4800px; padding-top: 658." | content shift 0px at y 2315px, first visible DfRlsW0xGkP https://www.instagram.com/?variant=following
+11:48:42,408 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (760px) | spacer error top 0px, bottom -40px | padding-top 658px → 658px, padding-bottom 4800px → 4000px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 4800px; padding-top: 658." → "display: flex; flex-direction: column; padding-bottom: 4000px; padding-top: 658." | content shift 0px at y 2827px, first visible DfRlsW0xGkP https://www.instagram.com/?variant=following
+11:48:42,446 feed list: removed 0 at top (0px), 0 at bottom (0px), 1 in the middle (679px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 679px, bottom 0px | padding-top 658px → 1338px, padding-bottom 4000px → 4000px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 4000px; padding-top: 658." → "display: flex; flex-direction: column; padding-bottom: 4000px; padding-top: 1337" | content shift 0px at y 2905px, first visible DfRlm0aEcZn https://www.instagram.com/?variant=following
+11:48:44,920 perf / | observer 7 runs (1.4/s), 3 ms, max 1 ms | top appBanner 2, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 7 runs, 0 ms | mutations 26 | stalls 0 -
+11:48:45,468 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (668px) | spacer error top 0px, bottom -132px | padding-top 1338px → 1338px, padding-bottom 4000px → 3200px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 4000px; padding-top: 1337" → "display: flex; flex-direction: column; padding-bottom: 3200px; padding-top: 1337" | content shift 0px at y 3504px, first visible DfRlm0aEcZn https://www.instagram.com/?variant=following
+11:48:45,512 feed list: removed 0 at top (0px), 0 at bottom (0px), 1 in the middle (2px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 2px, bottom 0px | padding-top 1338px → 1340px, padding-bottom 3200px → 3200px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 3200px; padding-top: 1337" → "display: flex; flex-direction: column; padding-bottom: 3200px; padding-top: 1339" | content shift 0px at y 3628px, first visible DfRlcNGqrNh https://www.instagram.com/?variant=following
+11:48:46,069 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (2px) | spacer error top 0px, bottom -798px | padding-top 1340px → 1340px, padding-bottom 3200px → 2400px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 3200px; padding-top: 1339" → "display: flex; flex-direction: column; padding-bottom: 2400px; padding-top: 1339" | content shift 0px at y 4170px, first visible DfRlcNGqrNh https://www.instagram.com/?variant=following
+11:48:46,174 feed list: removed 0 at top (0px), 0 at bottom (0px), 1 in the middle (672px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 672px, bottom 0px | padding-top 1340px → 2012px, padding-bottom 2400px → 2400px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 2400px; padding-top: 1339" → "display: flex; flex-direction: column; padding-bottom: 2400px; padding-top: 2011" | content shift 0px at y 4314px, first visible DfRlX7oMl3o https://www.instagram.com/?variant=following
+11:48:46,512 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (2px) | spacer error top 0px, bottom -798px | padding-top 2012px → 2012px, padding-bottom 2400px → 1600px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 2400px; padding-top: 2011" → "display: flex; flex-direction: column; padding-bottom: 1600px; padding-top: 2011" | content shift 0px at y 4855px, first visible DfRlX7oMl3o https://www.instagram.com/?variant=following
+11:48:48,631 page seen posts 13 | list changes 11, content shifts 0, scroll jumps 0 | nodes 1747 | articles 9 (in filtered 2) | img 32, decoded 32, 32.4 MP (in filtered 5, decoded 5, 4.7 MP) | videos 2 (media loaded 0) | in filtered 2 (media loaded 0) | 6 ms https://www.instagram.com/?variant=following
+11:48:48,743 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 0px, bottom 6400px | padding-top 2012px → 2012px, padding-bottom 1600px → 8000px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 1600px; padding-top: 2011" → "display: flex; flex-direction: column; padding-bottom: 8000px; padding-top: 2011" | content shift 0px at y 4873px, first visible DfRlX7oMl3o https://www.instagram.com/?variant=following
+11:48:49,920 perf / | observer 7 runs (1.4/s), 3 ms, max 1 ms | top appBanner 2, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 7 runs, 0 ms | mutations 15 | stalls 1: 62ms@16.8s / -
+11:48:50,558 feed list: removed 0 at top (0px), 0 at bottom (0px), 1 in the middle (685px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 685px, bottom 0px | padding-top 2012px → 2697px, padding-bottom 8000px → 8000px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 8000px; padding-top: 2011" → "display: flex; flex-direction: column; padding-bottom: 8000px; padding-top: 2696" | content shift 0px at y 4985px, first visible DfRlUQ_RZXM https://www.instagram.com/?variant=following
+11:48:54,809 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (679px) | spacer error top 0px, bottom -121px | padding-top 2697px → 2697px, padding-bottom 8000px → 7200px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 8000px; padding-top: 2696" → "display: flex; flex-direction: column; padding-bottom: 7200px; padding-top: 2696" | content shift 0px at y 5594px, first visible DfRlUQ_RZXM https://www.instagram.com/?variant=following
+11:48:54,920 perf / | observer 2 runs (0.4/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 7 | stalls 1: 68ms@23.2s / -
+11:48:59,920 perf / | observer 4 runs (0.8/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 4 runs, 0 ms | mutations 21 | stalls 1: 70ms@27.4s / -
+11:49:04,924 perf / | observer 2 runs (0.4/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 3 | stalls 0 -
+11:49:14,931 perf / | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 68ms@42.2s / -
+11:49:16,049 app background -
+11:49:16,060 filter (c) on (app background, 10 ms) -
+11:53:14,967 filter (c) off (app foreground, 7 ms) -
+11:53:14,967 app foreground -
+11:53:16,561 app background -
+11:53:16,586 filter (c) on (app background, 23 ms) -
+13:17:05,428 web content process terminated (iOS) https://www.instagram.com/?variant=following
+13:17:05,431 last page counts, 5296 s before: seen posts 13 | list changes 11, content shifts 0, scroll jumps 0 | nodes 1747 | articles 9 (in filtered 2) | img 32, decoded 32, 32.4 MP (in filtered 5, decoded 5, 4.7 MP) | videos 2 (media loaded 0) | in filtered 2 (media loaded 0) | 6 ms -
+13:17:05,530 filter (c) off (app foreground, 7 ms) -
+13:17:05,530 app foreground -
+13:17:05,808 redirect: opened by automation -
+13:17:05,808 redirect: ran, not shielded -
+13:17:05,919 navigate (web content process terminated) https://www.instagram.com/?variant=following
+13:17:07,188 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…y3O_dIsmokCNvS0dE.js:1734:2125 < (anonymous)@…y3O_dIsmokCNvS0dE.js:1734:2205 < bs@…y3O_dIsmokCNvS0dE.js:896:102375 https://www.instagram.com/?variant=following
+13:17:09,392 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+13:17:09,517 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (2px) | spacer error top 0px, bottom -798px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display:flex;flex-direction:column;padding-bottom:800px;padding-top:0;position:r" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfRwRnIk4mB https://www.instagram.com/?variant=following
+13:17:09,624 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+13:17:10,373 dm badge: none (home) -
+13:17:11,537 url https://www.instagram.com/notifications/
+13:17:11,673 scroll call div.focus {} at y 0 → 0 | d@…y3O_dIsmokCNvS0dE.js:272:234 < C@…y3O_dIsmokCNvS0dE.js:272:1351 < g@…y3O_dIsmokCNvS0dE.js:272:1094 https://www.instagram.com/notifications/
+13:17:11,676 scroll call window.scrollTo 0, 0 at y 0 → 0 | d@…_GB-j/r3_4xvPAnWq.js:6:1644 < bs@…y3O_dIsmokCNvS0dE.js:896:102375 < Su@…y3O_dIsmokCNvS0dE.js:896:113898 https://www.instagram.com/notifications/
+13:17:11,755 perf /notifications/ | observer 13 runs (2.6/s), 3 ms, max 1 ms | top silenceDmSuggestedReels 1, appBanner 0, silenceHiddenReels 0 | nav 11 runs, 2 ms | mutations 1214 | stalls 4: 73ms@0.5s /, 56ms@2.7s /, 87ms@2.9s /, 53ms@4.7s / -
+13:17:15,357 app background -
+13:17:15,394 filter (c) on (app background, 35 ms) -
+14:21:27,822 web content process terminated (iOS) https://www.instagram.com/notifications/
+14:21:27,824 last page counts, 9159 s before: seen posts 13 | list changes 11, content shifts 0, scroll jumps 0 | nodes 1747 | articles 9 (in filtered 2) | img 32, decoded 32, 32.4 MP (in filtered 5, decoded 5, 4.7 MP) | videos 2 (media loaded 0) | in filtered 2 (media loaded 0) | 6 ms -
+14:21:27,940 filter (c) off (app foreground, 9 ms) -
+14:21:27,940 app foreground -
+14:21:28,216 redirect: opened by automation -
+14:21:28,217 redirect: ran, not shielded -
+14:21:28,258 navigate (web content process terminated) https://www.instagram.com/notifications/
+14:21:29,222 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/notifications/
+14:21:29,356 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…ECl3_ngiEPggrDvvp.js:1211:2125 < (anonymous)@…ECl3_ngiEPggrDvvp.js:1211:2205 < bs@…ECl3_ngiEPggrDvvp.js:373:102375 https://www.instagram.com/notifications/
+14:21:29,665 scroll call div.focus {} at y 0 → 0 | d@…_GB-j/Fz91wiD8VUg.js:272:234 < C@…_GB-j/Fz91wiD8VUg.js:272:1351 < g@…_GB-j/Fz91wiD8VUg.js:272:1094 https://www.instagram.com/notifications/
+14:21:29,678 scroll call window.scrollTo 0, 0 at y 0 → 0 | d@…ECl3_ngiEPggrDvvp.js:2023:1644 < bs@…ECl3_ngiEPggrDvvp.js:373:102375 < Ku@…ECl3_ngiEPggrDvvp.js:373:128675 https://www.instagram.com/notifications/
+14:21:33,051 url https://www.instagram.com/
+14:21:33,052 back to following (no reload) https://www.instagram.com/?variant=following
+14:21:33,053 url https://www.instagram.com/?variant=following
+14:21:33,093 navigate (back/forward) https://www.instagram.com/?variant=following
+14:21:33,768 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…y3O_dIsmokCNvS0dE.js:1734:2125 < (anonymous)@…y3O_dIsmokCNvS0dE.js:1734:2205 < bs@…y3O_dIsmokCNvS0dE.js:896:102375 https://www.instagram.com/?variant=following
+14:21:35,926 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+14:21:36,030 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (2px) | spacer error top 0px, bottom -798px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display:flex;flex-direction:column;padding-bottom:800px;padding-top:0;position:r" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfR3m-1McWh https://www.instagram.com/?variant=following
+14:21:36,184 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+14:21:38,270 perf / | observer 12 runs (2.4/s), 3 ms, max 1 ms | top silenceHiddenReels 1, yourStory 1, appBanner 0 | nav 6 runs, 0 ms | mutations 1144 | stalls 1: 58ms@0.6s / -
+14:21:39,198 dm badge: none (home) -
+14:21:39,318 feed nudge 1/5: scrolled 55px to Instagram's loader → no new articles after 1047 ms (a finger on the screen: left where it is) https://www.instagram.com/?variant=following
+14:21:40,578 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 4 at bottom (2551px) | spacer error top 0px, bottom 2551px | padding-top 0px → 0px, padding-bottom 0px → 0px, other children 0 (0px) → 0 (0px) | content shift 0px at y 107px, first visible DfR3m-1McWh https://www.instagram.com/?variant=following
+14:21:42,777 feed list: removed 0 at top (0px), 0 at bottom (0px), 1 in the middle (2px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 2px, bottom 0px | padding-top 0px → 2px, padding-bottom 0px → 0px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 2px; po" | content shift 0px at y 1310px, first visible DfR3ZkoDONo https://www.instagram.com/?variant=following
+14:21:43,271 perf / | observer 5 runs (1/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 5 runs, 0 ms | mutations 23 | stalls 1: 153ms@7.5s / -
+14:21:44,370 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 3 at bottom (2174px) | spacer error top 0px, bottom 6174px | padding-top 2px → 2px, padding-bottom 0px → 4000px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 2px; po" → "display: flex; flex-direction: column; padding-bottom: 4000px; padding-top: 2px;" | content shift 0px at y 1894px, first visible DfR3ZkoDONo https://www.instagram.com/?variant=following
+14:21:48,272 perf / | observer 3 runs (0.6/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 20 | stalls 0 -
+14:21:48,583 page seen posts 10 | list changes 4, content shifts 0, scroll jumps 0 | nodes 1825 | articles 9 (in filtered 1) | img 35, decoded 35, 47.7 MP (in filtered 2, decoded 2, 2.5 MP) | videos 1 (media loaded 0) | in filtered 1 (media loaded 0) | 7 ms https://www.instagram.com/?variant=following
+14:21:56,980 feed list: removed 0 at top (0px), 0 at bottom (0px), 1 in the middle (594px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 594px, bottom 0px | padding-top 2px → 596px, padding-bottom 4000px → 4000px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 4000px; padding-top: 2px;" → "display: flex; flex-direction: column; padding-bottom: 4000px; padding-top: 596." | content shift 0px at y 2005px, first visible DfR3BoUTNb7 https://www.instagram.com/?variant=following
+14:21:57,313 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (679px) | spacer error top 0px, bottom -121px | padding-top 596px → 596px, padding-bottom 4000px → 3200px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 4000px; padding-top: 596." → "display: flex; flex-direction: column; padding-bottom: 3200px; padding-top: 596." | content shift 0px at y 2528px, first visible DfR3BoUTNb7 https://www.instagram.com/?variant=following
+14:21:57,787 feed list: removed 0 at top (0px), 0 at bottom (0px), 1 in the middle (2px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 2px, bottom 0px | padding-top 596px → 598px, padding-bottom 3200px → 3200px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 3200px; padding-top: 596." → "display: flex; flex-direction: column; padding-bottom: 3200px; padding-top: 598." | content shift 0px at y 2652px, first visible DfR29-mjfnH https://www.instagram.com/?variant=following
+14:21:58,274 perf / | observer 3 runs (0.6/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 7 | stalls 0 -
+14:21:58,550 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (556px) | spacer error top 0px, bottom -244px | padding-top 598px → 598px, padding-bottom 3200px → 2400px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 3200px; padding-top: 598." → "display: flex; flex-direction: column; padding-bottom: 2400px; padding-top: 598." | content shift 0px at y 3308px, first visible DfR29-mjfnH https://www.instagram.com/?variant=following
+14:21:58,562 feed list: removed 0 at top (0px), 0 at bottom (0px), 1 in the middle (513px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 513px, bottom 0px | padding-top 598px → 1111px, padding-bottom 2400px → 2400px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 2400px; padding-top: 598." → "display: flex; flex-direction: column; padding-bottom: 2400px; padding-top: 1110" | content shift 0px at y 3366px, first visible DfR2xLkl5yS https://www.instagram.com/?variant=following
+14:21:59,135 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (2px) | spacer error top 0px, bottom -798px | padding-top 1111px → 1111px, padding-bottom 2400px → 1600px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 2400px; padding-top: 1110" → "display: flex; flex-direction: column; padding-bottom: 1600px; padding-top: 1110" | content shift 0px at y 3977px, first visible DfR2xLkl5yS https://www.instagram.com/?variant=following
+14:22:00,112 feed list: removed 0 at top (0px), 0 at bottom (0px), 1 in the middle (694px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 694px, bottom 0px | padding-top 1111px → 1805px, padding-bottom 1600px → 1600px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 1600px; padding-top: 1110" → "display: flex; flex-direction: column; padding-bottom: 1600px; padding-top: 1805" | content shift 0px at y 4098px, first visible DfR2kQ9xNw9 https://www.instagram.com/?variant=following
+14:22:00,314 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (2px) | spacer error top 0px, bottom -798px | padding-top 1805px → 1805px, padding-bottom 1600px → 800px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 1600px; padding-top: 1805" → "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 1805." | content shift 0px at y 4763px, first visible DfR2kQ9xNw9 https://www.instagram.com/?variant=following
+14:22:00,320 feed list: removed 0 at top (0px), 0 at bottom (0px), 1 in the middle (660px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 660px, bottom 0px | padding-top 1805px → 2465px, padding-bottom 800px → 800px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 1805." → "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 2465." | content shift 0px at y 4810px, first visible DfR2qhqjUzh https://www.instagram.com/?variant=following
+14:22:01,557 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 0px, bottom 6400px | padding-top 2465px → 2465px, padding-bottom 800px → 7200px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 2465." → "display: flex; flex-direction: column; padding-bottom: 7200px; padding-top: 2465" | content shift 0px at y 4810px, first visible DfR2qhqjUzh https://www.instagram.com/?variant=following
+14:22:03,274 perf / | observer 9 runs (1.8/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 9 runs, 0 ms | mutations 30 | stalls 2: 57ms@28.4s /, 74ms@28.8s / -
+14:22:08,275 perf / | observer 6 runs (1.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 6 runs, 0 ms | mutations 15 | stalls 1: 154ms@30.5s / -
+14:22:13,280 perf / | observer 9 runs (1.8/s), 2 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 9 runs, 0 ms | mutations 10 | stalls 0 -
+14:22:18,284 perf / | observer 4 runs (0.8/s), 1 ms, max 1 ms | top silenceHiddenReels 1, appBanner 0, silenceDmSharedReel 0 | nav 4 runs, 0 ms | mutations 22 | stalls 1: 87ms@42.3s / -
+14:22:18,580 page seen posts 19 | list changes 27, content shifts 0, scroll jumps 0 | nodes 2197 | articles 12 (in filtered 5) | img 40, decoded 40, 22.5 MP (in filtered 12, decoded 12, 8 MP) | videos 5 (media loaded 0) | in filtered 5 (media loaded 0) | 6 ms https://www.instagram.com/?variant=following
+14:22:23,289 perf / | observer 9 runs (1.8/s), 3 ms, max 1 ms | top appBanner 2, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 9 runs, 0 ms | mutations 41 | stalls 1: 70ms@45.8s / -
+14:22:28,291 perf / | observer 5 runs (1/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 5 runs, 0 ms | mutations 28 | stalls 0 -
+14:22:33,295 perf / | observer 6 runs (1.2/s), 3 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 6 runs, 0 ms | mutations 17 | stalls 0 -
+14:22:38,299 perf / | observer 6 runs (1.2/s), 2 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 6 runs, 1 ms | mutations 17 | stalls 3: 64ms@61.7s /, 57ms@62.2s /, 57ms@64.2s / -
+14:22:43,303 perf / | observer 5 runs (1/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 5 runs, 0 ms | mutations 17 | stalls 0 -
+14:22:48,307 perf / | observer 9 runs (1.8/s), 3 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 9 runs, 0 ms | mutations 29 | stalls 1: 70ms@70.9s / -
+14:22:49,052 page seen posts 40 | list changes 62, content shifts 0, scroll jumps 0 | nodes 2108 | articles 10 (in filtered 3) | img 41, decoded 41, 29.8 MP (in filtered 7, decoded 7, 6.3 MP) | videos 4 (media loaded 0) | in filtered 3 (media loaded 0) | 5 ms https://www.instagram.com/?variant=following
+14:22:53,311 perf / | observer 10 runs (2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 10 runs, 0 ms | mutations 28 | stalls 2: 81ms@75.6s /, 60ms@78.8s / -
+14:22:58,315 perf / | observer 9 runs (1.8/s), 2 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 9 runs, 0 ms | mutations 47 | stalls 3: 60ms@81s /, 66ms@83.1s /, 71ms@83.7s / -
+14:23:03,320 perf / | observer 5 runs (1/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 5 runs, 0 ms | mutations 20 | stalls 1: 51ms@86s / -
+14:23:08,323 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 4 | stalls 0 -
+14:23:10,710 scroll call div.focus {} at y 19959 → 19959 | d@…y3O_dIsmokCNvS0dE.js:272:234 < C@…y3O_dIsmokCNvS0dE.js:272:1351 < g@…y3O_dIsmokCNvS0dE.js:272:1094 https://www.instagram.com/?variant=following
+14:23:10,710 scroll call window.scrollTo 0, 0 at y 19959 → 0 | (anonymous)@…y3O_dIsmokCNvS0dE.js:1734:2125 < (anonymous)@…y3O_dIsmokCNvS0dE.js:1734:2205 < bs@…y3O_dIsmokCNvS0dE.js:896:102375 https://www.instagram.com/?variant=following
+14:23:10,717 content shift -19959px while scrolling at y 0px, first visible DfRzkI-s4PY https://www.instagram.com/?variant=following
+14:23:10,718 scroll jump -19959px at y 19959px, articles above 3 → 3, first visible DfRzkI-s4PY → DfRzkI-s4PY, page height 32569px → 793px (at the end: clamped) https://www.instagram.com/?variant=following
+14:23:10,744 scroll jump 19959px at y 0px, articles above 3 → 9, first visible DfRzkI-s4PY → -, page height 793px → 793px (at the end: clamped) https://www.instagram.com/?variant=following
+14:23:10,775 feed list: removed 0 at top (0px), 1 at bottom (727px), 8 in the middle (2878px), added 0 at top (0px), 3 at bottom (669px) | spacer error top 11363px, bottom -10216px | padding-top 18504px → 29867px, padding-bottom 10158px → 0px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 10158px; padding-top: 185" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 29866.8"; style "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 18503.7" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 29866.8" | content shift 0px at y 0px, first visible - (30 ms after a scroll jump) https://www.instagram.com/?variant=following
+14:23:10,778 scroll jump -19959px at y 19959px, articles above 9 → 0, first visible - → DfRyBv3FnL4, page height 793px → 793px (at the end: clamped) https://www.instagram.com/?variant=following
+14:23:10,853 feed list: removed 0 at top (0px), 1 at bottom (2px), 2 in the middle (667px), added 0 at top (0px), 9 at bottom (3605px) | spacer error top -11363px, bottom 12030px | padding-top 29867px → 18504px, padding-bottom 0px → 8427px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 29866.8" → "display: flex; flex-direction: column; padding-bottom: 8427.25px; padding-top: 1"; style "display: flex; flex-direction: column; padding-bottom: 8427.25px; padding-top: 2" → "display: flex; flex-direction: column; padding-bottom: 8427.25px; padding-top: 1" | content shift 0px at y 0px, first visible DfRyBv3FnL4 (77 ms after a scroll jump) https://www.instagram.com/?variant=following
+14:23:12,151 scroll call window.scrollTo 0, 19959 at y 0 → 19959 | (anonymous)@…y3O_dIsmokCNvS0dE.js:1734:2125 < (anonymous)@…y3O_dIsmokCNvS0dE.js:1734:2205 < bs@…y3O_dIsmokCNvS0dE.js:896:102375 https://www.instagram.com/?variant=following
+14:23:12,152 content shift 19959px while scrolling at y 19959px, first visible DfRzkI-s4PY https://www.instagram.com/?variant=following
+14:23:12,152 scroll jump 19959px at y 0px, articles above 0 → 3, first visible DfRyBv3FnL4 → DfRzkI-s4PY, page height 793px → 30838px https://www.instagram.com/?variant=following
+14:23:13,327 perf / | observer 7 runs (1.4/s), 4 ms, max 1 ms | top appBanner 1, silenceHiddenReels 1, silenceDmSharedReel 0 | nav 7 runs, 0 ms | mutations 84 | stalls 3: 57ms@95.8s /, 137ms@97.6s /, 85ms@97.8s / -
+14:23:18,331 perf / | observer 6 runs (1.2/s), 4 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 6 runs, 0 ms | mutations 23 | stalls 1: 57ms@102.3s / -
+14:23:18,581 page seen posts 51 | list changes 87, content shifts 2, scroll jumps 4 | nodes 1909 | articles 9 (in filtered 4) | img 37, decoded 37, 43.7 MP (in filtered 9, decoded 9, 5.2 MP) | videos 4 (media loaded 0) | in filtered 4 (media loaded 0) | 6 ms https://www.instagram.com/?variant=following
+14:23:23,336 perf / | observer 3 runs (0.6/s), 2 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 6 | stalls 1: 62ms@105.6s / -
+14:23:28,339 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 2 | stalls 0 -
+14:23:33,343 perf / | observer 3 runs (0.6/s), 2 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 4 | stalls 0 -
+14:23:38,347 perf / | observer 5 runs (1/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 5 runs, 0 ms | mutations 22 | stalls 2: 56ms@121.7s /, 67ms@123.8s / -
+14:23:43,351 perf / | observer 11 runs (2.2/s), 3 ms, max 1 ms | top silenceHiddenReels 1, appBanner 0, silenceDmSharedReel 0 | nav 11 runs, 0 ms | mutations 29 | stalls 3: 66ms@126.1s /, 66ms@126.9s /, 76ms@128s / -
+14:23:48,358 perf / | observer 7 runs (1.4/s), 3 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 7 runs, 0 ms | mutations 36 | stalls 2: 52ms@130.8s /, 61ms@132.2s / -
+14:23:48,924 page seen posts 63 | list changes 102, content shifts 2, scroll jumps 4 | nodes 1873 | articles 9 (in filtered 4) | img 34, decoded 34, 17.3 MP (in filtered 9, decoded 9, 5 MP) | videos 4 (media loaded 0) | in filtered 4 (media loaded 0) | 4 ms https://www.instagram.com/?variant=following
+14:23:53,360 perf / | observer 7 runs (1.4/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 7 runs, 0 ms | mutations 30 | stalls 4: 68ms@135.4s /, 67ms@135.7s /, 70ms@139.5s /, 57ms@140s / -
+14:23:53,795 feed list: removed 0 at top (0px), 0 at bottom (0px), 4 in the middle (2621px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 2621px, bottom 0px | padding-top 23360px → 25981px, padding-bottom 800px → 800px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 23360" → "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 25980" | content shift 0px at y 25515px, first visible DfRxxqolEvX (13 ms before the next scroll jump) https://www.instagram.com/?variant=following
+14:23:53,795 scroll jump -755px at y 26270px, articles above 3 → 0, first visible DfRxxqolEvX → DfRxxqolEvX, page height 28264px → 28264px https://www.instagram.com/?variant=following
+14:23:53,833 feed list: removed 0 at top (0px), 1 at bottom (2px), 1 in the middle (2px), added 0 at top (0px), 0 at bottom (0px), 4 in the middle (2621px) | spacer error top -2621px, bottom 2px | padding-top 25981px → 23360px, padding-bottom 800px → 804px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 25980" → "display: flex; flex-direction: column; padding-bottom: 804px; padding-top: 23360"; style "display: flex; flex-direction: column; padding-bottom: 804px; padding-top: 25980" → "display: flex; flex-direction: column; padding-bottom: 804px; padding-top: 23360" | content shift 0px at y 25560px, first visible DfRxxqolEvX (38 ms after a scroll jump) https://www.instagram.com/?variant=following
+14:23:53,969 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 2 at bottom (4px) | spacer error top 0px, bottom 0px | padding-top 23360px → 23360px, padding-bottom 804px → 800px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 804px; padding-top: 23360" → "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 23360" | content shift 0px at y 25909px, first visible DfRyBv3FnL4 (174 ms after a scroll jump) https://www.instagram.com/?variant=following
+14:23:54,411 feed list: removed 0 at top (0px), 0 at bottom (0px), 4 in the middle (2621px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 2621px, bottom 0px | padding-top 23360px → 25981px, padding-bottom 800px → 800px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 23360" → "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 25980" | content shift 0px at y 25515px, first visible DfRxxqolEvX (14 ms before the next scroll jump) https://www.instagram.com/?variant=following
+14:23:54,411 scroll jump -735px at y 26250px, articles above 3 → 0, first visible DfRxxqolEvX → DfRxxqolEvX, page height 28264px → 28264px https://www.instagram.com/?variant=following
+14:23:54,462 feed list: removed 0 at top (0px), 1 at bottom (2px), 1 in the middle (2px), added 0 at top (0px), 0 at bottom (0px), 4 in the middle (2621px) | spacer error top -2621px, bottom 2px | padding-top 25981px → 23360px, padding-bottom 800px → 804px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 25980" → "display: flex; flex-direction: column; padding-bottom: 804px; padding-top: 23360"; style "display: flex; flex-direction: column; padding-bottom: 804px; padding-top: 25980" → "display: flex; flex-direction: column; padding-bottom: 804px; padding-top: 23360" | content shift 0px at y 25556px, first visible DfRxxqolEvX (52 ms after a scroll jump) https://www.instagram.com/?variant=following
+14:23:54,606 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 2 at bottom (4px) | spacer error top 0px, bottom 0px | padding-top 23360px → 23360px, padding-bottom 804px → 800px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 804px; padding-top: 23360" → "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 23360" | content shift 0px at y 25904px, first visible DfRyBv3FnL4 (196 ms after a scroll jump) https://www.instagram.com/?variant=following
+14:23:55,026 feed list: removed 0 at top (0px), 0 at bottom (0px), 4 in the middle (2621px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 2621px, bottom 0px | padding-top 23360px → 25981px, padding-bottom 800px → 800px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 23360" → "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 25980" | content shift 0px at y 25515px, first visible DfRxxqolEvX (13 ms before the next scroll jump) https://www.instagram.com/?variant=following
+14:23:55,026 scroll jump -731px at y 26246px, articles above 3 → 0, first visible DfRxxqolEvX → DfRxxqolEvX, page height 28264px → 28264px https://www.instagram.com/?variant=following
+14:23:55,075 feed list: removed 0 at top (0px), 1 at bottom (2px), 1 in the middle (2px), added 0 at top (0px), 0 at bottom (0px), 4 in the middle (2621px) | spacer error top -2621px, bottom 2px | padding-top 25981px → 23360px, padding-bottom 800px → 804px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 25980" → "display: flex; flex-direction: column; padding-bottom: 804px; padding-top: 23360"; style "display: flex; flex-direction: column; padding-bottom: 804px; padding-top: 25980" → "display: flex; flex-direction: column; padding-bottom: 804px; padding-top: 23360" | content shift 0px at y 25551px, first visible DfRxxqolEvX (49 ms after a scroll jump) https://www.instagram.com/?variant=following
+14:23:55,236 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 2 at bottom (4px) | spacer error top 0px, bottom 0px | padding-top 23360px → 23360px, padding-bottom 804px → 800px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 804px; padding-top: 23360" → "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 23360" | content shift 0px at y 25879px, first visible DfRyBv3FnL4 (210 ms after a scroll jump) https://www.instagram.com/?variant=following
+14:23:55,272 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 0px, bottom 6400px | padding-top 23360px → 23360px, padding-bottom 800px → 7200px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 23360" → "display: flex; flex-direction: column; padding-bottom: 7200px; padding-top: 2336" | content shift 0px at y 25927px, first visible DfRyBv3FnL4 (246 ms after a scroll jump) https://www.instagram.com/?variant=following
+14:23:55,467 feed list: removed 0 at top (0px), 0 at bottom (0px), 4 in the middle (2621px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 2621px, bottom 0px | padding-top 23360px → 25981px, padding-bottom 7200px → 7200px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 7200px; padding-top: 2336" → "display: flex; flex-direction: column; padding-bottom: 7200px; padding-top: 2598" | content shift 0px at y 26171px, first visible DfRxxqolEvX (441 ms after a scroll jump) https://www.instagram.com/?variant=following
+14:23:58,363 perf / | observer 14 runs (2.8/s), 7 ms, max 1 ms | top appBanner 2, reelPostPage 1, silenceHiddenReels 0 | nav 14 runs, 0 ms | mutations 126 | stalls 3: 53ms@141.4s /, 78ms@143.2s /, 70ms@144.4s / -
+14:24:03,367 perf / | observer 8 runs (1.6/s), 3 ms, max 1 ms | top appBanner 2, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 8 runs, 0 ms | mutations 54 | stalls 3: 52ms@147.2s /, 79ms@148.5s /, 53ms@149s / -
+14:24:08,372 perf / | observer 11 runs (2.2/s), 2 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 11 runs, 0 ms | mutations 80 | stalls 5: 56ms@150.6s /, 63ms@151.7s /, 53ms@151.8s /, 64ms@153.2s /, 56ms@154.3s / -
+14:24:13,375 perf / | observer 8 runs (1.6/s), 4 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 8 runs, 0 ms | mutations 41 | stalls 3: 52ms@156.7s /, 59ms@157.5s /, 64ms@158.7s / -
+14:24:18,378 perf / | observer 13 runs (2.6/s), 7 ms, max 1 ms | top appBanner 1, silenceHiddenReels 1, silenceDmSharedReel 0 | nav 13 runs, 0 ms | mutations 74 | stalls 2: 63ms@160.3s /, 58ms@163.4s / -
+14:24:20,138 page seen posts 119 | list changes 170, content shifts 2, scroll jumps 7 | nodes 1133 | articles 4 (in filtered 2) | img 20, decoded 20, 9.5 MP (in filtered 4, decoded 4, 4.7 MP) | videos 2 (media loaded 0) | in filtered 2 (media loaded 0) | 2 ms https://www.instagram.com/?variant=following
+14:24:23,420 perf / | observer 12 runs (2.4/s), 4 ms, max 1 ms | top appBanner 2, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 12 runs, 0 ms | mutations 65 | stalls 4: 54ms@165.5s /, 86ms@166s /, 56ms@167.6s /, 61ms@168.4s / -
+14:24:25,003 app background -
+14:24:25,016 filter (c) on (app background, 12 ms) -
+14:29:27,650 filter (c) off (app foreground, 8 ms) -
+14:29:27,651 app foreground -
+14:29:27,759 perf / | observer 2 runs (0.4/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 27 | stalls 1: 57ms@170.3s / -
+14:29:28,858 native scroll: to the top (tab tapped again) at y 44715 https://www.instagram.com/?variant=following
+14:29:28,966 feed list: removed 0 at top (0px), 1 at bottom (574px), 3 in the middle (1176px), added 0 at top (0px), 0 at bottom (0px), 1 in the middle (2px) | spacer error top -2px, bottom 1176px | padding-top 43159px → 43157px, padding-bottom 8800px → 10550px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 8800px; padding-top: 4315" → "display: flex; flex-direction: column; padding-bottom: 10550px; padding-top: 431"; style "display: flex; flex-direction: column; padding-bottom: 10550px; padding-top: 431" → "display: flex; flex-direction: column; padding-bottom: 10550px; padding-top: 431" | content shift 0px at y 43532px, first visible DfRswOwDBzc (5 ms before the next scroll jump) https://www.instagram.com/?variant=following
+14:29:28,966 scroll jump -10471px at y 44456px, articles above 2 → 0, first visible DfRswOwDBzc → DfRsw1sjGiZ, page height 56137px → 56137px https://www.instagram.com/?variant=following
+14:29:29,058 feed list: removed 0 at top (0px), 1 at bottom (2px), 7 in the middle (2127px), added 0 at top (0px), 10 at bottom (2643px) | spacer error top -11175px, bottom 13301px | padding-top 43157px → 31982px, padding-bottom 10550px → 21210px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 10550px; padding-top: 431" → "display: flex; flex-direction: column; padding-bottom: 21210.296875px; padding-t"; style "display: flex; flex-direction: column; padding-bottom: 21210.296875px; padding-t" → "display: flex; flex-direction: column; padding-bottom: 21210.296875px; padding-t" | content shift 0px at y 33985px, first visible DfRsw1sjGiZ (91 ms after a scroll jump) https://www.instagram.com/?variant=following
+14:29:29,071 scroll jump -22323px at y 33985px, articles above 0 → 0, first visible DfRsw1sjGiZ → DfRvHaHEZ51, page height 56137px → 56137px https://www.instagram.com/?variant=following
+14:29:29,145 feed list: removed 0 at top (0px), 1 at bottom (2px), 9 in the middle (2641px), added 0 at top (0px), 9 at bottom (4881px) | spacer error top -21941px, bottom 24581px | padding-top 31982px → 10042px, padding-bottom 21210px → 40913px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 21210.296875px; padding-t" → "display: flex; flex-direction: column; padding-bottom: 40912.5625px; padding-top"; style "display: flex; flex-direction: column; padding-bottom: 40912.5625px; padding-top" → "display: flex; flex-direction: column; padding-bottom: 40912.5625px; padding-top" | content shift 0px at y 8420px, first visible DfRvHaHEZ51 (74 ms after a scroll jump) https://www.instagram.com/?variant=following
+14:29:29,172 scroll jump -11654px at y 11662px, articles above 0 → 0, first visible DfRvHaHEZ51 → DfR1R_anDtn, page height 56137px → 56137px https://www.instagram.com/?variant=following
+14:29:29,244 feed list: removed 0 at top (0px), 1 at bottom (603px), 8 in the middle (4278px), added 0 at top (0px), 7 at bottom (3149px) | spacer error top -10042px, bottom 14320px | padding-top 10042px → 0px, padding-bottom 40913px → 52686px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 40912.5625px; padding-top" → "display: flex; flex-direction: column; padding-bottom: 52686.4375px; padding-top"; style "display: flex; flex-direction: column; padding-bottom: 52686.4375px; padding-top" → "display: flex; flex-direction: column; padding-bottom: 52686.4375px; padding-top" | content shift 0px at y 0px, first visible DfR1R_anDtn (72 ms after a scroll jump) https://www.instagram.com/?variant=following
+14:29:32,021 native scroll: content inset top 0 → 60, bottom 0 → 0 at y -60 https://www.instagram.com/?variant=following
+14:29:32,022 native scroll: pull-to-refresh (spinner ended, back to the top, snapshot cover) at y -161 https://www.instagram.com/?variant=following
+14:29:32,023 native scroll: content inset top 60 → 0, bottom 0 → 0 at y 0 https://www.instagram.com/?variant=following
+14:29:32,048 navigate (pull-to-refresh) https://www.instagram.com/?variant=following
+14:29:33,148 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…y3O_dIsmokCNvS0dE.js:1734:2125 < (anonymous)@…y3O_dIsmokCNvS0dE.js:1734:2205 < bs@…y3O_dIsmokCNvS0dE.js:896:102375 https://www.instagram.com/?variant=following
+14:29:35,170 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+14:29:35,263 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (2px) | spacer error top 0px, bottom -798px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display:flex;flex-direction:column;padding-bottom:800px;padding-top:0;position:r" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfR4jy7CJKL https://www.instagram.com/?variant=following
+14:29:35,628 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+14:29:37,394 perf / | observer 12 runs (2.4/s), 2 ms, max 1 ms | top yourStory 2, appBanner 0, silenceHiddenReels 0 | nav 7 runs, 0 ms | mutations 1171 | stalls 1: 66ms@1s / -
+14:29:38,395 dm badge: none (home) -
+14:29:42,394 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+14:29:47,395 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+14:29:48,577 page seen posts 3 | list changes 1, content shifts 0, scroll jumps 0 | nodes 952 | articles 3 (in filtered 1) | img 18, decoded 18, 6.5 MP (in filtered 2, decoded 2, 2.1 MP) | videos 1 (media loaded 0) | in filtered 1 (media loaded 0) | 3 ms https://www.instagram.com/?variant=following
+14:29:52,395 perf / | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 52ms@17.2s / -
+14:29:58,448 app background -
+14:29:58,462 filter (c) on (app background, 13 ms) -
+14:31:11,499 filter (c) off (app foreground, 13 ms) -
+14:31:11,499 app foreground -
+14:31:13,109 app background -
+14:31:13,129 filter (c) on (app background, 17 ms) -
+15:08:05,542 filter (c) off (app foreground, 6 ms) -
+15:08:05,545 app foreground -
+15:08:05,820 perf / | observer 1 runs (0.2/s), 8 ms, max 8 ms | top silenceHiddenReels 1, appBanner 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 0 | stalls 1: 102ms@99.6s / -
+15:08:05,836 redirect: opened by automation -
+15:08:05,836 redirect: ran, not shielded -
+15:08:07,101 dm badge: 1 (home) -
+15:08:07,929 tab home → messages -
+15:08:10,558 perf / | observer 2 runs (0.4/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 1 | stalls 2: 219ms@2313.8s /, 63ms@2315s / -
+15:08:11,747 dm badge: none (home) -
+15:08:15,563 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+15:08:20,568 perf / | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 3: 212ms@2323.7s /, 58ms@2324.8s /, 54ms@2326.1s / -
+15:08:24,148 app background -
+15:08:24,159 filter (c) on (app background, 11 ms) -
+15:10:15,894 filter (c) off (app foreground, 8 ms) -
+15:10:15,894 app foreground -
+15:10:16,031 dm badge: 1 (home) -
+15:10:18,026 app background -
+15:10:18,059 filter (c) on (app background, 31 ms) -
+15:10:20,718 filter (c) off (app foreground, 7 ms) -
+15:10:20,718 app foreground -
+15:10:20,985 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 1: 157ms@2444.1s / -
+15:10:20,991 redirect: opened by automation -
+15:10:20,991 redirect: ran, not shielded -
+15:10:21,327 dm badge: none (home) -
+15:10:25,909 perf / | observer 2 runs (0.4/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 1 | stalls 2: 113ms@2448.9s /, 52ms@2451.9s / -
+15:10:26,610 app background -
+15:10:26,632 filter (c) on (app background, 19 ms) -
+15:13:35,596 filter (c) off (app foreground, 9 ms) -
+15:13:35,597 app foreground -
+15:13:40,604 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 0 | stalls 2: 160ms@2643.7s /, 75ms@2643.8s / -
+15:13:45,608 perf / | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 2: 168ms@2652.6s /, 104ms@2653.4s / -
+15:13:50,614 perf / | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 2: 57ms@2656.2s /, 68ms@2658.4s / -
+15:13:51,743 app background -
+15:13:51,755 filter (c) on (app background, 11 ms) -
+15:14:33,961 filter (c) off (app foreground, 6 ms) -
+15:14:33,961 app foreground -
+15:14:34,735 dm badge: 1 (home) -
+15:14:35,657 dm badge: none (home) -
+15:14:38,968 perf / | observer 3 runs (0.6/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 2 | stalls 2: 162ms@2702.1s /, 61ms@2704.7s / -
+15:14:47,227 app background -
+15:14:47,250 filter (c) on (app background, 21 ms) -
+15:14:54,874 filter (c) off (app foreground, 15 ms) -
+15:14:54,875 app foreground -
+15:14:55,039 perf / | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 62ms@2713.6s / -
+15:14:59,880 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 0 | stalls 2: 149ms@2723.1s /, 63ms@2725.6s / -
+15:15:04,884 perf / | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 2: 68ms@2728.5s /, 79ms@2732.1s / -
+15:15:09,889 perf / | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 66ms@2736.1s / -
+15:15:13,871 app background -
+15:15:13,883 filter (c) on (app background, 11 ms) -
+15:16:54,194 filter (c) off (app foreground, 7 ms) -
+15:16:54,195 app foreground -
+15:16:59,203 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 0 | stalls 0 -
+15:17:04,207 perf / | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 88ms@2852.1s / -
+15:17:10,231 dm badge: 1 (home) -
+15:17:10,619 dm badge: none (home) -
+15:17:14,216 perf / | observer 2 runs (0.4/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 2 | stalls 0 -
+15:17:16,209 dm badge: 1 (home) -
+15:17:16,606 dm badge: none (home) -
+15:17:19,219 perf / | observer 2 runs (0.4/s), 2 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 2 | stalls 0 -
+15:17:23,116 dm badge: 1 (home) -
+15:17:24,222 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 1: 56ms@2867.7s / -
+15:17:24,777 dm badge: none (home) -
+15:17:29,227 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 1: 96ms@2873.7s / -
+15:17:30,320 app background -
+15:17:30,327 filter (c) on (app background, 6 ms) -
+15:17:34,506 filter (c) off (app foreground, 6 ms) -
+15:17:34,507 app foreground -
+15:17:34,690 dm badge: 1 (home) -
+15:17:34,940 dm badge: none (home) -
+15:17:37,880 app background -
+15:17:37,885 filter (c) on (app background, 4 ms) -
+16:03:52,616 filter (c) off (app foreground, 7 ms) -
+16:03:52,617 app foreground -
+16:03:52,878 perf / | observer 3 runs (0.6/s), 3 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 2 | stalls 1: 87ms@2882.6s / -
+16:03:53,386 dm badge: 1 (home) -
+16:03:54,051 dm badge: none (home) -
+16:03:54,986 app background -
+16:03:55,007 filter (c) on (app background, 18 ms) -
+16:15:37,468 filter (c) off (app foreground, 7 ms) -
+16:15:37,469 app foreground -
+16:15:37,754 perf / | observer 3 runs (0.6/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 2 | stalls 2: 89ms@5660.7s /, 248ms@5660.9s / -
+16:15:37,850 redirect: opened by automation -
+16:15:37,851 redirect: ran, not shielded -
+16:15:41,273 tab messages → home -
+16:15:42,473 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top yourStory 1, appBanner 0, silenceHiddenReels 0 | nav 1 runs, 0 ms | mutations 0 | stalls 2: 140ms@6365.7s /, 122ms@6365.8s / -
+16:15:43,260 app background -
+16:15:43,282 filter (c) on (app background, 19 ms) -
+16:56:27,490 filter (c) off (app foreground, 11 ms) -
+16:56:27,492 app foreground -
+16:56:32,582 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 0 | stalls 2: 140ms@8815.9s /, 149ms@8819s / -
+16:56:35,255 app background -
+16:56:35,279 filter (c) on (app background, 21 ms) -
+16:58:55,422 filter (c) off (app foreground, 10 ms) -
+16:58:55,424 app foreground -
+16:58:55,802 redirect: opened by automation -
+16:58:55,803 redirect: ran, not shielded -
+16:58:58,967 app background -
+16:58:58,991 filter (c) on (app background, 13 ms) -
+16:58:59,326 filter (c) off (app foreground, 5 ms) -
+16:58:59,326 app foreground -
+16:58:59,608 redirect: opened by automation -
+16:58:59,608 redirect: ran, not shielded -
+16:59:00,433 perf / | observer 2 runs (0.4/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 1 ms | mutations 0 | stalls 3: 81ms@8963.6s /, 206ms@8963.8s /, 62ms@8967.6s / -
+16:59:01,837 app background -
+16:59:01,853 filter (c) on (app background, 14 ms) -
+16:59:02,201 filter (c) off (app foreground, 5 ms) -
+16:59:02,201 app foreground -
+16:59:02,454 redirect: opened by automation -
+16:59:02,454 redirect: ran, not shielded -
+16:59:05,437 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 0 | stalls 1: 180ms@8970.4s / -
+16:59:05,600 app background -
+16:59:05,621 filter (c) on (app background, 20 ms) -
+20:47:35,949 web content process terminated (iOS) https://www.instagram.com/?variant=following
+20:47:35,951 last page counts, 22667 s before: seen posts 3 | list changes 1, content shifts 0, scroll jumps 0 | nodes 952 | articles 3 (in filtered 1) | img 18, decoded 18, 6.5 MP (in filtered 2, decoded 2, 2.1 MP) | videos 1 (media loaded 0) | in filtered 1 (media loaded 0) | 3 ms -
+20:47:36,101 filter (c) off (app foreground, 8 ms) -
+20:47:36,101 app foreground -
+20:47:36,378 redirect: opened by automation -
+20:47:36,378 redirect: ran, not shielded -
+20:47:36,518 navigate (web content process terminated) https://www.instagram.com/?variant=following
+20:47:37,854 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…NvS0dEv4jAlM8dKcq.js:1734:2125 < (anonymous)@…NvS0dEv4jAlM8dKcq.js:1734:2205 < bs@…NvS0dEv4jAlM8dKcq.js:896:102375 https://www.instagram.com/?variant=following
+20:47:39,724 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+20:47:39,871 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (719px) | spacer error top 0px, bottom -81px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display:flex;flex-direction:column;padding-bottom:800px;padding-top:0;position:r" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfSjtjbEoM_ https://www.instagram.com/?variant=following
+20:47:40,389 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+20:47:42,024 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 2 at bottom (1385px) | spacer error top 0px, bottom 2985px | padding-top 0px → 0px, padding-bottom 0px → 1600px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" → "display: flex; flex-direction: column; padding-bottom: 1600px; padding-top: 0px;" | content shift 0px at y 0px, first visible DfSjtjbEoM_ https://www.instagram.com/?variant=following
+20:47:42,026 dm badge: none (home) -
+20:47:42,254 perf / | observer 28 runs (5.6/s), 10 ms, max 1 ms | top yourStory 4, appBanner 1, silenceHiddenReels 0 | nav 24 runs, 1 ms | mutations 1329 | stalls 3: 59ms@0.6s /, 113ms@2.6s /, 59ms@2.7s / -
+20:47:44,355 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 0px, bottom 6400px | padding-top 0px → 0px, padding-bottom 1600px → 8000px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 1600px; padding-top: 0px;" → "display: flex; flex-direction: column; padding-bottom: 8000px; padding-top: 0px;" | content shift 0px at y 0px, first visible DfSjtjbEoM_ https://www.instagram.com/?variant=following
+20:47:46,542 app background -
+20:47:46,559 filter (c) on (app background, 15 ms) -
+20:47:47,256 perf / | observer 26 runs (5.2/s), 13 ms, max 1 ms | top appBanner 4, yourStory 1, silenceHiddenReels 0 | nav 26 runs, 0 ms | mutations 69 | stalls 0 -
+20:48:23,920 filter (c) off (app foreground, 6 ms) -
+20:48:23,920 app foreground -
+20:48:28,966 perf / | observer 15 runs (3/s), 5 ms, max 1 ms | top appBanner 2, yourStory 1, silenceHiddenReels 0 | nav 15 runs, 0 ms | mutations 37 | stalls 2: 72ms@49.9s /, 56ms@50s / -
+20:48:33,968 perf / | observer 35 runs (7/s), 19 ms, max 1 ms | top yourStory 4, appBanner 1, silenceHiddenReels 0 | nav 35 runs, 0 ms | mutations 69 | stalls 0 -
+20:48:36,735 native scroll: content inset top 0 → 60, bottom 0 → 0 at y -157 https://www.instagram.com/?variant=following
+20:48:36,736 native scroll: pull-to-refresh (spinner ended, back to the top, snapshot cover) at y -157 https://www.instagram.com/?variant=following
+20:48:36,737 native scroll: content inset top 60 → 0, bottom 0 → 0 at y -157 https://www.instagram.com/?variant=following
+20:48:36,763 navigate (pull-to-refresh) https://www.instagram.com/?variant=following
+20:48:37,550 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…NvS0dEv4jAlM8dKcq.js:1734:2125 < (anonymous)@…NvS0dEv4jAlM8dKcq.js:1734:2205 < bs@…NvS0dEv4jAlM8dKcq.js:896:102375 https://www.instagram.com/?variant=following
+20:48:39,734 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 800px, other children 0 (0px) https://www.instagram.com/?variant=following
+20:48:39,827 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (701px) | spacer error top 0px, bottom -99px | padding-top 0px → 0px, padding-bottom 800px → 0px, other children 0 (0px) → 0 (0px) | style "display:flex;flex-direction:column;padding-bottom:800px;padding-top:0;position:r" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfSj7voxohm https://www.instagram.com/?variant=following
+20:48:40,151 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/?variant=following
+20:48:41,971 perf / | observer 10 runs (2/s), 5 ms, max 1 ms | top yourStory 2, appBanner 0, silenceHiddenReels 0 | nav 5 runs, 0 ms | mutations 1192 | stalls 1: 67ms@0.7s / -
+20:48:42,973 dm badge: none (home) -
+20:48:43,404 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 4 at bottom (2787px) | spacer error top 0px, bottom 2787px | padding-top 0px → 0px, padding-bottom 0px → 0px, other children 0 (0px) → 0 (0px) | content shift 0px at y 1596px, first visible DfSjtjbEoM_ https://www.instagram.com/?variant=following
+20:48:45,590 feed list: removed 0 at top (0px), 0 at bottom (0px), 1 in the middle (674px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 674px, bottom 0px | padding-top 0px → 674px, padding-bottom 0px → 0px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 673.703" | content shift 0px at y 2930px, first visible DfSjml0lkuU https://www.instagram.com/?variant=following
+20:48:45,849 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 2 at bottom (605px) | spacer error top 0px, bottom 5405px | padding-top 674px → 674px, padding-bottom 0px → 4800px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 673.703" → "display: flex; flex-direction: column; padding-bottom: 4800px; padding-top: 673." | content shift 0px at y 3150px, first visible DfSjml0lkuU https://www.instagram.com/?variant=following
+20:48:46,628 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (2px) | spacer error top 0px, bottom -798px | padding-top 674px → 674px, padding-bottom 4800px → 4000px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 4800px; padding-top: 673." → "display: flex; flex-direction: column; padding-bottom: 4000px; padding-top: 673." | content shift 0px at y 3565px, first visible DfSjml0lkuU https://www.instagram.com/?variant=following
+20:48:46,642 feed list: removed 0 at top (0px), 0 at bottom (0px), 1 in the middle (665px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 665px, bottom 0px | padding-top 674px → 1339px, padding-bottom 4000px → 4000px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 4000px; padding-top: 673." → "display: flex; flex-direction: column; padding-bottom: 4000px; padding-top: 1338" | content shift 0px at y 3655px, first visible DfSjrHEDTzr https://www.instagram.com/?variant=following
+20:48:46,971 perf / | observer 8 runs (1.6/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 8 runs, 0 ms | mutations 43 | stalls 2: 81ms@6.6s /, 51ms@9.1s / -
+20:48:47,470 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 2 at bottom (1453px) | spacer error top 0px, bottom -147px | padding-top 1339px → 1339px, padding-bottom 4000px → 2400px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 4000px; padding-top: 1338" → "display: flex; flex-direction: column; padding-bottom: 2400px; padding-top: 1338" | content shift 0px at y 4259px, first visible DfSjrHEDTzr https://www.instagram.com/?variant=following
+20:48:47,485 feed list: removed 0 at top (0px), 0 at bottom (0px), 1 in the middle (701px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 701px, bottom 0px | padding-top 1339px → 2040px, padding-bottom 2400px → 2400px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 2400px; padding-top: 1338" → "display: flex; flex-direction: column; padding-bottom: 2400px; padding-top: 2040" | content shift 0px at y 4337px, first visible DfSsNFXjQKJ https://www.instagram.com/?variant=following
+20:48:48,037 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (2px) | spacer error top 0px, bottom -798px | padding-top 2040px → 2040px, padding-bottom 2400px → 1600px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 2400px; padding-top: 2040" → "display: flex; flex-direction: column; padding-bottom: 1600px; padding-top: 2040" | content shift 0px at y 4827px, first visible DfSsNFXjQKJ https://www.instagram.com/?variant=following
+20:48:48,064 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (699px) | spacer error top 0px, bottom -101px | padding-top 2040px → 2040px, padding-bottom 1600px → 800px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 1600px; padding-top: 2040" → "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 2040." | content shift 0px at y 4859px, first visible DfSsNFXjQKJ https://www.instagram.com/?variant=following
+20:48:48,444 page seen posts 12 | list changes 10, content shifts 0, scroll jumps 0 | nodes 2198 | articles 11 (in filtered 3) | img 40, decoded 40, 38 MP (in filtered 6, decoded 6, 5.3 MP) | videos 3 (media loaded 0) | in filtered 3 (media loaded 0) | 6 ms https://www.instagram.com/?variant=following
+20:48:48,711 feed list: removed 0 at top (0px), 0 at bottom (0px), 2 in the middle (1403px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 1403px, bottom 0px | padding-top 2040px → 3443px, padding-bottom 800px → 800px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 2040." → "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 3442." | content shift 0px at y 5037px, first visible DfSjgv4n0cj https://www.instagram.com/?variant=following
+20:48:49,928 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 0px, bottom 6400px | padding-top 3443px → 3443px, padding-bottom 800px → 7200px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 800px; padding-top: 3442." → "display: flex; flex-direction: column; padding-bottom: 7200px; padding-top: 3442" | content shift 0px at y 5387px, first visible DfSjgv4n0cj https://www.instagram.com/?variant=following
+20:48:51,973 perf / | observer 6 runs (1.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 6 runs, 0 ms | mutations 27 | stalls 2: 57ms@10.7s /, 64ms@12.7s / -
+20:49:02,207 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (2px) | spacer error top 0px, bottom -798px | padding-top 3443px → 3443px, padding-bottom 7200px → 6400px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 7200px; padding-top: 3442" → "display: flex; flex-direction: column; padding-bottom: 6400px; padding-top: 3442" | content shift 0px at y 5597px, first visible DfSjgv4n0cj https://www.instagram.com/?variant=following
+20:49:02,225 feed list: removed 0 at top (0px), 0 at bottom (0px), 2 in the middle (1385px), added 0 at top (0px), 0 at bottom (0px) | spacer error top 1385px, bottom 0px | padding-top 3443px → 4827px, padding-bottom 6400px → 6400px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 6400px; padding-top: 3442" → "display: flex; flex-direction: column; padding-bottom: 6400px; padding-top: 4827" | content shift 0px at y 5698px, first visible DfSjZfONfVZ https://www.instagram.com/?variant=following
+20:49:06,974 perf / | observer 8 runs (1.6/s), 3 ms, max 1 ms | top silenceHiddenReels 1, appBanner 0, silenceDmSharedReel 0 | nav 8 runs, 0 ms | mutations 39 | stalls 4: 51ms@25.4s /, 70ms@25.8s /, 62ms@26.6s /, 57ms@29.6s / -
+20:49:11,975 perf / | observer 5 runs (1/s), 3 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 5 runs, 1 ms | mutations 17 | stalls 2: 56ms@31.6s /, 71ms@33.5s / -
+20:49:13,799 app background -
+20:49:13,811 filter (c) on (app background, 10 ms) -
+20:56:03,421 filter (c) off (app foreground, 6 ms) -
+20:56:03,421 app foreground -
+20:56:03,499 perf / | observer 2 runs (0.4/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 18 | stalls 1: 60ms@36.2s / -
+20:56:05,078 app background -
+20:56:05,102 filter (c) on (app background, 22 ms) -
+20:57:38,430 filter (c) off (app foreground, 7 ms) -
+20:57:38,431 app foreground -
+20:57:38,654 perf / | observer 3 runs (0.6/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 1 ms | mutations 4 | stalls 1: 80ms@446.8s / -
+20:57:38,665 redirect: opened by automation -
+20:57:38,665 redirect: ran, not shielded -
+20:57:40,567 native scroll: to the top (tab tapped again) at y 10003 https://www.instagram.com/?variant=following
+20:57:40,740 feed list: removed 0 at top (0px), 1 at bottom (2px), 3 in the middle (1288px), added 0 at top (0px), 0 at bottom (0px), 3 in the middle (1383px) | spacer error top -1383px, bottom 1288px | padding-top 8972px → 7589px, padding-bottom 8800px → 10090px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 8800px; padding-top: 8972" → "display: flex; flex-direction: column; padding-bottom: 10090.25px; padding-top: "; style "display: flex; flex-direction: column; padding-bottom: 10090.25px; padding-top: " → "display: flex; flex-direction: column; padding-bottom: 10090.25px; padding-top: " | content shift 0px at y 9394px, first visible DfSiyYEDnXl (6 ms before the next scroll jump) https://www.instagram.com/?variant=following
+20:57:40,740 scroll jump -5478px at y 9743px, articles above 0 → 0, first visible DfSiyYEDnXl → DfSsON5mndX, page height 20854px → 20854px https://www.instagram.com/?variant=following
+20:57:40,828 feed list: removed 0 at top (0px), 1 at bottom (2px), 9 in the middle (2871px), added 0 at top (0px), 10 at bottom (5549px) | spacer error top -6250px, bottom 9121px | padding-top 7589px → 1339px, padding-bottom 10090px → 13664px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 10090.25px; padding-top: " → "display: flex; flex-direction: column; padding-bottom: 13664.21875px; padding-to"; style "display: flex; flex-direction: column; padding-bottom: 13664.21875px; padding-to" → "display: flex; flex-direction: column; padding-bottom: 13664.21875px; padding-to" | content shift 0px at y 4265px, first visible DfSsON5mndX (87 ms after a scroll jump) https://www.instagram.com/?variant=following
+20:57:40,859 scroll jump -4162px at y 4265px, articles above 0 → 0, first visible DfSsON5mndX → DfSjtjbEoM_, page height 20854px → 20854px https://www.instagram.com/?variant=following
+20:57:40,886 feed list: removed 0 at top (0px), 1 at bottom (719px), 6 in the middle (2726px), added 0 at top (0px), 0 at bottom (0px), 2 in the middle (1339px) | spacer error top -1339px, bottom 2726px | padding-top 1339px → 0px, padding-bottom 13664px → 17109px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 13664.21875px; padding-to" → "display: flex; flex-direction: column; padding-bottom: 17109.109375px; padding-t"; style "display: flex; flex-direction: column; padding-bottom: 17109.109375px; padding-t" → "display: flex; flex-direction: column; padding-bottom: 17109.109375px; padding-t" | content shift 0px at y 103px, first visible DfSjtjbEoM_ (28 ms after a scroll jump) https://www.instagram.com/?variant=following
+20:57:43,458 perf / | observer 12 runs (2.4/s), 4 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 12 runs, 0 ms | mutations 103 | stalls 4: 120ms@541.9s /, 125ms@544s /, 93ms@544.1s /, 86ms@545.1s / -
+20:57:43,601 url https://www.instagram.com/stories/vladimirkarakoev/
+20:57:43,670 scroll call div.focus {} at y 0 → 0 | d@…NvS0dEv4jAlM8dKcq.js:272:234 < C@…NvS0dEv4jAlM8dKcq.js:272:1351 < g@…NvS0dEv4jAlM8dKcq.js:272:1094 https://www.instagram.com/stories/vladimirkarakoev/
+20:57:43,671 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…NvS0dEv4jAlM8dKcq.js:1734:2125 < (anonymous)@…NvS0dEv4jAlM8dKcq.js:1734:2205 < bs@…NvS0dEv4jAlM8dKcq.js:896:102375 https://www.instagram.com/stories/vladimirkarakoev/
+20:57:43,671 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…NvS0dEv4jAlM8dKcq.js:1734:2125 < (anonymous)@…NvS0dEv4jAlM8dKcq.js:1734:2379 < bs@…NvS0dEv4jAlM8dKcq.js:896:102375 https://www.instagram.com/stories/vladimirkarakoev/
+20:57:47,717 url https://www.instagram.com/stories/dariyakarakoeva/4022430826548574821/
+20:57:48,439 page seen posts 28 | list changes 35, content shifts 0, scroll jumps 2 | nodes 1404 | articles 5 (in filtered 0) | img 23, decoded 23, 15.1 MP (in filtered 0, decoded 0, 0 MP) | videos 0 (media loaded 0) | in filtered 0 (media loaded 0) | 3 ms https://www.instagram.com/stories/dariyakarakoeva/4022430826548574821/
+20:57:48,459 perf /stories/dariyakarakoeva/4022430826548574821/ | observer 8 runs (1.6/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 8 runs, 0 ms | mutations 22 | stalls 1: 62ms@546.9s /stories/vladimirkarakoev/ -
+20:57:48,472 url https://www.instagram.com/stories/founded/4022430785733263191/
+20:57:49,338 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…NvS0dEv4jAlM8dKcq.js:1734:2125 < (anonymous)@…NvS0dEv4jAlM8dKcq.js:1734:2205 < bs@…NvS0dEv4jAlM8dKcq.js:896:102375 https://www.instagram.com/stories/founded/4022430785733263191/
+20:57:49,339 url https://www.instagram.com/?variant=following
+20:57:50,342 page 1 s after returning from /stories/founded/4022430785733263191/: seen posts 28 | list changes 35, content shifts 0, scroll jumps 2 | nodes 1407 | articles 5 (in filtered 0) | img 29, decoded 29, 36.8 MP (in filtered 0, decoded 0, 0 MP) | videos 0 (media loaded 0) | in filtered 0 (media loaded 0) | 3 ms https://www.instagram.com/?variant=following
+20:57:50,904 app background -
+20:57:50,926 filter (c) on (app background, 19 ms) -
+
+== messages ==
+07:54:54,167 url https://www.instagram.com/direct/inbox/
+07:54:54,229 navigate (preload) https://www.instagram.com/direct/inbox/
+07:54:54,710 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…ECl3_ngiEPggrDvvp.js:1249:2125 < (anonymous)@…ECl3_ngiEPggrDvvp.js:1249:2205 < bs@…ECl3_ngiEPggrDvvp.js:561:102375 https://www.instagram.com/direct/inbox/
+07:54:54,769 first draw https://www.instagram.com/direct/inbox/
+07:54:54,778 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+07:54:59,484 perf /direct/inbox/ | observer 8 runs (1.6/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 1 ms | mutations 358 | stalls 0 -
+07:54:59,796 tab home → messages -
+07:55:00,728 url https://www.instagram.com/direct/t/121779965880883/
+07:55:02,594 url https://www.instagram.com/direct/inbox/
+07:55:02,619 scroll call div.focus {} at y 0 → 0 | d@…ECl3_ngiEPggrDvvp.js:272:234 < C@…ECl3_ngiEPggrDvvp.js:272:1351 < g@…ECl3_ngiEPggrDvvp.js:272:1094 https://www.instagram.com/direct/inbox/
+07:55:03,773 tab messages → home -
+07:55:04,484 perf /direct/inbox/ | observer 5 runs (1/s), 3 ms, max 1 ms | top closeDmReelPlayer 2, appBanner 0, silenceHiddenReels 0 | nav 2 runs, 0 ms | mutations 23 | stalls 1: 56ms@6.8s /direct/t/121779965880883/ -
+07:55:05,390 tab home → profile -
+07:55:09,484 perf /direct/inbox/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+07:55:13,896 tab profile → home -
+07:55:19,486 perf /direct/inbox/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 53ms@20.5s /direct/inbox/ -
+07:55:36,586 app background -
+08:05:12,241 app foreground -
+08:05:17,505 perf /direct/inbox/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top silenceHiddenReels 1, appBanner 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 0 | stalls 2: 54ms@618.1s /direct/inbox/, 413ms@618.5s /direct/inbox/ -
+08:05:22,241 app background -
+09:51:37,946 web content process terminated (iOS) https://www.instagram.com/direct/inbox/
+09:51:37,977 app foreground -
+09:52:24,522 app background -
+09:52:34,061 app foreground -
+09:53:55,150 app background -
+09:55:01,646 app foreground -
+10:00:02,411 app background -
+10:22:15,301 app foreground -
+10:22:17,118 app background -
+10:44:50,902 app foreground -
+10:46:31,493 app background -
+11:03:17,775 app foreground -
+11:03:19,866 app background -
+11:48:26,752 app foreground -
+11:49:16,049 app background -
+11:53:14,967 app foreground -
+11:53:16,562 app background -
+13:17:05,530 app foreground -
+13:17:15,357 app background -
+14:21:27,940 app foreground -
+14:24:25,003 app background -
+14:29:27,651 app foreground -
+14:29:58,448 app background -
+14:31:11,499 app foreground -
+14:31:13,110 app background -
+15:08:05,545 app foreground -
+15:08:07,928 url https://www.instagram.com/direct/inbox/
+15:08:07,929 tab home → messages -
+15:08:07,991 navigate (web content process terminated while hidden) https://www.instagram.com/direct/inbox/
+15:08:08,462 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…ECl3_ngiEPggrDvvp.js:1061:2125 < (anonymous)@…ECl3_ngiEPggrDvvp.js:1061:2205 < bs@…ECl3_ngiEPggrDvvp.js:373:102375 https://www.instagram.com/direct/inbox/
+15:08:08,524 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+15:08:10,891 url https://www.instagram.com/direct/t/110359790360975/
+15:08:13,213 perf /direct/t/110359790360975/ | observer 11 runs (2.2/s), 2 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 378 | stalls 1: 82ms@3.2s /direct/t/110359790360975/ -
+15:08:18,213 perf /direct/t/110359790360975/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 8 | stalls 3: 212ms@7.6s /direct/t/110359790360975/, 65ms@8.6s /direct/t/110359790360975/, 55ms@9.9s /direct/t/110359790360975/ -
+15:08:18,597 page seen posts 0 | list changes 0, content shifts 0, scroll jumps 0 | nodes 1071 | articles 0 (in filtered 0) | img 16, decoded 16, 1.8 MP (in filtered 0, decoded 0, 0 MP) | videos 0 (media loaded 0) | in filtered 0 (media loaded 0) | 3 ms https://www.instagram.com/direct/t/110359790360975/
+15:08:23,214 perf /direct/t/110359790360975/ | observer 4 runs (0.8/s), 3 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 17 | stalls 0 -
+15:08:24,148 app background -
+15:10:15,894 app foreground -
+15:10:18,026 app background -
+15:10:20,718 app foreground -
+15:10:20,986 perf /direct/t/110359790360975/ | observer 3 runs (0.6/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 6 | stalls 1: 97ms@127.9s /direct/t/110359790360975/ -
+15:10:24,638 url https://www.instagram.com/direct/inbox/
+15:10:24,688 scroll call div.focus {} at y 0 → 0 | d@…_GB-j/Fz91wiD8VUg.js:272:234 < C@…_GB-j/Fz91wiD8VUg.js:272:1351 < g@…_GB-j/Fz91wiD8VUg.js:272:1094 https://www.instagram.com/direct/inbox/
+15:10:25,964 perf /direct/inbox/ | observer 3 runs (0.6/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 11 | stalls 3: 83ms@132.8s /direct/t/110359790360975/, 52ms@135.7s /direct/t/110359790360975/, 52ms@136.5s /direct/inbox/ -
+15:10:26,610 app background -
+15:13:35,597 app foreground -
+15:13:40,759 perf /direct/inbox/ | observer 17 runs (3.4/s), 4 ms, max 1 ms | top closeDmReelPlayer 1, appBanner 0, silenceHiddenReels 0 | nav 5 runs, 0 ms | mutations 23 | stalls 0 -
+15:13:43,575 url https://www.instagram.com/direct/t/100836824655150/
+15:13:45,763 perf /direct/t/100836824655150/ | observer 9 runs (1.8/s), 2 ms, max 1 ms | top reelPostPage 1, appBanner 0, silenceHiddenReels 0 | nav 3 runs, 0 ms | mutations 27 | stalls 3: 140ms@335.5s /direct/t/100836824655150/, 159ms@336.4s /direct/t/100836824655150/, 104ms@337.2s /direct/t/100836824655150/ -
+15:13:48,584 page seen posts 0 | list changes 0, content shifts 0, scroll jumps 0 | nodes 1623 | articles 0 (in filtered 0) | img 27, decoded 27, 1.2 MP (in filtered 2, decoded 2, 0.1 MP) | videos 0 (media loaded 0) | in filtered 0 (media loaded 0) | 1 ms https://www.instagram.com/direct/t/100836824655150/
+15:13:50,767 perf /direct/t/100836824655150/ | observer 4 runs (0.8/s), 2 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 24 | stalls 1: 58ms@340s /direct/t/100836824655150/ -
+15:13:51,743 app background -
+15:13:55,837 perf /direct/t/100836824655150/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+15:14:33,961 app foreground -
+15:14:39,016 perf /direct/t/100836824655150/ | observer 4 runs (0.8/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 1 ms | mutations 14 | stalls 3: 114ms@386s /direct/t/100836824655150/, 54ms@386.9s /direct/t/100836824655150/, 62ms@388.5s /direct/t/100836824655150/ -
+15:14:44,019 perf /direct/t/100836824655150/ | observer 2 runs (0.4/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 13 | stalls 0 -
+15:14:47,227 app background -
+15:14:49,121 perf /direct/t/100836824655150/ | observer 2 runs (0.4/s), 2 ms, max 1 ms | top closeDmReelPlayer 1, appBanner 0, silenceHiddenReels 0 | nav 1 runs, 0 ms | mutations 5 | stalls 1: 62ms@397.4s /direct/t/100836824655150/ -
+15:14:54,875 app foreground -
+15:14:59,951 perf /direct/t/100836824655150/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 0 | stalls 2: 70ms@406.9s /direct/t/100836824655150/, 55ms@409.4s /direct/t/100836824655150/ -
+15:15:04,954 perf /direct/t/100836824655150/ | observer 2 runs (0.4/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 7 | stalls 3: 68ms@412.3s /direct/t/100836824655150/, 60ms@414.7s /direct/t/100836824655150/, 79ms@416s /direct/t/100836824655150/ -
+15:15:09,958 perf /direct/t/100836824655150/ | observer 6 runs (1.2/s), 4 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 27 | stalls 1: 53ms@419.3s /direct/t/100836824655150/ -
+15:15:13,871 app background -
+15:16:54,195 app foreground -
+15:16:57,278 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…ECl3_ngiEPggrDvvp.js:1061:2125 < (anonymous)@…ECl3_ngiEPggrDvvp.js:1061:2205 < bs@…ECl3_ngiEPggrDvvp.js:373:102375 https://www.instagram.com/direct/t/100836824655150/
+15:16:57,299 dialog open https://www.instagram.com/direct/t/100836824655150/
+15:16:59,254 perf /direct/t/100836824655150/ | observer 5 runs (1/s), 2 ms, max 1 ms | top closeDmReelPlayer 1, appBanner 0, silenceHiddenReels 0 | nav 3 runs, 0 ms | mutations 8 | stalls 3: 51ms@528.1s /direct/t/100836824655150/, 55ms@529.1s /direct/t/100836824655150/, 62ms@529.4s /direct/t/100836824655150/ -
+15:17:02,202 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…ECl3_ngiEPggrDvvp.js:1061:2125 < (anonymous)@…ECl3_ngiEPggrDvvp.js:1061:2205 < bs@…ECl3_ngiEPggrDvvp.js:373:102375 https://www.instagram.com/direct/t/100836824655150/
+15:17:02,214 dialog closed https://www.instagram.com/direct/t/100836824655150/
+15:17:04,257 perf /direct/t/100836824655150/ | observer 2 runs (0.4/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 3 | stalls 2: 51ms@534.3s /direct/t/100836824655150/, 60ms@535.9s /direct/t/100836824655150/ -
+15:17:09,264 perf /direct/t/100836824655150/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 8 | stalls 0 -
+15:17:14,266 perf /direct/t/100836824655150/ | observer 7 runs (1.4/s), 3 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 4 runs, 0 ms | mutations 27 | stalls 0 -
+15:17:18,562 page seen posts 0 | list changes 0, content shifts 0, scroll jumps 0 | nodes 1587 | articles 0 (in filtered 0) | img 22, decoded 22, 1.5 MP (in filtered 0, decoded 0, 0 MP) | videos 0 (media loaded 0) | in filtered 0 (media loaded 0) | 2 ms https://www.instagram.com/direct/t/100836824655150/
+15:17:19,270 perf /direct/t/100836824655150/ | observer 9 runs (1.8/s), 7 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 0 ms | mutations 34 | stalls 0 -
+15:17:24,273 perf /direct/t/100836824655150/ | observer 19 runs (3.8/s), 12 ms, max 1 ms | top appBanner 4, closeDmReelPlayer 1, silenceHiddenReels 0 | nav 5 runs, 0 ms | mutations 59 | stalls 0 -
+15:17:29,277 perf /direct/t/100836824655150/ | observer 12 runs (2.4/s), 7 ms, max 1 ms | top appBanner 1, silenceHiddenReels 1, silenceDmSharedReel 1 | nav 4 runs, 0 ms | mutations 38 | stalls 2: 86ms@557.5s /direct/t/100836824655150/, 65ms@559.5s /direct/t/100836824655150/ -
+15:17:30,320 app background -
+15:17:34,507 app foreground -
+15:17:37,880 app background -
+15:17:39,399 perf /direct/t/100836824655150/ | observer 6 runs (1.2/s), 3 ms, max 1 ms | top closeDmReelPlayer 1, appBanner 0, silenceHiddenReels 0 | nav 3 runs, 0 ms | mutations 39 | stalls 1: 72ms@566.4s /direct/t/100836824655150/ -
+16:03:52,618 app foreground -
+16:03:54,986 app background -
+16:03:57,819 perf /direct/t/100836824655150/ | observer 2 runs (0.4/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 7 | stalls 2: 53ms@3344.7s /direct/t/100836824655150/, 71ms@3344.8s /direct/t/100836824655150/ -
+16:15:37,469 app foreground -
+16:15:39,067 url https://www.instagram.com/direct/inbox/
+16:15:41,273 tab messages → home -
+16:15:42,685 perf /direct/inbox/ | observer 13 runs (2.6/s), 2 ms, max 1 ms | top closeDmReelPlayer 1, appBanner 0, silenceHiddenReels 0 | nav 4 runs, 0 ms | mutations 88 | stalls 3: 52ms@4049.6s /direct/t/100836824655150/, 58ms@4050.8s /direct/t/100836824655150/, 94ms@4051s /direct/inbox/ -
+16:15:43,260 app background -
+16:56:27,492 app foreground -
+16:56:32,744 perf /direct/inbox/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 0 | stalls 2: 100ms@6499.7s /direct/inbox/, 149ms@6502.8s /direct/inbox/ -
+16:56:35,255 app background -
+16:58:55,424 app foreground -
+16:58:55,780 perf /direct/inbox/ | observer 0 runs (0/s), 0 ms, max 0 ms | top - | nav 0 runs, 0 ms | mutations 0 | stalls 1: 56ms@6506s /direct/inbox/ -
+16:58:58,971 app background -
+16:58:59,326 app foreground -
+16:59:00,568 perf /direct/inbox/ | observer 2 runs (0.4/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 2 runs, 0 ms | mutations 0 | stalls 2: 236ms@6647.7s /direct/inbox/, 67ms@6651.5s /direct/inbox/ -
+16:59:01,838 app background -
+16:59:02,201 app foreground -
+16:59:05,571 perf /direct/inbox/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top silenceDmSharedReel 1, appBanner 0, silenceHiddenReels 0 | nav 1 runs, 0 ms | mutations 0 | stalls 0 -
+16:59:05,600 app background -
+20:47:35,971 web content process terminated (iOS) https://www.instagram.com/direct/inbox/
+20:47:35,971 last page counts, 19817 s before: seen posts 0 | list changes 0, content shifts 0, scroll jumps 0 | nodes 1587 | articles 0 (in filtered 0) | img 22, decoded 22, 1.5 MP (in filtered 0, decoded 0, 0 MP) | videos 0 (media loaded 0) | in filtered 0 (media loaded 0) | 2 ms -
+20:47:36,101 app foreground -
+20:47:46,542 app background -
+20:48:23,920 app foreground -
+20:49:13,800 app background -
+20:56:03,421 app foreground -
+20:56:05,078 app background -
+20:57:38,431 app foreground -
+20:57:50,904 app background -
+
+== search ==
+07:54:56,874 url https://www.instagram.com/explore/search/
+07:54:56,913 navigate (preload) https://www.instagram.com/explore/search/
+07:54:57,613 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…fNKfUbla6J7N-f69t.js:1791:2125 < (anonymous)@…fNKfUbla6J7N-f69t.js:1791:2205 < bs@…fNKfUbla6J7N-f69t.js:953:102375 https://www.instagram.com/explore/search/
+07:54:57,727 first draw https://www.instagram.com/explore/search/
+07:54:57,733 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+07:54:58,000 scroll call input.focus () at y 0 → 0 | Ps@…fNKfUbla6J7N-f69t.js:953:104401 < Ku@…fNKfUbla6J7N-f69t.js:953:129132 < Ku@…fNKfUbla6J7N-f69t.js:953:128665 https://www.instagram.com/explore/search/
+07:54:59,796 tab home → messages -
+07:55:02,325 perf /explore/search/ | observer 8 runs (1.6/s), 2 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 3 runs, 1 ms | mutations 360 | stalls 1: 92ms@0.3s /explore/search/ -
+07:55:03,773 tab messages → home -
+07:55:05,390 tab home → profile -
+07:55:12,325 perf /explore/search/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+07:55:13,896 tab profile → home -
+07:55:36,586 app background -
+08:05:12,241 app foreground -
+08:05:17,592 perf /explore/search/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 1 runs, 0 ms | mutations 0 | stalls 2: 98ms@615.4s /explore/search/, 286ms@615.7s /explore/search/ -
+08:05:22,241 app background -
+09:51:37,940 web content process terminated (iOS) https://www.instagram.com/explore/search/
+09:51:37,977 app foreground -
+09:52:24,522 app background -
+09:52:34,061 app foreground -
+09:53:55,150 app background -
+09:55:01,646 app foreground -
+10:00:02,411 app background -
+10:22:15,300 app foreground -
+10:22:17,118 app background -
+10:44:50,902 app foreground -
+10:46:31,493 app background -
+11:03:17,775 app foreground -
+11:03:19,866 app background -
+11:48:26,752 app foreground -
+11:49:16,049 app background -
+11:53:14,967 app foreground -
+11:53:16,562 app background -
+13:17:05,530 app foreground -
+13:17:15,357 app background -
+14:21:27,940 app foreground -
+14:24:25,003 app background -
+14:29:27,651 app foreground -
+14:29:58,448 app background -
+14:31:11,499 app foreground -
+14:31:13,110 app background -
+15:08:05,545 app foreground -
+15:08:07,929 tab home → messages -
+15:08:24,148 app background -
+15:10:15,894 app foreground -
+15:10:18,026 app background -
+15:10:20,718 app foreground -
+15:10:26,610 app background -
+15:13:35,597 app foreground -
+15:13:51,743 app background -
+15:14:33,961 app foreground -
+15:14:47,227 app background -
+15:14:54,875 app foreground -
+15:15:13,871 app background -
+15:16:54,195 app foreground -
+15:17:30,320 app background -
+15:17:34,507 app foreground -
+15:17:37,880 app background -
+16:03:52,617 app foreground -
+16:03:54,986 app background -
+16:15:37,469 app foreground -
+16:15:41,273 tab messages → home -
+16:15:43,260 app background -
+16:56:27,492 app foreground -
+16:56:35,255 app background -
+16:58:55,424 app foreground -
+16:58:58,971 app background -
+16:58:59,326 app foreground -
+16:59:01,838 app background -
+16:59:02,201 app foreground -
+16:59:05,600 app background -
+20:47:36,101 app foreground -
+20:47:46,542 app background -
+20:48:23,920 app foreground -
+20:49:13,800 app background -
+20:56:03,421 app foreground -
+20:56:05,078 app background -
+20:57:38,431 app foreground -
+20:57:50,904 app background -
+
+== profile ==
+07:54:59,743 url https://www.instagram.com/adibonev/
+07:54:59,778 navigate (preload) https://www.instagram.com/adibonev/
+07:54:59,796 tab home → messages -
+07:55:00,489 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…7kejV2uTzvLCBtYGh.js:1791:2125 < (anonymous)@…7kejV2uTzvLCBtYGh.js:1791:2205 < bs@…7kejV2uTzvLCBtYGh.js:953:102375 https://www.instagram.com/adibonev/
+07:55:00,828 first draw https://www.instagram.com/adibonev/
+07:55:00,835 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+07:55:03,774 tab messages → home -
+07:55:05,257 perf /adibonev/ | observer 11 runs (2.2/s), 3 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 5 runs, 0 ms | mutations 382 | stalls 1: 107ms@2.6s /adibonev/ -
+07:55:05,390 tab home → profile -
+07:55:05,390 story check skipped (fresh) -
+07:55:05,406 url https://www.instagram.com/stories/adibonev/
+07:55:05,412 own story button: opened -
+07:55:05,728 scroll call div.focus {} at y 0 → 0 | d@…7kejV2uTzvLCBtYGh.js:664:234 < C@…7kejV2uTzvLCBtYGh.js:664:1351 < g@…7kejV2uTzvLCBtYGh.js:664:1094 https://www.instagram.com/stories/adibonev/
+07:55:05,728 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…7kejV2uTzvLCBtYGh.js:1791:2125 < (anonymous)@…7kejV2uTzvLCBtYGh.js:1791:2205 < bs@…7kejV2uTzvLCBtYGh.js:953:102375 https://www.instagram.com/stories/adibonev/
+07:55:05,728 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…7kejV2uTzvLCBtYGh.js:1791:2125 < (anonymous)@…7kejV2uTzvLCBtYGh.js:1791:2379 < bs@…7kejV2uTzvLCBtYGh.js:953:102375 https://www.instagram.com/stories/adibonev/
+07:55:07,478 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…7kejV2uTzvLCBtYGh.js:1791:2125 < (anonymous)@…7kejV2uTzvLCBtYGh.js:1791:2205 < bs@…7kejV2uTzvLCBtYGh.js:953:102375 https://www.instagram.com/stories/adibonev/
+07:55:07,488 dialog open https://www.instagram.com/stories/adibonev/
+07:55:07,885 scroll call window.scrollTo 0, -17 at y 0 → 0 | (anonymous)@…BJoNkagiEPggrDvvp.js:492:5043 < m@…7kejV2uTzvLCBtYGh.js:700:358 < d@…7kejV2uTzvLCBtYGh.js:700:255 https://www.instagram.com/stories/adibonev/
+07:55:09,539 scroll call window.scrollTo 0, -11 at y -17 → 0 | (anonymous)@…BJoNkagiEPggrDvvp.js:492:5043 < m@…7kejV2uTzvLCBtYGh.js:700:358 < d@…7kejV2uTzvLCBtYGh.js:700:255 https://www.instagram.com/stories/adibonev/
+07:55:10,258 perf /stories/adibonev/ | observer 13 runs (2.6/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 13 runs, 0 ms | mutations 92 | stalls 1: 89ms@5.3s /stories/adibonev/ -
+07:55:13,148 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…7kejV2uTzvLCBtYGh.js:1791:2125 < (anonymous)@…7kejV2uTzvLCBtYGh.js:1791:2205 < bs@…7kejV2uTzvLCBtYGh.js:953:102375 https://www.instagram.com/stories/adibonev/
+07:55:13,159 dialog closed https://www.instagram.com/stories/adibonev/
+07:55:13,895 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…7kejV2uTzvLCBtYGh.js:1791:2125 < (anonymous)@…7kejV2uTzvLCBtYGh.js:1791:2205 < bs@…7kejV2uTzvLCBtYGh.js:953:102375 https://www.instagram.com/stories/adibonev/
+07:55:13,896 url https://www.instagram.com/adibonev/
+07:55:13,896 tab profile → home -
+07:55:15,258 perf /adibonev/ | observer 4 runs (0.8/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, silenceDmSharedReel 0 | nav 4 runs, 0 ms | mutations 9 | stalls 3: 52ms@10.3s /stories/adibonev/, 69ms@13.7s /adibonev/, 103ms@13.8s /adibonev/ -
+07:55:36,586 app background -
+08:05:12,242 app foreground -
+08:05:17,715 perf /adibonev/ | observer 1 runs (0.2/s), 4 ms, max 4 ms | top ownStoryState 3, appBanner 0, silenceHiddenReels 0 | nav 1 runs, 0 ms | mutations 0 | stalls 1: 253ms@612.8s /adibonev/ -
+08:05:22,241 app background -
+09:51:37,958 web content process terminated (iOS) https://www.instagram.com/adibonev/
+09:51:37,977 app foreground -
+09:52:24,522 app background -
+09:52:34,061 app foreground -
+09:53:55,150 app background -
+09:55:01,646 app foreground -
+10:00:02,411 app background -
+10:22:15,301 app foreground -
+10:22:17,118 app background -
+10:44:50,902 app foreground -
+10:46:31,493 app background -
+11:03:17,775 app foreground -
+11:03:19,866 app background -
+11:48:26,752 app foreground -
+11:49:16,049 app background -
+11:53:14,967 app foreground -
+11:53:16,562 app background -
+13:17:05,530 app foreground -
+13:17:15,357 app background -
+14:21:27,940 app foreground -
+14:24:25,003 app background -
+14:29:27,651 app foreground -
+14:29:58,448 app background -
+14:31:11,499 app foreground -
+14:31:13,110 app background -
+15:08:05,545 app foreground -
+15:08:07,929 tab home → messages -
+15:08:24,148 app background -
+15:10:15,894 app foreground -
+15:10:18,026 app background -
+15:10:20,718 app foreground -
+15:10:26,610 app background -
+15:13:35,597 app foreground -
+15:13:51,743 app background -
+15:14:33,961 app foreground -
+15:14:47,227 app background -
+15:14:54,875 app foreground -
+15:15:13,871 app background -
+15:16:54,195 app foreground -
+15:17:30,320 app background -
+15:17:34,507 app foreground -
+15:17:37,880 app background -
+16:03:52,618 app foreground -
+16:03:54,986 app background -
+16:15:37,469 app foreground -
+16:15:41,274 tab messages → home -
+16:15:43,261 app background -
+16:56:27,492 app foreground -
+16:56:35,255 app background -
+16:58:55,424 app foreground -
+16:58:58,971 app background -
+16:58:59,326 app foreground -
+16:59:01,838 app background -
+16:59:02,201 app foreground -
+16:59:05,600 app background -
+20:47:36,101 app foreground -
+20:47:46,542 app background -
+20:48:23,920 app foreground -
+20:49:13,800 app background -
+20:56:03,421 app foreground -
+20:56:05,078 app background -
+20:57:38,431 app foreground -
+20:57:50,904 app background -
