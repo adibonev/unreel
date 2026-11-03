@@ -38,16 +38,35 @@ final class WebTab: NSObject {
     // Calls on inner scrollers (e.g. the story tray) can't move the page and aren't reported. Each
     // call goes to the filter script (isolated world, the only one that can reach the app) as an
     // "unreel-scroll-call" event on document, at most 30 per page, with the scroll position before
-    // and after and the first 3 stack frames of the caller.
+    // and after, the first 3 stack frames of the caller and whether a dialog is open; a last line says
+    // when the 30 are used up (until then, no call before a jump means there was none). Also, for
+    // Instagram's scroll reset with no URL change (build 67, 14:23:10): where focus goes, and the
+    // page's own history changes ("unreel-history", at most 30 per page): pushState, replaceState when
+    // it changes the URL, popstate.
     private static let scrollProbeScript = #"""
     (function() {
       let budget = 30;
+      let historyBudget = 30;
       const isPage = function(element) {
         return element === document.scrollingElement || element === document.documentElement || element === document.body;
       };
       const describe = function(element) {
         const role = element.getAttribute("role");
         return element.tagName.toLowerCase() + (role ? "[role=" + role + "]" : "");
+      };
+      const focusTarget = function(element) {
+        const tabIndex = element.getAttribute("tabindex");
+        return describe(element) + (tabIndex !== null ? "[tabindex=" + tabIndex + "]" : "") +
+          (element.closest('[role="dialog"]') ? " in a dialog" : "");
+      };
+      // The caller's first 3 frames after `skip` of the probe's own (this function included); each as
+      // function@…last 20 characters of the script URL:line:column (Instagram's file names are long
+      // hashes).
+      const frames = function(skip) {
+        return (new Error().stack || "").split("\n").slice(skip, skip + 3).map(function(frame) {
+          const match = /^(.*?)@(.*):(\d+):(\d+)$/.exec(frame);
+          return match ? (match[1] || "(anonymous)") + "@…" + match[2].slice(-20) + ":" + match[3] + ":" + match[4] : frame;
+        }).join(" < ");
       };
       // Calls `original`; reported while the budget lasts unless `api` is null.
       const call = function(original, self, args, api) {
@@ -57,20 +76,43 @@ final class WebTab: NSObject {
         const before = window.scrollY;
         const result = original.apply(self, args);
         budget -= 1;
-        // Skips this function and the wrapper; each frame as function@…last 20 characters of the
-        // script URL:line:column (Instagram's file names are long hashes).
-        const frames = (new Error().stack || "").split("\n").slice(2, 5).map(function(frame) {
-          const match = /^(.*?)@(.*):(\d+):(\d+)$/.exec(frame);
-          return match ? (match[1] || "(anonymous)") + "@…" + match[2].slice(-20) + ":" + match[3] + ":" + match[4] : frame;
-        });
         const value = Array.prototype.map.call(args, function(arg) {
           return typeof arg === "object" && arg !== null ? JSON.stringify(arg) : String(arg);
         }).join(", ");
         document.dispatchEvent(new CustomEvent("unreel-scroll-call", { detail:
-          api + " " + (value || "()") + " at y " + Math.round(before) + " → " + Math.round(window.scrollY) + " | " + frames.join(" < ")
+          api + " " + (value || "()") + " at y " + Math.round(before) + " → " + Math.round(window.scrollY) + " | " + frames(3) +
+          (document.querySelector('[role="dialog"]') ? " | dialog open" : "")
         }));
+        if (budget === 0) {
+          document.dispatchEvent(new CustomEvent("unreel-scroll-call", { detail: "(30 reported: later calls on this page aren't)" }));
+        }
         return result;
       };
+
+      const page = function() {
+        return location.pathname + location.search;
+      };
+      const reportHistory = function(text) {
+        if (historyBudget > 0) {
+          historyBudget -= 1;
+          document.dispatchEvent(new CustomEvent("unreel-history", { detail: text + " at y " + Math.round(window.scrollY) }));
+        }
+      };
+      for (const name of ["pushState", "replaceState"]) {
+        const original = History.prototype[name];
+        History.prototype[name] = function() {
+          const from = page();
+          const result = original.apply(this, arguments);
+          const to = page();
+          if (name === "pushState" || to !== from) {
+            reportHistory("history." + name + " " + from + " → " + to + (to === from ? " (same URL)" : "") + " | " + frames(2));
+          }
+          return result;
+        };
+      }
+      window.addEventListener("popstate", function() {
+        reportHistory("popstate → " + page());
+      });
 
       for (const name of ["scrollTo", "scroll", "scrollBy"]) {
         const onWindow = window[name];
@@ -92,7 +134,7 @@ final class WebTab: NSObject {
       }
       const focus = HTMLElement.prototype.focus;
       HTMLElement.prototype.focus = function(options) {
-        return call(focus, this, arguments, options && options.preventScroll ? null : describe(this) + ".focus");
+        return call(focus, this, arguments, options && options.preventScroll ? null : focusTarget(this) + ".focus");
       };
       const scrollTop = Object.getOwnPropertyDescriptor(Element.prototype, "scrollTop");
       Object.defineProperty(Element.prototype, "scrollTop", {
@@ -249,6 +291,10 @@ final class WebTab: NSObject {
     @ObservationIgnored private var urlObservation: NSKeyValueObservation?
     // Debug tool (until Phase 7): content inset changes in the URL log (see logNativeScroll).
     @ObservationIgnored private var insetObservation: NSKeyValueObservation?
+    // Debug tool (until Phase 7): the scroll view's own jumps, at most 100 per page (see logNativeJump).
+    @ObservationIgnored private var offsetObservation: NSKeyValueObservation?
+    @ObservationIgnored private var lastOffsetY: CGFloat = 0
+    @ObservationIgnored private var nativeJumpBudget = 100
     @ObservationIgnored private var leftPath: String?
     @ObservationIgnored private var lastFeedCorrection: Date?
     @ObservationIgnored private var feedCorrectionScheduled = false
@@ -344,6 +390,11 @@ final class WebTab: NSObject {
                 self.logNativeScroll("content inset top \(Int(old.top)) → \(Int(new.top)), bottom \(Int(old.bottom)) → \(Int(new.bottom))")
             }
         }
+        offsetObservation = webView.scrollView.observe(\.contentOffset, options: [.new]) { [weak self] scrollView, _ in
+            MainActor.assumeIsolated {
+                self?.logNativeJump(scrollView)
+            }
+        }
 
         // Instagram navigates in-page with pushState, which the navigation delegate doesn't see,
         // so blocked routes reached that way are left here.
@@ -413,6 +464,28 @@ final class WebTab: NSObject {
     // Instagram's scroll calls ("scroll call" lines) and WebKit's own.
     private func logNativeScroll(_ change: String) {
         log("native scroll: \(change) at y \(Int(webView.scrollView.contentOffset.y))", webView.url)
+    }
+
+    // Debug tool (until Phase 7): feed jumps with no scroll call and no change of the page's height
+    // (build 67: three times to exactly y 25515 while a fling went on, and from y 44456 to 0 right
+    // after a return to the app). The scroll view's own jumps (more than half a screen between two
+    // offset updates, no finger down), to compare with the page's "scroll jump" lines by time: the
+    // side that moves first started it.
+    private func logNativeJump(_ scrollView: UIScrollView) {
+        let y = scrollView.contentOffset.y
+        let previous = lastOffsetY
+        lastOffsetY = y
+        guard abs(y - previous) > scrollView.bounds.height / 2, !scrollView.isTracking, nativeJumpBudget > 0 else { return }
+        nativeJumpBudget -= 1
+        log("native scroll jump \(Int(y - previous))px at y \(Int(previous)) | \(nativeScrollState())", webView.url)
+    }
+
+    // Debug tool (until Phase 7): the scroll view as UIKit sees it.
+    private func nativeScrollState() -> String {
+        let scrollView = webView.scrollView
+        let motion = scrollView.isTracking ? "finger down" : (scrollView.isDecelerating ? "decelerating" : "still")
+        return "native y \(Int(scrollView.contentOffset.y)), \(motion), content height \(Int(scrollView.contentSize.height)), "
+            + "view height \(Int(scrollView.bounds.height))"
     }
 
     // Debug tool (until Phase 7).
@@ -660,7 +733,8 @@ final class WebTab: NSObject {
             }
         case "log":
             if let text = body["text"] as? String {
-                log(text, webView.url)
+                // Debug tool (until Phase 7): the scroll view's state with every page-side scroll jump.
+                log(text.hasPrefix("scroll jump") ? text + " | " + nativeScrollState() : text, webView.url)
             }
         case "openOwnStory":
             store.openOwnStoryViaProfile()
@@ -904,6 +978,7 @@ extension WebTab: WKNavigationDelegate {
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        nativeJumpBudget = 100
         logPageEnvironment()
         if let pending = pendingOwnStory {
             pendingOwnStory = nil

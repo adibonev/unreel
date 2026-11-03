@@ -956,6 +956,9 @@ const watchFeedArticles = (function () {
   document.addEventListener("unreel-scroll-call", function (event) {
     postToApp({ type: "log", text: "scroll call " + event.detail });
   });
+  document.addEventListener("unreel-history", function (event) {
+    postToApp({ type: "log", text: event.detail });
+  });
   window.addEventListener("scroll", function () {
     if (!onFeed()) {
       return;

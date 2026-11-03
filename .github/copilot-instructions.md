@@ -86,7 +86,7 @@ Selector rules (critical — the app is worldwide):
 - `DeviceActivityMonitor` extension (`com.adi.unreel.monitor`): repeating 00:00–23:59 schedule, event threshold ~2–3 min of real-Instagram use = the automation was removed → apply `ManagedSettingsStore().shield.applications`. Make handlers idempotent; re-call `startMonitoring` on each app launch; keep the extension tiny (≈6 MB memory limit).
 - Shield extensions: `ShieldConfiguration` (`.shieldconfig`) for our custom shield look; `ShieldAction` (`.shieldaction`) — a shield button cannot open our app (only `.none/.close/.defer`), so it posts a local notification "Open Unreel".
 - Shielded apps get their notifications muted by iOS — that's why the shield is only the penalty, never the normal path.
-- `denyAppRemoval` while protection is on (works under `.individual`, our own app stays deletable by design).
+- No `denyAppRemoval` (owner decision 2026-11-03): it would stop deleting every app on the phone, and we never restrict other apps.
 - **Browser hole**: instagram.com in Safari/Chrome bypasses the Shortcuts redirect. Use the Screen Time web-domain shield for instagram.com — but first verify on device it does not also block Unreel's own WKWebView (all iOS browsers use WebKit). Fallback: monitor the web domain with DeviceActivity and shield browsers only as a penalty. See `docs/PLAN.md` open questions.
 
 ### 2.5 PIN, toggles, 48h unlock
@@ -109,7 +109,7 @@ Selector rules (critical — the app is worldwide):
 - Products: `com.adi.unreel.monthly`, `com.adi.unreel.yearly` (group "Pro", 7-day free trial each), `com.adi.unreel.lifetime` (non-consumable, no trial possible).
 - Custom paywall (SubscriptionStoreView can't show the lifetime purchase well). Shown at the end of onboarding, after the user has seen Instagram without Reels.
 - Always listen to `Transaction.updates`; entitlement from `Transaction.currentEntitlements`; Restore button required; no "free trial toggle" UI (rejected since 2026); clear billed amounts.
-- On trial expiry without purchase: lift shield + denyAppRemoval and tell the user how to remove the automation. Never hold their Instagram hostage.
+- On trial expiry without purchase: lift the shield and tell the user how to remove the automation. Never hold their Instagram hostage.
 - Paid feature = the product as a whole, never "Screen Time blocking" itself (guideline 4.10).
 - Test with a `.storekit` configuration file and sandbox.
 - App Store Connect has **no Bulgarian** metadata localization, so `product.displayName`/`description` come back in English for Bulgarian users. In the paywall show **our own** localized plan names/descriptions from the String Catalog; take only `displayPrice` (and period/trial info) from StoreKit.
