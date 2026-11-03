@@ -92,6 +92,9 @@ final class FilterTests: XCTestCase {
         let reelsInDMs = await FilterEngine.load(togglesOn: [.reelsInDMs, .stories])
         let storiesOff = await FilterEngine.load(togglesOn: [])
         let reelBubble = #"div[role="article"]:has(svg path[d^="M22.942 7.464"])"#
+        // In home-following-top.html articles #0 and #2 are Reels, collapsed whole (opacity 0) by
+        // feedReelPost; the ring is checked on the post that isn't one.
+        let post = #"article:not(:has(a[href*="/reel/"], a[href^="/reels/audio/"]))"#
         let cases: [(name: String, filters: FilterEngine, expectation: Expectation)] = [
             ("dm-thread-reel-open.html", reelsInDMs, Expectation(
                 hidden: [#"[data-reel-type="suggested"]"#, #"div:has(> [data-reel-type="reshared"]) ~ div"#],
@@ -103,8 +106,8 @@ final class FilterTests: XCTestCase {
             )),
             // The story ring is hidden, the avatar in it isn't.
             ("home-following-top.html", storiesOff, Expectation(
-                hidden: [#"[data-pagelet="story_tray"]"#, #"article [role="button"] > canvas"#],
-                visible: ["header", #"article [role="button"] > span[role="link"]"#], counts: nil, inLayout: nil, ownStory: nil, leaves: false
+                hidden: [#"[data-pagelet="story_tray"]"#, post + #" [role="button"] > canvas"#],
+                visible: ["header", post + #" [role="button"] > span[role="link"]"#], counts: [post: 1], inLayout: nil, ownStory: nil, leaves: false
             )),
             ("profile.html", storiesOff, Expectation(
                 hidden: [#"a[href^="/stories/highlights/"]"#, #"main header [role="button"] > canvas"#],
@@ -214,7 +217,9 @@ final class FilterTests: XCTestCase {
             let page = await load(html: html, baseURL: baseURL, filters: filters)
             let result = try await page.webView.callAsyncJavaScript(
                 """
-                const avatar = document.querySelector('article [role="button"]:has(> canvas), main header [role="button"]:has(> canvas)');
+                // A post that isn't a Reel (Reels are collapsed whole), or the profile picture.
+                const post = 'article:not(:has(a[href*="/reel/"], a[href^="/reels/audio/"]))';
+                const avatar = document.querySelector(post + ' [role="button"]:has(> canvas), main header [role="button"]:has(> canvas)');
                 if (!avatar) return { error: "no avatar" };
                 let opened = null;
                 let instagramSees = false;

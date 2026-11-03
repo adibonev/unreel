@@ -70,7 +70,7 @@ final class Protection {
         if isStopped {
             return .stopped
         }
-        switch authorization {
+        return switch authorization {
         case .approved: hasOneApp && !hasCategories && hasWebsite ? .on : .notSetUp
         case .denied: .off
         default: isSettled ? (wasApproved ? .off : .notSetUp) : .checking
