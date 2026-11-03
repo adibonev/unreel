@@ -26,6 +26,7 @@ final class BrowserStore {
     private static let ownStoryReadAtKey = "ownStoryReadAt"
     private static let appGroupDefaults = UserDefaults(suiteName: "group.com.adi.unreel")
     private static let preloadOrder: [Tab] = [.messages, .search, .profile]
+    private static let dmBadgeDelay: TimeInterval = 2
 
     private(set) var selectedTab: Tab = .home
     private(set) var webTabs: [Tab: WebTab] = [:]
@@ -33,6 +34,8 @@ final class BrowserStore {
     // From the pages with Instagram's nav (Home, Search, Profile; the inbox and chats have none). Each
     // page reports only its own changes, so the latest report wins.
     private(set) var dmBadge = DMBadge.none
+    // The latest report while it waits to be shown (see didReadDMBadge).
+    @ObservationIgnored private var pendingDMBadge: (text: String, badge: DMBadge, since: Date)?
 
     // Whether you have an active story; read from your profile in the Profile tab, nil while unknown.
     // At launch it's the last read if that's under 24 h old (a story's lifetime), so Home's circle
@@ -180,15 +183,45 @@ final class BrowserStore {
         schedulePreload()
     }
 
-    func didReadDMBadge(_ badge: String, from tab: Tab) {
-        webTabs[.home]?.logEvent("dm badge: \(badge) (\(tab.rawValue))")
-        let newBadge: DMBadge = switch badge {
+    // A message arriving in the chat on screen counts as unread in Instagram's nav for 0.3–1.6 s
+    // before Instagram marks it read (build 67, also on some foregrounds). So a new or higher badge
+    // is shown only once it has stayed for 2 s; a lower one (a chat read) at once.
+    func didReadDMBadge(_ text: String, from tab: Tab) {
+        webTabs[.home]?.logEvent("dm badge: \(text) (\(tab.rawValue))")
+        let badge: DMBadge = switch text {
         case "none": .none
         case "dot": .dot
-        default: .count(badge)
+        default: .count(text)
         }
-        if newBadge != dmBadge {
-            dmBadge = newBadge
+        if let pending = pendingDMBadge {
+            guard badge != pending.badge else { return }
+            pendingDMBadge = nil
+            if Self.rank(badge) <= Self.rank(dmBadge) {
+                let milliseconds = Int(Date.now.timeIntervalSince(pending.since) * 1000)
+                webTabs[.home]?.logEvent("dm badge: \(pending.text) ignored, gone after \(milliseconds) ms")
+            }
+        }
+        if Self.rank(badge) > Self.rank(dmBadge) {
+            let since = Date.now
+            pendingDMBadge = (text, badge, since)
+            DispatchQueue.main.asyncAfter(deadline: .now() + Self.dmBadgeDelay) { [weak self] in
+                MainActor.assumeIsolated {
+                    guard let self, let pending = self.pendingDMBadge, pending.since == since else { return }
+                    self.pendingDMBadge = nil
+                    self.dmBadge = pending.badge
+                }
+            }
+        } else if badge != dmBadge {
+            dmBadge = badge
+        }
+    }
+
+    // For the delay: none 0, a dot 1 (at least one unread), else the count ("9+" as 9).
+    private static func rank(_ badge: DMBadge) -> Int {
+        switch badge {
+        case .none: 0
+        case .dot: 1
+        case .count(let text): Int(text.filter { $0 != "+" }) ?? 1
         }
     }
 

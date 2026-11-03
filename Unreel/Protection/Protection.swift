@@ -101,12 +101,12 @@ final class Protection {
     func requestAuthorization() async {
         guard !isRequestingAuthorization else { return }
         isRequestingAuthorization = true
-        defer { isRequestingAuthorization = false }
         do {
             try await AuthorizationCenter.shared.requestAuthorization(for: .individual)
         } catch {
             HomeLog.write("protection: Screen Time request failed: \(error)")
         }
+        isRequestingAuthorization = false
         refresh()
     }
 
@@ -212,7 +212,9 @@ final class Protection {
 
     // The monitor runs while protection is on. Checked on every launch and foreground and when the
     // status or the selection changes; starting it again would restart its count, so it starts only
-    // when it isn't running with the current setup.
+    // when it isn't running with the current setup. Not while iOS asks for Screen Time access: the
+    // approval arrives during the request, and build 67 started at that moment and again when the
+    // request returned (the activity wasn't listed then), so it starts once the request is done.
     private func updateMonitoring() {
         let center = DeviceActivityCenter()
         let isRunning = center.activities.contains(Penalty.activity)
@@ -220,7 +222,8 @@ final class Protection {
         case .checking:
             return
         case .on:
-            guard !isRunning || Self.defaults?.string(forKey: Penalty.setupKey) != Penalty.setup else { return }
+            guard !isRequestingAuthorization,
+                  !isRunning || Self.defaults?.string(forKey: Penalty.setupKey) != Penalty.setup else { return }
             startMonitoring(center)
         case .notSetUp, .off:
             guard isRunning else { return }
