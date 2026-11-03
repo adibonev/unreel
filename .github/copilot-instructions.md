@@ -91,11 +91,11 @@ Selector rules (critical — the app is worldwide):
 
 ### 2.5 PIN, toggles, 48h unlock (owner decisions 2026-11-03)
 - The PIN is **optional**: 4 digits, chosen by another person; store only a salted PBKDF2 hash in the Keychain (access group via App Group if extensions need it). 5 wrong attempts → PIN entry locked for 1 hour.
-- Keychain usually survives reinstall but Apple doesn't guarantee it — don't build security on that.
+- Keychain usually survives reinstall but Apple doesn't guarantee it — don't build security on that. A reinstall starts over (owner, 2026-11-03): the first launch after a fresh install (no App Group marker yet) deletes any PIN and attempt count left in the Keychain. The lockout's hour uses the same trusted time as the 48 h.
 - **Rule for every setting**: a stricter change is always free (no PIN). A less strict change needs the PIN, or without it (no PIN set, or the user doesn't have it) takes effect after 48 hours. A pending change shows its countdown and can be cancelled at any time. Less strict = turning a toggle on, changing or removing the PIN, stopping protection. Forgot the PIN → the 48-hour path.
 - Toggles (filters.json rules marked `"pinToggle"` are lifted while their toggle is on):
   - "Reels sent in DMs": off by default. On → a reel shared in a DM plays as that one reel only, no swiping to the next.
-  - "Stories": on by default. Off hides the story tray, profile highlights and the story viewer (posting a story still works); turning it back on needs the PIN or 48 h.
+  - "Stories": on by default. Off hides the story tray, profile highlights and the story viewer, your own stories too (posting a story still works); turning it back on needs the PIN or 48 h.
   - Reels everywhere else: always blocked, no toggle. No "suggested posts" toggle: the feed is Following only and For you stays locked for good.
 - "Stop protection": with the PIN immediate; without it 48 hours. When it ends: stop the monitor, lift the shield, turn off the web filter, and tell the user how to remove the Shortcuts automation. Unreel itself keeps hiding Reels.
 - 48 h uses trusted time (an HTTPS Date header is enough for v1) + monotonic uptime, so changing the device clock doesn't shorten it. Warn about the 48h rule clearly in onboarding and on the paywall.
