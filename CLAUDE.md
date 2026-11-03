@@ -5,7 +5,9 @@ Full agent instructions: `.github/copilot-instructions.md`. Phase plan: `docs/PL
 ## Product (decided)
 - iOS 17+, Swift + SwiftUI. Instagram first; Facebook/YouTube later.
 - instagram.com in one long-lived WKWebView; Reels always blocked (no toggle).
-- Toggles behind a PIN held by another person: Reels sent in DMs (single reel, no swipe to next), Stories, suggested posts. 48h delayed unlock without the PIN.
+- Optional 4-digit PIN held by another person (salted PBKDF2 hash in the Keychain; 5 wrong → locked 1 h). Every setting: stricter = free; less strict (a toggle on, changing/removing the PIN, stopping protection) = the PIN, or 48h without it (trusted time); a pending change shows its countdown and can be cancelled.
+- PIN toggles: "Reels sent in DMs" (off by default; that one reel only, no swipe to next) and "Stories" (on by default). No "suggested posts" toggle: Following only, For you locked for good.
+- Stop protection: PIN = immediate, else 48h with a "you'll lose your N-day streak" prompt on every open; at the end the monitor, shield and web filter go and the user is told how to remove the automation (Reels stay hidden in Unreel). Streak "days protected": a day counts when protection was on all day; resets on stop or reinstall; device only.
 - Redirect from the real Instagram via a Shortcuts automation (keeps notifications). Screen Time (FamilyControls `.individual`) is only the penalty: DeviceActivity detects real-Instagram use → shield.
 - Deleting Unreel can't be blocked on iOS (we won't restrict other apps); leaving is made costly instead: "days protected" streak, 48h cool-off with streak-loss prompt, full re-onboarding after reinstall.
 - Worldwide. English is the base language; also bg, de, es, fr, pt-BR. No hardcoded user-facing strings — String Catalog only. Filters must never depend on UI text (localized aria-labels).

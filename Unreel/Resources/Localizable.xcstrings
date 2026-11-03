@@ -11,6 +11,26 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "**Executar Imediatamente** está escolhido e **Notificar ao Executar** está desativado." } }
       }
     },
+    "A PIN is set." : {
+      "comment" : "Protection screen: status when a PIN is set.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Зададен е ПИН код." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Eine PIN ist festgelegt." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Hay un PIN configurado." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Un code PIN est défini." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Um PIN está definido." } }
+      }
+    },
+    "A reel someone sends you plays on its own, without the next ones." : {
+      "comment" : "Protection screen: what the \"Reels sent in DMs\" toggle allows: only that one reel plays, no swiping on to the next reels.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Пуска се само изпратеният ви reel, без следващите." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nur das Reel, das dir jemand schickt, wird abgespielt – ohne die nächsten." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Solo se reproduce el reel que alguien te envía, sin los siguientes." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Seul le reel qu’on vous envoie est lu, sans les suivants." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Só o reel que alguém envia para você é reproduzido, sem os próximos." } }
+      }
+    },
     "All filters off" : {
       "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
@@ -25,6 +45,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Permitir acesso ao Tempo de Uso" } }
       }
     },
+    "Allowed" : {
+      "comment" : "Protection screen: section header for the PIN toggles (what Unreel allows on Instagram).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Разрешено" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Erlaubt" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Permitido" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Autorisé" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Permitido" } }
+      }
+    },
     "Back in %@ s." : {
       "comment" : "Redirect test result: seconds from the test start until the automation opened Unreel (e.g. 1.4).",
       "localizations" : {
@@ -33,6 +63,26 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "De vuelta en %@ s." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "De retour en %@ s." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "De volta em %@ s." } }
+      }
+    },
+    "Cancel" : {
+      "comment" : "PIN screen: closes it without changing anything.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отказ" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Abbrechen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cancelar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Annuler" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cancelar" } }
+      }
+    },
+    "Change PIN" : {
+      "comment" : "Protection screen: button; asks for the current PIN, then a new one.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Смяна на ПИН кода" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "PIN ändern" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cambiar PIN" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Modifier le code PIN" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Alterar PIN" } }
       }
     },
     "Check that:" : {
@@ -53,6 +103,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Elegir Instagram e instagram.com" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Choisir Instagram et instagram.com" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolher Instagram e instagram.com" } }
+      }
+    },
+    "Choose a new 4-digit PIN" : {
+      "comment" : "PIN screen: header above the PIN field when choosing a PIN.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Изберете нов 4-цифрен ПИН код" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Neue 4-stellige PIN wählen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige un PIN nuevo de 4 dígitos" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Choisissez un nouveau code PIN à 4 chiffres" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolha um novo PIN de 4 dígitos" } }
       }
     },
     "Close" : {
@@ -93,6 +153,26 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "OK" } }
       }
     },
+    "Enter the PIN" : {
+      "comment" : "PIN screen: header above the PIN field.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Въведете ПИН кода" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "PIN eingeben" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Introduce el PIN" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Saisissez le code PIN" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Digite o PIN" } }
+      }
+    },
+    "Enter the new PIN again" : {
+      "comment" : "PIN screen: header above the PIN field, confirming a new PIN.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Въведете новия ПИН код отново" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Neue PIN noch einmal eingeben" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Vuelve a introducir el PIN nuevo" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Saisissez à nouveau le nouveau code PIN" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Digite o novo PIN de novo" } }
+      }
+    },
     "Filter debug" : {
       "comment" : "Debug tool title; removed before App Store submission.",
       "shouldTranslate" : false
@@ -100,6 +180,16 @@
     "Following correction" : {
       "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
+    },
+    "Hand the phone to someone you trust: they choose the 4 digits and keep them." : {
+      "comment" : "PIN screen: hint when choosing a new PIN. The person who chooses it keeps it; the user doesn't know it.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Дайте телефона на човек, на когото имате доверие: той избира 4-те цифри и ги пази." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Gib das Telefon jemandem, dem du vertraust: Diese Person wählt die 4 Ziffern und behält sie." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Dale el teléfono a alguien de confianza: esa persona elige los 4 dígitos y los guarda." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Confiez le téléphone à une personne de confiance : elle choisit les 4 chiffres et les garde." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entregue o celular a alguém de confiança: essa pessoa escolhe os 4 dígitos e os guarda." } }
+      }
     },
     "Home" : {
       "comment" : "Tab bar: Instagram home feed.",
@@ -109,6 +199,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Inicio" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Accueil" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Início" } }
+      }
+    },
+    "I don't have the PIN" : {
+      "comment" : "PIN screen: button; without the PIN the change takes 48 hours.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Нямам ПИН кода" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Ich habe die PIN nicht" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No tengo el PIN" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Je n’ai pas le code PIN" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não tenho o PIN" } }
       }
     },
     "Instagram isn't installed" : {
@@ -179,6 +279,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mensagens" } }
       }
     },
+    "No PIN is set." : {
+      "comment" : "Protection screen: status when no PIN is set (the PIN is optional).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Няма зададен ПИН код." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Keine PIN festgelegt." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No hay ningún PIN configurado." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun code PIN défini." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhum PIN definido." } }
+      }
+    },
     "No products found" : {
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Няма намерени продукти" } },
@@ -186,6 +296,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "No se encontraron productos" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun produit trouvé" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhum produto encontrado" } }
+      }
+    },
+    "Off hides the story tray, highlights and stories." : {
+      "comment" : "Protection screen: what turning the Stories toggle off does. Story tray = the row of story circles at the top of the feed; highlights = saved stories on profiles (use Instagram's terms in this language).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Когато е изключено, скрива реда с истории, акцентите и историите." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Aus blendet die Story-Leiste, Highlights und Stories aus." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Desactivado oculta la barra de historias, las historias destacadas y las historias." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Désactivé, masque la barre des stories, les stories à la une et les stories." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Desativado oculta a barra de stories, os destaques e os stories." } }
       }
     },
     "Open Unreel" : {
@@ -206,6 +326,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Abre la app **Atajos** y toca **Automatización** en la parte inferior." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrez l’app **Raccourcis** et touchez **Automatisation** en bas." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abra o app **Atalhos** e toque em **Automação** na parte inferior." } }
+      }
+    },
+    "Optional. Someone you trust chooses the PIN and keeps it." : {
+      "comment" : "Protection screen: footer of the PIN section. Another person chooses the PIN; the user doesn't know it.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "По избор. ПИН кода избира и пази човек, на когото имате доверие." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Optional. Jemand, dem du vertraust, wählt die PIN und behält sie." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Opcional. Alguien de confianza elige el PIN y lo guarda." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Facultatif. Une personne de confiance choisit le code PIN et le garde." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Opcional. Alguém de confiança escolhe o PIN e o guarda." } }
       }
     },
     "Preload tabs" : {
@@ -275,6 +405,26 @@
     "Redirect setup" : {
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
+    },
+    "Reels sent in DMs" : {
+      "comment" : "Protection screen, PIN toggle: watching a reel someone sent in a direct message. Reels is Instagram's feature name.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Reels, изпратени в съобщения" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "In Nachrichten gesendete Reels" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reels enviados por mensaje" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Reels envoyés en message" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reels enviados por mensagem" } }
+      }
+    },
+    "Remove PIN" : {
+      "comment" : "Protection screen: button; asks for the current PIN, then removes it.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Премахване на ПИН кода" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "PIN entfernen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Quitar PIN" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Supprimer le code PIN" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Remover PIN" } }
+      }
     },
     "Screen Time" : {
       "comment" : "Protection screen: section header; Apple's Screen Time feature, use its name in this language.",
@@ -346,6 +496,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Selecione exatamente um app: Instagram." } }
       }
     },
+    "Set PIN" : {
+      "comment" : "Protection screen: button to choose a PIN when there is none.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Задаване на ПИН код" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "PIN festlegen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Configurar PIN" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Définir un code PIN" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Definir PIN" } }
+      }
+    },
     "Set up the automation" : {
       "comment" : "Redirect screen: section header above the numbered steps.",
       "localizations" : {
@@ -384,12 +544,26 @@
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
     },
+    "Stories" : {
+      "comment" : "Protection screen, PIN toggle: Instagram Stories (use Instagram's name for them in this language).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Истории" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Stories" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Historias" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Stories" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Stories" } }
+      }
+    },
     "Switches" : {
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
     },
     "Switches apply after you force quit Unreel." : {
       "comment" : "Debug tool hint; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
+    "Takes 48 hours" : {
+      "comment" : "Placeholder until Phase 5b builds the 48-hour path; removed then.",
       "shouldTranslate" : false
     },
     "Tap **+** (or **New Automation**), then choose **App**." : {
@@ -496,6 +670,36 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Falta o site instagram.com. No seletor, busque instagram.com e selecione." } }
       }
     },
+    "The two PINs don't match. Choose again." : {
+      "comment" : "PIN screen: the new PIN and its confirmation differ.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Двата ПИН кода не съвпадат. Изберете отново." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die beiden PINs stimmen nicht überein. Wähle noch einmal." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Los dos PIN no coinciden. Elige de nuevo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les deux codes PIN ne correspondent pas. Choisissez à nouveau." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Os dois PINs não coincidem. Escolha de novo." } }
+      }
+    },
+    "Too many wrong attempts. Try again at %@." : {
+      "comment" : "PIN screen: after 5 wrong PINs the PIN can't be entered for 1 hour. %@ is a time of day, e.g. 15:42.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Твърде много грешни опити. Опитайте отново в %@." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zu viele falsche Versuche. Versuche es um %@ wieder." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Demasiados intentos incorrectos. Vuelve a intentarlo a las %@." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Trop de tentatives erronées. Réessayez à %@." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Muitas tentativas erradas. Tente de novo às %@." } }
+      }
+    },
+    "Turning something off works right away. Turning it back on needs the PIN, or takes 48 hours without it." : {
+      "comment" : "Protection screen: footer of the PIN toggles.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Изключването става веднага. Включването отново изисква ПИН кода или отнема 48 часа без него." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Ausschalten wirkt sofort. Wieder einschalten braucht die PIN oder dauert ohne sie 48 Stunden." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Desactivar algo funciona al instante. Volver a activarlo requiere el PIN o, sin él, tarda 48 horas." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Désactiver prend effet immédiatement. Réactiver demande le code PIN, ou prend 48 heures sans lui." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Desativar vale na hora. Reativar exige o PIN ou, sem ele, leva 48 horas." } }
+      }
+    },
     "Unreel" : {
       "shouldTranslate" : false
     },
@@ -529,6 +733,10 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Quando você abre o Instagram, o Unreel abre no lugar. O Instagram continua no seu iPhone, então as notificações dele continuam chegando." } }
       }
     },
+    "Without the PIN, this change takes 48 hours. Coming in 5b." : {
+      "comment" : "Placeholder until Phase 5b builds the 48-hour path; removed then.",
+      "shouldTranslate" : false
+    },
     "Works!" : {
       "comment" : "Redirect test result: the automation brought you back in time.",
       "localizations" : {
@@ -537,6 +745,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "¡Funciona!" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ça marche !" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Funciona!" } }
+      }
+    },
+    "Wrong PIN. Attempts left: %lld" : {
+      "comment" : "PIN screen: a wrong PIN. %lld is how many attempts are left before a 1-hour lock (1–4).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Грешен ПИН код. Оставащи опити: %lld" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Falsche PIN. Verbleibende Versuche: %lld" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "PIN incorrecto. Intentos restantes: %lld" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Code PIN incorrect. Tentatives restantes : %lld" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "PIN incorreto. Tentativas restantes: %lld" } }
       }
     },
     "Wrong action" : {

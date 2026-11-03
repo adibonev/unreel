@@ -32,7 +32,10 @@
     {"id": "inboxBack", "selector": "[role=\"navigation\"]:has(a[href=\"/direct/new/\"]) [role=\"button\"]:has(> div > span > svg polyline)", "path": "^/direct/"},
     {"id": "dmSentReel", "selector": "div[role=\"article\"]:has(svg path[d^=\"M22.942 7.464\"])", "collapse": true, "pinToggle": "reelsInDMs", "path": "^/direct/"},
     {"id": "dmSharedReel", "selector": "[data-reel-type=\"reshared\"]", "pinToggle": "reelsInDMs", "path": "^/direct/"},
-    {"id": "dmSuggestedReels", "selector": "[data-reel-type=\"suggested\"]", "path": "^/direct/"}
+    {"id": "dmSuggestedReels", "selector": "[data-reel-type=\"suggested\"]", "path": "^/direct/"},
+    {"id": "dmReelPlayerNext", "selector": "div:has(> [data-reel-type=\"reshared\"]) ~ div", "path": "^/direct/"},
+    {"id": "storyTray", "selector": "[data-pagelet=\"story_tray\"]", "pinToggle": "stories", "path": "^/$"},
+    {"id": "profileHighlights", "selector": "section:has(> div[role=\"menu\"] a[href^=\"/stories/highlights/\"])", "pinToggle": "stories", "path": "^/(?!direct/|explore/|stories/|p/|reels?/|accounts/)[^/]+/"}
   ],
   "observer": [
     {
@@ -100,6 +103,9 @@
       "^/[^/]+/reels?(/|$)",
       "^/explore(/|$)"
     ],
+    "pinToggleBlock": {
+      "stories": ["^/stories/(?!create/)"]
+    },
     "blockedSchemes": [
       "instagram",
       "itms",

@@ -78,14 +78,53 @@ final class FilterTests: XCTestCase {
         XCTAssertFalse(expectations.isEmpty)
 
         for (name, expectation) in expectations.sorted(by: { $0.key < $1.key }) {
-            var html = try String(contentsOf: fixtures.appendingPathComponent(name), encoding: .utf8)
-            // Captures are taken with the filters on; drop our own marks so the test starts clean.
-            html = html.replacingOccurrences(of: #" data-unreel-hidden="[^"]*""#, with: "", options: .regularExpression)
-            let pathRange = try XCTUnwrap(html.range(of: #"(?<=<!-- )\S+(?= -->)"#, options: .regularExpression), name)
-            let baseURL = try XCTUnwrap(URL(string: "https://www.instagram.com" + html[pathRange]))
-
+            let (html, baseURL) = try fixture(name)
             let errors = try await check(html: html, baseURL: baseURL, expectation: expectation, filters: filters)
             XCTAssertEqual(errors, [], name)
+        }
+    }
+
+    // Phase 5: the PIN toggles. "Reels sent in DMs" on shows only the shared reel in Instagram's DM
+    // reel player (dm-thread-reel-open.html: the shared reel, then its suggested reels and a loader for
+    // more): everything after the shared one stays hidden and the player isn't closed. "Stories" off
+    // hides the tray and profile highlights and blocks the story viewer, never posting a story.
+    func testPINToggles() async throws {
+        let reelsInDMs = await FilterEngine.load(togglesOn: [.reelsInDMs, .stories])
+        let storiesOff = await FilterEngine.load(togglesOn: [])
+        let reelBubble = #"div[role="article"]:has(svg path[d^="M22.942 7.464"])"#
+        let cases: [(name: String, filters: FilterEngine, expectation: Expectation)] = [
+            ("dm-thread-reel-open.html", reelsInDMs, Expectation(
+                hidden: [#"[data-reel-type="suggested"]"#, #"div:has(> [data-reel-type="reshared"]) ~ div"#],
+                visible: [#"[data-reel-type="reshared"] video"#, #"[data-reel-type="reshared"] textarea"#],
+                counts: ["[data-unreel-clicked]": 0], inLayout: nil, ownStory: nil, leaves: false
+            )),
+            ("dm-thread.html", reelsInDMs, Expectation(
+                hidden: [], visible: [reelBubble, "textarea"], counts: [reelBubble: 2], inLayout: nil, ownStory: nil, leaves: false
+            )),
+            ("home-following-top.html", storiesOff, Expectation(
+                hidden: [#"[data-pagelet="story_tray"]"#], visible: ["header"], counts: nil, inLayout: nil, ownStory: nil, leaves: false
+            )),
+            ("profile.html", storiesOff, Expectation(
+                hidden: [#"a[href^="/stories/highlights/"]"#], visible: ["main", #"a[href^="/user/p/"]"#],
+                counts: nil, inLayout: nil, ownStory: nil, leaves: false
+            )),
+        ]
+        for (name, filters, expectation) in cases {
+            let (html, baseURL) = try fixture(name)
+            let errors = try await check(html: html, baseURL: baseURL, expectation: expectation, filters: filters)
+            XCTAssertEqual(errors, [], name)
+        }
+
+        for path in ["/stories/user/1/", "/stories/highlights/1/"] {
+            XCTAssertTrue(storiesOff.blocksRoute(path), path)
+            XCTAssertFalse(reelsInDMs.blocksRoute(path), path)
+        }
+        for path in ["/stories/create/", "/create/story/", "/", "/user/", "/direct/t/1/"] {
+            XCTAssertFalse(storiesOff.blocksRoute(path), path)
+        }
+        // Reels stay blocked whatever the toggles.
+        for path in ["/reels/", "/reel/abc/", "/user/reels/"] {
+            XCTAssertTrue(reelsInDMs.blocksRoute(path), path)
         }
     }
 
@@ -154,6 +193,17 @@ final class FilterTests: XCTestCase {
             XCTAssertEqual(badge as? String, expected, name)
             XCTAssertEqual(page.recorder.dmBadge, reported, name)
         }
+    }
+
+    // A capture and its page's URL (in its first comment). Captures are taken with the filters on;
+    // our own marks are dropped so the test starts clean.
+    private func fixture(_ name: String) throws -> (html: String, baseURL: URL) {
+        let fixtures = try XCTUnwrap(Bundle(for: FilterTests.self).url(forResource: "Fixtures", withExtension: nil))
+        let html = try String(contentsOf: fixtures.appendingPathComponent(name), encoding: .utf8)
+            .replacingOccurrences(of: #" data-unreel-hidden="[^"]*""#, with: "", options: .regularExpression)
+        let pathRange = try XCTUnwrap(html.range(of: #"(?<=<!-- )\S+(?= -->)"#, options: .regularExpression), name)
+        let baseURL = try XCTUnwrap(URL(string: "https://www.instagram.com" + html[pathRange]))
+        return (html, baseURL)
     }
 
     @MainActor

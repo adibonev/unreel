@@ -15,6 +15,8 @@ final class FilterEngine {
             let block: [String]
             let blockedSchemes: [String]
             let blockedHosts: [String]
+            // Blocked while the PIN toggle of that name is off.
+            let pinToggleBlock: [String: [String]]
         }
 
         let css: [ScriptConfig.Rule]
@@ -34,14 +36,16 @@ final class FilterEngine {
             // CSS rules only: the rule is active only on pages whose path matches (fewer :has()
             // selectors for WebKit to re-check on every DOM change).
             var path: String?
+            // The PIN toggle (Phase 5) that lifts the rule while it's on.
+            var pinToggle: String?
         }
 
-        // "pinToggle" in filters.json marks rules the PIN toggle of that name will lift (Phase 5).
         struct ObserverRule: Codable {
             let id: String
             let selector: String
             let action: String
             let path: String?
+            let pinToggle: String?
             // "click" only: click while this selector matches.
             let when: String?
             // "yourStory" only: the story tray (searched instead of the whole page), Instagram's "+"
@@ -72,18 +76,19 @@ final class FilterEngine {
     private let blockedSchemes: Set<String>
     private let blockedHosts: [String]
 
-    private init(ruleList: WKContentRuleList?, userScript: WKUserScript, ruleIDs: [String], routes: FilterFile.Routes) {
+    private init(ruleList: WKContentRuleList?, userScript: WKUserScript, ruleIDs: [String], routes: FilterFile.Routes, blockedRoutes: [String]) {
         self.ruleList = ruleList
         self.userScript = userScript
         self.ruleIDs = ruleIDs
         allowedRoutes = routes.allow.map { try! NSRegularExpression(pattern: $0) }
-        blockedRoutes = routes.block.map { try! NSRegularExpression(pattern: $0) }
+        self.blockedRoutes = blockedRoutes.map { try! NSRegularExpression(pattern: $0) }
         blockedSchemes = Set(routes.blockedSchemes)
         blockedHosts = routes.blockedHosts
     }
 
-    // Bundled files are part of the app; a missing or invalid one is a packaging bug.
-    static func load() async -> FilterEngine {
+    // Bundled files are part of the app; a missing or invalid one is a packaging bug. The rules
+    // marked with a PIN toggle that's on are left out (a change of the toggles loads them again).
+    static func load(togglesOn: Set<PINToggle> = PINToggle.onByDefault) async -> FilterEngine {
         guard
             let jsonURL = Bundle.main.url(forResource: "filters", withExtension: "json"),
             let data = try? Data(contentsOf: jsonURL),
@@ -104,9 +109,13 @@ final class FilterEngine {
         }
         let disabled = DebugSwitches.disabledRules
         let allOff = DebugSwitches.allFiltersOff
+        let lifted = Set(togglesOn.map(\.rawValue))
+        let applies = { (id: String, pinToggle: String?) in
+            !disabled.contains(id) && !(pinToggle.map(lifted.contains) ?? false)
+        }
         let config = ScriptConfig(
-            css: allOff ? [] : file.css.filter { !disabled.contains($0.id) },
-            observer: allOff ? [] : file.observer.filter { !disabled.contains($0.id) },
+            css: allOff ? [] : file.css.filter { applies($0.id, $0.pinToggle) },
+            observer: allOff ? [] : file.observer.filter { applies($0.id, $0.pinToggle) },
             contentRuleSelectors: contentRuleSelectors,
             measure: DebugSwitches.measurePerformance,
             yourStoryLabel: String(localized: "Your story", comment: "Story tray: our own first circle to add or view your story.")
@@ -121,7 +130,8 @@ final class FilterEngine {
 
         let ruleList = DebugSwitches.contentRulesOff || allOff ? nil : await compileRuleList(String(decoding: contentRulesData, as: UTF8.self))
         let ruleIDs = file.css.map(\.id) + file.observer.map(\.id)
-        return FilterEngine(ruleList: ruleList, userScript: userScript, ruleIDs: ruleIDs, routes: file.routes)
+        let blockedRoutes = file.routes.block + file.routes.pinToggleBlock.filter { !lifted.contains($0.key) }.flatMap(\.value)
+        return FilterEngine(ruleList: ruleList, userScript: userScript, ruleIDs: ruleIDs, routes: file.routes, blockedRoutes: blockedRoutes)
     }
 
     // Compiled once and cached by WebKit; the identifier changes whenever the rules do.

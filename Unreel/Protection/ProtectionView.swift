@@ -1,13 +1,23 @@
 import FamilyControls
 import SwiftUI
 
-// Phase 4: Screen Time access and the Instagram selection, plus debug buttons for the shield. Reached
-// from the debug menu until Phase 6's onboarding.
+// Phase 4: Screen Time access and the Instagram selection, plus debug buttons for the shield. Phase 5:
+// the PIN toggles and the PIN. Reached from the debug menu until Phase 6's onboarding and settings.
 struct ProtectionView: View {
+    private struct PINEntry: Identifiable {
+        let id = UUID()
+        let purpose: PINEntryView.Purpose
+    }
+
     var protection: Protection
     @Environment(\.dismiss) private var dismiss
     @State private var isPickerPresented = false
     @State private var selection: FamilyActivitySelection
+    @State private var pinEntry: PINEntry?
+    @State private var isWithoutPINShown = false
+
+    private var toggles: PINToggles { PINToggles.shared }
+    private var pinLock: PINLock { PINLock.shared }
 
     init(protection: Protection) {
         self.protection = protection
@@ -96,6 +106,49 @@ struct ProtectionView: View {
                         Text("Shield (debug)")
                     }
                 }
+
+                Section {
+                    toggle(.reelsInDMs, "Reels sent in DMs", "A reel someone sends you plays on its own, without the next ones.")
+                    toggle(.stories, "Stories", "Off hides the story tray, highlights and stories.")
+                } header: {
+                    Text("Allowed")
+                } footer: {
+                    Text("Turning something off works right away. Turning it back on needs the PIN, or takes 48 hours without it.")
+                }
+
+                Section {
+                    if pinLock.isSet {
+                        Label("A PIN is set.", systemImage: "lock.fill")
+                        Button("Change PIN") {
+                            tap("Change PIN") {
+                                pinEntry = PINEntry(purpose: .change)
+                            }
+                        }
+                        Button("Remove PIN", role: .destructive) {
+                            tap("Remove PIN") {
+                                pinEntry = PINEntry(purpose: .allow { PINLock.shared.remove() })
+                            }
+                        }
+                    } else {
+                        Label("No PIN is set.", systemImage: "lock.open")
+                        Button("Set PIN") {
+                            tap("Set PIN") {
+                                pinEntry = PINEntry(purpose: .choose)
+                            }
+                        }
+                    }
+                } header: {
+                    Text(verbatim: "PIN")
+                } footer: {
+                    Text("Optional. Someone you trust chooses the PIN and keeps it.")
+                }
+            }
+            .sheet(item: $pinEntry) { entry in
+                PINEntryView(purpose: entry.purpose)
+            }
+            .alert(Text("Takes 48 hours"), isPresented: $isWithoutPINShown) {
+            } message: {
+                Text("Without the PIN, this change takes 48 hours. Coming in 5b.")
             }
             .familyActivityPicker(isPresented: $isPickerPresented, selection: $selection)
             .onChange(of: selection) { _, newSelection in
@@ -134,6 +187,34 @@ struct ProtectionView: View {
             Label("Protection is off", systemImage: "exclamationmark.shield.fill")
                 .font(.headline)
                 .foregroundStyle(.red)
+        }
+    }
+
+    // Turning a toggle off is stricter and always free; turning it on needs the PIN, or without one
+    // set takes 48 hours (5b). With a PIN set, "I don't have the PIN" leads to the 48 hours too.
+    private func toggle(_ toggle: PINToggle, _ title: LocalizedStringKey, _ description: LocalizedStringKey) -> some View {
+        Toggle(isOn: Binding(
+            get: { toggles.on.contains(toggle) },
+            set: { isOn in
+                tap("\(toggle.rawValue) \(isOn ? "on" : "off")") {
+                    guard isOn else {
+                        toggles.set(toggle, isOn: false)
+                        return
+                    }
+                    if pinLock.isSet {
+                        pinEntry = PINEntry(purpose: .allow { PINToggles.shared.set(toggle, isOn: true) })
+                    } else {
+                        isWithoutPINShown = true
+                    }
+                }
+            }
+        )) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                Text(description)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 

@@ -96,8 +96,11 @@ final class BrowserStore {
         }
         let lastRead = Self.lastOwnStoryRead()
         ownStoryActive = lastRead?.active
+        PINToggles.shared.onChange = { [weak self] in
+            self?.applyPINToggles()
+        }
         Task {
-            let filters = await FilterEngine.load()
+            let filters = await FilterEngine.load(togglesOn: PINToggles.shared.on)
             self.filters = filters
             webTabs[.home] = WebTab(tab: .home, path: rootPath(of: .home)!, store: self, filters: filters, reason: "start")
             webTabs[.home]?.logEvent(lastRead.map {
@@ -341,6 +344,21 @@ final class BrowserStore {
         }
     }
 
+    // Phase 5: a PIN toggle changed. The filters are made again without the rules it lifts (or with
+    // the ones it no longer lifts) and every tab loads its page again with them.
+    private func applyPINToggles() {
+        let togglesOn = PINToggles.shared.on
+        Task {
+            let filters = await FilterEngine.load(togglesOn: togglesOn)
+            // A later change is on its way.
+            guard togglesOn == PINToggles.shared.on else { return }
+            self.filters = filters
+            for webTab in createdWebTabs {
+                webTab.apply(filters)
+            }
+        }
+    }
+
     // Right after Unreel turned protection's web filter off (back in the foreground).
     func filterDidTurnOff() {
         for webTab in createdWebTabs {
@@ -375,8 +393,8 @@ final class BrowserStore {
 
     func rootPath(of tab: Tab) -> String? {
         switch tab {
-        // Following only: plain "/" is the "For you" feed of suggested posts and reels.
-        // (Phase 5's "suggested posts" toggle will decide this.)
+        // Following only: plain "/" is the "For you" feed of suggested posts and reels, locked for
+        // good (owner, 2026-11-03: no "suggested posts" toggle).
         case .home: "/?variant=following"
         case .search: "/explore/search/"
         case .messages: "/direct/inbox/"

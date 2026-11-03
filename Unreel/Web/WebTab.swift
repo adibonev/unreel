@@ -286,7 +286,7 @@ final class WebTab: NSObject {
     private(set) var path: String
 
     @ObservationIgnored private unowned let store: BrowserStore
-    @ObservationIgnored private let filters: FilterEngine
+    @ObservationIgnored private var filters: FilterEngine
     @ObservationIgnored private let refreshControl = UIRefreshControl()
     @ObservationIgnored private var urlObservation: NSKeyValueObservation?
     // Debug tool (until Phase 7): content inset changes in the URL log (see logNativeScroll).
@@ -328,29 +328,7 @@ final class WebTab: NSObject {
         if let ruleList = filters.ruleList {
             contentController.add(ruleList)
         }
-        contentController.addUserScript(filters.userScript)
-        // Our scripts run in the isolated content world (like the filter script): Instagram's code
-        // never sees window.webkit.messageHandlers, a common in-app-browser signal.
-        contentController.addUserScript(WKUserScript(
-            source: Self.navScript(tab: tab, username: store.username),
-            injectionTime: .atDocumentStart,
-            forMainFrameOnly: true,
-            in: .defaultClient
-        ))
-        contentController.addUserScript(WKUserScript(
-            source: Self.pageDidDrawScript,
-            injectionTime: .atDocumentEnd,
-            forMainFrameOnly: true,
-            in: .defaultClient
-        ))
-        // Debug tool (until Phase 7): the only script in the page's world; it reaches the app only
-        // through the filter script.
-        contentController.addUserScript(WKUserScript(
-            source: Self.scrollProbeScript,
-            injectionTime: .atDocumentStart,
-            forMainFrameOnly: true,
-            in: .page
-        ))
+        Self.addUserScripts(to: contentController, filters: filters, tab: tab, username: store.username)
 
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = .default()
@@ -812,6 +790,44 @@ final class WebTab: NSObject {
     func reload(reason: String) {
         pendingNavigationReason = reason
         webView.reload()
+    }
+
+    // Phase 5: a PIN toggle changed (see BrowserStore.applyPINToggles). User scripts apply from the next
+    // load on, so the page loads again; a page freed to about:blank gets them when it's opened.
+    func apply(_ newFilters: FilterEngine) {
+        filters = newFilters
+        let contentController = webView.configuration.userContentController
+        contentController.removeAllUserScripts()
+        Self.addUserScripts(to: contentController, filters: newFilters, tab: tab, username: store.username)
+        guard unloadedPath == nil, let url = webView.url, isInstagram(url: url) else { return }
+        reload(reason: "pin toggles changed")
+    }
+
+    private static func addUserScripts(to contentController: WKUserContentController, filters: FilterEngine,
+                                       tab: BrowserStore.Tab, username: String?) {
+        contentController.addUserScript(filters.userScript)
+        // Our scripts run in the isolated content world (like the filter script): Instagram's code
+        // never sees window.webkit.messageHandlers, a common in-app-browser signal.
+        contentController.addUserScript(WKUserScript(
+            source: navScript(tab: tab, username: username),
+            injectionTime: .atDocumentStart,
+            forMainFrameOnly: true,
+            in: .defaultClient
+        ))
+        contentController.addUserScript(WKUserScript(
+            source: pageDidDrawScript,
+            injectionTime: .atDocumentEnd,
+            forMainFrameOnly: true,
+            in: .defaultClient
+        ))
+        // Debug tool (until Phase 7): the only script in the page's world; it reaches the app only
+        // through the filter script.
+        contentController.addUserScript(WKUserScript(
+            source: scrollProbeScript,
+            injectionTime: .atDocumentStart,
+            forMainFrameOnly: true,
+            in: .page
+        ))
     }
 
     // A hidden tab whose web content process iOS killed reloads only when it is shown again.

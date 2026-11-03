@@ -51,7 +51,7 @@ Apply in this order; stop at the first layer that solves the problem:
 1. **`WKContentRuleList`** (compiled JSON, `css-display-none` / `block`), compiled once and cached via `WKContentRuleListStore`. Applies before paint → no flash.
 2. **CSS injected at `.atDocumentStart`** (`WKUserScript`, main frame), `:has()` allowed for hiding a parent.
 3. **Small JS `MutationObserver`** only for what CSS can't do. Observe narrowly, batch with `requestAnimationFrame`, never scan the full document on every mutation.
-4. **Route guard**: SPA navigation (`history.pushState`) does NOT trigger `decidePolicyFor`. Observe `webView.url` via KVO (and/or a tiny pushState hook in `.page` content world posting a message). Block `/reels/` and `/explore/` → go back/home within ~300 ms. Allow a single `/reel/{id}` only when the "Reels from DMs" toggle is on, and block moving to the next reel.
+4. **Route guard**: SPA navigation (`history.pushState`) does NOT trigger `decidePolicyFor`. Observe `webView.url` via KVO (and/or a tiny pushState hook in `.page` content world posting a message). Block `/reels/` and `/explore/` → go back/home within ~300 ms. `/reel/{id}` stays blocked even with the "Reels sent in DMs" toggle on: a reel sent in a DM plays in Instagram's in-chat player, not on `/reel/` (see the table below).
 
 Every entry point to a Reel must be closed (Reels are reachable from many places, not just the Reels tab):
 | Entry point | Required behaviour |
@@ -62,9 +62,9 @@ Every entry point to a Reel must be closed (Reels are reachable from many places
 | Reel tiles in search results and on profiles (Reels tab, reel tiles in the grid) | Hidden |
 | **Stories that share a Reel** (reshared reel / "Watch Full Reel" link or sticker) | The segment stays visible and plays like any story segment (decided: auto-skipping left a black screen). Only opening the full reel is blocked: the "Watch Full Reel" link (`a[href^="/p/"]` in the story header) is hidden, and a `/p/` reel page reached anyway is sent back by the route guard |
 | Reel links opened from anywhere else (shared links, comments, notifications) | Blocked |
-| Reel sent in a DM | Blocked by default; if the PIN-locked "Reels from DMs" toggle is on → open only that single reel, no swipe to the next |
+| Reel sent in a DM | Blocked by default (the reel message is hidden, the player closed). With the PIN toggle "Reels sent in DMs" on: Instagram's in-chat player (`/direct/t/…`) shows only the shared reel (`[data-reel-type="reshared"]`); its suggested reels (`[data-reel-type="suggested"]`) and everything after the shared reel's block (the loader for more) stay hidden and silent whatever the toggle, so there's nothing to swipe to |
 
-Rule for `/reel/{id}`: allowed **only** when the previous route was `/direct/...` AND the "Reels from DMs" toggle is on. Every other path to a reel is blocked.
+`/reel/{id}` and `/reels/` are always blocked: no path to a reel goes through them, the DM toggle included (decided 2026-11-03 from `Fixtures/dm-thread-reel-open.html`).
 The exact DOM of stories with reshared reels must be inspected live (Instagram changes it often) — keep these selectors in `filters.json`.
 
 Selector rules (critical — the app is worldwide):
@@ -89,16 +89,22 @@ Selector rules (critical — the app is worldwide):
 - No `denyAppRemoval` (owner decision 2026-11-03): it would stop deleting every app on the phone, and we never restrict other apps.
 - **Browser hole**: instagram.com in Safari/Chrome bypasses the Shortcuts redirect. Use the Screen Time web-domain shield for instagram.com — but first verify on device it does not also block Unreel's own WKWebView (all iOS browsers use WebKit). Fallback: monitor the web domain with DeviceActivity and shield browsers only as a penalty. See `docs/PLAN.md` open questions.
 
-### 2.5 PIN, toggles, 48h unlock
-- PIN set by another person; store only a salted PBKDF2 hash in the Keychain (access group via App Group if extensions need it). Rate-limit attempts (e.g. 5 wrong → lockout).
+### 2.5 PIN, toggles, 48h unlock (owner decisions 2026-11-03)
+- The PIN is **optional**: 4 digits, chosen by another person; store only a salted PBKDF2 hash in the Keychain (access group via App Group if extensions need it). 5 wrong attempts → PIN entry locked for 1 hour.
 - Keychain usually survives reinstall but Apple doesn't guarantee it — don't build security on that.
-- Toggles behind the PIN: Reels sent in DMs (single reel), Stories, suggested posts. Reels themselves: never.
-- 48h unlock without PIN ("Stop protection" with the partner's PIN = immediate; without it = 48 hours): start time from a trusted server time (simple HTTPS Date header is enough for v1) + monotonic uptime checks, so changing the device clock doesn't shorten it. Warn about the 48h rule clearly in onboarding and on the paywall.
+- **Rule for every setting**: a stricter change is always free (no PIN). A less strict change needs the PIN, or without it (no PIN set, or the user doesn't have it) takes effect after 48 hours. A pending change shows its countdown and can be cancelled at any time. Less strict = turning a toggle on, changing or removing the PIN, stopping protection. Forgot the PIN → the 48-hour path.
+- Toggles (filters.json rules marked `"pinToggle"` are lifted while their toggle is on):
+  - "Reels sent in DMs": off by default. On → a reel shared in a DM plays as that one reel only, no swiping to the next.
+  - "Stories": on by default. Off hides the story tray, profile highlights and the story viewer (posting a story still works); turning it back on needs the PIN or 48 h.
+  - Reels everywhere else: always blocked, no toggle. No "suggested posts" toggle: the feed is Following only and For you stays locked for good.
+- "Stop protection": with the PIN immediate; without it 48 hours. When it ends: stop the monitor, lift the shield, turn off the web filter, and tell the user how to remove the Shortcuts automation. Unreel itself keeps hiding Reels.
+- 48 h uses trusted time (an HTTPS Date header is enough for v1) + monotonic uptime, so changing the device clock doesn't shorten it. Warn about the 48h rule clearly in onboarding and on the paywall.
+- Until Phase 6 builds the real settings screen and onboarding, all of this lives on the Protection screen (debug menu).
 
 ### 2.5b Deleting Unreel — accepted loophole, made costly (decided)
 - iOS cannot block deleting only our app (under `.individual` Apple guarantees the authorized app is always deletable, and deletion removes our restrictions). We do NOT use the global "Deleting Apps: Don't Allow" restriction — the owner decided not to restrict other apps.
 - Instead make leaving costly:
-  - **Streak**: "days protected" counter on the main screen (stored on device only, App Group). A day counts when protection was on all day.
+  - **Streak**: "days protected" counter on the main screen (stored on device only, App Group). A day counts when protection was on all day. It resets when protection is stopped or the app is reinstalled.
   - Stopping protection from inside the app = the 48h cool-off; while counting down the app works normally and on every open asks "Still want to stop? You'll lose your N-day streak" with a prominent "Keep protection" button.
   - Deleting the app loses the streak, stats and settings (nothing in iCloud). Re-setup after reinstall goes through the full onboarding again (pause + questions + Screen Time + redirect check) — no "quick restore".
 - Never shame or guilt-trip in copy; state facts ("Your 23-day streak will reset").
