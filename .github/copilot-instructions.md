@@ -59,6 +59,7 @@ Every entry point to a Reel must be closed (Reels are reachable from many places
 | Reels tab / `/reels/` | Hidden + route blocked |
 | Explore grid / `/explore/` | Hidden + route blocked (search bar stays, results show accounts/hashtags, no reel tiles) |
 | Reels in the home feed (suggested and from followed accounts) | Hidden |
+| Suggested posts in the "Friends first" home feed (accounts the user doesn't follow) | Hidden (collapsed like Reels); ads stay |
 | Reel tiles in search results and on profiles (Reels tab, reel tiles in the grid) | Hidden |
 | **Stories that share a Reel** (reshared reel / "Watch Full Reel" link or sticker) | The segment stays visible and plays like any story segment (decided: auto-skipping left a black screen). Only opening the full reel is blocked: the "Watch Full Reel" link (`a[href^="/p/"]` in the story header) is hidden, and a `/p/` reel page reached anyway is sent back by the route guard |
 | Reel links opened from anywhere else (shared links, comments, notifications) | Blocked |
@@ -96,7 +97,8 @@ Selector rules (critical — the app is worldwide):
 - Toggles (filters.json rules marked `"pinToggle"` are lifted while their toggle is on):
   - "Reels sent in DMs": off by default. On → a reel shared in a DM plays as that one reel only, no swiping to the next.
   - "Stories": on by default. Off hides the story tray, profile highlights and the story viewer, your own stories too (posting a story still works); turning it back on needs the PIN or 48 h.
-  - Reels everywhere else: always blocked, no toggle. No "suggested posts" toggle: the feed is Following only and For you stays locked for good.
+  - Reels everywhere else: always blocked, no toggle. No "suggested posts" toggle.
+- Home feed (owner decision 2026-11-05, replaces "For you locked for good"): **"Friends first"** by default = Instagram's ranked home (`/`, "For you" on the web: friends' posts and stories first, like the app) with Reels and suggested posts (accounts the user doesn't follow, marked by the Follow button in the post header) hidden and ads kept; **"Newest first"**, chosen in the Unreel tab = Following (`/?variant=following`), chronological, no ads, no Reels. Both are equally strict, so switching is free both ways (no PIN, at once). The feed picker stays locked: no other feed is reachable.
 - "Stop protection": with the PIN immediate; without it 48 hours. When it ends: stop the monitor, lift the shield, turn off the web filter, and tell the user how to remove the Shortcuts automation. Unreel itself keeps hiding Reels.
 - 48 h uses trusted time (an HTTPS Date header is enough for v1) + monotonic uptime, so changing the device clock doesn't shorten it. Warn about the 48h rule clearly in onboarding and on the paywall.
 - Until Phase 6 builds the real settings screen and onboarding, all of this lives on the Protection screen (debug menu).
