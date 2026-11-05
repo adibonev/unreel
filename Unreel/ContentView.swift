@@ -4,7 +4,13 @@ struct ContentView: View {
     var store: BrowserStore
 
     var body: some View {
-        InstagramBrowserView(store: store)
+        // The browser runs from the start: onboarding's login step is Instagram's own login.
+        ZStack {
+            InstagramBrowserView(store: store)
+            if !Onboarding.shared.isDone {
+                OnboardingView(store: store)
+            }
+        }
     }
 }
 

@@ -114,6 +114,12 @@ enum FilterDebugTool {
                 Protection.shared.liftShield()
             })
             alert.addAction(UIAlertAction(
+                title: String(localized: "Reset onboarding", comment: "Debug tool action; removed before App Store submission."),
+                style: .default
+            ) { _ in
+                Onboarding.shared.reset()
+            })
+            alert.addAction(UIAlertAction(
                 title: String(localized: "Switches", comment: "Debug tool action; removed before App Store submission."),
                 style: .default
             ) { _ in

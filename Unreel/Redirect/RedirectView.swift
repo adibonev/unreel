@@ -1,12 +1,13 @@
 import SwiftUI
 
-// Phase 3: how to set up the Instagram → Unreel automation, and a test of it. Reached from the debug
-// menu until Phase 6's onboarding. The steps name the Shortcuts app's own labels (iOS 17–27).
+// Phase 3: how to set up the Instagram → Unreel automation, and a test of it. Onboarding (6b) shows the
+// same steps, video and test; this screen stays in the debug menu. The steps name the Shortcuts app's
+// own labels (iOS 17–27).
 struct RedirectView: View {
     var redirect: Redirect
     @Environment(\.dismiss) private var dismiss
 
-    private let steps: [LocalizedStringKey] = [
+    static let steps: [LocalizedStringKey] = [
         "Open the **Shortcuts** app and tap **Automation** at the bottom.",
         "Tap **+** (or **New Automation**), then choose **App**.",
         "Tap **Choose**, select **Instagram**, then tap **Done**.",
@@ -17,36 +18,21 @@ struct RedirectView: View {
         "Tap **Done**.",
     ]
 
-    private let checks: [LocalizedStringKey] = [
-        "The automation is for **Instagram** with **Is Opened**.",
-        "**Run Immediately** is selected and **Notify When Run** is off.",
-        "Its action is **Open Unreel** from Unreel.",
-    ]
-
     var body: some View {
         NavigationStack {
             List {
                 Section {
                     Text("When you open Instagram, Unreel opens instead. Instagram stays on your iPhone, so its notifications keep coming.")
-                    // Placeholder for the textless setup video (later in Phase 3).
-                    RoundedRectangle(cornerRadius: 12)
-                        .fill(.quaternary)
-                        .frame(height: 180)
-                        .overlay {
-                            Image(systemName: "play.rectangle")
-                                .font(.largeTitle)
-                                .foregroundStyle(.secondary)
-                        }
-                        .accessibilityHidden(true)
+                    RedirectVideo()
                 }
 
                 Section("Set up the automation") {
-                    ForEach(steps.indices, id: \.self) { index in
+                    ForEach(Self.steps.indices, id: \.self) { index in
                         HStack(alignment: .firstTextBaseline, spacing: 12) {
                             Text((index + 1).formatted())
                                 .monospacedDigit()
                                 .foregroundStyle(.secondary)
-                            Text(steps[index])
+                            Text(Self.steps[index])
                         }
                     }
                 }
@@ -56,7 +42,7 @@ struct RedirectView: View {
                         redirect.startTest()
                     }
                     .disabled(redirect.isTesting)
-                    result
+                    RedirectTestResult(redirect: redirect)
                 } header: {
                     Text("Test it")
                 } footer: {
@@ -74,9 +60,34 @@ struct RedirectView: View {
             }
         }
     }
+}
 
-    @ViewBuilder
-    private var result: some View {
+// The textless setup video (the owner records it; a placeholder until then).
+struct RedirectVideo: View {
+    var body: some View {
+        RoundedRectangle(cornerRadius: 12)
+            .fill(.quaternary)
+            .frame(height: 180)
+            .overlay {
+                Image(systemName: "play.rectangle")
+                    .font(.largeTitle)
+                    .foregroundStyle(.secondary)
+            }
+            .accessibilityHidden(true)
+    }
+}
+
+// The outcome of a Test now (RedirectView, onboarding).
+struct RedirectTestResult: View {
+    var redirect: Redirect
+
+    private let checks: [LocalizedStringKey] = [
+        "The automation is for **Instagram** with **Is Opened**.",
+        "**Run Immediately** is selected and **Notify When Run** is off.",
+        "Its action is **Open Unreel** from Unreel.",
+    ]
+
+    var body: some View {
         if redirect.isTesting {
             HStack(spacing: 12) {
                 ProgressView()

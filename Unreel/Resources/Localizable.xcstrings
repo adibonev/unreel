@@ -85,6 +85,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Alterar PIN" } }
       }
     },
+    "Check that it works" : {
+      "comment" : "Onboarding: proof step title.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Проверете дали работи" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Prüfe, ob es funktioniert" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Comprueba que funciona" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vérifiez que ça marche" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Confira se funciona" } }
+      }
+    },
     "Check that:" : {
       "comment" : "Redirect test result: header above the list of things to check.",
       "localizations" : {
@@ -122,6 +132,16 @@
     "Content rules" : {
       "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
+    },
+    "Continue" : {
+      "comment" : "Onboarding: button to the next step.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Продължи" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Weiter" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Continuar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Continuer" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Continuar" } }
+      }
     },
     "Days protected" : {
       "comment" : "Unreel tab: label under the streak number (full days in a row with protection on).",
@@ -187,6 +207,10 @@
       "comment" : "Debug tool title; removed before App Store submission.",
       "shouldTranslate" : false
     },
+    "Finish setup" : {
+      "comment" : "Placeholder until Phase 6c's paywall; removed then.",
+      "shouldTranslate" : false
+    },
     "Following correction" : {
       "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
@@ -209,6 +233,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Días completos seguidos con la protección activada." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Jours complets d’affilée avec la protection activée." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Dias completos seguidos com a proteção ativada." } }
+      }
+    },
+    "Get started" : {
+      "comment" : "Onboarding, first screen: button to begin setup.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Да започваме" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Los geht's" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Empezar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Commencer" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Começar" } }
       }
     },
     "Hand the phone to someone you trust: they choose the 4 digits and keep them." : {
@@ -261,6 +295,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não tenho o PIN" } }
       }
     },
+    "In the list, select the Instagram app, then search for instagram.com and select it too." : {
+      "comment" : "Onboarding, Screen Time step: how to use Apple's app picker.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "В списъка изберете приложението Instagram, после потърсете instagram.com и го изберете и него." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wähle in der Liste die Instagram-App, suche dann nach instagram.com und wähle es ebenfalls." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "En la lista, selecciona la app de Instagram, luego busca instagram.com y selecciónalo también." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Dans la liste, sélectionnez l’app Instagram, puis recherchez instagram.com et sélectionnez-le aussi." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Na lista, selecione o app do Instagram, depois busque instagram.com e selecione também." } }
+      }
+    },
     "Instagram app & website" : {
       "comment" : "Unreel tab, setup card: the Instagram app and the instagram.com website selected for Screen Time. Keep it short: it must fit on one line next to an icon and a check mark.",
       "localizations" : {
@@ -289,6 +333,26 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram tardó en iniciarse. Es normal la primera vez." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram a mis du temps à démarrer. C’est normal la première fois." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram demorou para abrir. Isso é normal na primeira vez." } }
+      }
+    },
+    "Instagram without Reels" : {
+      "comment" : "Onboarding, first screen: what Unreel is.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram без Reels" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram ohne Reels" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram sin reels" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram sans Reels" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Instagram sem Reels" } }
+      }
+    },
+    "Instagram's notifications keep coming." : {
+      "comment" : "Onboarding, first screen: point 2 (the real Instagram app's notifications still arrive).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Известията от Instagram продължават да идват." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram-Mitteilungen kommen weiter." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Las notificaciones de Instagram siguen llegando." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les notifications d’Instagram continuent d’arriver." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "As notificações do Instagram continuam chegando." } }
       }
     },
     "Instagram's order: friends' posts and stories first. Ads stay." : {
@@ -345,6 +409,36 @@
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
     },
+    "Log in as usual. Unreel shows Instagram without Reels." : {
+      "comment" : "Onboarding: login card text.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Влезте както обикновено. Unreel показва Instagram без Reels." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Melde dich wie gewohnt an. Unreel zeigt Instagram ohne Reels." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Inicia sesión como siempre. Unreel muestra Instagram sin reels." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Connectez-vous comme d’habitude. Unreel affiche Instagram sans Reels." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entre como de costume. O Unreel mostra o Instagram sem Reels." } }
+      }
+    },
+    "Log in to Instagram" : {
+      "comment" : "Onboarding: card under Instagram's login page.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Влезте в Instagram" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Bei Instagram anmelden" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Inicia sesión en Instagram" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Connectez-vous à Instagram" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entre no Instagram" } }
+      }
+    },
+    "Make it strict" : {
+      "comment" : "Onboarding: optional PIN step title.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Направете го строго" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Mach es streng" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Hazlo estricto" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Rendez-le strict" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Deixe rígido" } }
+      }
+    },
     "Measure performance" : {
       "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
@@ -398,6 +492,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhum produto encontrado" } }
       }
     },
+    "Not now" : {
+      "comment" : "Onboarding, PIN step: skip the optional PIN.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Не сега" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nicht jetzt" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ahora no" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Pas maintenant" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Agora não" } }
+      }
+    },
     "OK" : {
       "comment" : "Alert button: closes it.",
       "localizations" : {
@@ -418,6 +522,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Desativado oculta a barra de stories, os destaques e os stories." } }
       }
     },
+    "Open Instagram" : {
+      "comment" : "Onboarding, proof step: button that opens the real Instagram app to test the automation.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отвори Instagram" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram öffnen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abrir Instagram" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrir Instagram" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abrir o Instagram" } }
+      }
+    },
     "Open Unreel" : {
       "comment" : "Shortcuts action (App Intent) the Instagram automation runs; the setup steps name it.",
       "localizations" : {
@@ -428,6 +542,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abrir Unreel" } }
       }
     },
+    "Open Unreel instead of Instagram" : {
+      "comment" : "Onboarding: automation step title (a Shortcuts automation opens Unreel when Instagram is opened).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отваряйте Unreel вместо Instagram" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel statt Instagram öffnen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abre Unreel en lugar de Instagram" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrir Unreel au lieu d’Instagram" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abra o Unreel em vez do Instagram" } }
+      }
+    },
     "Open the **Shortcuts** app and tap **Automation** at the bottom." : {
       "comment" : "Redirect setup step 1. Bold: the Shortcuts app's own labels in this language.",
       "localizations" : {
@@ -436,6 +560,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Abre la app **Atajos** y toca **Automatización** en la parte inferior." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrez l’app **Raccourcis** et touchez **Automatisation** en bas." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abra o app **Atalhos** e toque em **Automação** na parte inferior." } }
+      }
+    },
+    "Optional. Hand your phone to someone you trust: they choose a 4-digit PIN and keep it. Turning things back on or stopping protection then needs it. Without the PIN, such a change waits 48 hours." : {
+      "comment" : "Onboarding, PIN step: the 48-hour rule in plain words.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "По избор. Дайте телефона на човек, на когото имате доверие: той избира 4-цифрен ПИН код и го пази. Повторното включване на нещо или спирането на защитата тогава го изисква. Без ПИН кода такава промяна чака 48 часа." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Optional. Gib dein Telefon jemandem, dem du vertraust: Diese Person wählt eine 4-stellige PIN und behält sie. Etwas wieder einzuschalten oder den Schutz zu beenden braucht dann diese PIN. Ohne die PIN wartet so eine Änderung 48 Stunden." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Opcional. Dale tu teléfono a alguien de confianza: esa persona elige un PIN de 4 dígitos y lo guarda. Volver a activar algo o detener la protección lo requerirá. Sin el PIN, ese cambio espera 48 horas." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Facultatif. Confiez votre téléphone à une personne de confiance : elle choisit un code PIN à 4 chiffres et le garde. Réactiver quelque chose ou arrêter la protection le demandera alors. Sans le code PIN, un tel changement attend 48 heures." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Opcional. Entregue o celular a alguém de confiança: essa pessoa escolhe um PIN de 4 dígitos e o guarda. Reativar algo ou parar a proteção vai exigi-lo. Sem o PIN, essa mudança espera 48 horas." } }
       }
     },
     "Optional. Someone you trust chooses the PIN and keeps it." : {
@@ -467,6 +601,10 @@
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Code PIN défini" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "PIN definido" } }
       }
+    },
+    "Paywall (coming in 6c)" : {
+      "comment" : "Placeholder until Phase 6c's paywall; removed then.",
+      "shouldTranslate" : false
     },
     "Preload tabs" : {
       "comment" : "Debug switch; removed before App Store submission.",
@@ -586,6 +724,10 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Remover o PIN" } }
       }
     },
+    "Reset onboarding" : {
+      "comment" : "Debug tool action; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
     "Screen Time" : {
       "comment" : "Unreel tab, setup card: Apple's Screen Time feature, use its name in this language.",
       "localizations" : {
@@ -664,6 +806,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Configurar PIN" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Définir un code PIN" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Definir PIN" } }
+      }
+    },
+    "Set a PIN" : {
+      "comment" : "Onboarding, PIN step: button that opens the PIN screen.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Задайте ПИН код" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "PIN festlegen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Configurar un PIN" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Définir un code PIN" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Definir um PIN" } }
       }
     },
     "Set up Screen Time below to start." : {
@@ -772,6 +924,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Stories" } }
       }
     },
+    "Strict on purpose: turning things back on takes a PIN or 48 hours." : {
+      "comment" : "Onboarding, first screen: point 3.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Строго нарочно: повторното включване изисква ПИН код или 48 часа." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Absichtlich streng: Wieder einschalten braucht eine PIN oder 48 Stunden." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Estricto a propósito: volver a activar algo requiere un PIN o 48 horas." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Strict exprès : réactiver quelque chose demande un code PIN ou 48 heures." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Rígido de propósito: reativar algo exige um PIN ou 48 horas." } }
+      }
+    },
     "Switches" : {
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
@@ -818,6 +980,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Toca **Nueva automatización en blanco** y después **Añadir acción**." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Touchez **Nouvelle automatisation vierge**, puis **Ajouter une action**." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque em **Nova Automação em Branco** e depois em **Adicionar Ação**." } }
+      }
+    },
+    "Tap the button: Instagram opens, and your automation brings you right back here." : {
+      "comment" : "Onboarding, proof step text.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Докоснете бутона: Instagram се отваря и автоматизацията ви връща веднага тук." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Tippe auf den Button: Instagram öffnet sich, und deine Automation bringt dich sofort hierher zurück." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Toca el botón: se abre Instagram y tu automatización te trae de vuelta aquí." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Touchez le bouton : Instagram s’ouvre et votre automatisation vous ramène aussitôt ici." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque no botão: o Instagram abre e sua automação traz você de volta para cá na hora." } }
       }
     },
     "Test it" : {
@@ -942,6 +1114,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Activar historias" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Activer les stories" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ativar stories" } }
+      }
+    },
+    "Turn on protection" : {
+      "comment" : "Onboarding: Screen Time step title.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Включете защитата" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Schutz einschalten" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Activa la protección" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Activez la protection" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ative a proteção" } }
       }
     },
     "Turn protection back on" : {
@@ -1107,6 +1289,16 @@
         "pt-BR" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Você vai perder sua sequência de %lld dia."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Você vai perder sua sequência de %lld dias."}}}}}
       }
     },
+    "You're in. This is your feed, without Reels." : {
+      "comment" : "Onboarding: login card once logged in; the feed shows above it.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Влязохте. Това е вашата емисия, без Reels." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Du bist drin. Das ist dein Feed, ohne Reels." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ya estás dentro. Este es tu feed, sin reels." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "C’est fait. Voici votre fil, sans Reels." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pronto. Este é o seu feed, sem Reels." } }
+      }
+    },
     "Your automation opens Unreel with **Open App**. Replace it with the **Open Unreel** action under Unreel (Unreel's icon)." : {
       "comment" : "Redirect test result: how to fix the wrong action. Bold: Shortcuts' Open App action and Unreel's action name, as in the setup steps.",
       "localizations" : {
@@ -1115,6 +1307,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu automatización abre Unreel con **Abrir app**. Sustitúyela por la acción **Abrir Unreel** de Unreel (icono de Unreel)." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre automatisation ouvre Unreel avec **Ouvrir l’app**. Remplacez-la par l’action **Ouvrir Unreel** sous Unreel (icône d’Unreel)." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sua automação abre o Unreel com **Abrir App**. Substitua pela ação **Abrir Unreel** do Unreel (ícone do Unreel)." } }
+      }
+    },
+    "Your feed, stories and messages. No Reels." : {
+      "comment" : "Onboarding, first screen: point 1.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Вашата емисия, истории и съобщения. Без Reels." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dein Feed, deine Stories und Nachrichten. Keine Reels." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu feed, historias y mensajes. Sin reels." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre fil, vos stories et vos messages. Sans Reels." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu feed, stories e mensagens. Sem Reels." } }
       }
     },
     "Your first full day counts after midnight." : {

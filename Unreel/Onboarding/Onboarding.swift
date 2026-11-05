@@ -1,0 +1,55 @@
+import Foundation
+import Observation
+
+// Phase 6b: onboarding for a fresh install, in order: welcome, Instagram login (the feed without Reels),
+// Screen Time, the automation, proof that it works, an optional PIN, the paywall (a placeholder until
+// 6c). Done is kept in the App Group, which goes with the app: a reinstall starts over.
+@MainActor
+@Observable
+final class Onboarding {
+    enum Step: Int, CaseIterable {
+        case welcome
+        case login
+        case screenTime
+        case automation
+        case proof
+        case pin
+        case paywall
+    }
+
+    static let shared = Onboarding()
+
+    private static let doneKey = "onboardingDone"
+
+    private(set) var isDone: Bool
+    private(set) var step = Step.welcome
+
+    private init() {
+        if let done = Penalty.defaults?.object(forKey: Self.doneKey) as? Bool {
+            isDone = done
+        } else {
+            // Installs from before 6b were set up by hand.
+            isDone = Protection.shared.wasApproved
+            Penalty.defaults?.set(isDone, forKey: Self.doneKey)
+        }
+    }
+
+    func next() {
+        guard let next = Step(rawValue: step.rawValue + 1) else {
+            isDone = true
+            Penalty.defaults?.set(true, forKey: Self.doneKey)
+            HomeLog.write("onboarding: done")
+            return
+        }
+        step = next
+        HomeLog.write("onboarding: \(next)")
+    }
+
+    // Debug tool (until Phase 7): run it again on a set-up phone.
+    func reset() {
+        step = .welcome
+        isDone = false
+        Penalty.defaults?.set(false, forKey: Self.doneKey)
+        HomeLog.write("onboarding: reset")
+    }
+}

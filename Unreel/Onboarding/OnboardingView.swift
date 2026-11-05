@@ -1,0 +1,282 @@
+import FamilyControls
+import SwiftUI
+
+// Phase 6b: over the browser until onboarding is done. The login step is a card at the bottom, so
+// Instagram's own login (and then the feed without Reels) stays usable above it; every other step is
+// a full page. Continue is enabled once the step is done: logged in, protection on, the automation
+// proven by opening Instagram, a PIN set or skipped.
+struct OnboardingView: View {
+    var store: BrowserStore
+    @State private var selection = Protection.shared.selection
+    @State private var isPickerPresented = false
+    @State private var isChoosingPIN = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var onboarding: Onboarding { Onboarding.shared }
+    private var protection: Protection { Protection.shared }
+    private var redirect: Redirect { Redirect.shared }
+
+    var body: some View {
+        Group {
+            switch onboarding.step {
+            case .welcome: welcome
+            case .login: login
+            case .screenTime: screenTime
+            case .automation: automation
+            case .proof: proof
+            case .pin: pin
+            case .paywall: paywall
+            }
+        }
+        .tint(.unreelAccent)
+        .animation(reduceMotion ? nil : .smooth, value: onboarding.step)
+        .familyActivityPicker(isPresented: $isPickerPresented, selection: $selection)
+        .onChange(of: selection) { _, newSelection in
+            if newSelection != protection.selection {
+                protection.save(newSelection)
+            }
+        }
+        .sheet(isPresented: $isChoosingPIN) {
+            PINEntryView(purpose: .choose)
+        }
+    }
+
+    // MARK: Steps
+
+    private var welcome: some View {
+        page(symbol: "checkmark.shield.fill", title: "Instagram without Reels", canContinue: true, continueTitle: "Get started") {
+            VStack(alignment: .leading, spacing: 18) {
+                point("play.slash.fill", .unreelAccent, "Your feed, stories and messages. No Reels.")
+                point("bell.badge.fill", .orange, "Instagram's notifications keep coming.")
+                point("lock.fill", .gray, "Strict on purpose: turning things back on takes a PIN or 48 hours.")
+            }
+        }
+    }
+
+    // Instagram's login above, this card below; the feed shows once logged in.
+    private var login: some View {
+        VStack {
+            Spacer()
+            VStack(spacing: 12) {
+                progress
+                Text("Log in to Instagram")
+                    .font(.title3.weight(.bold))
+                if store.username == nil {
+                    Text("Log in as usual. Unreel shows Instagram without Reels.")
+                } else {
+                    Label("You're in. This is your feed, without Reels.", systemImage: "checkmark.circle.fill")
+                        .foregroundStyle(.green)
+                }
+                continueButton(enabled: store.username != nil, title: "Continue")
+            }
+            .multilineTextAlignment(.center)
+            .padding(20)
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+            .shadow(color: .black.opacity(0.15), radius: 20, y: 6)
+            .padding(.horizontal, 12)
+            .padding(.bottom, 8)
+        }
+    }
+
+    private var screenTime: some View {
+        page(symbol: "hourglass", title: "Turn on protection",
+             text: "Unreel uses Screen Time only to notice when the real Instagram is used.",
+             canContinue: protection.status == .on) {
+            VStack(spacing: 14) {
+                if protection.authorization == .approved {
+                    done("Screen Time access is allowed.")
+                } else {
+                    wideButton("Allow Screen Time access", prominent: true) {
+                        Task { await protection.requestAuthorization() }
+                    }
+                    .disabled(protection.isRequestingAuthorization)
+                }
+                if protection.authorization == .approved {
+                    if protection.hasOneApp, !protection.hasCategories, protection.hasWebsite {
+                        done("The Instagram app and website are selected.")
+                    } else {
+                        Text("In the list, select the Instagram app, then search for instagram.com and select it too.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                        if !protection.selection.applicationTokens.isEmpty || !protection.selection.webDomainTokens.isEmpty {
+                            if !protection.hasOneApp {
+                                problem("Select exactly one app: Instagram.")
+                            }
+                            if protection.hasCategories {
+                                problem("Don't select categories, only the Instagram app.")
+                            }
+                            if !protection.hasWebsite {
+                                problem("The instagram.com website is missing. In the picker, search for instagram.com and select it.")
+                            }
+                        }
+                    }
+                    wideButton("Choose Instagram and instagram.com", prominent: protection.status != .on) {
+                        isPickerPresented = true
+                    }
+                }
+            }
+        }
+    }
+
+    private var automation: some View {
+        page(symbol: "arrow.triangle.branch", title: "Open Unreel instead of Instagram",
+             text: "When you open Instagram, Unreel opens instead. Instagram stays on your iPhone, so its notifications keep coming.",
+             canContinue: true) {
+            VStack(alignment: .leading, spacing: 14) {
+                RedirectVideo()
+                ForEach(RedirectView.steps.indices, id: \.self) { index in
+                    HStack(alignment: .firstTextBaseline, spacing: 12) {
+                        Text((index + 1).formatted())
+                            .font(.subheadline.weight(.bold).monospacedDigit())
+                            .foregroundStyle(Color.unreelAccent)
+                            .frame(minWidth: 18)
+                        Text(RedirectView.steps[index])
+                    }
+                }
+            }
+            .padding(16)
+            .unreelCard()
+        }
+    }
+
+    // Unreel opens Instagram; the automation must bring the user back before setup goes on.
+    private var proof: some View {
+        page(symbol: "checkmark.seal.fill", title: "Check that it works",
+             text: "Tap the button: Instagram opens, and your automation brings you right back here.",
+             canContinue: isProven) {
+            VStack(alignment: .leading, spacing: 14) {
+                wideButton("Open Instagram", prominent: !isProven) {
+                    redirect.startTest()
+                }
+                .disabled(redirect.isTesting)
+                RedirectTestResult(redirect: redirect)
+            }
+        }
+    }
+
+    private var pin: some View {
+        page(symbol: "lock.fill", title: "Make it strict",
+             text: "Optional. Hand your phone to someone you trust: they choose a 4-digit PIN and keep it. Turning things back on or stopping protection then needs it. Without the PIN, such a change waits 48 hours.",
+             canContinue: true, continueTitle: PINLock.shared.isSet ? "Continue" : "Not now") {
+            if PINLock.shared.isSet {
+                done("PIN set")
+            } else {
+                wideButton("Set a PIN", prominent: true) {
+                    isChoosingPIN = true
+                }
+            }
+        }
+    }
+
+    // Placeholder until 6c's paywall.
+    private var paywall: some View {
+        page(symbol: "sparkles", title: "Paywall (coming in 6c)", canContinue: true, continueTitle: "Finish setup") {
+            EmptyView()
+        }
+    }
+
+    // MARK: Parts
+
+    private var isProven: Bool {
+        if case .works = redirect.outcome {
+            return true
+        }
+        return false
+    }
+
+    // One step per capsule, the current and earlier ones in the accent.
+    private var progress: some View {
+        HStack(spacing: 6) {
+            ForEach(Onboarding.Step.allCases, id: \.self) { step in
+                Capsule()
+                    .fill(step.rawValue <= onboarding.step.rawValue ? Color.unreelAccent : Color.secondary.opacity(0.25))
+                    .frame(height: 4)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func page<Content: View>(symbol: String, title: LocalizedStringKey, text: LocalizedStringKey? = nil, canContinue: Bool,
+                                     continueTitle: LocalizedStringKey = "Continue", @ViewBuilder content: () -> Content) -> some View {
+        ScrollView {
+            VStack(spacing: 22) {
+                progress
+                    .padding(.top, 8)
+                Image(systemName: symbol)
+                    .font(.system(size: 40, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 88, height: 88)
+                    .background(LinearGradient.unreel, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                    .shadow(color: Color.unreelAccent.opacity(0.35), radius: 16, y: 8)
+                    .accessibilityHidden(true)
+                Text(title)
+                    .font(.system(.title, design: .rounded, weight: .bold))
+                    .multilineTextAlignment(.center)
+                if let text {
+                    Text(text)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+                content()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding(.horizontal, 24)
+            .padding(.bottom, 24)
+        }
+        .safeAreaInset(edge: .bottom) {
+            continueButton(enabled: canContinue, title: continueTitle)
+                .padding(.horizontal, 24)
+                .padding(.bottom, 8)
+                .background(Color(uiColor: .systemGroupedBackground))
+        }
+        .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
+    }
+
+    private func continueButton(enabled: Bool, title: LocalizedStringKey) -> some View {
+        Button {
+            onboarding.next()
+        } label: {
+            Text(title)
+                .font(.headline)
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.borderedProminent)
+        .controlSize(.large)
+        .disabled(!enabled)
+    }
+
+    @ViewBuilder
+    private func wideButton(_ title: LocalizedStringKey, prominent: Bool, action: @escaping () -> Void) -> some View {
+        let button = Button(action: action) {
+            Text(title)
+                .font(.body.weight(.semibold))
+                .frame(maxWidth: .infinity)
+        }
+        if prominent {
+            button.buttonStyle(.borderedProminent).controlSize(.large)
+        } else {
+            button.buttonStyle(.bordered).controlSize(.large)
+        }
+    }
+
+    private func point(_ symbol: String, _ color: Color, _ text: LocalizedStringKey) -> some View {
+        HStack(spacing: 14) {
+            IconTile(symbol: symbol, color: color)
+            Text(text)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func done(_ text: LocalizedStringKey) -> some View {
+        Label(text, systemImage: "checkmark.circle.fill")
+            .font(.body.weight(.semibold))
+            .foregroundStyle(.green)
+    }
+
+    private func problem(_ text: LocalizedStringKey) -> some View {
+        Label(text, systemImage: "exclamationmark.triangle.fill")
+            .font(.footnote)
+            .foregroundStyle(.orange)
+    }
+}
+
