@@ -63,6 +63,7 @@ Every entry point to a Reel must be closed (Reels are reachable from many places
 | Suggested posts in the "Friends first" home feed (accounts the user doesn't follow) | Hidden (collapsed like Reels); ads stay |
 | Reel tiles in search results and on profiles (Reels tab, reel tiles in the grid) | Hidden |
 | **Stories that share a Reel** (reshared reel / "Watch Full Reel" link or sticker) | The segment stays visible and plays like any story segment (decided: auto-skipping left a black screen). Only opening the full reel is blocked: the "Watch Full Reel" link (`a[href^="/p/"]` in the story header) is hidden, and a `/p/` reel page reached anyway is sent back by the route guard |
+| Post shared in a story (sticker → "View post" in a `[role="dialog"]`) | Opens normally (build 78; builds 74–76 hid it with the header rule). If the post is a reel, the destination decides: on its `/p/` page the post is collapsed and silenced and `reelPostPage` sends the user back |
 | Reel links opened from anywhere else (shared links, comments, notifications) | Blocked |
 | Reel sent in a DM | Blocked by default (the reel message is hidden, the player closed). With the PIN toggle "Reels sent in DMs" on: Instagram's in-chat player (`/direct/t/…`) shows only the shared reel (`[data-reel-type="reshared"]`); its suggested reels (`[data-reel-type="suggested"]`) and everything after the shared reel's block (the loader for more) stay hidden and silent whatever the toggle, so there's nothing to swipe to |
 

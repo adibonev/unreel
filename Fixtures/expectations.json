@@ -51,6 +51,12 @@
     "counts": {"[data-unreel-clicked]": 0},
     "leaves": false
   },
+  "story-shared-post-dialog.html": {
+    "hidden": [],
+    "visible": ["[role=\"dialog\"] a[href=\"/p/DfVFoGBj3C6/\"]"],
+    "counts": {"[role=\"dialog\"] a[href=\"/p/DfVFoGBj3C6/\"]": 1, "[data-unreel-clicked]": 0},
+    "leaves": false
+  },
   "story-normal.html": {
     "hidden": [],
     "visible": ["textarea"],
