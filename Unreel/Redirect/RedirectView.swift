@@ -77,15 +77,9 @@ struct RedirectVideo: View {
     }
 }
 
-// The outcome of a Test now (RedirectView, onboarding).
+// The outcome of a Test now (the debug menu's Redirect screen).
 struct RedirectTestResult: View {
     var redirect: Redirect
-
-    private let checks: [LocalizedStringKey] = [
-        "The automation is for **Instagram** with **Is Opened**.",
-        "**Run Immediately** is selected and **Notify When Run** is off.",
-        "Its action is **Open Unreel** from Unreel.",
-    ]
 
     var body: some View {
         if redirect.isTesting {
@@ -115,20 +109,7 @@ struct RedirectTestResult: View {
                     Text("Your automation opens Unreel with **Open App**. Replace it with the **Open Unreel** action under Unreel (Unreel's icon).")
                 }
             case .failed:
-                VStack(alignment: .leading, spacing: 6) {
-                    Label("Didn't work", systemImage: "xmark.octagon.fill")
-                        .font(.headline)
-                        .foregroundStyle(.red)
-                    Text("The automation didn't open Unreel.")
-                    Text("Check that:")
-                        .padding(.top, 4)
-                    ForEach(checks.indices, id: \.self) { index in
-                        HStack(alignment: .firstTextBaseline, spacing: 8) {
-                            Text(verbatim: "•")
-                            Text(checks[index])
-                        }
-                    }
-                }
+                AutomationHelp()
             case .instagramMissing:
                 VStack(alignment: .leading, spacing: 4) {
                     Label("Instagram isn't installed", systemImage: "exclamationmark.triangle.fill")
@@ -144,5 +125,31 @@ struct RedirectTestResult: View {
 
     private func seconds(_ milliseconds: Int) -> String {
         (Double(milliseconds) / 1000).formatted(.number.precision(.fractionLength(1)))
+    }
+}
+
+// Back in Unreel without the automation (a test, or onboarding's proof): what to check.
+struct AutomationHelp: View {
+    private let checks: [LocalizedStringKey] = [
+        "The automation is for **Instagram** with **Is Opened**.",
+        "**Run Immediately** is selected and **Notify When Run** is off.",
+        "Its action is **Open Unreel** from Unreel.",
+    ]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Label("Didn't work", systemImage: "xmark.octagon.fill")
+                .font(.headline)
+                .foregroundStyle(.red)
+            Text("The automation didn't open Unreel.")
+            Text("Check that:")
+                .padding(.top, 4)
+            ForEach(checks.indices, id: \.self) { index in
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text(verbatim: "•")
+                    Text(checks[index])
+                }
+            }
+        }
     }
 }

@@ -44,17 +44,22 @@ struct OnboardingView: View {
 
     // MARK: Steps
 
-    // What the customer gets, in three swipeable screens; "Get started" on the last.
+    // What the customer gets, in three swipeable screens; "Get started" on the last. The pager gets
+    // the width it's offered: a page-style TabView sizes itself from its pages' ideal widths, and
+    // unwrapped titles made the first screen wider than the phone (build 81).
     private var welcome: some View {
         VStack(spacing: 12) {
-            TabView(selection: $introScreen) {
-                ForEach(IntroScreen.allCases) { screen in
-                    IntroPage(screen: screen)
-                        .tag(screen)
+            GeometryReader { proxy in
+                TabView(selection: $introScreen) {
+                    ForEach(IntroScreen.allCases) { screen in
+                        IntroPage(screen: screen)
+                            .tag(screen)
+                    }
                 }
+                .tabViewStyle(.page(indexDisplayMode: .always))
+                .indexViewStyle(.page(backgroundDisplayMode: .always))
+                .frame(width: proxy.size.width, height: proxy.size.height)
             }
-            .tabViewStyle(.page(indexDisplayMode: .always))
-            .indexViewStyle(.page(backgroundDisplayMode: .always))
             Button {
                 if let next = IntroScreen(rawValue: introScreen.rawValue + 1) {
                     withAnimation(reduceMotion ? nil : .smooth) {
@@ -168,26 +173,50 @@ struct OnboardingView: View {
         }
     }
 
-    // The automation must bring the user back before setup goes on: Instagram opened from the Home
-    // Screen (the real path), or by the button (Test now). Build 80: iOS didn't run the automation
-    // when Unreel opened Instagram 2 s after the automation had brought it back, so a run from the
-    // Home Screen counts too.
+    // The automation must bring the user back before setup goes on, from Instagram opened on the Home
+    // Screen. Unreel doesn't open Instagram itself: iOS never ran the automation for a launch made by
+    // Unreel (builds 80–81). Coming back without the automation shows what to check.
     private var proof: some View {
         page(symbol: "checkmark.seal.fill", title: "Check that it works",
-             text: "Go to your Home Screen and open Instagram, or tap the button. Your automation should bring you right back here.",
-             canContinue: isProven) {
-            VStack(alignment: .leading, spacing: 14) {
-                if automationRanSinceProof {
+             text: "Go to your Home Screen and open Instagram. Unreel should open by itself.",
+             canContinue: automationRanSinceProof) {
+            VStack(alignment: .leading, spacing: 16) {
+                if !redirect.isInstagramInstalled {
+                    Label("Instagram isn't installed", systemImage: "exclamationmark.triangle.fill")
+                        .font(.headline)
+                        .foregroundStyle(.orange)
+                    Text("Install Instagram from the App Store, then come back here.")
+                } else if automationRanSinceProof {
                     done("It works: the automation brought you back.")
-                }
-                wideButton("Open Instagram", prominent: !isProven) {
-                    redirect.startTest()
-                }
-                .disabled(redirect.isTesting)
-                if !automationRanSinceProof {
-                    RedirectTestResult(redirect: redirect)
+                } else {
+                    VStack(alignment: .leading, spacing: 12) {
+                        proofStep(1, "Go to your Home Screen.")
+                        proofStep(2, "Tap Instagram.")
+                        proofStep(3, "Unreel opens by itself.")
+                    }
+                    .padding(16)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .unreelCard()
+                    HStack(spacing: 10) {
+                        ProgressView()
+                        Text("Waiting for Instagram…")
+                            .foregroundStyle(.secondary)
+                    }
+                    if redirect.cameBackWithoutAutomation {
+                        AutomationHelp()
+                    }
                 }
             }
+        }
+    }
+
+    private func proofStep(_ number: Int, _ text: LocalizedStringKey) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text(number.formatted())
+                .font(.headline.monospacedDigit())
+                .foregroundStyle(Color.unreelAccent)
+                .frame(minWidth: 18)
+            Text(text)
         }
     }
 
@@ -213,13 +242,6 @@ struct OnboardingView: View {
     }
 
     // MARK: Parts
-
-    private var isProven: Bool {
-        if case .works = redirect.outcome {
-            return true
-        }
-        return automationRanSinceProof
-    }
 
     private var automationRanSinceProof: Bool {
         guard let ranAt = redirect.automationRanAt, let startedAt = onboarding.proofStartedAt else { return false }

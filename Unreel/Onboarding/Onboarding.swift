@@ -43,15 +43,20 @@ final class Onboarding {
             HomeLog.write("onboarding: done")
             return
         }
+        if step == .proof {
+            Redirect.shared.stopWatching()
+        }
         step = next
         if next == .proof {
             proofStartedAt = Date()
+            Redirect.shared.startWatching()
         }
         HomeLog.write("onboarding: \(next)")
     }
 
     // Debug tool (until Phase 7): run it again on a set-up phone.
     func reset() {
+        Redirect.shared.stopWatching()
         step = .welcome
         isDone = false
         Penalty.defaults?.set(false, forKey: Self.doneKey)

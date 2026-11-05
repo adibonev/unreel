@@ -255,14 +255,24 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Começar" } }
       }
     },
-    "Go to your Home Screen and open Instagram, or tap the button. Your automation should bring you right back here." : {
+    "Go to your Home Screen and open Instagram. Unreel should open by itself." : {
       "comment" : "Onboarding, proof step text. Home Screen is Apple's name for the iPhone's main screen; use it in this language.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отидете на началния екран и отворете Instagram или докоснете бутона. Автоматизацията трябва да ви върне веднага тук." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Geh zum Home-Bildschirm und öffne Instagram oder tippe auf den Button. Deine Automation sollte dich sofort hierher zurückbringen." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ve a la pantalla de inicio y abre Instagram, o toca el botón. Tu automatización debería traerte de vuelta aquí." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Allez sur l’écran d’accueil et ouvrez Instagram, ou touchez le bouton. Votre automatisation devrait vous ramener aussitôt ici." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Vá para a Tela de Início e abra o Instagram, ou toque no botão. Sua automação deve trazer você de volta para cá na hora." } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отидете на началния екран и отворете Instagram. Unreel трябва да се отвори сам." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Geh zum Home-Bildschirm und öffne Instagram. Unreel sollte sich von selbst öffnen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ve a la pantalla de inicio y abre Instagram. Unreel debería abrirse solo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Allez sur l’écran d’accueil et ouvrez Instagram. Unreel devrait s’ouvrir tout seul." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Vá para a Tela de Início e abra o Instagram. O Unreel deve abrir sozinho." } }
+      }
+    },
+    "Go to your Home Screen." : {
+      "comment" : "Onboarding, proof step: step 1.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отидете на началния екран." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Geh zum Home-Bildschirm." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ve a la pantalla de inicio." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Allez sur l’écran d’accueil." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Vá para a Tela de Início." } }
       }
     },
     "Hand the phone to someone you trust: they choose the 4 digits and keep them." : {
@@ -423,6 +433,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram, sin reels." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram, sans Reels." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Instagram, sem Reels." } }
+      }
+    },
+    "Install Instagram from the App Store, then come back here." : {
+      "comment" : "Onboarding, proof step: Instagram isn't installed.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Инсталирайте Instagram от App Store и се върнете тук." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Installiere Instagram aus dem App Store und komm dann hierher zurück." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instala Instagram desde el App Store y vuelve aquí." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Installez Instagram depuis l’App Store, puis revenez ici." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Instale o Instagram pela App Store e volte para cá." } }
       }
     },
     "Install Instagram from the App Store, then test again." : {
@@ -620,16 +640,6 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Solo para notar si se usa el Instagram real. Apple mantiene los detalles en privado; nunca los vemos." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Uniquement pour remarquer si le vrai Instagram est utilisé. Apple garde les détails privés ; nous ne les voyons jamais." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Só para notar se o Instagram de verdade é usado. A Apple mantém os detalhes privados; nunca os vemos." } }
-      }
-    },
-    "Open Instagram" : {
-      "comment" : "Onboarding, proof step: button that opens the real Instagram app to test the automation.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отвори Instagram" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram öffnen" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abrir Instagram" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrir Instagram" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abrir o Instagram" } }
       }
     },
     "Open Unreel" : {
@@ -1152,6 +1162,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque em **Nova Automação em Branco** e depois em **Adicionar Ação**." } }
       }
     },
+    "Tap Instagram." : {
+      "comment" : "Onboarding, proof step: step 2 (the real Instagram app's icon).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Докоснете Instagram." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Tippe auf Instagram." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Toca Instagram." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Touchez Instagram." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque no Instagram." } }
+      }
+    },
     "Test it" : {
       "comment" : "Redirect screen: section header of the test.",
       "localizations" : {
@@ -1339,6 +1359,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel abre o Instagram. Se a automação funcionar, você volta para cá em até 3 segundos." } }
       }
     },
+    "Unreel opens by itself." : {
+      "comment" : "Onboarding, proof step: step 3 (the automation opens Unreel).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel се отваря сам." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel öffnet sich von selbst." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel se abre solo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel s’ouvre tout seul." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel abre sozinho." } }
+      }
+    },
     "Unreel still hides Reels. To open the real Instagram again, delete the Unreel automation: in Shortcuts, tap Automation, swipe left on it and tap Delete." : {
       "comment" : "After protection is stopped: how to remove the automation that sends the real Instagram app to Unreel. Shortcuts, Automation and Delete are Apple's names in the Shortcuts app; use them in this language.",
       "localizations" : {
@@ -1367,6 +1397,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "En espera" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "En attente" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aguardando" } }
+      }
+    },
+    "Waiting for Instagram…" : {
+      "comment" : "Onboarding, proof step: waiting until the user opens Instagram and the automation brings them back.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Чакаме Instagram…" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Warte auf Instagram …" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esperando a Instagram…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En attente d’Instagram…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aguardando o Instagram…" } }
       }
     },
     "What changes" : {

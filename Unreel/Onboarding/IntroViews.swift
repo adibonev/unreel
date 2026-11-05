@@ -22,6 +22,8 @@ struct IntroPage: View {
                 case .howItWorks: howItWorks
                 }
             }
+            // Fills the page, so long titles wrap instead of widening it.
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 24)
             .padding(.vertical, 16)
         }
@@ -39,9 +41,11 @@ struct IntroPage: View {
                 .padding(.top, 32)
             Text("Instagram, without Reels.")
                 .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                .fixedSize(horizontal: false, vertical: true)
             Text("Your friends' posts, stories and messages, inside Unreel. Reels are gone for good.")
                 .font(.title3)
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
@@ -89,6 +93,7 @@ struct IntroPage: View {
     private func title(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .font(.system(.largeTitle, design: .rounded, weight: .bold))
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.top, 16)
     }
 
@@ -131,12 +136,16 @@ struct HowUnreelWorksView: View {
 
     var body: some View {
         NavigationStack {
-            TabView {
-                IntroPage(screen: .whatChanges)
-                IntroPage(screen: .howItWorks)
+            // The width it's offered (see OnboardingView's welcome).
+            GeometryReader { proxy in
+                TabView {
+                    IntroPage(screen: .whatChanges)
+                    IntroPage(screen: .howItWorks)
+                }
+                .tabViewStyle(.page(indexDisplayMode: .always))
+                .indexViewStyle(.page(backgroundDisplayMode: .always))
+                .frame(width: proxy.size.width, height: proxy.size.height)
             }
-            .tabViewStyle(.page(indexDisplayMode: .always))
-            .indexViewStyle(.page(backgroundDisplayMode: .always))
             .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

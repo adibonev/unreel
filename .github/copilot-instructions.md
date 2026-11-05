@@ -130,6 +130,8 @@ Selector rules (critical — the app is worldwide):
 - App Store Connect has **no Bulgarian** metadata localization, so `product.displayName`/`description` come back in English for Bulgarian users. In the paywall show **our own** localized plan names/descriptions from the String Catalog; take only `displayPrice` (and period/trial info) from StoreKit.
 
 ## 3. Code rules (Karpathy guidelines — mandatory)
+
+UI work also uses the agent skills in `.claude/skills/` (installed 2026-11-05): **swiftui-pro** (Paul Hudson, MIT: modern SwiftUI API, view composition, data flow, accessibility, Dynamic Type, localization, performance) and **mobile-ios-design** (Seth Hobson, MIT: Apple HIG, semantic colors and fonts, SF Symbols, adaptive layout). Where they conflict, this file and `CLAUDE.md` win: the deployment target stays iOS 17 and the Swift 5 language mode (swiftui-pro assumes iOS 27 and Swift 6.4); the native tab bar stays custom over the long-lived web views (not `TabView`); String Catalog keys stay literal strings (no generated symbols); `UIColor` is fine where SwiftUI has no dynamic equivalent (`UnreelStyle.swift`); "one type per file" and "no view-returning helper properties" apply to new code, never as a refactor of working code; no new dependencies.
 - **Think first**: state assumptions in the PR description; if the task is ambiguous, ask instead of guessing.
 - **Simplest thing that works**. No speculative features, no abstraction for one use, no protocols "for testability" unless a test needs it, no DI containers.
 - **Change only what the task needs**. Don't reformat or refactor unrelated code; mention dead code instead of deleting it.

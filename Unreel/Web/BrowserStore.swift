@@ -161,7 +161,12 @@ final class BrowserStore {
                 selectedWebTab?.logEvent("home re-tap ignored, \(Int((ContinuousClock.now - returnedAt) / .milliseconds(1))) ms after return")
                 return
             }
-            selectedWebTab?.scrollToTop()
+            let username = username
+            if let webTab = selectedWebTab, !Self.isRoot(webTab.path, of: tab, username: username), let root = rootPath(of: tab) {
+                webTab.goToRoot(root) { Self.isRoot($0, of: tab, username: username) }
+            } else {
+                selectedWebTab?.scrollToTop()
+            }
         } else {
             open(tab, path: nil)
         }
@@ -444,12 +449,28 @@ final class BrowserStore {
     }
 
     func rootPath(of tab: Tab) -> String? {
+        Self.rootPath(of: tab, homeFeed: homeFeed, username: username)
+    }
+
+    static func rootPath(of tab: Tab, homeFeed: HomeFeed, username: String?) -> String? {
         switch tab {
         // Plain "/" is Instagram's ranked home ("For you" on the web); Following is chronological.
         case .home: homeFeed == .friendsFirst ? "/" : "/?variant=following"
         case .search: "/explore/search/"
         case .messages: "/direct/inbox/"
         case .profile: username.map { "/\($0)/" }
+        }
+    }
+
+    // A tab's own page, by its URL path (both Home feeds are "/"): re-tapping the tab there scrolls to
+    // the top, anywhere else it goes back to it (like Instagram's app; build 81: Home re-tapped on
+    // /notifications/ only scrolled).
+    static func isRoot(_ path: String, of tab: Tab, username: String?) -> Bool {
+        switch tab {
+        case .home: path == "/"
+        case .search: path == "/explore/search/"
+        case .messages: path == "/direct/inbox/"
+        case .profile: username.map { path == "/\($0)/" || path == "/\($0)" } ?? false
         }
     }
 }

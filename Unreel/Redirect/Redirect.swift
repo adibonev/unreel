@@ -48,6 +48,12 @@ final class Redirect {
     // The automation's last run this launch (onboarding's proof: the user opened Instagram and landed
     // here).
     private(set) var automationRanAt: Date?
+    // Onboarding's proof doesn't open Instagram itself: iOS never ran the automation for a launch made
+    // by Unreel (builds 80–81, 5 tries), while Instagram opened from the Home Screen ran it within a
+    // second. It watches instead; coming back without the automation shows the help.
+    private(set) var cameBackWithoutAutomation = false
+    @ObservationIgnored private var isWatching = false
+    @ObservationIgnored private var watchLeftAt: Date?
 
     @ObservationIgnored private var testLeftApp = false
     // When Unreel was active again during the test.
@@ -67,11 +73,29 @@ final class Redirect {
         let now = Date()
         Self.defaults?.set(now, forKey: Self.redirectedAtKey)
         automationRanAt = now
+        cameBackWithoutAutomation = false
         write("redirect: opened by automation" + (testStartedAt.map { " (test running, \(Self.milliseconds(since: $0)) ms after its start, app \(Self.stateName))" } ?? ""))
         // The action can run just after Unreel is active again (see appDidBecomeActive).
         if testLeftApp, UIApplication.shared.applicationState == .active {
             finishTest()
         }
+    }
+
+    func startWatching() {
+        isWatching = true
+        watchLeftAt = nil
+        cameBackWithoutAutomation = false
+        write("proof: waiting for Instagram (opened from the Home Screen)")
+    }
+
+    func stopWatching() {
+        isWatching = false
+        watchLeftAt = nil
+    }
+
+    // Instagram's URL scheme is listed in LSApplicationQueriesSchemes, so this needs no launch.
+    var isInstagramInstalled: Bool {
+        UIApplication.shared.canOpenURL(URL(string: "instagram://")!)
     }
 
     func startTest() {
@@ -93,6 +117,10 @@ final class Redirect {
 
     // Not the background: the automation can bring Unreel back before it gets there.
     func appWillResignActive() {
+        if isWatching {
+            watchLeftAt = Date()
+            write("proof: left Unreel")
+        }
         if isTesting {
             testLeftApp = true
             write("redirect test: left Unreel")
@@ -102,6 +130,18 @@ final class Redirect {
     // Back from Instagram, by the automation or by hand. The action may not have run yet: up to 1 s
     // is left for it before the test ends without it.
     func appDidBecomeActive() {
+        if isWatching, let leftAt = watchLeftAt {
+            watchLeftAt = nil
+            write("proof: back in Unreel after \(Self.milliseconds(since: leftAt)) ms")
+            // The action can run just after Unreel is active again.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
+                MainActor.assumeIsolated {
+                    guard let self, self.isWatching, (self.automationRanAt ?? .distantPast) < leftAt else { return }
+                    self.cameBackWithoutAutomation = true
+                    self.write("proof: back without the automation")
+                }
+            }
+        }
         guard let startedAt = testStartedAt, testLeftApp || !isTesting else { return }
         testLeftApp = true
         testBackAt = Date()

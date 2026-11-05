@@ -435,6 +435,17 @@ final class WebTab: NSObject {
         webView.load(URLRequest(url: url.absoluteURL))
     }
 
+    // A re-tap of this tab away from its own page: back to that page's entry in history (the feed keeps
+    // its place and posts), or a load of it when there's none.
+    func goToRoot(_ rootPath: String, isRoot: (String) -> Bool) {
+        if let item = webView.backForwardList.backList.last(where: { isInstagram(url: $0.url) && isRoot($0.url.path(percentEncoded: true)) }) {
+            log("tab re-tap: back to the tab's page in history", item.url)
+            webView.go(to: item)
+        } else {
+            load(path: rootPath, reason: "tab re-tap: the tab's page")
+        }
+    }
+
     func scrollToTop() {
         let scrollView = webView.scrollView
         logNativeScroll("to the top (tab tapped again)")
