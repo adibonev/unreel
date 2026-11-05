@@ -132,7 +132,8 @@ struct InstagramTabBar: View {
                         onSelect(tab)
                     }
                 case .unreel:
-                    button(selected: showsUnreel, symbol: "shield", selectedSymbol: "shield.fill", title: Text(verbatim: "Unreel"), badge: .none) {
+                    button(selected: showsUnreel, symbol: "shield", selectedSymbol: "shield.fill", title: Text(verbatim: "Unreel"), badge: .none,
+                           tint: .unreelAccent) {
                         onSelectUnreel()
                     }
                 }
@@ -145,11 +146,13 @@ struct InstagramTabBar: View {
         .padding(.bottom, 4)
     }
 
+    // Unreel's own tab carries its accent; Instagram's tabs stay neutral.
     private func button(selected: Bool, symbol: String, selectedSymbol: String, title: Text, badge: BrowserStore.DMBadge,
-                        action: @escaping () -> Void) -> some View {
+                        tint: Color = .primary, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: selected ? selectedSymbol : symbol)
                 .font(.system(size: 22, weight: selected ? .semibold : .regular))
+                .foregroundStyle(tint)
                 .overlay(alignment: .topTrailing) {
                     DMBadgeView(badge: badge)
                 }

@@ -3,9 +3,9 @@ import SwiftUI
 import UIKit
 
 // Phase 6a: Unreel's own screen, the tab in the middle of the tab bar (where Instagram has Reels).
-// Protection's status and the streak, Home's feed, the PIN toggles, the PIN, changes waiting 48 hours,
-// Stop protection / Turn back on, and (until Phase 6b's onboarding) Screen Time access and the
-// Instagram selection. The shield's debug buttons are in the debug menu.
+// A hero card (protection's status and the streak), then cards: Home's feed, changes waiting 48 hours,
+// the PIN toggles, the PIN, Screen Time and the Instagram selection (until Phase 6b's onboarding), and
+// Stop protection / Turn back on. The shield's debug buttons are in the debug menu.
 struct UnreelView: View {
     private struct PINEntry: Identifiable {
         let id = UUID()
@@ -18,6 +18,9 @@ struct UnreelView: View {
     @State private var pinEntry: PINEntry?
     // A less strict change asked for with no PIN set: it waits 48 hours once confirmed.
     @State private var withoutPIN: LessStrictChange?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .largeTitle) private var streakSize: CGFloat = 64
 
     private var protection: Protection { Protection.shared }
     private var toggles: PINToggles { PINToggles.shared }
@@ -35,264 +38,563 @@ struct UnreelView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    status
-                    switch protection.status {
-                    case .on:
-                        HStack {
-                            Label("Days protected", systemImage: "flame")
-                            Spacer()
-                            Text(protection.streakDays, format: .number)
-                                .font(.title3.weight(.semibold).monospacedDigit())
-                                .contentTransition(.numericText())
-                                .animation(.snappy, value: protection.streakDays)
-                        }
-                    case .off:
-                        Text("Screen Time access for Unreel was turned off. Allow it again to turn protection back on.")
-                    case .stopped:
-                        Self.stoppedText
-                        Button {
-                            tap("Open Shortcuts") {
-                                UIApplication.shared.open(URL(string: "shortcuts://")!)
-                            }
-                        } label: {
-                            Text("Open Shortcuts", tableName: "Penalty",
-                                 comment: "Banner in Unreel while the real Instagram app is blocked: button that opens Apple's Shortcuts app (use its name in this language).")
-                        }
-                        Button("Turn protection back on") {
-                            tap("Turn protection back on") {
-                                protection.resume()
-                            }
-                        }
-                    case .checking, .notSetUp:
-                        EmptyView()
-                    }
+        ScrollView {
+            VStack(alignment: .leading, spacing: 28) {
+                Text(verbatim: "Unreel")
+                    .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                    .padding(.horizontal, 4)
+                hero
+                if protection.status == .stopped {
+                    stoppedCard
                 }
-
-                // Equally strict both ways: no PIN, at once.
-                Section {
-                    Picker(selection: Binding(
-                        get: { store.homeFeed },
-                        set: { feed in
-                            tap("home feed \(feed.rawValue)") {
-                                store.setHomeFeed(feed)
-                            }
-                        }
-                    )) {
-                        option("Friends first", "Instagram's order: friends' posts and stories first. Ads stay.")
-                            .tag(BrowserStore.HomeFeed.friendsFirst)
-                        option("Newest first", "Accounts you follow, newest first. No ads.")
-                            .tag(BrowserStore.HomeFeed.newestFirst)
-                    } label: {
-                        Text("Home feed")
-                    }
-                    .pickerStyle(.inline)
-                    .labelsHidden()
-                } header: {
-                    Text("Home feed")
-                } footer: {
-                    Text("Reels and suggested posts stay hidden either way.")
-                }
-
+                homeFeedSection
                 if !pending.all.isEmpty {
-                    Section {
-                        ForEach(pending.all) { item in
-                            waiting(item.change)
+                    waitingSection
+                }
+                togglesSection
+                pinSection
+                setupSection
+                if protection.status == .on, !pending.isPending(.stopProtection) {
+                    stopSection
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 8)
+            // Room for the floating tab bar.
+            .padding(.bottom, 96)
+        }
+        .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
+        .tint(.unreelAccent)
+        .sheet(item: $pinEntry) { entry in
+            PINEntryView(purpose: entry.purpose)
+        }
+        .alert(Text("This takes 48 hours"), isPresented: Binding(
+            get: { withoutPIN != nil },
+            set: { if !$0 { withoutPIN = nil } }
+        ), presenting: withoutPIN) { change in
+            Button("Start the 48 hours") {
+                tap("Start the 48 hours") {
+                    PendingChanges.shared.start(change)
+                }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: { _ in
+            Text("Without the PIN, this happens in 48 hours. You can cancel it until then.")
+        }
+        .familyActivityPicker(isPresented: $isPickerPresented, selection: $selection)
+        .onChange(of: selection) { _, newSelection in
+            if newSelection != protection.selection {
+                protection.save(newSelection)
+            }
+        }
+    }
+
+    // MARK: Hero
+
+    private var hero: some View {
+        VStack(spacing: 14) {
+            ZStack {
+                Circle()
+                    .fill(.white.opacity(0.28))
+                    .frame(width: 96, height: 96)
+                    .blur(radius: 20)
+                Image(systemName: heroSymbol)
+                    .font(.system(size: 52, weight: .semibold))
+                    .symbolRenderingMode(.hierarchical)
+                    .shadow(color: .white.opacity(0.45), radius: 12)
+            }
+            .accessibilityHidden(true)
+            statusPill
+            VStack(spacing: 2) {
+                Text(protection.streakDays, format: .number)
+                    .font(.system(size: streakSize, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .contentTransition(.numericText())
+                    .animation(reduceMotion ? nil : .snappy, value: protection.streakDays)
+                    .sensoryFeedback(.increase, trigger: protection.streakDays) { old, new in new > old }
+                Text("Days protected")
+                    .font(.headline)
+            }
+            if let heroLine {
+                heroLine
+                    .font(.subheadline)
+                    .foregroundStyle(.white.opacity(0.85))
+                    .multilineTextAlignment(.center)
+            }
+        }
+        .foregroundStyle(.white)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 28)
+        .padding(.horizontal, 20)
+        .background(LinearGradient.unreel, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .shadow(color: Color.unreelAccent.opacity(0.3), radius: 18, y: 8)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var heroSymbol: String {
+        switch protection.status {
+        case .on: "checkmark.shield.fill"
+        case .off: "exclamationmark.shield.fill"
+        case .stopped: "shield.slash.fill"
+        case .checking, .notSetUp: "shield.fill"
+        }
+    }
+
+    private var heroLine: Text? {
+        switch protection.status {
+        case .on:
+            if protection.streakDays == 0 {
+                return Text("Your first full day counts after midnight.")
+            }
+            return Text("Full days in a row with protection on.")
+        case .off:
+            return Text("Screen Time access for Unreel was turned off. Allow it again to turn protection back on.")
+        case .stopped:
+            return Text("Turn protection back on to start a new streak.")
+        case .notSetUp:
+            return Text("Set up Screen Time below to start.")
+        case .checking:
+            return nil
+        }
+    }
+
+    // Green on, orange while a stop waits (with the time left), red off.
+    private var statusPill: some View {
+        TimelineView(.periodic(from: .now, by: 60)) { _ in
+            HStack(spacing: 6) {
+                if protection.status == .checking {
+                    ProgressView()
+                        .tint(.white)
+                        .controlSize(.small)
+                } else {
+                    pillText
+                        .font(.subheadline.weight(.semibold))
+                }
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 6)
+            .background(pillColor, in: Capsule())
+        }
+    }
+
+    private var pillText: Text {
+        switch protection.status {
+        case .on:
+            guard let remaining = pending.remaining(.stopProtection) else {
+                return Text("Protection is on")
+            }
+            let time = Duration.seconds(remaining).formatted(.units(allowed: [.days, .hours, .minutes], width: .narrow, maximumUnitCount: 2))
+            return Text("Stopping in \(time)")
+        case .off:
+            return Text("Protection is off")
+        case .stopped:
+            return Text("Protection is stopped")
+        case .checking, .notSetUp:
+            return Text("Protection isn't set up")
+        }
+    }
+
+    private var pillColor: Color {
+        switch protection.status {
+        case .on: pending.isPending(.stopProtection) ? Color.orange : Color.green
+        case .off: Color.red
+        case .stopped, .checking, .notSetUp: Color.white.opacity(0.22)
+        }
+    }
+
+    // Stopped: how to remove the automation, and the way back.
+    private var stoppedCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Self.stoppedText
+                .font(.subheadline)
+                .fixedSize(horizontal: false, vertical: true)
+            Button {
+                tap("Turn protection back on") {
+                    protection.resume()
+                }
+            } label: {
+                Text("Turn protection back on")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            Button {
+                tap("Open Shortcuts") {
+                    UIApplication.shared.open(URL(string: "shortcuts://")!)
+                }
+            } label: {
+                Text("Open Shortcuts", tableName: "Penalty",
+                     comment: "Banner in Unreel while the real Instagram app is blocked: button that opens Apple's Shortcuts app (use its name in this language).")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+        }
+        .padding(16)
+        .unreelCard()
+    }
+
+    // MARK: Home feed
+
+    // Equally strict both ways: no PIN, at once.
+    private var homeFeedSection: some View {
+        section("Home feed", footer: "Reels and suggested posts stay hidden either way.") {
+            let layout = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(spacing: 12))
+                : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
+            layout {
+                feedCard(.friendsFirst, symbol: "person.2.fill", "Friends first", "Instagram's order: friends' posts and stories first. Ads stay.")
+                feedCard(.newestFirst, symbol: "clock.fill", "Newest first", "Accounts you follow, newest first. No ads.")
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func feedCard(_ feed: BrowserStore.HomeFeed, symbol: String, _ title: LocalizedStringKey, _ description: LocalizedStringKey) -> some View {
+        let isSelected = store.homeFeed == feed
+        return Button {
+            guard !isSelected else { return }
+            tap("home feed \(feed.rawValue)") {
+                withAnimation(reduceMotion ? nil : .smooth) {
+                    store.setHomeFeed(feed)
+                }
+            }
+        } label: {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .top) {
+                    IconTile(symbol: symbol, color: .unreelAccent)
+                    Spacer(minLength: 0)
+                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                        .font(.title3)
+                        .foregroundStyle(isSelected ? Color.unreelAccent : Color.secondary.opacity(0.5))
+                }
+                Text(title)
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+                Text(description)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .padding(14)
+            .unreelCard()
+            .overlay {
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .strokeBorder(isSelected ? Color.unreelAccent : Color.primary.opacity(0.08), lineWidth: isSelected ? 2 : 1)
+            }
+            .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    // MARK: Waiting changes
+
+    private var waitingSection: some View {
+        section("Waiting", footer: "Without the PIN, a change happens 48 hours after you ask for it. You can cancel it until then.") {
+            VStack(spacing: 0) {
+                ForEach(Array(pending.all.enumerated()), id: \.element.id) { index, item in
+                    if index > 0 {
+                        Divider().padding(.leading, 70)
+                    }
+                    waitingRow(item.change)
+                }
+            }
+            .unreelCard()
+        }
+    }
+
+    // What, a ring with the share of the 48 hours that has passed, the time left (trusted, read every
+    // second) and Cancel.
+    private func waitingRow(_ change: LessStrictChange) -> some View {
+        TimelineView(.periodic(from: .now, by: 1)) { _ in
+            let remaining = pending.remaining(change) ?? 0
+            HStack(spacing: 14) {
+                ProgressRing(progress: 1 - remaining / PendingChanges.delay)
+                    .frame(width: 40, height: 40)
+                VStack(alignment: .leading, spacing: 2) {
+                    switch change {
+                    case .turnOn(.reelsInDMs): Text("Turn on Reels sent in DMs")
+                    case .turnOn(.stories): Text("Turn on Stories")
+                    case .removePIN: Text("Remove the PIN")
+                    case .stopProtection: Text("Stop protection")
+                    }
+                    Text("Happens in \(Duration.seconds(remaining).formatted(.time(pattern: .hourMinuteSecond)))")
+                        .font(.footnote.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 8)
+                Button("Cancel") {
+                    tap("Cancel \(change.logName)") {
+                        withAnimation(reduceMotion ? nil : .smooth) {
+                            pending.cancel(change)
                         }
-                    } header: {
-                        Text("Waiting")
-                    } footer: {
-                        Text("Without the PIN, a change happens 48 hours after you ask for it. You can cancel it until then.")
                     }
                 }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+        }
+    }
 
-                Section {
-                    toggle(.reelsInDMs, "Reels sent in DMs", "A reel someone sends you plays on its own, without the next ones.")
-                    toggle(.stories, "Stories", "Off hides the story tray, highlights and stories.")
-                } header: {
-                    Text("Allowed")
-                } footer: {
-                    Text("Turning something off works right away. Turning it back on needs the PIN, or takes 48 hours without it.")
-                }
+    // MARK: Toggles and PIN
 
-                Section {
-                    if pinLock.isSet {
-                        Label("A PIN is set.", systemImage: "lock.fill")
-                        Button("Change PIN") {
-                            tap("Change PIN") {
-                                pinEntry = PINEntry(purpose: .change)
-                            }
-                        }
-                        Button("Remove PIN", role: .destructive) {
-                            tap("Remove PIN") {
-                                pinEntry = PINEntry(purpose: .allow(.removePIN))
-                            }
-                        }
+    private var togglesSection: some View {
+        section("Allowed", footer: "Turning something off works right away. Turning it back on needs the PIN, or takes 48 hours without it.") {
+            VStack(spacing: 0) {
+                toggleRow(.stories, symbol: "circle.dashed.inset.filled", color: .orange,
+                          "Stories", "Off hides the story tray, highlights and stories.")
+                Divider().padding(.leading, 58)
+                toggleRow(.reelsInDMs, symbol: "paperplane.fill", color: .blue,
+                          "Reels sent in DMs", "A reel someone sends you plays on its own, without the next ones.")
+            }
+            .unreelCard()
+        }
+    }
+
+    // Turning a toggle off is stricter and always free; turning it on needs the PIN (the lock badge)
+    // or, without one set, 48 hours.
+    private func toggleRow(_ toggle: PINToggle, symbol: String, color: Color, _ title: LocalizedStringKey, _ description: LocalizedStringKey) -> some View {
+        let isOn = toggles.on.contains(toggle)
+        return Toggle(isOn: Binding(
+            get: { isOn },
+            set: { newValue in
+                tap("\(toggle.rawValue) \(newValue ? "on" : "off")") {
+                    if newValue {
+                        askForLessStrict(.turnOn(toggle))
                     } else {
-                        Label("No PIN is set.", systemImage: "lock.open")
-                        Button("Set PIN") {
-                            tap("Set PIN") {
-                                pinEntry = PINEntry(purpose: .choose)
-                            }
+                        toggles.set(toggle, isOn: false)
+                    }
+                }
+            }
+        )) {
+            HStack(spacing: 12) {
+                IconTile(symbol: symbol, color: color)
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 6) {
+                        Text(title)
+                        if !isOn, pinLock.isSet {
+                            Image(systemName: "lock.fill")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .accessibilityLabel(Text("Needs the PIN"))
                         }
                     }
-                } header: {
-                    Text(verbatim: "PIN")
-                } footer: {
-                    Text("Optional. Someone you trust chooses the PIN and keeps it.")
+                    Text(description)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+    }
 
-                Section {
-                    if protection.authorization == .approved {
-                        Label("Screen Time access is allowed.", systemImage: "checkmark")
-                    } else {
-                        Button("Allow Screen Time access") {
+    private var pinSection: some View {
+        section("PIN", footer: "Optional. Someone you trust chooses the PIN and keeps it.") {
+            VStack(spacing: 0) {
+                HStack(spacing: 12) {
+                    IconTile(symbol: "lock.fill", color: .gray)
+                    pinLock.isSet ? Text("PIN set") : Text("No PIN")
+                    Spacer()
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+                Divider().padding(.leading, 58)
+                if pinLock.isSet {
+                    actionRow("Change PIN", log: "Change PIN") {
+                        pinEntry = PINEntry(purpose: .change)
+                    }
+                    Divider().padding(.leading, 58)
+                    actionRow("Remove PIN", log: "Remove PIN", role: .destructive) {
+                        pinEntry = PINEntry(purpose: .allow(.removePIN))
+                    }
+                } else {
+                    actionRow("Set PIN", log: "Set PIN") {
+                        pinEntry = PINEntry(purpose: .choose)
+                    }
+                }
+            }
+            .unreelCard()
+        }
+    }
+
+    private func actionRow(_ title: LocalizedStringKey, log: String, role: ButtonRole? = nil, action: @escaping () -> Void) -> some View {
+        Button(role: role) {
+            tap(log) {
+                action()
+            }
+        } label: {
+            Text(title)
+                .foregroundStyle(role == .destructive ? Color.red : Color.unreelAccent)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.leading, 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+    }
+
+    // MARK: Setup
+
+    // A checkmark when Screen Time access and the selection are fine; details only when they aren't.
+    private var setupSection: some View {
+        section("Setup", footer: "Unreel uses Screen Time only to notice when the real Instagram is used.") {
+            VStack(spacing: 0) {
+                if protection.authorization == .approved {
+                    statusRow(symbol: "hourglass", color: .indigo, Text("Screen Time"), okLabel: Text("Screen Time access is allowed."))
+                } else {
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack(spacing: 12) {
+                            IconTile(symbol: "hourglass", color: .indigo)
+                            Text("Screen Time")
+                            Spacer()
+                        }
+                        Button {
                             let start = ContinuousClock.now
                             logTap("Allow Screen Time access", since: start)
                             Task {
                                 await protection.requestAuthorization()
                                 logTap("Allow Screen Time access, answered", since: start)
                             }
+                        } label: {
+                            Text("Allow Screen Time access")
+                                .frame(maxWidth: .infinity)
                         }
+                        .buttonStyle(.borderedProminent)
                         .disabled(protection.isRequestingAuthorization)
                     }
-                } header: {
-                    Text("Screen Time")
-                } footer: {
-                    Text("Unreel uses Screen Time only to notice when the real Instagram is used.")
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 12)
                 }
-
                 if protection.authorization == .approved {
-                    Section {
-                        Button("Choose Instagram and instagram.com") {
+                    Divider().padding(.leading, 58)
+                    if protection.hasOneApp, !protection.hasCategories, protection.hasWebsite {
+                        Button {
                             tap("Choose Instagram and instagram.com") {
                                 isPickerPresented = true
                             }
+                        } label: {
+                            statusRow(symbol: "apps.iphone", color: .teal, Text("Instagram and instagram.com"),
+                                      okLabel: Text("Instagram and instagram.com are selected."), showsChevron: true)
                         }
-                        ForEach(Array(protection.selection.applicationTokens), id: \.self) { token in
-                            Label(token)
-                        }
-                        ForEach(Array(protection.selection.webDomainTokens), id: \.self) { token in
-                            Label(token)
-                        }
-                        ForEach(Array(protection.selection.categoryTokens), id: \.self) { token in
-                            Label(token)
-                        }
-                        if !protection.hasOneApp {
-                            problem("Select exactly one app: Instagram.")
-                        }
-                        if protection.hasCategories {
-                            problem("Don't select categories, only the Instagram app.")
-                        }
-                        if !protection.hasWebsite {
-                            problem("The instagram.com website is missing. In the picker, search for instagram.com and select it.")
-                        }
-                    } header: {
-                        Text(verbatim: "Instagram")
-                    }
-                }
-
-                if protection.status == .on, !pending.isPending(.stopProtection) {
-                    Section {
-                        Button("Stop protection", role: .destructive) {
-                            tap("Stop protection") {
-                                askForLessStrict(.stopProtection)
-                            }
-                        }
-                    } footer: {
-                        Text("With the PIN, protection stops at once. Without it, it stops 48 hours later.")
+                        .buttonStyle(.plain)
+                    } else {
+                        selectionProblems
                     }
                 }
             }
-            // Room for the floating tab bar.
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                Color.clear.frame(height: 64)
-            }
-            .sheet(item: $pinEntry) { entry in
-                PINEntryView(purpose: entry.purpose)
-            }
-            .alert(Text("This takes 48 hours"), isPresented: Binding(
-                get: { withoutPIN != nil },
-                set: { if !$0 { withoutPIN = nil } }
-            ), presenting: withoutPIN) { change in
-                Button("Start the 48 hours") {
-                    tap("Start the 48 hours") {
-                        PendingChanges.shared.start(change)
-                    }
-                }
-                Button("Cancel", role: .cancel) {}
-            } message: { _ in
-                Text("Without the PIN, this happens in 48 hours. You can cancel it until then.")
-            }
-            .familyActivityPicker(isPresented: $isPickerPresented, selection: $selection)
-            .onChange(of: selection) { _, newSelection in
-                if newSelection != protection.selection {
-                    protection.save(newSelection)
-                }
-            }
-            .navigationTitle(Text(verbatim: "Unreel"))
-            .navigationBarTitleDisplayMode(.inline)
+            .unreelCard()
         }
     }
 
-    @ViewBuilder
-    private var status: some View {
-        switch protection.status {
-        case .checking:
-            ProgressView()
-        case .notSetUp:
-            Label("Protection isn't set up", systemImage: "shield")
-                .font(.headline)
-                .foregroundStyle(.secondary)
-        case .on:
-            Label("Protection is on", systemImage: "checkmark.shield.fill")
-                .font(.headline)
+    private func statusRow(symbol: String, color: Color, _ title: Text, okLabel: Text, showsChevron: Bool = false) -> some View {
+        HStack(spacing: 12) {
+            IconTile(symbol: symbol, color: color)
+            title
+                .foregroundStyle(.primary)
+            Spacer()
+            Image(systemName: "checkmark.circle.fill")
                 .foregroundStyle(.green)
-        case .off:
-            Label("Protection is off", systemImage: "exclamationmark.shield.fill")
-                .font(.headline)
-                .foregroundStyle(.red)
-        case .stopped:
-            Label("Protection is stopped", systemImage: "shield.slash")
-                .font(.headline)
-                .foregroundStyle(.secondary)
+                .accessibilityLabel(okLabel)
+            if showsChevron {
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
         }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
     }
 
-    private func option(_ title: LocalizedStringKey, _ description: LocalizedStringKey) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(title)
-            Text(description)
+    private var selectionProblems: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 12) {
+                IconTile(symbol: "apps.iphone", color: .teal)
+                Text("Instagram and instagram.com")
+                Spacer()
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.orange)
+                    .accessibilityHidden(true)
+            }
+            ForEach(Array(protection.selection.applicationTokens), id: \.self) { token in
+                Label(token)
+            }
+            ForEach(Array(protection.selection.webDomainTokens), id: \.self) { token in
+                Label(token)
+            }
+            ForEach(Array(protection.selection.categoryTokens), id: \.self) { token in
+                Label(token)
+            }
+            if !protection.hasOneApp {
+                problem("Select exactly one app: Instagram.")
+            }
+            if protection.hasCategories {
+                problem("Don't select categories, only the Instagram app.")
+            }
+            if !protection.hasWebsite {
+                problem("The instagram.com website is missing. In the picker, search for instagram.com and select it.")
+            }
+            Button {
+                tap("Choose Instagram and instagram.com") {
+                    isPickerPresented = true
+                }
+            } label: {
+                Text("Choose Instagram and instagram.com")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+    }
+
+    // MARK: Stop
+
+    // Quiet on purpose: plain red text at the bottom.
+    private var stopSection: some View {
+        VStack(spacing: 6) {
+            Button(role: .destructive) {
+                tap("Stop protection") {
+                    askForLessStrict(.stopProtection)
+                }
+            } label: {
+                Text("Stop protection")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.red)
+            }
+            .buttonStyle(.plain)
+            Text("With the PIN, protection stops at once. Without it, it stops 48 hours later.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
     }
 
-    // A change waiting its 48 hours: what, the time left (trusted, read every second) and Cancel.
-    private func waiting(_ change: LessStrictChange) -> some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                switch change {
-                case .turnOn(.reelsInDMs): Text("Turn on Reels sent in DMs")
-                case .turnOn(.stories): Text("Turn on Stories")
-                case .removePIN: Text("Remove the PIN")
-                case .stopProtection: Text("Stop protection")
-                }
-                TimelineView(.periodic(from: .now, by: 1)) { _ in
-                    Text("Happens in \(Duration.seconds(pending.remaining(change) ?? 0).formatted(.time(pattern: .hourMinuteSecond)))")
-                        .font(.footnote.monospacedDigit())
-                        .foregroundStyle(.secondary)
-                }
-            }
-            Spacer()
-            Button("Cancel") {
-                tap("Cancel \(change.logName)") {
-                    pending.cancel(change)
-                }
-            }
-            .buttonStyle(.borderless)
+    // MARK: Helpers
+
+    private func section<Content: View>(_ title: LocalizedStringKey, footer: LocalizedStringKey,
+                                        @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title)
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .textCase(.uppercase)
+                .padding(.horizontal, 4)
+            content()
+            Text(footer)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 4)
         }
     }
 
@@ -306,22 +608,10 @@ struct UnreelView: View {
         }
     }
 
-    // Turning a toggle off is stricter and always free.
-    private func toggle(_ toggle: PINToggle, _ title: LocalizedStringKey, _ description: LocalizedStringKey) -> some View {
-        Toggle(isOn: Binding(
-            get: { toggles.on.contains(toggle) },
-            set: { isOn in
-                tap("\(toggle.rawValue) \(isOn ? "on" : "off")") {
-                    if isOn {
-                        askForLessStrict(.turnOn(toggle))
-                    } else {
-                        toggles.set(toggle, isOn: false)
-                    }
-                }
-            }
-        )) {
-            option(title, description)
-        }
+    private func problem(_ text: LocalizedStringKey) -> some View {
+        Label(text, systemImage: "exclamationmark.triangle.fill")
+            .font(.footnote)
+            .foregroundStyle(.orange)
     }
 
     // Debug tool (until Phase 7): every tap in Home's URL log with how long its action took (build 65:
@@ -335,9 +625,24 @@ struct UnreelView: View {
     private func logTap(_ name: String, since start: ContinuousClock.Instant) {
         HomeLog.write("unreel tap: \(name) (\(Int((ContinuousClock.now - start) / .milliseconds(1))) ms)")
     }
+}
 
-    private func problem(_ text: LocalizedStringKey) -> some View {
-        Label(text, systemImage: "exclamationmark.triangle.fill")
-            .foregroundStyle(.orange)
+// The share of a waiting change's 48 hours that has passed.
+private struct ProgressRing: View {
+    let progress: Double
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .stroke(Color.unreelAccent.opacity(0.18), lineWidth: 5)
+            Circle()
+                .trim(from: 0, to: max(0.02, min(progress, 1)))
+                .stroke(Color.unreelAccent, style: StrokeStyle(lineWidth: 5, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+            Image(systemName: "hourglass")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(Color.unreelAccent)
+        }
+        .accessibilityHidden(true)
     }
 }

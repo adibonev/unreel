@@ -11,16 +11,6 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "**Executar Imediatamente** está escolhido e **Notificar ao Executar** está desativado." } }
       }
     },
-    "A PIN is set." : {
-      "comment" : "Protection screen: status when a PIN is set.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Зададен е ПИН код." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Eine PIN ist festgelegt." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Hay un PIN configurado." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Un code PIN est défini." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Um PIN está definido." } }
-      }
-    },
     "A reel someone sends you plays on its own, without the next ones." : {
       "comment" : "Protection screen: what the \"Reels sent in DMs\" toggle allows: only that one reel plays, no swiping on to the next reels.",
       "localizations" : {
@@ -134,7 +124,7 @@
       "shouldTranslate" : false
     },
     "Days protected" : {
-      "comment" : "Unreel tab: the streak, full days in a row with protection on; the number is shown next to it.",
+      "comment" : "Unreel tab: label under the streak number (full days in a row with protection on).",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Дни със защита" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Geschützte Tage" } },
@@ -211,6 +201,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Amigos primeiro" } }
       }
     },
+    "Full days in a row with protection on." : {
+      "comment" : "Unreel tab, under the streak number: what it counts.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Поредни пълни дни с включена защита." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Volle Tage am Stück mit aktivem Schutz." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Días completos seguidos con la protección activada." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Jours complets d’affilée avec la protection activée." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Dias completos seguidos com a proteção ativada." } }
+      }
+    },
     "Hand the phone to someone you trust: they choose the 4 digits and keep them." : {
       "comment" : "PIN screen: hint when choosing a new PIN. The person who chooses it keeps it; the user doesn't know it.",
       "localizations" : {
@@ -259,6 +259,26 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "No tengo el PIN" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Je n’ai pas le code PIN" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não tenho o PIN" } }
+      }
+    },
+    "Instagram and instagram.com" : {
+      "comment" : "Unreel tab, setup card: the Instagram app and the instagram.com website selected for Screen Time.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram и instagram.com" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram und instagram.com" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram e instagram.com" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram et instagram.com" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Instagram e instagram.com" } }
+      }
+    },
+    "Instagram and instagram.com are selected." : {
+      "comment" : "Unreel tab, setup card: spoken label of the checkmark when the selection is right.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram и instagram.com са избрани." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram und instagram.com sind ausgewählt." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram e instagram.com están seleccionados." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram et instagram.com sont sélectionnés." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Instagram e instagram.com estão selecionados." } }
       }
     },
     "Instagram isn't installed" : {
@@ -349,6 +369,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mensagens" } }
       }
     },
+    "Needs the PIN" : {
+      "comment" : "Unreel tab: spoken label of the lock badge next to a setting that needs the PIN to turn on.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Изисква ПИН кода" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Braucht die PIN" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Necesita el PIN" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Nécessite le code PIN" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Precisa do PIN" } }
+      }
+    },
     "Newest first" : {
       "comment" : "Unreel tab, home feed choice: only accounts the user follows, newest posts first.",
       "localizations" : {
@@ -359,14 +389,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mais recentes primeiro" } }
       }
     },
-    "No PIN is set." : {
-      "comment" : "Protection screen: status when no PIN is set (the PIN is optional).",
+    "No PIN" : {
+      "comment" : "Unreel tab, PIN card: no PIN is set (it's optional).",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Няма зададен ПИН код." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Keine PIN festgelegt." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "No hay ningún PIN configurado." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun code PIN défini." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhum PIN definido." } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Няма ПИН код" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Keine PIN" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin PIN" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun code PIN" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem PIN" } }
       }
     },
     "No products found" : {
@@ -426,6 +456,26 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Opcional. Alguien de confianza elige el PIN y lo guarda." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Facultatif. Une personne de confiance choisit le code PIN et le garde." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Opcional. Alguém de confiança escolhe o PIN e o guarda." } }
+      }
+    },
+    "PIN" : {
+      "comment" : "Unreel tab: section header for the PIN (4 digits, chosen by someone the user trusts).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "ПИН код" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "PIN" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "PIN" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Code PIN" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "PIN" } }
+      }
+    },
+    "PIN set" : {
+      "comment" : "Unreel tab, PIN card: a PIN is set.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "ПИН кодът е зададен" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "PIN festgelegt" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "PIN configurado" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Code PIN défini" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "PIN definido" } }
       }
     },
     "Preload tabs" : {
@@ -547,7 +597,7 @@
       }
     },
     "Screen Time" : {
-      "comment" : "Protection screen: section header; Apple's Screen Time feature, use its name in this language.",
+      "comment" : "Unreel tab, setup card: Apple's Screen Time feature, use its name in this language.",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Екранно време" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Bildschirmzeit" } },
@@ -626,6 +676,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Definir PIN" } }
       }
     },
+    "Set up Screen Time below to start." : {
+      "comment" : "Unreel tab, under the streak before protection is set up. Screen Time is Apple's feature; use its name in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Настройте Екранно време по-долу, за да започнете." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Richte unten die Bildschirmzeit ein, um zu beginnen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Configura Tiempo de uso abajo para empezar." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Configurez Temps d’écran ci-dessous pour commencer." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Configure o Tempo de Uso abaixo para começar." } }
+      }
+    },
     "Set up the automation" : {
       "comment" : "Redirect screen: section header above the numbered steps.",
       "localizations" : {
@@ -634,6 +694,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Configura la automatización" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Configurer l’automatisation" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Configure a automação" } }
+      }
+    },
+    "Setup" : {
+      "comment" : "Unreel tab: section header for Screen Time access and the Instagram selection.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Настройка" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Einrichtung" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Configuración" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Configuration" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Configuração" } }
       }
     },
     "Share URL log" : {
@@ -690,6 +760,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Detener la protección" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Arrêter la protection" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Parar a proteção" } }
+      }
+    },
+    "Stopping in %@" : {
+      "comment" : "Unreel tab, status pill while Stop protection waits its 48 hours. %@ is the time left, e.g. \"1d 4h\".",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Спира след %@" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Endet in %@" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Se detiene en %@" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Arrêt dans %@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Para em %@" } }
       }
     },
     "Stories" : {
@@ -874,6 +954,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reativar a proteção" } }
       }
     },
+    "Turn protection back on to start a new streak." : {
+      "comment" : "Unreel tab, under the streak while protection is stopped.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Включете защитата отново, за да започнете нова поредица." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Schalte den Schutz wieder ein, um eine neue Serie zu starten." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Vuelve a activar la protección para empezar una nueva racha." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Réactivez la protection pour commencer une nouvelle série." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reative a proteção para começar uma nova sequência." } }
+      }
+    },
     "Turning something off works right away. Turning it back on needs the PIN, or takes 48 hours without it." : {
       "comment" : "Protection screen: footer of the PIN toggles.",
       "localizations" : {
@@ -1025,6 +1115,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu automatización abre Unreel con **Abrir app**. Sustitúyela por la acción **Abrir Unreel** de Unreel (icono de Unreel)." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre automatisation ouvre Unreel avec **Ouvrir l’app**. Remplacez-la par l’action **Ouvrir Unreel** sous Unreel (icône d’Unreel)." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sua automação abre o Unreel com **Abrir App**. Substitua pela ação **Abrir Unreel** do Unreel (ícone do Unreel)." } }
+      }
+    },
+    "Your first full day counts after midnight." : {
+      "comment" : "Unreel tab, under the streak (0 days so far): a day counts once it has passed with protection on.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Първият ви пълен ден се брои след полунощ." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dein erster voller Tag zählt nach Mitternacht." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu primer día completo cuenta después de medianoche." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre premier jour complet compte après minuit." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu primeiro dia completo conta depois da meia-noite." } }
       }
     },
     "Your story" : {
