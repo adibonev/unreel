@@ -25,6 +25,7 @@ enum DebugSwitches {
         get { defaults.bool(forKey: "debug.preloadOff") }
         set { defaults.set(newValue, forKey: "debug.preloadOff") }
     }
+
     // Baseline: the page with none of our filters (only the bottom-nav script the tab bar needs).
     static var allFiltersOff: Bool {
         get { defaults.bool(forKey: "debug.allFiltersOff") }
@@ -162,7 +163,8 @@ enum FilterDebugTool {
                   isOn: !DebugSwitches.preloadOff) {
             DebugSwitches.preloadOff.toggle()
             reopen()
-        }        alert.addAction(closeAction())
+        }
+        alert.addAction(closeAction())
         topViewController()?.present(alert, animated: true)
     }
 
