@@ -25,14 +25,6 @@ enum DebugSwitches {
         get { defaults.bool(forKey: "debug.preloadOff") }
         set { defaults.set(newValue, forKey: "debug.preloadOff") }
     }
-
-    // Test (owner, 2026-11-05): Home on Instagram's ranked feed ("For you" on the web, friends first
-    // like the app) instead of Following; Reels and suggested posts stay hidden, ads stay.
-    static var rankedFeedTest: Bool {
-        get { defaults.bool(forKey: "debug.rankedFeedTest") }
-        set { defaults.set(newValue, forKey: "debug.rankedFeedTest") }
-    }
-
     // Baseline: the page with none of our filters (only the bottom-nav script the tab bar needs).
     static var allFiltersOff: Bool {
         get { defaults.bool(forKey: "debug.allFiltersOff") }
@@ -52,7 +44,6 @@ enum DebugSwitches {
             disabledRules.isEmpty ? nil : "rules OFF: " + disabledRules.sorted().joined(separator: ", "),
             feedCorrectionOff ? "following correction OFF" : nil,
             preloadOff ? "preload OFF" : nil,
-            rankedFeedTest ? "Home: ranked feed (test)" : nil,
         ].compactMap { $0 }.joined(separator: "; ").ifEmpty("all filters ON, preload ON")
     }
 }
@@ -65,7 +56,8 @@ private extension String {
 
 // Hidden debug tool until Phase 7 (long-press the tab bar for 2 s, or shake the phone): shows how
 // many elements each filter rule matches, shares a structure-only copy of the page and the URL log,
-// times the reel route guard, and turns filter layers off one by one.
+// times the reel route guard, shields or lifts the real Instagram, and turns filter layers off one
+// by one.
 @MainActor
 enum FilterDebugTool {
     static func present(store: BrowserStore) {
@@ -107,11 +99,18 @@ enum FilterDebugTool {
             ) { _ in
                 topViewController()?.present(UIHostingController(rootView: RedirectView(redirect: .shared)), animated: true)
             })
+            // Phase 6a: protection's settings are in the Unreel tab; the shield's debug buttons stay here.
             alert.addAction(UIAlertAction(
-                title: String(localized: "Protection", comment: "Protection screen title; also its entry in the debug menu until Phase 6."),
+                title: String(localized: "Shield now", comment: "Debug tool action; removed before App Store submission."),
                 style: .default
             ) { _ in
-                topViewController()?.present(UIHostingController(rootView: ProtectionView(protection: .shared)), animated: true)
+                Protection.shared.shieldNow()
+            })
+            alert.addAction(UIAlertAction(
+                title: String(localized: "Lift shield", comment: "Debug tool action; removed before App Store submission."),
+                style: .default
+            ) { _ in
+                Protection.shared.liftShield()
             })
             alert.addAction(UIAlertAction(
                 title: String(localized: "Switches", comment: "Debug tool action; removed before App Store submission."),
@@ -163,13 +162,7 @@ enum FilterDebugTool {
                   isOn: !DebugSwitches.preloadOff) {
             DebugSwitches.preloadOff.toggle()
             reopen()
-        }
-        addSwitch(to: alert, title: String(localized: "Home: ranked feed (test)", comment: "Debug switch; removed before App Store submission."),
-                  isOn: DebugSwitches.rankedFeedTest) {
-            DebugSwitches.rankedFeedTest.toggle()
-            reopen()
-        }
-        alert.addAction(closeAction())
+        }        alert.addAction(closeAction())
         topViewController()?.present(alert, animated: true)
     }
 

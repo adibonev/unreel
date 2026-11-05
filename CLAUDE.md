@@ -12,7 +12,9 @@ Full agent instructions: `.github/copilot-instructions.md`. Phase plan: `docs/PL
 - Redirect from the real Instagram via a Shortcuts automation (keeps notifications). Screen Time (FamilyControls `.individual`) is only the penalty: DeviceActivity detects real-Instagram use → shield.
 - Deleting Unreel can't be blocked on iOS (we won't restrict other apps); leaving is made costly instead: "days protected" streak, 48h cool-off with streak-loss prompt, full re-onboarding after reinstall.
 - Worldwide. English is the base language; also bg, de, es, fr, pt-BR. No hardcoded user-facing strings — String Catalog only. Filters must never depend on UI text (localized aria-labels).
-- Products: com.adi.unreel.monthly / .yearly (7-day free trial) / .lifetime (no trial).
+- Unreel's own screen (owner, 2026-11-05): a native tab in the middle of the tab bar, where Instagram has Reels (Home, Search, Unreel, Messages, Profile), shield icon. It holds the Home feed choice, protection status and "Days protected", the PIN toggles, the PIN, waiting changes with countdowns, and Stop protection / Turn back on. The debug menu keeps only debug tools until Phase 7.
+- Hard paywall: at the end of onboarding the user starts the 7-day trial (monthly or yearly) or buys lifetime; without an entitlement Unreel shows only the paywall but never locks Instagram. When a trial or subscription ends without a purchase: stop the monitor, lift the shield, turn off the web filter, and tell the user how to remove the automation. No habit questions in onboarding for v1.
+- Products: com.adi.unreel.monthly / .yearly (7-day free trial) / .lifetime (no trial). Prices in `docs/PLAN.md`; the paywall shows StoreKit's displayPrice only, plan names and descriptions from our String Catalog.
 
 ## Identifiers
 - Team TUVMJC4VMX. App Group group.com.adi.unreel.

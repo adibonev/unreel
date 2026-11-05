@@ -46,6 +46,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             store.filterDidTurnOff()
         }
         store.logEvent("app foreground")
+        store.didReturnToForeground()
         if wasInBackground {
             wasInBackground = false
             store.markOwnStoryStale()

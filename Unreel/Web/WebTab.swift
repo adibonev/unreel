@@ -426,6 +426,10 @@ final class WebTab: NSObject {
     // Every load we start carries a reason for the URL log; loads Instagram or WebKit start are
     // logged with their navigation type instead.
     func load(path: String, reason: String) {
+        // A page freed for memory (or a killed one) isn't waiting to come back any more, e.g. Home
+        // whose feed changed while it was hidden under Unreel's screen.
+        unloadedPath = nil
+        needsReloadAfterTermination = false
         pendingNavigationReason = reason
         guard let url = URL(string: path, relativeTo: Self.instagramURL) else { return }
         webView.load(URLRequest(url: url.absoluteURL))
@@ -559,11 +563,11 @@ final class WebTab: NSObject {
         }
     }
 
-    // Home shows the Following feed; plain "/" (e.g. after closing a story, or after login) is "For you".
-    // With the ranked feed test on, "For you" is Home.
+    // With Home's feed on Newest first (Following), plain "/" (e.g. after closing a story, or after
+    // login) is "For you", which goes back to Following. With Friends first, "/" is Home.
     private func isForYouFeed(_ url: URL) -> Bool {
         !DebugSwitches.feedCorrectionOff
-            && !DebugSwitches.rankedFeedTest
+            && store.homeFeed == .newestFirst
             && tab == .home
             && isInstagram(url: url)
             && url.path(percentEncoded: true) == "/"

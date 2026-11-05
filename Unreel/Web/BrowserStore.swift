@@ -14,6 +14,14 @@ final class BrowserStore {
         case profile
     }
 
+    // Home's feed (owner, 2026-11-05). Friends first (default): Instagram's ranked home, friends' posts
+    // and stories first like the app, with Reels and suggested posts hidden and ads kept. Newest first:
+    // Following, chronological, no ads, no Reels. Equally strict, so switching is free and at once.
+    enum HomeFeed: String {
+        case friendsFirst
+        case newestFirst
+    }
+
     // Instagram's unread DM count for the Messages tab (see the filter script's reportDmBadge).
     enum DMBadge: Equatable {
         case none
@@ -27,8 +35,16 @@ final class BrowserStore {
     private static let appGroupDefaults = UserDefaults(suiteName: "group.com.adi.unreel")
     private static let preloadOrder: [Tab] = [.messages, .search, .profile]
     private static let dmBadgeDelay: TimeInterval = 2
+    private static let homeFeedKey = "homeFeed"
+    // Build 73: Home re-tapped 1.1–2.9 s after a return (likely a second tap on Instagram's icon) sent
+    // the feed to the top.
+    private static let reTapGrace: Duration = .seconds(3)
 
     private(set) var selectedTab: Tab = .home
+    // Phase 6a: Unreel's own screen, the tab in the middle (where Instagram has Reels). It covers the
+    // web views, which stay where they are; selectedTab is still the web tab under it.
+    private(set) var showsUnreel = false
+    private(set) var homeFeed = HomeFeed(rawValue: UserDefaults.standard.string(forKey: homeFeedKey) ?? "") ?? .friendsFirst
     private(set) var webTabs: [Tab: WebTab] = [:]
     private(set) var username: String? = UserDefaults.standard.string(forKey: usernameKey)
     // From the pages with Instagram's nav (Home, Search, Profile; the inbox and chats have none). Each
@@ -51,6 +67,8 @@ final class BrowserStore {
     @ObservationIgnored private var ownStoryOpeningSince: Date?
     // Debug tool (until Phase 7): whether Profile has been opened since launch (for the URL log).
     @ObservationIgnored private var profileOpened = false
+    // The last return to the foreground (or launch), for the Home re-tap grace.
+    @ObservationIgnored private var returnedAt: ContinuousClock.Instant?
 
     @ObservationIgnored private(set) var filters: FilterEngine?
 
@@ -73,7 +91,7 @@ final class BrowserStore {
     // have no tab bar; logged-out pages need the whole screen, Instagram's sheets (Share, "+") too. The web view always runs to the bottom
     // edge under the floating bar, so hiding it frees the full height.
     var isTabBarHidden: Bool {
-        guard let webTab = selectedWebTab else { return false }
+        guard !showsUnreel, let webTab = selectedWebTab else { return false }
         let path = webTab.path
         return webTab.isDialogOpen
             || (selectedTab == .messages && path.hasPrefix("/direct/t/"))
@@ -120,11 +138,29 @@ final class BrowserStore {
         return (active, readAt)
     }
 
+    func selectUnreel() {
+        guard !showsUnreel else { return }
+        showsUnreel = true
+        logEvent("tab \(selectedTab.rawValue) → unreel")
+    }
+
     func select(_ tab: Tab) {
+        // Leaving Unreel's screen for the web tab under it is a switch, not a re-tap.
+        if showsUnreel {
+            showsUnreel = false
+            if tab == selectedTab {
+                logEvent("tab unreel → \(tab.rawValue)")
+                return
+            }
+        }
         let wasPreloaded = webTabs[tab] != nil
         // An unloaded tab is going back to its page; a reload now would reload about:blank instead.
         let wasUnloaded = webTabs[tab]?.unloadedPath != nil
         if tab == selectedTab {
+            if tab == .home, let returnedAt, ContinuousClock.now - returnedAt < Self.reTapGrace {
+                selectedWebTab?.logEvent("home re-tap ignored, \(Int((ContinuousClock.now - returnedAt) / .milliseconds(1))) ms after return")
+                return
+            }
             selectedWebTab?.scrollToTop()
         } else {
             open(tab, path: nil)
@@ -344,6 +380,22 @@ final class BrowserStore {
         }
     }
 
+    // Free both ways; Home loads its new feed at once.
+    func setHomeFeed(_ feed: HomeFeed) {
+        guard feed != homeFeed else { return }
+        homeFeed = feed
+        UserDefaults.standard.set(feed.rawValue, forKey: Self.homeFeedKey)
+        HomeLog.write("home feed: " + (feed == .friendsFirst ? "friends first" : "newest first"))
+        if let home = webTabs[.home], let path = rootPath(of: .home) {
+            home.load(path: path, reason: "home feed changed")
+        }
+    }
+
+    // SceneDelegate: on launch and every return to the foreground.
+    func didReturnToForeground() {
+        returnedAt = .now
+    }
+
     // Phase 5: a PIN toggle changed. The filters are made again without the rules it lifts (or with
     // the ones it no longer lifts) and every tab loads its page again with them.
     private func applyPINToggles() {
@@ -393,10 +445,8 @@ final class BrowserStore {
 
     func rootPath(of tab: Tab) -> String? {
         switch tab {
-        // Following only: plain "/" is the "For you" feed of suggested posts and reels, locked for
-        // good (owner, 2026-11-03: no "suggested posts" toggle). Test (2026-11-05): the ranked feed
-        // with Reels and suggested posts hidden, friends first like the app.
-        case .home: DebugSwitches.rankedFeedTest ? "/" : "/?variant=following"
+        // Plain "/" is Instagram's ranked home ("For you" on the web); Following is chronological.
+        case .home: homeFeed == .friendsFirst ? "/" : "/?variant=following"
         case .search: "/explore/search/"
         case .messages: "/direct/inbox/"
         case .profile: username.map { "/\($0)/" }

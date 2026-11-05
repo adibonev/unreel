@@ -31,6 +31,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Só o reel que alguém envia para você é reproduzido, sem os próximos." } }
       }
     },
+    "Accounts you follow, newest first. No ads." : {
+      "comment" : "Unreel tab: what the \"Newest first\" home feed is.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Профилите, които следвате, първо най-новото. Без реклами." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Accounts, denen du folgst, Neuestes zuerst. Keine Werbung." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cuentas que sigues, primero lo más reciente. Sin anuncios." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les comptes que vous suivez, du plus récent au plus ancien. Sans publicité." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Contas que você segue, mais recentes primeiro. Sem anúncios." } }
+      }
+    },
     "All filters off" : {
       "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
@@ -123,14 +133,14 @@
       "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
     },
-    "Days protected: %lld" : {
-      "comment" : "Protection screen: the streak, full days in a row with protection on.",
+    "Days protected" : {
+      "comment" : "Unreel tab: the streak, full days in a row with protection on; the number is shown next to it.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Дни със защита: %lld" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Geschützte Tage: %lld" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Días protegidos: %lld" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Jours protégés : %lld" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Dias protegidos: %lld" } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Дни със защита" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Geschützte Tage" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Días protegidos" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Jours protégés" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Dias protegidos" } }
       }
     },
     "Didn't work" : {
@@ -191,6 +201,16 @@
       "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
     },
+    "Friends first" : {
+      "comment" : "Unreel tab, home feed choice (the default): Instagram's own order, friends' posts and stories first.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Първо приятелите" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Freunde zuerst" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Primero los amigos" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Amis d’abord" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Amigos primeiro" } }
+      }
+    },
     "Hand the phone to someone you trust: they choose the 4 digits and keep them." : {
       "comment" : "PIN screen: hint when choosing a new PIN. The person who chooses it keeps it; the user doesn't know it.",
       "localizations" : {
@@ -221,9 +241,15 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Início" } }
       }
     },
-    "Home: ranked feed (test)" : {
-      "comment" : "Debug switch; removed before App Store submission.",
-      "shouldTranslate" : false
+    "Home feed" : {
+      "comment" : "Unreel tab: section header for the choice of Instagram home feed.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Начална емисия" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Home-Feed" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Feed de inicio" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Fil d’accueil" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Feed da página inicial" } }
+      }
     },
     "I don't have the PIN" : {
       "comment" : "PIN screen: button; without the PIN the change takes 48 hours.",
@@ -253,6 +279,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram tardó en iniciarse. Es normal la primera vez." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram a mis du temps à démarrer. C’est normal la première fois." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram demorou para abrir. Isso é normal na primeira vez." } }
+      }
+    },
+    "Instagram's order: friends' posts and stories first. Ads stay." : {
+      "comment" : "Unreel tab: what the \"Friends first\" home feed is.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Подредбата на Instagram: първо публикациите и историите на приятелите. Рекламите остават." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagrams Reihenfolge: zuerst Beiträge und Stories von Freunden. Werbung bleibt." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "El orden de Instagram: primero las publicaciones e historias de tus amigos. Los anuncios se mantienen." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "L’ordre d’Instagram : d’abord les publications et stories de vos amis. Les publicités restent." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A ordem do Instagram: primeiro os posts e stories dos amigos. Os anúncios continuam." } }
       }
     },
     "Install Instagram from the App Store, then test again." : {
@@ -311,6 +347,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Mensajes" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Messages" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mensagens" } }
+      }
+    },
+    "Newest first" : {
+      "comment" : "Unreel tab, home feed choice: only accounts the user follows, newest posts first.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Първо най-новото" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Neueste zuerst" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Primero lo más reciente" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Plus récents d’abord" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mais recentes primeiro" } }
       }
     },
     "No PIN is set." : {
@@ -396,16 +442,6 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Perfil" } }
       }
     },
-    "Protection" : {
-      "comment" : "Protection screen title; also its entry in the debug menu until Phase 6.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Защита" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Schutz" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Protección" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Protection" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Proteção" } }
-      }
-    },
     "Protection is off" : {
       "comment" : "Protection screen status: Screen Time access was turned off (in Settings) or refused.",
       "localizations" : {
@@ -469,6 +505,16 @@
     "Redirect setup" : {
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
+    },
+    "Reels and suggested posts stay hidden either way." : {
+      "comment" : "Unreel tab: footer of the home feed choice. Suggested posts = posts from accounts the user doesn't follow.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "И в двата случая Reels и предложените публикации остават скрити." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "In beiden Fällen bleiben Reels und vorgeschlagene Beiträge ausgeblendet." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "En ambos casos, los reels y las publicaciones sugeridas siguen ocultos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Dans les deux cas, les Reels et les publications suggérées restent masqués." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nos dois casos, os Reels e os posts sugeridos continuam ocultos." } }
+      }
     },
     "Reels sent in DMs" : {
       "comment" : "Protection screen, PIN toggle: watching a reel someone sent in a direct message. Reels is Instagram's feature name.",
@@ -600,18 +646,6 @@
     },
     "Share performance report" : {
       "comment" : "Debug tool action; removed before App Store submission.",
-      "shouldTranslate" : false
-    },
-    "Shield (debug)" : {
-      "comment" : "Debug tool section; removed before App Store submission.",
-      "shouldTranslate" : false
-    },
-    "Shield is off" : {
-      "comment" : "Debug tool state; removed before App Store submission.",
-      "shouldTranslate" : false
-    },
-    "Shield is on" : {
-      "comment" : "Debug tool state; removed before App Store submission.",
       "shouldTranslate" : false
     },
     "Shield now" : {

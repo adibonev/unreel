@@ -2,23 +2,24 @@ import FamilyControls
 import SwiftUI
 import UIKit
 
-// Phase 4: Screen Time access and the Instagram selection, plus debug buttons for the shield. Phase 5:
-// the PIN toggles, the PIN, changes waiting 48 hours, Stop protection and the streak. Reached from the
-// debug menu until Phase 6's onboarding and settings.
-struct ProtectionView: View {
+// Phase 6a: Unreel's own screen, the tab in the middle of the tab bar (where Instagram has Reels).
+// Protection's status and the streak, Home's feed, the PIN toggles, the PIN, changes waiting 48 hours,
+// Stop protection / Turn back on, and (until Phase 6b's onboarding) Screen Time access and the
+// Instagram selection. The shield's debug buttons are in the debug menu.
+struct UnreelView: View {
     private struct PINEntry: Identifiable {
         let id = UUID()
         let purpose: PINEntryView.Purpose
     }
 
-    var protection: Protection
-    @Environment(\.dismiss) private var dismiss
+    var store: BrowserStore
     @State private var isPickerPresented = false
     @State private var selection: FamilyActivitySelection
     @State private var pinEntry: PINEntry?
     // A less strict change asked for with no PIN set: it waits 48 hours once confirmed.
     @State private var withoutPIN: LessStrictChange?
 
+    private var protection: Protection { Protection.shared }
     private var toggles: PINToggles { PINToggles.shared }
     private var pinLock: PINLock { PINLock.shared }
     private var pending: PendingChanges { PendingChanges.shared }
@@ -28,9 +29,9 @@ struct ProtectionView: View {
         Text("Unreel still hides Reels. To open the real Instagram again, delete the Unreel automation: in Shortcuts, tap Automation, swipe left on it and tap Delete.")
     }
 
-    init(protection: Protection) {
-        self.protection = protection
-        _selection = State(initialValue: protection.selection)
+    init(store: BrowserStore) {
+        self.store = store
+        _selection = State(initialValue: Protection.shared.selection)
     }
 
     var body: some View {
@@ -40,7 +41,14 @@ struct ProtectionView: View {
                     status
                     switch protection.status {
                     case .on:
-                        Label("Days protected: \(protection.streakDays)", systemImage: "flame")
+                        HStack {
+                            Label("Days protected", systemImage: "flame")
+                            Spacer()
+                            Text(protection.streakDays, format: .number)
+                                .font(.title3.weight(.semibold).monospacedDigit())
+                                .contentTransition(.numericText())
+                                .animation(.snappy, value: protection.streakDays)
+                        }
                     case .off:
                         Text("Screen Time access for Unreel was turned off. Allow it again to turn protection back on.")
                     case .stopped:
@@ -63,6 +71,31 @@ struct ProtectionView: View {
                     }
                 }
 
+                // Equally strict both ways: no PIN, at once.
+                Section {
+                    Picker(selection: Binding(
+                        get: { store.homeFeed },
+                        set: { feed in
+                            tap("home feed \(feed.rawValue)") {
+                                store.setHomeFeed(feed)
+                            }
+                        }
+                    )) {
+                        option("Friends first", "Instagram's order: friends' posts and stories first. Ads stay.")
+                            .tag(BrowserStore.HomeFeed.friendsFirst)
+                        option("Newest first", "Accounts you follow, newest first. No ads.")
+                            .tag(BrowserStore.HomeFeed.newestFirst)
+                    } label: {
+                        Text("Home feed")
+                    }
+                    .pickerStyle(.inline)
+                    .labelsHidden()
+                } header: {
+                    Text("Home feed")
+                } footer: {
+                    Text("Reels and suggested posts stay hidden either way.")
+                }
+
                 if !pending.all.isEmpty {
                     Section {
                         ForEach(pending.all) { item in
@@ -73,6 +106,42 @@ struct ProtectionView: View {
                     } footer: {
                         Text("Without the PIN, a change happens 48 hours after you ask for it. You can cancel it until then.")
                     }
+                }
+
+                Section {
+                    toggle(.reelsInDMs, "Reels sent in DMs", "A reel someone sends you plays on its own, without the next ones.")
+                    toggle(.stories, "Stories", "Off hides the story tray, highlights and stories.")
+                } header: {
+                    Text("Allowed")
+                } footer: {
+                    Text("Turning something off works right away. Turning it back on needs the PIN, or takes 48 hours without it.")
+                }
+
+                Section {
+                    if pinLock.isSet {
+                        Label("A PIN is set.", systemImage: "lock.fill")
+                        Button("Change PIN") {
+                            tap("Change PIN") {
+                                pinEntry = PINEntry(purpose: .change)
+                            }
+                        }
+                        Button("Remove PIN", role: .destructive) {
+                            tap("Remove PIN") {
+                                pinEntry = PINEntry(purpose: .allow(.removePIN))
+                            }
+                        }
+                    } else {
+                        Label("No PIN is set.", systemImage: "lock.open")
+                        Button("Set PIN") {
+                            tap("Set PIN") {
+                                pinEntry = PINEntry(purpose: .choose)
+                            }
+                        }
+                    }
+                } header: {
+                    Text(verbatim: "PIN")
+                } footer: {
+                    Text("Optional. Someone you trust chooses the PIN and keeps it.")
                 }
 
                 Section {
@@ -123,65 +192,6 @@ struct ProtectionView: View {
                     } header: {
                         Text(verbatim: "Instagram")
                     }
-
-                    // Debug tool (until Phase 7): the monitor's state is in Home's URL log.
-                    Section {
-                        if protection.isShielded {
-                            Label("Shield is on", systemImage: "lock.fill")
-                                .foregroundStyle(.orange)
-                        } else {
-                            Label("Shield is off", systemImage: "lock.open")
-                                .foregroundStyle(.secondary)
-                        }
-                        Button("Shield now") {
-                            tap("Shield now") {
-                                protection.shieldNow()
-                            }
-                        }
-                        Button("Lift shield") {
-                            tap("Lift shield") {
-                                protection.liftShield()
-                            }
-                        }
-                    } header: {
-                        Text("Shield (debug)")
-                    }
-                }
-
-                Section {
-                    toggle(.reelsInDMs, "Reels sent in DMs", "A reel someone sends you plays on its own, without the next ones.")
-                    toggle(.stories, "Stories", "Off hides the story tray, highlights and stories.")
-                } header: {
-                    Text("Allowed")
-                } footer: {
-                    Text("Turning something off works right away. Turning it back on needs the PIN, or takes 48 hours without it.")
-                }
-
-                Section {
-                    if pinLock.isSet {
-                        Label("A PIN is set.", systemImage: "lock.fill")
-                        Button("Change PIN") {
-                            tap("Change PIN") {
-                                pinEntry = PINEntry(purpose: .change)
-                            }
-                        }
-                        Button("Remove PIN", role: .destructive) {
-                            tap("Remove PIN") {
-                                pinEntry = PINEntry(purpose: .allow(.removePIN))
-                            }
-                        }
-                    } else {
-                        Label("No PIN is set.", systemImage: "lock.open")
-                        Button("Set PIN") {
-                            tap("Set PIN") {
-                                pinEntry = PINEntry(purpose: .choose)
-                            }
-                        }
-                    }
-                } header: {
-                    Text(verbatim: "PIN")
-                } footer: {
-                    Text("Optional. Someone you trust chooses the PIN and keeps it.")
                 }
 
                 if protection.status == .on, !pending.isPending(.stopProtection) {
@@ -195,6 +205,10 @@ struct ProtectionView: View {
                         Text("With the PIN, protection stops at once. Without it, it stops 48 hours later.")
                     }
                 }
+            }
+            // Room for the floating tab bar.
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                Color.clear.frame(height: 64)
             }
             .sheet(item: $pinEntry) { entry in
                 PINEntryView(purpose: entry.purpose)
@@ -218,17 +232,8 @@ struct ProtectionView: View {
                     protection.save(newSelection)
                 }
             }
-            .navigationTitle("Protection")
+            .navigationTitle(Text(verbatim: "Unreel"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") {
-                        tap("Done") {
-                            dismiss()
-                        }
-                    }
-                }
-            }
         }
     }
 
@@ -252,6 +257,15 @@ struct ProtectionView: View {
         case .stopped:
             Label("Protection is stopped", systemImage: "shield.slash")
                 .font(.headline)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private func option(_ title: LocalizedStringKey, _ description: LocalizedStringKey) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+            Text(description)
+                .font(.footnote)
                 .foregroundStyle(.secondary)
         }
     }
@@ -306,12 +320,7 @@ struct ProtectionView: View {
                 }
             }
         )) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                Text(description)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
+            option(title, description)
         }
     }
 
@@ -324,7 +333,7 @@ struct ProtectionView: View {
     }
 
     private func logTap(_ name: String, since start: ContinuousClock.Instant) {
-        HomeLog.write("protection tap: \(name) (\(Int((ContinuousClock.now - start) / .milliseconds(1))) ms)")
+        HomeLog.write("unreel tap: \(name) (\(Int((ContinuousClock.now - start) / .milliseconds(1))) ms)")
     }
 
     private func problem(_ text: LocalizedStringKey) -> some View {

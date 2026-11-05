@@ -18,15 +18,27 @@ struct InstagramBrowserView: View {
             if let selectedWebTab = store.selectedWebTab {
                 InstagramWebViewRepresentable(
                     pages: store.createdWebTabs.map { WebPage(webView: $0.webView, isVisible: $0.isPageVisible) },
-                    selectedWebView: selectedWebTab.webView
+                    selectedWebView: selectedWebTab.webView,
+                    isCovered: store.showsUnreel
                 )
                 .ignoresSafeArea(edges: .bottom)
+            }
+
+            // Phase 6a: over the web views, which stay in place (hidden) under it.
+            if store.showsUnreel {
+                UnreelView(store: store)
             }
 
             // Only the tab bar animates; the web views never take part in SwiftUI animations.
             VStack {
                 if !store.isTabBarHidden {
-                    InstagramTabBar(tabs: store.visibleTabs, selectedTab: store.selectedTab, messagesBadge: store.dmBadge) { tab in
+                    InstagramTabBar(
+                        tabs: store.visibleTabs,
+                        selectedTab: store.selectedTab,
+                        showsUnreel: store.showsUnreel,
+                        messagesBadge: store.dmBadge,
+                        onSelectUnreel: { store.selectUnreel() }
+                    ) { tab in
                         store.select(tab)
                     }
                     // Hidden debug tool (until Phase 7).
@@ -72,7 +84,7 @@ struct InstagramBrowserView: View {
         } message: { notice in
             switch notice {
             case .stillStop: stillStopMessage
-            case .stopped: ProtectionView.stoppedText
+            case .stopped: UnreelView.stoppedText
             }
         }
     }
@@ -90,31 +102,40 @@ struct InstagramBrowserView: View {
     }
 }
 
+// Home, Search, Unreel, Messages, Profile: Unreel's own tab is in the middle, where Instagram has Reels.
 struct InstagramTabBar: View {
+    private enum Item: Hashable {
+        case web(BrowserStore.Tab)
+        case unreel
+    }
+
     let tabs: [BrowserStore.Tab]
     let selectedTab: BrowserStore.Tab
+    let showsUnreel: Bool
     let messagesBadge: BrowserStore.DMBadge
+    let onSelectUnreel: () -> Void
     let onSelect: (BrowserStore.Tab) -> Void
+
+    private var items: [Item] {
+        var items = tabs.map(Item.web)
+        items.insert(.unreel, at: min(2, items.count))
+        return items
+    }
 
     var body: some View {
         HStack(spacing: 0) {
-            ForEach(tabs, id: \.self) { tab in
-                Button {
-                    onSelect(tab)
-                } label: {
-                    Image(systemName: tab == selectedTab ? tab.selectedSymbol : tab.symbol)
-                        .font(.system(size: 22, weight: tab == selectedTab ? .semibold : .regular))
-                        .overlay(alignment: .topTrailing) {
-                            if tab == .messages {
-                                DMBadgeView(badge: messagesBadge)
-                            }
-                        }
-                        .frame(maxWidth: .infinity, minHeight: 54)
-                        .contentShape(Rectangle())
+            ForEach(items, id: \.self) { item in
+                switch item {
+                case .web(let tab):
+                    button(selected: !showsUnreel && tab == selectedTab, symbol: tab.symbol, selectedSymbol: tab.selectedSymbol,
+                           title: Text(tab.title), badge: tab == .messages ? messagesBadge : .none) {
+                        onSelect(tab)
+                    }
+                case .unreel:
+                    button(selected: showsUnreel, symbol: "shield", selectedSymbol: "shield.fill", title: Text(verbatim: "Unreel"), badge: .none) {
+                        onSelectUnreel()
+                    }
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text(tab.title))
-                .accessibilityAddTraits(tab == selectedTab ? .isSelected : [])
             }
         }
         .foregroundStyle(.primary)
@@ -122,6 +143,22 @@ struct InstagramTabBar: View {
         .tabBarBackground()
         .padding(.horizontal, 24)
         .padding(.bottom, 4)
+    }
+
+    private func button(selected: Bool, symbol: String, selectedSymbol: String, title: Text, badge: BrowserStore.DMBadge,
+                        action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: selected ? selectedSymbol : symbol)
+                .font(.system(size: 22, weight: selected ? .semibold : .regular))
+                .overlay(alignment: .topTrailing) {
+                    DMBadgeView(badge: badge)
+                }
+                .frame(maxWidth: .infinity, minHeight: 54)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
 
@@ -237,13 +274,15 @@ struct WebPage {
 struct InstagramWebViewRepresentable: UIViewControllerRepresentable {
     let pages: [WebPage]
     let selectedWebView: WKWebView
+    // Unreel's screen is over them: every web view is hidden, like a tab that isn't selected.
+    let isCovered: Bool
 
     func makeUIViewController(context: Context) -> WebViewController {
         WebViewController()
     }
 
     func updateUIViewController(_ viewController: WebViewController, context: Context) {
-        viewController.update(pages: pages, selectedWebView: selectedWebView)
+        viewController.update(pages: pages, selectedWebView: isCovered ? nil : selectedWebView)
     }
 }
 
@@ -257,7 +296,7 @@ final class WebViewController: UIViewController {
         view.backgroundColor = .clear
     }
 
-    func update(pages: [WebPage], selectedWebView: WKWebView) {
+    func update(pages: [WebPage], selectedWebView: WKWebView?) {
         for page in pages {
             let webView = page.webView
             let alpha: CGFloat = page.isVisible ? 1 : 0

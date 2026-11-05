@@ -38,6 +38,7 @@ Real Instagram app ──(Shortcuts automation)──► Unreel app
 
 ### 2.1 Web layer (main app)
 - **One long-lived `WKWebView` per native tab** (Home, Search, Messages, Profile), each in a `WebTab` owned by `BrowserStore` (@Observable, owned by the SceneDelegate). Tabs are created lazily on first selection and kept alive; a UIKit container view controller adds each web view once (never re-parented) and switching tabs only changes visibility. SwiftUI never creates or recreates a web view.
+- **The Unreel tab** (owner decision 2026-11-05) sits in the middle of the tab bar, where Instagram has Reels: Home, Search, Unreel, Messages, Profile, with a shield icon. It's a native SwiftUI screen over the web views (they stay in their container, hidden): protection status and the streak "Days protected" (numericText), the Home feed choice, the PIN toggles, the PIN, waiting changes with countdowns, Stop protection / Turn back on. It replaced the Protection screen in the debug menu; the debug menu keeps only debug tools (Shield now, Lift shield, logs, switches) until Phase 7.
 - Native floating tab bar (Liquid Glass on iOS 26+, `.regularMaterial` before); Instagram's own bottom nav is hidden by an injected script (href/structure, never text). Links to `/direct/…` and the user's own profile switch to the Messages/Profile tab.
 - `WKWebsiteDataStore.default()` — persists cookies/login across launches. (Per-platform stores only when Facebook arrives, iOS 17 `WKWebsiteDataStore(forIdentifier:)`.)
 - Mobile Safari user agent. Log in with Instagram username/password (not "Continue with Facebook").
@@ -101,23 +102,25 @@ Selector rules (critical — the app is worldwide):
 - Home feed (owner decision 2026-11-05, replaces "For you locked for good"): **"Friends first"** by default = Instagram's ranked home (`/`, "For you" on the web: friends' posts and stories first, like the app) with Reels and suggested posts (accounts the user doesn't follow, marked by the Follow button in the post header) hidden and ads kept; **"Newest first"**, chosen in the Unreel tab = Following (`/?variant=following`), chronological, no ads, no Reels. Both are equally strict, so switching is free both ways (no PIN, at once). The feed picker stays locked: no other feed is reachable.
 - "Stop protection": with the PIN immediate; without it 48 hours. When it ends: stop the monitor, lift the shield, turn off the web filter, and tell the user how to remove the Shortcuts automation. Unreel itself keeps hiding Reels.
 - 48 h uses trusted time (an HTTPS Date header is enough for v1) + monotonic uptime, so changing the device clock doesn't shorten it. Warn about the 48h rule clearly in onboarding and on the paywall.
-- Until Phase 6 builds the real settings screen and onboarding, all of this lives on the Protection screen (debug menu).
+- All of this lives in the Unreel tab (Phase 6a); Phase 5 had it on the Protection screen in the debug menu.
 
 ### 2.5b Deleting Unreel — accepted loophole, made costly (decided)
 - iOS cannot block deleting only our app (under `.individual` Apple guarantees the authorized app is always deletable, and deletion removes our restrictions). We do NOT use the global "Deleting Apps: Don't Allow" restriction — the owner decided not to restrict other apps.
 - Instead make leaving costly:
   - **Streak**: "days protected" counter on the main screen (stored on device only, App Group). A day counts when protection was on all day. It resets when protection is stopped or the app is reinstalled.
   - Stopping protection from inside the app = the 48h cool-off; while counting down the app works normally and on every open asks "Still want to stop? You'll lose your N-day streak" with a prominent "Keep protection" button.
-  - Deleting the app loses the streak, stats and settings (nothing in iCloud). Re-setup after reinstall goes through the full onboarding again (pause + questions + Screen Time + redirect check) — no "quick restore".
+  - Deleting the app loses the streak, stats and settings (nothing in iCloud). Re-setup after reinstall goes through the full onboarding again (pause + Screen Time + redirect check; no habit questions in v1, owner 2026-11-05) — no "quick restore".
 - Never shame or guilt-trip in copy; state facts ("Your 23-day streak will reset").
 - **Don't advertise the loophole**: no UI, onboarding, FAQ or store text mentions that deleting the app removes protection. Talk only about the official path ("Stopping protection takes 48 hours").
 - **Never state falsehoods** either: never claim the app can't be deleted or that deleting triggers a cool-off. Support answers honestly if asked.
 
 ### 2.6 Monetization (StoreKit 2, no RevenueCat in v1)
 - Products: `com.adi.unreel.monthly`, `com.adi.unreel.yearly` (group "Pro", 7-day free trial each), `com.adi.unreel.lifetime` (non-consumable, no trial possible).
+- Prices (owner, 2026-11-05; in `docs/PLAN.md`): monthly $2.99 and yearly $19.99 (US), lifetime tiered by country. The paywall shows StoreKit's `displayPrice` only, so no code depends on the numbers; the `.storekit` config uses them.
 - Custom paywall (SubscriptionStoreView can't show the lifetime purchase well). Shown at the end of onboarding, after the user has seen Instagram without Reels.
+- **Hard paywall** (owner decision 2026-11-05): at the end of onboarding the user starts the 7-day trial (monthly or yearly) or buys lifetime. Without an entitlement Unreel shows only the paywall, but never locks Instagram.
 - Always listen to `Transaction.updates`; entitlement from `Transaction.currentEntitlements`; Restore button required; no "free trial toggle" UI (rejected since 2026); clear billed amounts.
-- On trial expiry without purchase: lift the shield and tell the user how to remove the automation. Never hold their Instagram hostage.
+- When a trial or subscription ends without a purchase: stop the monitor, lift the shield, turn off the web filter, and tell the user how to remove the automation. Never hold their Instagram hostage.
 - Paid feature = the product as a whole, never "Screen Time blocking" itself (guideline 4.10).
 - Test with a `.storekit` configuration file and sandbox.
 - App Store Connect has **no Bulgarian** metadata localization, so `product.displayName`/`description` come back in English for Bulgarian users. In the paywall show **our own** localized plan names/descriptions from the String Catalog; take only `displayPrice` (and period/trial info) from StoreKit.
