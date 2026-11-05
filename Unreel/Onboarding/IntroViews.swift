@@ -10,11 +10,15 @@ enum IntroScreen: Int, CaseIterable, Identifiable {
     var id: Self { self }
 }
 
+// One intro screen: a picture first, then a short title and line (show, don't tell). Centered on tall
+// phones, scrolling on small ones and at large text sizes.
 struct IntroPage: View {
     let screen: IntroScreen
 
+    private let columns = [GridItem(.adaptive(minimum: 140), spacing: 12)]
+
     var body: some View {
-        ScrollView {
+        CenteredScroll {
             VStack(alignment: .leading, spacing: 20) {
                 switch screen {
                 case .welcome: welcome
@@ -22,49 +26,46 @@ struct IntroPage: View {
                 case .howItWorks: howItWorks
                 }
             }
-            // Fills the page, so long titles wrap instead of widening it.
-            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 24)
-            .padding(.vertical, 16)
+            .padding(.top, 16)
+            // Clear of the page dots.
+            .padding(.bottom, 44)
+            .entranceEffect()
         }
     }
 
     private var welcome: some View {
-        VStack(spacing: 20) {
-            Image(systemName: "checkmark.shield.fill")
-                .font(.system(size: 48, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 104, height: 104)
-                .background(LinearGradient.unreel, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-                .shadow(color: Color.unreelAccent.opacity(0.35), radius: 18, y: 8)
-                .accessibilityHidden(true)
-                .padding(.top, 32)
-            Text("Instagram, without Reels.")
-                .font(.system(.largeTitle, design: .rounded, weight: .bold))
-                .fixedSize(horizontal: false, vertical: true)
-            Text("Your friends' posts, stories and messages, inside Unreel. Reels are gone for good.")
-                .font(.title3)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+        VStack(spacing: 28) {
+            PhoneFeedMock()
+            VStack(spacing: 10) {
+                Text("Instagram, without Reels.")
+                    .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                Text("Your friends' posts, stories and messages, inside Unreel. Reels are gone for good.")
+                    .font(.title3)
+                    .foregroundStyle(.secondary)
+            }
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
         }
-        .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
     }
 
     private var whatChanges: some View {
-        VStack(alignment: .leading, spacing: 20) {
+        VStack(alignment: .leading, spacing: 16) {
             title("What changes")
-            group("Hidden", symbol: "eye.slash.fill", color: .red, items: [
-                "Reels everywhere (feed, profiles, search)",
-                "Explore",
-                "Suggested posts from accounts you don't follow",
-            ])
-            group("Kept", symbol: "checkmark", color: .green, items: [
-                "Posts and stories from people you follow",
-                "Messages and their notifications",
-                "Posting photos and stories",
-                "Search and profiles",
-            ])
+            groupLabel("Hidden", color: .red)
+            LazyVGrid(columns: columns, spacing: 12) {
+                FeatureTile(symbol: "play.rectangle.fill", color: .red, title: "Reels", detail: "Feed, profiles and search", isKept: false)
+                FeatureTile(symbol: "square.grid.3x3.fill", color: .orange, title: "Explore", detail: "Random posts and reels", isKept: false)
+                FeatureTile(symbol: "person.crop.circle.badge.plus", color: .pink, title: "Suggested posts", detail: "From accounts you don't follow", isKept: false)
+            }
+            groupLabel("Kept", color: .green)
+            LazyVGrid(columns: columns, spacing: 12) {
+                FeatureTile(symbol: "person.2.fill", color: .unreelAccent, title: "Friends", detail: "Their posts and stories", isKept: true)
+                FeatureTile(symbol: "paperplane.fill", color: .blue, title: "Messages", detail: "With their notifications", isKept: true)
+                FeatureTile(symbol: "plus.app.fill", color: .teal, title: "Posting", detail: "Photos and stories", isKept: true)
+                FeatureTile(symbol: "magnifyingglass", color: .gray, title: "Search", detail: "People, tags and profiles", isKept: true)
+            }
             Text("Someone sends you a reel? You can allow just that one later.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
@@ -72,18 +73,37 @@ struct IntroPage: View {
     }
 
     private var howItWorks: some View {
-        VStack(alignment: .leading, spacing: 20) {
+        VStack(alignment: .leading, spacing: 18) {
             title("How it works")
-            VStack(alignment: .leading, spacing: 16) {
-                step(1, "You tap Instagram → Unreel opens instead. A Shortcuts automation does this; you'll set it up in a minute, and your notifications keep coming.")
-                step(2, "Instagram runs inside Unreel, with Reels removed.")
-                step(3, "Remove the automation and Screen Time locks the real Instagram until it's back.")
+            AppHopVisual()
+            VStack(alignment: .leading, spacing: 14) {
+                step(1, "Tap Instagram", "On your Home Screen, as always.")
+                step(2, "Unreel opens instead", "A Shortcuts automation does it. Notifications keep coming.")
+                step(3, "Instagram without the Reels", "Your feed, stories and messages, inside Unreel.")
+            }
+            VStack(alignment: .leading, spacing: 12) {
+                Label {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Strict on purpose")
+                            .font(.headline)
+                        Text("Turning something off is instant. Turning it back on, or stopping protection, needs a PIN held by someone you trust, or 48 hours.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                } icon: {
+                    IconTile(symbol: "lock.fill", color: .unreelAccent)
+                }
+                Label {
+                    Text("Remove the automation and Screen Time locks the real Instagram until it's back.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                } icon: {
+                    IconTile(symbol: "hourglass", color: .indigo)
+                }
             }
             .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .unreelCard()
-            Label("Strict on purpose: turning something off is instant; turning it back on or stopping protection needs a PIN held by someone you trust, or 48 hours.",
-                  systemImage: "lock.fill")
-                .font(.subheadline)
             Text("Not available on Instagram's website, so not in Unreel: calls, Live, Repost, music on posts.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
@@ -94,39 +114,33 @@ struct IntroPage: View {
         Text(text)
             .font(.system(.largeTitle, design: .rounded, weight: .bold))
             .fixedSize(horizontal: false, vertical: true)
-            .padding(.top, 16)
     }
 
-    private func group(_ title: LocalizedStringKey, symbol: String, color: Color, items: [LocalizedStringKey]) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(title)
-                .font(.headline)
-            ForEach(items.indices, id: \.self) { index in
-                HStack(alignment: .firstTextBaseline, spacing: 10) {
-                    Image(systemName: symbol)
-                        .font(.footnote.weight(.bold))
-                        .foregroundStyle(color)
-                        .frame(width: 18)
-                        .accessibilityHidden(true)
-                    Text(items[index])
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .unreelCard()
+    private func groupLabel(_ text: LocalizedStringKey, color: Color) -> some View {
+        Text(text)
+            .font(.subheadline.bold())
+            .textCase(.uppercase)
+            .foregroundStyle(color)
     }
 
-    private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
+    private func step(_ number: Int, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
+        HStack(alignment: .top, spacing: 14) {
             Text(number.formatted())
                 .font(.headline.monospacedDigit())
-                .foregroundStyle(Color.unreelAccent)
-                .frame(minWidth: 18)
-            Text(text)
-                .fixedSize(horizontal: false, vertical: true)
+                .foregroundStyle(.white)
+                .frame(width: 30, height: 30)
+                .background(LinearGradient.unreel, in: Circle())
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.headline)
+                Text(detail)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
+        .accessibilityElement(children: .combine)
     }
 }
 

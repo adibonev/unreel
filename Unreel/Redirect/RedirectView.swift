@@ -23,7 +23,7 @@ struct RedirectView: View {
             List {
                 Section {
                     Text("When you open Instagram, Unreel opens instead. Instagram stays on your iPhone, so its notifications keep coming.")
-                    RedirectVideo()
+                    AutomationVideoSlot()
                 }
 
                 Section("Set up the automation") {
@@ -59,21 +59,6 @@ struct RedirectView: View {
                 }
             }
         }
-    }
-}
-
-// The textless setup video (the owner records it; a placeholder until then).
-struct RedirectVideo: View {
-    var body: some View {
-        RoundedRectangle(cornerRadius: 12)
-            .fill(.quaternary)
-            .frame(height: 180)
-            .overlay {
-                Image(systemName: "play.rectangle")
-                    .font(.largeTitle)
-                    .foregroundStyle(.secondary)
-            }
-            .accessibilityHidden(true)
     }
 }
 

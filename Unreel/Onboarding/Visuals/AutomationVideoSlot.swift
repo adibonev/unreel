@@ -1,0 +1,20 @@
+import SwiftUI
+
+// The automation setup video (portrait, 30–45 s, muted, looping) once the owner's recording is
+// bundled as automation-setup.mp4; the Shortcuts mock until then.
+struct AutomationVideoSlot: View {
+    private static let videoURL = Bundle.main.url(forResource: "automation-setup", withExtension: "mp4")
+
+    var body: some View {
+        if let url = Self.videoURL {
+            LoopingVideo(url: url)
+                .aspectRatio(9 / 16, contentMode: .fit)
+                .frame(maxHeight: 440)
+                .clipShape(RoundedRectangle(cornerRadius: 22))
+                .frame(maxWidth: .infinity)
+                .accessibilityHidden(true)
+        } else {
+            ShortcutsMock()
+        }
+    }
+}

@@ -40,6 +40,9 @@ struct OnboardingView: View {
         .sheet(isPresented: $isChoosingPIN) {
             PINEntryView(purpose: .choose)
         }
+        // A light tap on Continue (a new step or intro screen).
+        .sensoryFeedback(.impact(weight: .light), trigger: onboarding.step)
+        .sensoryFeedback(.impact(weight: .light), trigger: introScreen)
     }
 
     // MARK: Steps
@@ -93,8 +96,14 @@ struct OnboardingView: View {
             Spacer()
             VStack(spacing: 12) {
                 progress
+                Image(systemName: "person.crop.circle.badge.checkmark")
+                    .font(.title2)
+                    .foregroundStyle(.white)
+                    .frame(width: 48, height: 48)
+                    .background(LinearGradient.unreel, in: RoundedRectangle(cornerRadius: 14))
+                    .accessibilityHidden(true)
                 Text("Log in to Instagram")
-                    .font(.title3.weight(.bold))
+                    .font(.system(.title3, design: .rounded, weight: .bold))
                 if store.username == nil {
                     Text("Instagram runs inside Unreel. You log in once; it stays on this iPhone.")
                 } else {
@@ -120,6 +129,9 @@ struct OnboardingView: View {
                 if protection.authorization == .approved {
                     done("Screen Time access is allowed.")
                 } else {
+                    // What iOS will show next.
+                    ScreenTimePromptMock()
+                        .padding(.bottom, 4)
                     wideButton("Allow Screen Time access", prominent: true) {
                         Task { await protection.requestAuthorization() }
                     }
@@ -156,20 +168,25 @@ struct OnboardingView: View {
         page(symbol: "arrow.triangle.branch", title: "Open Unreel instead of Instagram",
              text: "This is what sends you here when you tap Instagram.",
              canContinue: true) {
-            VStack(alignment: .leading, spacing: 14) {
-                RedirectVideo()
-                ForEach(RedirectView.steps.indices, id: \.self) { index in
-                    HStack(alignment: .firstTextBaseline, spacing: 12) {
-                        Text((index + 1).formatted())
-                            .font(.subheadline.weight(.bold).monospacedDigit())
-                            .foregroundStyle(Color.unreelAccent)
-                            .frame(minWidth: 18)
-                        Text(RedirectView.steps[index])
+            VStack(alignment: .leading, spacing: 16) {
+                // The finished automation (the owner's video once it's bundled).
+                AutomationVideoSlot()
+                VStack(alignment: .leading, spacing: 14) {
+                    ForEach(RedirectView.steps.indices, id: \.self) { index in
+                        HStack(alignment: .firstTextBaseline, spacing: 12) {
+                            Text((index + 1).formatted())
+                                .font(.subheadline.bold().monospacedDigit())
+                                .foregroundStyle(Color.unreelAccent)
+                                .frame(minWidth: 18)
+                            Text(RedirectView.steps[index])
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                 }
+                .padding(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .unreelCard()
             }
-            .padding(16)
-            .unreelCard()
         }
     }
 
@@ -181,6 +198,7 @@ struct OnboardingView: View {
              text: "Go to your Home Screen and open Instagram. Unreel should open by itself.",
              canContinue: automationRanSinceProof) {
             VStack(alignment: .leading, spacing: 16) {
+                AppHopVisual()
                 if !redirect.isInstagramInstalled {
                     Label("Instagram isn't installed", systemImage: "exclamationmark.triangle.fill")
                         .font(.headline)
@@ -262,30 +280,37 @@ struct OnboardingView: View {
 
     private func page<Content: View>(symbol: String, title: LocalizedStringKey, text: LocalizedStringKey? = nil, canContinue: Bool,
                                      continueTitle: LocalizedStringKey = "Continue", @ViewBuilder content: () -> Content) -> some View {
-        ScrollView {
-            VStack(spacing: 22) {
-                progress
-                    .padding(.top, 8)
-                Image(systemName: symbol)
-                    .font(.system(size: 40, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 88, height: 88)
-                    .background(LinearGradient.unreel, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-                    .shadow(color: Color.unreelAccent.opacity(0.35), radius: 16, y: 8)
-                    .accessibilityHidden(true)
-                Text(title)
-                    .font(.system(.title, design: .rounded, weight: .bold))
-                    .multilineTextAlignment(.center)
-                if let text {
-                    Text(text)
-                        .foregroundStyle(.secondary)
+        VStack(spacing: 0) {
+            progress
+                .padding(.horizontal, 24)
+                .padding(.vertical, 8)
+            // Centered when it fits, scrolling when it doesn't (iPhone SE, large text).
+            CenteredScroll {
+                VStack(spacing: 20) {
+                    Image(systemName: symbol)
+                        .font(.system(size: 34, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .frame(width: 76, height: 76)
+                        .background(LinearGradient.unreel, in: RoundedRectangle(cornerRadius: 22))
+                        .shadow(color: Color.unreelAccent.opacity(0.35), radius: 16, y: 8)
+                        .accessibilityHidden(true)
+                    Text(title)
+                        .font(.system(.title, design: .rounded, weight: .bold))
                         .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if let text {
+                        Text(text)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    content()
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                content()
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 24)
+                .padding(.vertical, 16)
+                .entranceEffect()
             }
-            .padding(.horizontal, 24)
-            .padding(.bottom, 24)
         }
         .safeAreaInset(edge: .bottom) {
             continueButton(enabled: canContinue, title: continueTitle)
