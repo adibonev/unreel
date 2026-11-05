@@ -261,24 +261,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não tenho o PIN" } }
       }
     },
-    "Instagram and instagram.com" : {
-      "comment" : "Unreel tab, setup card: the Instagram app and the instagram.com website selected for Screen Time.",
+    "Instagram app & website" : {
+      "comment" : "Unreel tab, setup card: the Instagram app and the instagram.com website selected for Screen Time. Keep it short: it must fit on one line next to an icon and a check mark.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram и instagram.com" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram und instagram.com" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram e instagram.com" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram et instagram.com" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Instagram e instagram.com" } }
-      }
-    },
-    "Instagram and instagram.com are selected." : {
-      "comment" : "Unreel tab, setup card: spoken label of the checkmark when the selection is right.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram и instagram.com са избрани." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram und instagram.com sind ausgewählt." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram e instagram.com están seleccionados." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram et instagram.com sont sélectionnés." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Instagram e instagram.com estão selecionados." } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Приложение и сайт Instagram" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram-App & Website" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "App y web de Instagram" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "App et site Instagram" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "App e site do Instagram" } }
       }
     },
     "Instagram isn't installed" : {
@@ -862,6 +852,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Probando…" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Test en cours…" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Testando…" } }
+      }
+    },
+    "The Instagram app and website are selected." : {
+      "comment" : "Unreel tab, setup card: spoken label of the check mark when the Instagram app and the instagram.com website are selected.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Приложението и сайтът на Instagram са избрани." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Instagram-App und die Website sind ausgewählt." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La app y la web de Instagram están seleccionadas." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "L’app et le site Instagram sont sélectionnés." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O app e o site do Instagram estão selecionados." } }
       }
     },
     "The automation didn't open Unreel." : {

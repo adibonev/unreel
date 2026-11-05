@@ -21,6 +21,7 @@ struct UnreelView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .largeTitle) private var streakSize: CGFloat = 64
+    @ScaledMetric(relativeTo: .title3) private var checkSize: CGFloat = 24
 
     private var protection: Protection { Protection.shared }
     private var toggles: PINToggles { PINToggles.shared }
@@ -37,12 +38,19 @@ struct UnreelView: View {
         _selection = State(initialValue: Protection.shared.selection)
     }
 
+    // A standard large title that collapses into an inline bar with the system's blur when scrolled
+    // (build 78: without a bar, the cards ran under the clock and battery).
     var body: some View {
+        NavigationStack {
+            content
+                .navigationTitle(Text(verbatim: "Unreel"))
+                .navigationBarTitleDisplayMode(.large)
+        }
+    }
+
+    private var content: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                Text(verbatim: "Unreel")
-                    .font(.system(.largeTitle, design: .rounded, weight: .bold))
-                    .padding(.horizontal, 4)
                 hero
                 if protection.status == .stopped {
                     stoppedCard
@@ -260,14 +268,9 @@ struct UnreelView: View {
                 }
             }
         } label: {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .top) {
-                    IconTile(symbol: symbol, color: .unreelAccent)
-                    Spacer(minLength: 0)
-                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                        .font(.title3)
-                        .foregroundStyle(isSelected ? Color.unreelAccent : Color.secondary.opacity(0.5))
-                }
+            // Centered; the mark sits at the bottom of both cards, which keep one height.
+            VStack(spacing: 10) {
+                IconTile(symbol: symbol, color: .unreelAccent)
                 Text(title)
                     .font(.headline)
                     .foregroundStyle(.primary)
@@ -275,8 +278,22 @@ struct UnreelView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 4)
+                Group {
+                    if isSelected {
+                        Image(systemName: "checkmark.circle.fill")
+                            .symbolRenderingMode(.palette)
+                            .foregroundStyle(.white, Color.unreelAccent)
+                    } else {
+                        Image(systemName: "circle")
+                            .foregroundStyle(.tertiary)
+                    }
+                }
+                .font(.title2)
+                .accessibilityHidden(true)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .padding(14)
             .unreelCard()
             .overlay {
@@ -396,48 +413,50 @@ struct UnreelView: View {
 
     private var pinSection: some View {
         section("PIN", footer: "Optional. Someone you trust chooses the PIN and keeps it.") {
-            VStack(spacing: 0) {
+            // The state, then centered buttons: side by side, stacked at accessibility text sizes.
+            VStack(spacing: 14) {
                 HStack(spacing: 12) {
                     IconTile(symbol: "lock.fill", color: .gray)
                     pinLock.isSet ? Text("PIN set") : Text("No PIN")
                     Spacer()
                 }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 12)
-                Divider().padding(.leading, 58)
                 if pinLock.isSet {
-                    actionRow("Change PIN", log: "Change PIN") {
-                        pinEntry = PINEntry(purpose: .change)
-                    }
-                    Divider().padding(.leading, 58)
-                    actionRow("Remove PIN", log: "Remove PIN", role: .destructive) {
-                        pinEntry = PINEntry(purpose: .allow(.removePIN))
+                    let layout = dynamicTypeSize.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(spacing: 10))
+                        : AnyLayout(HStackLayout(spacing: 12))
+                    layout {
+                        pinButton("Change PIN", log: "Change PIN", tint: .unreelAccent) {
+                            pinEntry = PINEntry(purpose: .change)
+                        }
+                        pinButton("Remove PIN", log: "Remove PIN", tint: .red, role: .destructive) {
+                            pinEntry = PINEntry(purpose: .allow(.removePIN))
+                        }
                     }
                 } else {
-                    actionRow("Set PIN", log: "Set PIN") {
+                    pinButton("Set PIN", log: "Set PIN", tint: .unreelAccent) {
                         pinEntry = PINEntry(purpose: .choose)
                     }
                 }
             }
+            .padding(14)
             .unreelCard()
         }
     }
 
-    private func actionRow(_ title: LocalizedStringKey, log: String, role: ButtonRole? = nil, action: @escaping () -> Void) -> some View {
+    private func pinButton(_ title: LocalizedStringKey, log: String, tint: Color, role: ButtonRole? = nil,
+                           action: @escaping () -> Void) -> some View {
         Button(role: role) {
             tap(log) {
                 action()
             }
         } label: {
             Text(title)
-                .foregroundStyle(role == .destructive ? Color.red : Color.unreelAccent)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.leading, 44)
-                .contentShape(Rectangle())
+                .font(.body.weight(.semibold))
+                .frame(maxWidth: .infinity)
         }
-        .buttonStyle(.plain)
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
+        .buttonStyle(.bordered)
+        .controlSize(.large)
+        .tint(tint)
     }
 
     // MARK: Setup
@@ -480,8 +499,8 @@ struct UnreelView: View {
                                 isPickerPresented = true
                             }
                         } label: {
-                            statusRow(symbol: "apps.iphone", color: .teal, Text("Instagram and instagram.com"),
-                                      okLabel: Text("Instagram and instagram.com are selected."), showsChevron: true)
+                            statusRow(symbol: "apps.iphone", color: .teal, Text("Instagram app & website"),
+                                      okLabel: Text("The Instagram app and website are selected."), showsChevron: true)
                         }
                         .buttonStyle(.plain)
                     } else {
@@ -493,14 +512,21 @@ struct UnreelView: View {
         }
     }
 
+    // One check mark for both rows: same symbol, size and weight (build 78: they differed).
     private func statusRow(symbol: String, color: Color, _ title: Text, okLabel: Text, showsChevron: Bool = false) -> some View {
         HStack(spacing: 12) {
             IconTile(symbol: symbol, color: color)
             title
                 .foregroundStyle(.primary)
-            Spacer()
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            Spacer(minLength: 8)
             Image(systemName: "checkmark.circle.fill")
-                .foregroundStyle(.green)
+                .font(.title3.weight(.regular))
+                .imageScale(.medium)
+                .symbolRenderingMode(.palette)
+                .foregroundStyle(.white, Color.green)
+                .frame(width: checkSize, height: checkSize)
                 .accessibilityLabel(okLabel)
             if showsChevron {
                 Image(systemName: "chevron.right")
@@ -518,7 +544,7 @@ struct UnreelView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 12) {
                 IconTile(symbol: "apps.iphone", color: .teal)
-                Text("Instagram and instagram.com")
+                Text("Instagram app & website")
                 Spacer()
                 Image(systemName: "exclamationmark.triangle.fill")
                     .foregroundStyle(.orange)
