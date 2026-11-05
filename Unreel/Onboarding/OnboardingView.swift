@@ -59,10 +59,10 @@ struct OnboardingView: View {
                             .tag(screen)
                     }
                 }
-                .tabViewStyle(.page(indexDisplayMode: .always))
-                .indexViewStyle(.page(backgroundDisplayMode: .always))
+                .tabViewStyle(.page(indexDisplayMode: .never))
                 .frame(width: proxy.size.width, height: proxy.size.height)
             }
+            PageDots(count: IntroScreen.allCases.count, current: introScreen.rawValue)
             Button {
                 if let next = IntroScreen(rawValue: introScreen.rawValue + 1) {
                     withAnimation(reduceMotion ? nil : .smooth) {
@@ -242,13 +242,18 @@ struct OnboardingView: View {
         page(symbol: "lock.fill", title: "Make it strict",
              text: "Optional. Hand your phone to someone you trust: they choose a 4-digit PIN and keep it. Turning things back on or stopping protection then needs it. Without the PIN, such a change waits 48 hours.",
              canContinue: true, continueTitle: PINLock.shared.isSet ? "Continue" : "Not now") {
-            if PINLock.shared.isSet {
-                done("PIN set")
-            } else {
-                wideButton("Set a PIN", prominent: true) {
-                    isChoosingPIN = true
+            // Centered like the rest of the page.
+            VStack(spacing: 18) {
+                PINPadMock(isSet: PINLock.shared.isSet)
+                if PINLock.shared.isSet {
+                    done("PIN set")
+                } else {
+                    wideButton("Set a PIN", prominent: true) {
+                        isChoosingPIN = true
+                    }
                 }
             }
+            .frame(maxWidth: .infinity)
         }
     }
 

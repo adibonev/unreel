@@ -569,6 +569,16 @@
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
     },
+    "Liked by %@ and %lld others" : {
+      "comment" : "Welcome picture, a mock Instagram post: %@ is an invented username, %lld a number of other people (always more than one). Use Instagram's wording in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Харесано от %@ и още %lld" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Gefällt %@ und %lld weiteren Personen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Les gusta a %@ y a %lld personas más" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aimé par %@ et %lld autres personnes" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Curtido por %@ e outras %lld pessoas" } }
+      }
+    },
     "Log in to Instagram" : {
       "comment" : "Onboarding: card under Instagram's login page.",
       "localizations" : {
@@ -952,6 +962,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Si quitas la automatización, Tiempo de uso bloquea el Instagram real hasta que vuelva." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Si vous supprimez l’automatisation, Temps d’écran bloque le vrai Instagram jusqu’à son retour." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Se você remover a automação, o Tempo de Uso bloqueia o Instagram de verdade até ela voltar." } }
+      }
+    },
+    "Removed" : {
+      "comment" : "Welcome picture: red label on a Reel that Unreel takes out of the feed. Keep it very short.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Премахнат" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Entfernt" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Eliminado" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Supprimé" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Removido" } }
       }
     },
     "Reset onboarding" : {

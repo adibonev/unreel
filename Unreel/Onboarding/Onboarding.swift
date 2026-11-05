@@ -54,9 +54,14 @@ final class Onboarding {
         HomeLog.write("onboarding: \(next)")
     }
 
-    // Debug tool (until Phase 7): run it again on a set-up phone.
+    // Debug tool (until Phase 7): run it again on a set-up phone, like a fresh install: the PIN (a
+    // reinstall deletes it) and the changes waiting 48 hours go too.
     func reset() {
         Redirect.shared.stopWatching()
+        if PINLock.shared.isSet {
+            PINLock.shared.remove()
+        }
+        PendingChanges.shared.cancelAll()
         step = .welcome
         isDone = false
         Penalty.defaults?.set(false, forKey: Self.doneKey)

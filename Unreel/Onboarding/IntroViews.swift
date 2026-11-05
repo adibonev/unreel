@@ -27,9 +27,7 @@ struct IntroPage: View {
                 }
             }
             .padding(.horizontal, 24)
-            .padding(.top, 16)
-            // Clear of the page dots.
-            .padding(.bottom, 44)
+            .padding(.vertical, 16)
             .entranceEffect()
         }
     }
@@ -150,18 +148,24 @@ struct IntroPage: View {
 // The Unreel tab's "How Unreel works": What changes and How it works again.
 struct HowUnreelWorksView: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var screen = IntroScreen.whatChanges
 
     var body: some View {
         NavigationStack {
-            // The width it's offered (see OnboardingView's welcome).
-            GeometryReader { proxy in
-                TabView {
-                    IntroPage(screen: .whatChanges)
-                    IntroPage(screen: .howItWorks)
+            VStack(spacing: 10) {
+                // The width it's offered (see OnboardingView's welcome).
+                GeometryReader { proxy in
+                    TabView(selection: $screen) {
+                        IntroPage(screen: .whatChanges)
+                            .tag(IntroScreen.whatChanges)
+                        IntroPage(screen: .howItWorks)
+                            .tag(IntroScreen.howItWorks)
+                    }
+                    .tabViewStyle(.page(indexDisplayMode: .never))
+                    .frame(width: proxy.size.width, height: proxy.size.height)
                 }
-                .tabViewStyle(.page(indexDisplayMode: .always))
-                .indexViewStyle(.page(backgroundDisplayMode: .always))
-                .frame(width: proxy.size.width, height: proxy.size.height)
+                PageDots(count: 2, current: screen == .whatChanges ? 0 : 1)
+                    .padding(.bottom, 8)
             }
             .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
             .toolbar {

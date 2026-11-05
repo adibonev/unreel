@@ -115,6 +115,14 @@ final class PendingChanges {
         }
     }
 
+    // Debug tool (until Phase 7): Reset onboarding starts over like a fresh install.
+    func cancelAll() {
+        guard !all.isEmpty else { return }
+        HomeLog.write("pending: \(all.count) change(s) cancelled (reset onboarding)")
+        all = []
+        save()
+    }
+
     private func save() {
         UserDefaults.standard.set(try? JSONEncoder().encode(all), forKey: Self.key)
     }
