@@ -15,6 +15,9 @@ Read this whole file before every task. Also read `docs/PLAN.md` (phases and don
 ### Why we win vs. the main competitor (Dull, getdull.app)
 Dull also wraps instagram.com in a WebView and redirects the real Instagram app — but via a Screen Time **shield**, which makes iOS **mute all Instagram notifications** (no DM alerts), needs 3 taps (shield → "send me to dull" → notification), and every protection is optional with one-tap escapes ("leave it as is", "skip for now", "bypass filters this session", redirect disabled instantly, 24h delay off by default).
 
+### Second competitor: SocialLite (owner research 2026-11-05)
+SocialLite (Sociallite LLC, App Store id6757661674, ~15–17k US ratings, claims "1M+ people") does the same thing on Instagram's mobile web (reviews: "uses a browser version of each platform"): it hides Reels, suggested posts and ads, keeps DMs and stories, plays a single DM reel, and has a 10-minute Post Mode, a sleep mode and a time counter. It shields the real Instagram permanently, so iOS mutes its notifications; reviewers missed DM notifications until it added its own push in 3.1.2. Pro costs $6.99–17.99/month or $19.99–47.90/year, and it tracks (App Privacy: identifiers used for tracking). Our edges over it, which lead the App Store text: native Instagram notifications via the Shortcuts redirect; strict (PIN held by another person, 48 h); cheaper; no tracking; Bulgarian.
+
 Our differentiators — protect these in every design decision:
 1. **Redirect that keeps notifications**: a Shortcuts personal automation ("When Instagram is opened → open Unreel") instead of a shield. ~1 s, tested on device.
 2. **Strict by default**: no one-tap bypass, no "leave it as is". Loosening anything needs a PIN held by *another person* or a 48-hour wait.
