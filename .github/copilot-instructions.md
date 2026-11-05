@@ -162,6 +162,7 @@ UI work also uses the agent skills in `.claude/skills/` (installed 2026-11-05): 
 
 ## 6. App Store & Meta constraints
 - Never use "Insta", "Gram", the Instagram glyph or gradient in the app name/icon. Mention Instagram only descriptively, with a "not affiliated with Instagram/Meta" disclaimer.
+- Inside the app (onboarding, Unreel tab), Instagram's icon may appear only as Meta's official glyph, unmodified, on a white rounded tile no bigger or more prominent than Unreel's tile beside it, or as the system-rendered icon from the user's Screen Time token (preferred once selected), and never in place of the word "Instagram" (plain text). Owner decision 2026-11-05; see `InstagramAppIcon.swift`.
 - Unreel's own brand (2026-11-05, `Unreel/Settings/UnreelStyle.swift`): accent indigo-violet #5B3FF5 (dark mode #8E7BFF), gradient indigo #4338CA → violet #8B5CF6. Used for the Unreel tab's icon, hero card, buttons and selections; Instagram's tabs stay neutral.
 - Guideline 2.5.2: remote updates may deliver **data only** (selectors, URL patterns in `filters.json`), never JavaScript or code. Always ship a bundled fallback.
 - Guideline 4.2: the app must be more than a website wrapper — the native protection, onboarding and stats are the product.

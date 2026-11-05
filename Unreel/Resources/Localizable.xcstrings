@@ -1459,6 +1459,16 @@
     "Unreel" : {
       "shouldTranslate" : false
     },
+    "Unreel is not affiliated with Instagram or Meta." : {
+      "comment" : "How it works, footnote: the legal disclaimer (Unreel isn't made by or connected to Instagram or Meta).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel няма връзка с Instagram или Meta." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel ist nicht mit Instagram oder Meta verbunden." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel no está afiliada con Instagram ni con Meta." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel n’est pas affilié à Instagram ni à Meta." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel não é afiliado ao Instagram nem à Meta." } }
+      }
+    },
     "Unreel opens Instagram. If the automation works, you're back here within 3 seconds." : {
       "comment" : "Redirect screen: explanation below the test button.",
       "localizations" : {

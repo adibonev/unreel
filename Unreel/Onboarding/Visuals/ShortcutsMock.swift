@@ -8,7 +8,7 @@ struct ShortcutsMock: View {
             row {
                 Text("When")
                     .font(.headline)
-                miniTile(.instagram)
+                InstagramAppIcon(size: 24)
                 Text(verbatim: "Instagram")
                     .foregroundStyle(Color.blue)
                 Text("Is Opened")
@@ -24,7 +24,7 @@ struct ShortcutsMock: View {
                     .foregroundStyle(Color.blue)
             }
             row {
-                miniTile(.unreel)
+                unreelTile
                 Text("Open Unreel")
                     .font(.headline)
             }
@@ -50,11 +50,11 @@ struct ShortcutsMock: View {
         .background(Color(uiColor: .systemBackground), in: RoundedRectangle(cornerRadius: 14))
     }
 
-    private func miniTile(_ app: AppIconTile.App) -> some View {
+    private var unreelTile: some View {
         RoundedRectangle(cornerRadius: 6)
-            .fill(app == .instagram ? AnyShapeStyle(Color(white: 0.24).gradient) : AnyShapeStyle(LinearGradient.unreel))
+            .fill(LinearGradient.unreel)
             .overlay {
-                Image(systemName: app == .instagram ? "camera" : "checkmark.shield.fill")
+                Image(systemName: "checkmark.shield.fill")
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(.white)
             }

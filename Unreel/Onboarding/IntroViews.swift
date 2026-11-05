@@ -104,9 +104,12 @@ struct IntroPage: View {
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .unreelCard()
-            Text("Not available on Instagram's website, so not in Unreel: calls, Live, Repost, music on posts.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Not available on Instagram's website, so not in Unreel: calls, Live, Repost, music on posts.")
+                Text("Unreel is not affiliated with Instagram or Meta.")
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
         }
     }
 

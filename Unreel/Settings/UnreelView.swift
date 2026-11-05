@@ -23,6 +23,8 @@ struct UnreelView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .largeTitle) private var streakSize: CGFloat = 64
     @ScaledMetric(relativeTo: .title3) private var checkSize: CGFloat = 24
+    // The same size as IconTile.
+    @ScaledMetric(relativeTo: .body) private var tileSize: CGFloat = 30
 
     private var protection: Protection { Protection.shared }
     private var toggles: PINToggles { PINToggles.shared }
@@ -529,7 +531,7 @@ struct UnreelView: View {
                                 isPickerPresented = true
                             }
                         } label: {
-                            statusRow(symbol: "apps.iphone", color: .teal, Text("Instagram app & website"),
+                            statusRow(symbol: nil, color: .teal, Text("Instagram app & website"),
                                       okLabel: Text("The Instagram app and website are selected."), showsChevron: true)
                         }
                         .buttonStyle(.plain)
@@ -543,9 +545,14 @@ struct UnreelView: View {
     }
 
     // One check mark for both rows: same symbol, size and weight (build 78: they differed).
-    private func statusRow(symbol: String, color: Color, _ title: Text, okLabel: Text, showsChevron: Bool = false) -> some View {
+    // A nil symbol is Instagram's own icon (the system-rendered one from the selection).
+    private func statusRow(symbol: String?, color: Color, _ title: Text, okLabel: Text, showsChevron: Bool = false) -> some View {
         HStack(spacing: 12) {
-            IconTile(symbol: symbol, color: color)
+            if let symbol {
+                IconTile(symbol: symbol, color: color)
+            } else {
+                InstagramAppIcon(size: tileSize)
+            }
             title
                 .foregroundStyle(.primary)
                 .lineLimit(1)
@@ -573,7 +580,7 @@ struct UnreelView: View {
     private var selectionProblems: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 12) {
-                IconTile(symbol: "apps.iphone", color: .teal)
+                InstagramAppIcon(size: tileSize)
                 Text("Instagram app & website")
                 Spacer()
                 Image(systemName: "exclamationmark.triangle.fill")
