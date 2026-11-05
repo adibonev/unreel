@@ -50,6 +50,8 @@ final class FilterEngine {
             let when: String?
             // "toProfile" only: the post around the avatar, whose profile link a tap opens instead.
             let container: String?
+            // "markSuggested" only: a post's header row (avatar, name, "…"), from the post.
+            let header: String?
             // "yourStory" only: the story tray (searched instead of the whole page), Instagram's "+"
             // (Post / Story) menu button, its story upload input, and Instagram's own "Your story"
             // item (when it's there, ours steps aside).

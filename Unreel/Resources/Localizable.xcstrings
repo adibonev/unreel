@@ -221,6 +221,10 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Início" } }
       }
     },
+    "Home: ranked feed (test)" : {
+      "comment" : "Debug switch; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
     "I don't have the PIN" : {
       "comment" : "PIN screen: button; without the PIN the change takes 48 hours.",
       "localizations" : {

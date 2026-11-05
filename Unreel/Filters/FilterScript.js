@@ -277,6 +277,39 @@ for (const rule of observerRules) {
   }
 }
 
+// "markSuggested" (Home's ranked feed, a test until the owner decides): a post from an account you
+// don't follow has a Follow button in its header row (avatar, name, "…"): a div[role="button"] with
+// only text. It's the only one in any header of the captures (home-foryou-suggested.html's suggested
+// post vs 74 posts from followed accounts and ads; ads have none and stay). Marked for the collapse
+// rule ("suggestedPost"); every pass, in case Instagram reuses an article for another post. A header
+// is looked at once it has its three parts.
+const SUGGESTED = "data-unreel-suggested";
+// True or false once the post's header row has its three parts, null before.
+const hasFollowButton = function (article, headerSelector) {
+  const header = article.querySelector(headerSelector);
+  if (!header || header.childElementCount < 3) {
+    return null;
+  }
+  return Array.from(header.querySelectorAll('div[role="button"]')).some(function (button) {
+    return button.childElementCount === 0 && button.textContent.trim() !== "";
+  });
+};
+const markSuggested = function (rule) {
+  for (const article of document.getElementsByTagName("article")) {
+    const follow = hasFollowButton(article, rule.header);
+    if (follow === null) {
+      continue;
+    }
+    if (follow !== article.hasAttribute(SUGGESTED)) {
+      if (follow) {
+        article.setAttribute(SUGGESTED, "");
+      } else {
+        article.removeAttribute(SUGGESTED);
+      }
+    }
+  }
+};
+
 // "yourStory": Instagram's tray has no "Your story" item, so ours is the first circle: your avatar
 // (from your profile link in Instagram's hidden bottom nav) with a "+" badge, sized like the native
 // items. The "+" badge opens Instagram's own "+" menu (Post / Story). The avatar: without an active
@@ -616,6 +649,10 @@ const applyObserverRule = function (rule) {
   if (rule.action === "toProfile") {
     return;
   }
+  if (rule.action === "markSuggested") {
+    markSuggested(rule);
+    return;
+  }
   for (const match of document.querySelectorAll(rule.selector)) {
     if (processed.has(match)) {
       continue;
@@ -756,7 +793,7 @@ window.__unreelPageCounts = function () {
     return Math.round(pixels / 1e5) / 10;
   };
   const filteredImages = images.filter(filtered);
-  return "seen posts " + seenPosts.size +
+  return "seen posts " + seenPosts.size + feedSummary() +
     " | list changes " + feedStats.listChanges + ", content shifts " + feedStats.contentShifts + ", scroll jumps " + feedStats.scrollJumps +
     " | nodes " + document.getElementsByTagName("*").length +
     " | articles " + articles.length + " (in filtered " + articles.filter(filtered).length + ")" +
@@ -1066,6 +1103,53 @@ const checkReturnToFeed = function () {
 // "seen posts" counts distinct post ids ever linked from an article on this page (reels included),
 // so it keeps growing while Instagram removes old articles.
 const seenPosts = new Set();
+
+// Debug tool (until Phase 7): Home's posts by what the filters did with them, each post once, in the
+// order the feed showed them (positions from 1), for the page line ("feed …"), and a line for each
+// suggested post hidden (at most 30 per page).
+const feedPosts = new Map();
+const recordFeedPosts = (function () {
+  const reelRule = config.css.find(function (rule) { return rule.id === "feedReelPost"; });
+  const markRule = observerRules.find(function (rule) { return rule.action === "markSuggested"; });
+  let suggestedLines = 30;
+  return function () {
+    for (const article of document.getElementsByTagName("article")) {
+      const link = article.querySelector('a[href*="/p/"], a[href*="/reel/"]');
+      const match = link && /^\/(?:[^/]+\/)?(?:p|reel)\/([^/]+)\//.exec(link.getAttribute("href") || "");
+      if (!match || feedPosts.has(match[1])) {
+        continue;
+      }
+      const reel = reelRule ? article.matches(reelRule.selector) : false;
+      const suggested = !reel && markRule ? hasFollowButton(article, markRule.header) : false;
+      if (suggested === null) {
+        continue;
+      }
+      feedPosts.set(match[1], reel ? "reel" : (suggested ? "suggested" : "shown"));
+      if (suggested && suggestedLines > 0) {
+        suggestedLines -= 1;
+        postToApp({ type: "log", text: "feed: suggested post hidden, post " + feedPosts.size + " in the feed" });
+      }
+    }
+  };
+})();
+const feedSummary = function () {
+  if (!feedPosts.size) {
+    return "";
+  }
+  const counts = { reel: 0, suggested: 0, shown: 0 };
+  const positions = [];
+  let position = 0;
+  for (const kind of feedPosts.values()) {
+    position += 1;
+    counts[kind] += 1;
+    if (kind === "suggested") {
+      positions.push(position);
+    }
+  }
+  return " | feed " + feedPosts.size + " posts: " + counts.reel + " hidden as Reels, " + counts.suggested + " hidden as suggested" +
+    (positions.length ? " (at " + positions.join(", ") + ")" : "") + ", " + counts.shown + " shown";
+};
+
 (function () {
   const seenArticles = new WeakSet();
   let lastNewArticle = performance.now();
@@ -1097,6 +1181,7 @@ const seenPosts = new Set();
         stallLogged = false;
       }
     }
+    recordFeedPosts();
     if (!stallLogged && now - lastScroll < 1000 && now - scrollingSince > 10000 && now - lastNewArticle > 10000) {
       stallLogged = true;
       postToApp({ type: "log", text: "feed stalled (no new articles 10 s while scrolling)" });

@@ -16,6 +16,7 @@
   ],
   "css": [
     {"id": "feedReelPost", "selector": "article:has(a[href*=\"/reel/\"]), article:has(a[href^=\"/reels/audio/\"])", "collapse": true, "path": "^/$|^/(stories|p)/|^/[^/]+/(p|reel)/"},
+    {"id": "suggestedPost", "selector": "article[data-unreel-suggested]", "collapse": true, "path": "^/$"},
     {"id": "reelLinkParent", "selector": "div:has(> a[href*=\"/reel/\"])", "path": "^/(?!direct/)"},
     {"id": "profileReelsTab", "selector": "[role=\"tablist\"] > div:has(> a[href$=\"/reels/\"])", "path": "^/(?!direct/|explore/|stories/|p/|reels?/|accounts/)[^/]+/"},
     {"id": "storyReelLink", "selector": "a[href^=\"/p/\"]:has(svg polyline)", "path": "^/stories/"},
@@ -49,6 +50,19 @@
       "selector": "article:has(a[href*=\"/reel/\"]) video, article:has(a[href^=\"/reels/audio/\"]) video",
       "action": "silence",
       "path": "^/$|^/(stories|p)/|^/[^/]+/(p|reel)/"
+    },
+    {
+      "id": "markSuggestedPost",
+      "path": "^/$",
+      "selector": "article",
+      "header": ":scope > div:first-child > div:first-child > div:first-child",
+      "action": "markSuggested"
+    },
+    {
+      "id": "silenceSuggestedPost",
+      "selector": "article[data-unreel-suggested] video",
+      "action": "silence",
+      "path": "^/$"
     },
     {
       "id": "silenceDmSharedReel",

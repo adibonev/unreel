@@ -560,8 +560,10 @@ final class WebTab: NSObject {
     }
 
     // Home shows the Following feed; plain "/" (e.g. after closing a story, or after login) is "For you".
+    // With the ranked feed test on, "For you" is Home.
     private func isForYouFeed(_ url: URL) -> Bool {
         !DebugSwitches.feedCorrectionOff
+            && !DebugSwitches.rankedFeedTest
             && tab == .home
             && isInstagram(url: url)
             && url.path(percentEncoded: true) == "/"

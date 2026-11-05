@@ -101,5 +101,12 @@
     "inLayout": ["article:has(a[href*=\"/reel/\"])"],
     "counts": {"article:has(a[href*=\"/reel/\"])": 16, "article:has(video):not(:has(a[href*=\"/reel/\"])):not(:has(a[href^=\"/reels/audio/\"]))": 2},
     "leaves": false
+  },
+  "home-foryou-suggested.html": {
+    "hidden": ["article:has(a[href^=\"/p/DfUdOV3DGA0/\"])"],
+    "visible": ["article:not([data-unreel-suggested])", "article:has(a[href^=\"/p/DfXUoqPgF1WYKCiagk2ImKeTStxnuQd3xmFJPU0/\"])", "article:has(a[href=\"https://www.facebook.com/\"])"],
+    "inLayout": ["article[data-unreel-suggested]"],
+    "counts": {"article[data-unreel-suggested]": 1, "article:not([data-unreel-suggested])": 4},
+    "leaves": false
   }
 }

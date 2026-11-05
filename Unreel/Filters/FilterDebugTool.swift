@@ -26,6 +26,13 @@ enum DebugSwitches {
         set { defaults.set(newValue, forKey: "debug.preloadOff") }
     }
 
+    // Test (owner, 2026-11-05): Home on Instagram's ranked feed ("For you" on the web, friends first
+    // like the app) instead of Following; Reels and suggested posts stay hidden, ads stay.
+    static var rankedFeedTest: Bool {
+        get { defaults.bool(forKey: "debug.rankedFeedTest") }
+        set { defaults.set(newValue, forKey: "debug.rankedFeedTest") }
+    }
+
     // Baseline: the page with none of our filters (only the bottom-nav script the tab bar needs).
     static var allFiltersOff: Bool {
         get { defaults.bool(forKey: "debug.allFiltersOff") }
@@ -45,6 +52,7 @@ enum DebugSwitches {
             disabledRules.isEmpty ? nil : "rules OFF: " + disabledRules.sorted().joined(separator: ", "),
             feedCorrectionOff ? "following correction OFF" : nil,
             preloadOff ? "preload OFF" : nil,
+            rankedFeedTest ? "Home: ranked feed (test)" : nil,
         ].compactMap { $0 }.joined(separator: "; ").ifEmpty("all filters ON, preload ON")
     }
 }
@@ -154,6 +162,11 @@ enum FilterDebugTool {
         addSwitch(to: alert, title: String(localized: "Preload tabs", comment: "Debug switch; removed before App Store submission."),
                   isOn: !DebugSwitches.preloadOff) {
             DebugSwitches.preloadOff.toggle()
+            reopen()
+        }
+        addSwitch(to: alert, title: String(localized: "Home: ranked feed (test)", comment: "Debug switch; removed before App Store submission."),
+                  isOn: DebugSwitches.rankedFeedTest) {
+            DebugSwitches.rankedFeedTest.toggle()
             reopen()
         }
         alert.addAction(closeAction())

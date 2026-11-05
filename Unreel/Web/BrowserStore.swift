@@ -394,8 +394,9 @@ final class BrowserStore {
     func rootPath(of tab: Tab) -> String? {
         switch tab {
         // Following only: plain "/" is the "For you" feed of suggested posts and reels, locked for
-        // good (owner, 2026-11-03: no "suggested posts" toggle).
-        case .home: "/?variant=following"
+        // good (owner, 2026-11-03: no "suggested posts" toggle). Test (2026-11-05): the ranked feed
+        // with Reels and suggested posts hidden, friends first like the app.
+        case .home: DebugSwitches.rankedFeedTest ? "/" : "/?variant=following"
         case .search: "/explore/search/"
         case .messages: "/direct/inbox/"
         case .profile: username.map { "/\($0)/" }
