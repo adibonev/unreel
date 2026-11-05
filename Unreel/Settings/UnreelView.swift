@@ -18,6 +18,7 @@ struct UnreelView: View {
     @State private var pinEntry: PINEntry?
     // A less strict change asked for with no PIN set: it waits 48 hours once confirmed.
     @State private var withoutPIN: LessStrictChange?
+    @State private var isHowItWorksShown = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .largeTitle) private var streakSize: CGFloat = 64
@@ -61,6 +62,7 @@ struct UnreelView: View {
                 }
                 togglesSection
                 pinSection
+                howItWorksRow
                 setupSection
                 if protection.status == .on, !pending.isPending(.stopProtection) {
                     stopSection
@@ -73,6 +75,9 @@ struct UnreelView: View {
         }
         .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
         .tint(.unreelAccent)
+        .sheet(isPresented: $isHowItWorksShown) {
+            HowUnreelWorksView()
+        }
         .sheet(item: $pinEntry) { entry in
             PINEntryView(purpose: entry.purpose)
         }
@@ -409,6 +414,31 @@ struct UnreelView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
+    }
+
+    // Onboarding's What changes and How it works again.
+    private var howItWorksRow: some View {
+        Button {
+            tap("How Unreel works") {
+                isHowItWorksShown = true
+            }
+        } label: {
+            HStack(spacing: 12) {
+                IconTile(symbol: "questionmark", color: .unreelAccent)
+                Text("How Unreel works")
+                    .foregroundStyle(.primary)
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .unreelCard()
     }
 
     private var pinSection: some View {

@@ -10,6 +10,7 @@ struct OnboardingView: View {
     @State private var selection = Protection.shared.selection
     @State private var isPickerPresented = false
     @State private var isChoosingPIN = false
+    @State private var introScreen = IntroScreen.welcome
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var onboarding: Onboarding { Onboarding.shared }
@@ -43,14 +44,42 @@ struct OnboardingView: View {
 
     // MARK: Steps
 
+    // What the customer gets, in three swipeable screens; "Get started" on the last.
     private var welcome: some View {
-        page(symbol: "checkmark.shield.fill", title: "Instagram without Reels", canContinue: true, continueTitle: "Get started") {
-            VStack(alignment: .leading, spacing: 18) {
-                point("play.slash.fill", .unreelAccent, "Your feed, stories and messages. No Reels.")
-                point("bell.badge.fill", .orange, "Instagram's notifications keep coming.")
-                point("lock.fill", .gray, "Strict on purpose: turning things back on takes a PIN or 48 hours.")
+        VStack(spacing: 12) {
+            TabView(selection: $introScreen) {
+                ForEach(IntroScreen.allCases) { screen in
+                    IntroPage(screen: screen)
+                        .tag(screen)
+                }
             }
+            .tabViewStyle(.page(indexDisplayMode: .always))
+            .indexViewStyle(.page(backgroundDisplayMode: .always))
+            Button {
+                if let next = IntroScreen(rawValue: introScreen.rawValue + 1) {
+                    withAnimation(reduceMotion ? nil : .smooth) {
+                        introScreen = next
+                    }
+                } else {
+                    onboarding.next()
+                }
+            } label: {
+                Group {
+                    if introScreen == .howItWorks {
+                        Text("Get started")
+                    } else {
+                        Text("Continue")
+                    }
+                }
+                .font(.headline)
+                .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .padding(.horizontal, 24)
+            .padding(.bottom, 8)
         }
+        .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
     }
 
     // Instagram's login above, this card below; the feed shows once logged in.
@@ -62,7 +91,7 @@ struct OnboardingView: View {
                 Text("Log in to Instagram")
                     .font(.title3.weight(.bold))
                 if store.username == nil {
-                    Text("Log in as usual. Unreel shows Instagram without Reels.")
+                    Text("Instagram runs inside Unreel. You log in once; it stays on this iPhone.")
                 } else {
                     Label("You're in. This is your feed, without Reels.", systemImage: "checkmark.circle.fill")
                         .foregroundStyle(.green)
@@ -80,7 +109,7 @@ struct OnboardingView: View {
 
     private var screenTime: some View {
         page(symbol: "hourglass", title: "Turn on protection",
-             text: "Unreel uses Screen Time only to notice when the real Instagram is used.",
+             text: "Only to notice if the real Instagram is used. Apple keeps the details private; we never see them.",
              canContinue: protection.status == .on) {
             VStack(spacing: 14) {
                 if protection.authorization == .approved {
@@ -120,7 +149,7 @@ struct OnboardingView: View {
 
     private var automation: some View {
         page(symbol: "arrow.triangle.branch", title: "Open Unreel instead of Instagram",
-             text: "When you open Instagram, Unreel opens instead. Instagram stays on your iPhone, so its notifications keep coming.",
+             text: "This is what sends you here when you tap Instagram.",
              canContinue: true) {
             VStack(alignment: .leading, spacing: 14) {
                 RedirectVideo()
@@ -139,17 +168,25 @@ struct OnboardingView: View {
         }
     }
 
-    // Unreel opens Instagram; the automation must bring the user back before setup goes on.
+    // The automation must bring the user back before setup goes on: Instagram opened from the Home
+    // Screen (the real path), or by the button (Test now). Build 80: iOS didn't run the automation
+    // when Unreel opened Instagram 2 s after the automation had brought it back, so a run from the
+    // Home Screen counts too.
     private var proof: some View {
         page(symbol: "checkmark.seal.fill", title: "Check that it works",
-             text: "Tap the button: Instagram opens, and your automation brings you right back here.",
+             text: "Go to your Home Screen and open Instagram, or tap the button. Your automation should bring you right back here.",
              canContinue: isProven) {
             VStack(alignment: .leading, spacing: 14) {
+                if automationRanSinceProof {
+                    done("It works: the automation brought you back.")
+                }
                 wideButton("Open Instagram", prominent: !isProven) {
                     redirect.startTest()
                 }
                 .disabled(redirect.isTesting)
-                RedirectTestResult(redirect: redirect)
+                if !automationRanSinceProof {
+                    RedirectTestResult(redirect: redirect)
+                }
             }
         }
     }
@@ -181,7 +218,12 @@ struct OnboardingView: View {
         if case .works = redirect.outcome {
             return true
         }
-        return false
+        return automationRanSinceProof
+    }
+
+    private var automationRanSinceProof: Bool {
+        guard let ranAt = redirect.automationRanAt, let startedAt = onboarding.proofStartedAt else { return false }
+        return ranAt >= startedAt
     }
 
     // One step per capsule, the current and earlier ones in the accent.
@@ -256,14 +298,6 @@ struct OnboardingView: View {
             button.buttonStyle(.borderedProminent).controlSize(.large)
         } else {
             button.buttonStyle(.bordered).controlSize(.large)
-        }
-    }
-
-    private func point(_ symbol: String, _ color: Color, _ text: LocalizedStringKey) -> some View {
-        HStack(spacing: 14) {
-            IconTile(symbol: symbol, color: color)
-            Text(text)
-                .fixedSize(horizontal: false, vertical: true)
         }
     }
 

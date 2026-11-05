@@ -203,6 +203,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Digite o novo PIN de novo" } }
       }
     },
+    "Explore" : {
+      "comment" : "Intro screen, hidden: Instagram's Explore page (use Instagram's name for it in this language).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Разгледайте" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Entdecken" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Explorar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Explorer" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Explorar" } }
+      }
+    },
     "Filter debug" : {
       "comment" : "Debug tool title; removed before App Store submission.",
       "shouldTranslate" : false
@@ -245,6 +255,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Começar" } }
       }
     },
+    "Go to your Home Screen and open Instagram, or tap the button. Your automation should bring you right back here." : {
+      "comment" : "Onboarding, proof step text. Home Screen is Apple's name for the iPhone's main screen; use it in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отидете на началния екран и отворете Instagram или докоснете бутона. Автоматизацията трябва да ви върне веднага тук." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Geh zum Home-Bildschirm und öffne Instagram oder tippe auf den Button. Deine Automation sollte dich sofort hierher zurückbringen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ve a la pantalla de inicio y abre Instagram, o toca el botón. Tu automatización debería traerte de vuelta aquí." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Allez sur l’écran d’accueil et ouvrez Instagram, ou touchez le bouton. Votre automatisation devrait vous ramener aussitôt ici." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Vá para a Tela de Início e abra o Instagram, ou toque no botão. Sua automação deve trazer você de volta para cá na hora." } }
+      }
+    },
     "Hand the phone to someone you trust: they choose the 4 digits and keep them." : {
       "comment" : "PIN screen: hint when choosing a new PIN. The person who chooses it keeps it; the user doesn't know it.",
       "localizations" : {
@@ -265,6 +285,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Em %@" } }
       }
     },
+    "Hidden" : {
+      "comment" : "Intro screen: list header, things Unreel hides.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Скрито" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Ausgeblendet" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Oculto" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Masqué" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Oculto" } }
+      }
+    },
     "Home" : {
       "comment" : "Tab bar: Instagram home feed.",
       "localizations" : {
@@ -283,6 +313,26 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Feed de inicio" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Fil d’accueil" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Feed da página inicial" } }
+      }
+    },
+    "How Unreel works" : {
+      "comment" : "Unreel tab: row that shows the What changes and How it works screens again.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Как работи Unreel" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "So funktioniert Unreel" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cómo funciona Unreel" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Comment fonctionne Unreel" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Como o Unreel funciona" } }
+      }
+    },
+    "How it works" : {
+      "comment" : "Intro screen title.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Как работи" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "So funktioniert's" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cómo funciona" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Comment ça marche" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Como funciona" } }
       }
     },
     "I don't have the PIN" : {
@@ -325,6 +375,26 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram não está instalado" } }
       }
     },
+    "Instagram runs inside Unreel, with Reels removed." : {
+      "comment" : "Intro screen, How it works, point 2.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram работи в Unreel, без Reels." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram läuft in Unreel, ohne Reels." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram funciona dentro de Unreel, sin reels." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram fonctionne dans Unreel, sans les Reels." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram roda dentro do Unreel, sem os Reels." } }
+      }
+    },
+    "Instagram runs inside Unreel. You log in once; it stays on this iPhone." : {
+      "comment" : "Onboarding, login card: why logging in is needed.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram работи в Unreel. Влизате веднъж и остава на този iPhone." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram läuft in Unreel. Du meldest dich einmal an; das bleibt auf diesem iPhone." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram funciona dentro de Unreel. Inicias sesión una vez y queda en este iPhone." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram fonctionne dans Unreel. Vous vous connectez une fois, et ça reste sur cet iPhone." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram roda dentro do Unreel. Você entra uma vez e fica neste iPhone." } }
+      }
+    },
     "Instagram took long to start. That's normal the first time." : {
       "comment" : "Redirect test result: note under \"Works!\" when it took over 3 s (Instagram's own start is part of the time).",
       "localizations" : {
@@ -333,26 +403,6 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram tardó en iniciarse. Es normal la primera vez." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram a mis du temps à démarrer. C’est normal la première fois." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram demorou para abrir. Isso é normal na primeira vez." } }
-      }
-    },
-    "Instagram without Reels" : {
-      "comment" : "Onboarding, first screen: what Unreel is.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram без Reels" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram ohne Reels" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram sin reels" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram sans Reels" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Instagram sem Reels" } }
-      }
-    },
-    "Instagram's notifications keep coming." : {
-      "comment" : "Onboarding, first screen: point 2 (the real Instagram app's notifications still arrive).",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Известията от Instagram продължават да идват." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram-Mitteilungen kommen weiter." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Las notificaciones de Instagram siguen llegando." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les notifications d’Instagram continuent d’arriver." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "As notificações do Instagram continuam chegando." } }
       }
     },
     "Instagram's order: friends' posts and stories first. Ads stay." : {
@@ -365,6 +415,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A ordem do Instagram: primeiro os posts e stories dos amigos. Os anúncios continuam." } }
       }
     },
+    "Instagram, without Reels." : {
+      "comment" : "Onboarding, first intro screen: title.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram, без Reels." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram, ohne Reels." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram, sin reels." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram, sans Reels." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Instagram, sem Reels." } }
+      }
+    },
     "Install Instagram from the App Store, then test again." : {
       "comment" : "Redirect test result: what to do when Instagram isn't installed.",
       "localizations" : {
@@ -373,6 +433,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Instala Instagram desde el App Store y vuelve a probar." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Installez Instagram depuis l’App Store, puis testez à nouveau." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Instale o Instagram pela App Store e teste de novo." } }
+      }
+    },
+    "It works: the automation brought you back." : {
+      "comment" : "Onboarding, proof step: the automation brought the user back to Unreel.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Работи: автоматизацията ви върна тук." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Es funktioniert: Die Automation hat dich zurückgebracht." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Funciona: la automatización te trajo de vuelta." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ça marche : vous êtes de retour grâce à l’automatisation." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Funciona: a automação trouxe você de volta." } }
       }
     },
     "Its action is **Open Unreel** from Unreel." : {
@@ -395,6 +465,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Manter a proteção" } }
       }
     },
+    "Kept" : {
+      "comment" : "Intro screen: list header, things that stay.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Остава" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Bleibt" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Se mantiene" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Conservé" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Continua" } }
+      }
+    },
     "Leave only **Is Opened** checked." : {
       "comment" : "Redirect setup step 4. Bold: the Shortcuts app's own label in this language.",
       "localizations" : {
@@ -408,16 +488,6 @@
     "Lift shield" : {
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
-    },
-    "Log in as usual. Unreel shows Instagram without Reels." : {
-      "comment" : "Onboarding: login card text.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Влезте както обикновено. Unreel показва Instagram без Reels." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Melde dich wie gewohnt an. Unreel zeigt Instagram ohne Reels." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Inicia sesión como siempre. Unreel muestra Instagram sin reels." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Connectez-vous comme d’habitude. Unreel affiche Instagram sans Reels." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entre como de costume. O Unreel mostra o Instagram sem Reels." } }
-      }
     },
     "Log in to Instagram" : {
       "comment" : "Onboarding: card under Instagram's login page.",
@@ -451,6 +521,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Mensajes" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Messages" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mensagens" } }
+      }
+    },
+    "Messages and their notifications" : {
+      "comment" : "Intro screen, kept: item.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Съобщенията и известията за тях" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nachrichten und ihre Mitteilungen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Los mensajes y sus notificaciones" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les messages et leurs notifications" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mensagens e suas notificações" } }
       }
     },
     "Needs the PIN" : {
@@ -492,6 +572,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhum produto encontrado" } }
       }
     },
+    "Not available on Instagram's website, so not in Unreel: calls, Live, Repost, music on posts." : {
+      "comment" : "Intro screen, How it works: Instagram features missing on its website. Live and Repost are Instagram's names; use them in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Няма ги в уебсайта на Instagram, затова и в Unreel: обаждания, Live, Repost, музика към публикации." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nicht auf der Instagram-Website verfügbar, also auch nicht in Unreel: Anrufe, Live, Repost, Musik zu Beiträgen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No están en la web de Instagram, así que tampoco en Unreel: llamadas, Live, Repost, música en publicaciones." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Indisponibles sur le site d’Instagram, donc pas dans Unreel : appels, Live, Repost, musique sur les publications." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não existem no site do Instagram, então nem no Unreel: chamadas, Live, Repost, música nos posts." } }
+      }
+    },
     "Not now" : {
       "comment" : "Onboarding, PIN step: skip the optional PIN.",
       "localizations" : {
@@ -520,6 +610,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Desactivado oculta la barra de historias, las historias destacadas y las historias." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Désactivé, masque la barre des stories, les stories à la une et les stories." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Desativado oculta a barra de stories, os destaques e os stories." } }
+      }
+    },
+    "Only to notice if the real Instagram is used. Apple keeps the details private; we never see them." : {
+      "comment" : "Onboarding, Screen Time step: why Screen Time access is needed.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Само за да разберем дали се използва истинският Instagram. Apple пази подробностите поверително; ние никога не ги виждаме." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nur um zu merken, ob das echte Instagram benutzt wird. Apple hält die Details privat; wir sehen sie nie." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Solo para notar si se usa el Instagram real. Apple mantiene los detalles en privado; nunca los vemos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Uniquement pour remarquer si le vrai Instagram est utilisé. Apple garde les détails privés ; nous ne les voyons jamais." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Só para notar se o Instagram de verdade é usado. A Apple mantém os detalhes privados; nunca os vemos." } }
       }
     },
     "Open Instagram" : {
@@ -605,6 +705,26 @@
     "Paywall (coming in 6c)" : {
       "comment" : "Placeholder until Phase 6c's paywall; removed then.",
       "shouldTranslate" : false
+    },
+    "Posting photos and stories" : {
+      "comment" : "Intro screen, kept: item.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Публикуване на снимки и истории" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Fotos und Stories posten" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Publicar fotos e historias" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Publier des photos et des stories" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Publicar fotos e stories" } }
+      }
+    },
+    "Posts and stories from people you follow" : {
+      "comment" : "Intro screen, kept: item.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Публикации и истории от хората, които следвате" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Beiträge und Stories von Leuten, denen du folgst" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Publicaciones e historias de quienes sigues" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les publications et stories des personnes que vous suivez" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Posts e stories de quem você segue" } }
+      }
     },
     "Preload tabs" : {
       "comment" : "Debug switch; removed before App Store submission.",
@@ -694,6 +814,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nos dois casos, os Reels e os posts sugeridos continuam ocultos." } }
       }
     },
+    "Reels everywhere (feed, profiles, search)" : {
+      "comment" : "Intro screen, hidden: item.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Reels навсякъде (емисия, профили, търсене)" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Reels überall (Feed, Profile, Suche)" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Los reels en todas partes (feed, perfiles, búsqueda)" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les Reels partout (fil, profils, recherche)" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reels em todo lugar (feed, perfis, busca)" } }
+      }
+    },
     "Reels sent in DMs" : {
       "comment" : "Protection screen, PIN toggle: watching a reel someone sent in a direct message. Reels is Instagram's feature name.",
       "localizations" : {
@@ -722,6 +852,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Quitar el PIN" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Supprimer le code PIN" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Remover o PIN" } }
+      }
+    },
+    "Remove the automation and Screen Time locks the real Instagram until it's back." : {
+      "comment" : "Intro screen, How it works, point 3. Screen Time is Apple's feature; use its name in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Ако премахнете автоматизацията, Екранно време заключва истинския Instagram, докато не я върнете." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Entfernst du die Automation, sperrt die Bildschirmzeit das echte Instagram, bis sie wieder da ist." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Si quitas la automatización, Tiempo de uso bloquea el Instagram real hasta que vuelva." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Si vous supprimez l’automatisation, Temps d’écran bloque le vrai Instagram jusqu’à son retour." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Se você remover a automação, o Tempo de Uso bloqueia o Instagram de verdade até ela voltar." } }
       }
     },
     "Reset onboarding" : {
@@ -766,6 +906,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Buscar" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Rechercher" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pesquisar" } }
+      }
+    },
+    "Search and profiles" : {
+      "comment" : "Intro screen, kept: item.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Търсене и профили" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Suche und Profile" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Búsqueda y perfiles" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "La recherche et les profils" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Busca e perfis" } }
       }
     },
     "Search for **Unreel**. In the Unreel section, choose **Open Unreel** with Unreel's icon, not the one with the arrow icon (that's Shortcuts' **Open App**)." : {
@@ -864,6 +1014,16 @@
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
     },
+    "Someone sends you a reel? You can allow just that one later." : {
+      "comment" : "Intro screen, footnote: the Reels sent in DMs setting.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Някой ви изпрати reel? По-късно можете да разрешите само него." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Jemand schickt dir ein Reel? Du kannst später genau dieses eine erlauben." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Alguien te envía un reel? Más adelante puedes permitir solo ese." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Quelqu’un vous envoie un reel ? Vous pourrez autoriser celui-là seulement plus tard." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Alguém mandou um reel? Depois você pode permitir só ele." } }
+      }
+    },
     "Start the 48 hours" : {
       "comment" : "Protection and PIN screens: button that starts the 48-hour wait for a change made without the PIN.",
       "localizations" : {
@@ -924,14 +1084,24 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Stories" } }
       }
     },
-    "Strict on purpose: turning things back on takes a PIN or 48 hours." : {
-      "comment" : "Onboarding, first screen: point 3.",
+    "Strict on purpose: turning something off is instant; turning it back on or stopping protection needs a PIN held by someone you trust, or 48 hours." : {
+      "comment" : "Intro screen, How it works: the strict rule.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Строго нарочно: повторното включване изисква ПИН код или 48 часа." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Absichtlich streng: Wieder einschalten braucht eine PIN oder 48 Stunden." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Estricto a propósito: volver a activar algo requiere un PIN o 48 horas." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Strict exprès : réactiver quelque chose demande un code PIN ou 48 heures." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Rígido de propósito: reativar algo exige um PIN ou 48 horas." } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Строго нарочно: изключването е мигновено; повторното включване или спирането на защитата изисква ПИН код, който пази човек, на когото имате доверие, или 48 часа." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Absichtlich streng: Ausschalten geht sofort; wieder einschalten oder den Schutz beenden braucht eine PIN, die jemand hat, dem du vertraust, oder 48 Stunden." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Estricto a propósito: desactivar algo es instantáneo; volver a activarlo o detener la protección requiere un PIN que guarda alguien de confianza, o 48 horas." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Strict exprès : désactiver est immédiat ; réactiver ou arrêter la protection demande un code PIN gardé par une personne de confiance, ou 48 heures." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Rígido de propósito: desativar é na hora; reativar ou parar a proteção exige um PIN guardado por alguém de confiança, ou 48 horas." } }
+      }
+    },
+    "Suggested posts from accounts you don't follow" : {
+      "comment" : "Intro screen, hidden: item.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Предложени публикации от профили, които не следвате" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Vorgeschlagene Beiträge von Accounts, denen du nicht folgst" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Publicaciones sugeridas de cuentas que no sigues" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les publications suggérées de comptes que vous ne suivez pas" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Posts sugeridos de contas que você não segue" } }
       }
     },
     "Switches" : {
@@ -980,16 +1150,6 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Toca **Nueva automatización en blanco** y después **Añadir acción**." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Touchez **Nouvelle automatisation vierge**, puis **Ajouter une action**." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque em **Nova Automação em Branco** e depois em **Adicionar Ação**." } }
-      }
-    },
-    "Tap the button: Instagram opens, and your automation brings you right back here." : {
-      "comment" : "Onboarding, proof step text.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Докоснете бутона: Instagram се отваря и автоматизацията ви връща веднага тук." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Tippe auf den Button: Instagram öffnet sich, und deine Automation bringt dich sofort hierher zurück." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Toca el botón: se abre Instagram y tu automatización te trae de vuelta aquí." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Touchez le bouton : Instagram s’ouvre et votre automatisation vous ramène aussitôt ici." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque no botão: o Instagram abre e sua automação traz você de volta para cá na hora." } }
       }
     },
     "Test it" : {
@@ -1074,6 +1234,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Los dos PIN no coinciden. Elige de nuevo." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les deux codes PIN ne correspondent pas. Choisissez à nouveau." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Os dois PINs não coincidem. Escolha de novo." } }
+      }
+    },
+    "This is what sends you here when you tap Instagram." : {
+      "comment" : "Onboarding, automation step: why the Shortcuts automation is needed.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Това ви изпраща тук, когато докоснете Instagram." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Das bringt dich hierher, wenn du auf Instagram tippst." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esto es lo que te trae aquí cuando tocas Instagram." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "C’est ce qui vous amène ici quand vous touchez Instagram." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "É isso que traz você para cá quando toca no Instagram." } }
       }
     },
     "This takes 48 hours" : {
@@ -1199,6 +1369,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aguardando" } }
       }
     },
+    "What changes" : {
+      "comment" : "Intro screen title: what Unreel hides and keeps.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Какво се променя" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Was sich ändert" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Qué cambia" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ce qui change" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O que muda" } }
+      }
+    },
     "When you open Instagram, Unreel opens instead. Instagram stays on your iPhone, so its notifications keep coming." : {
       "comment" : "Redirect screen: introduction.",
       "localizations" : {
@@ -1279,6 +1459,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ação errada" } }
       }
     },
+    "You tap Instagram → Unreel opens instead. A Shortcuts automation does this; you'll set it up in a minute, and your notifications keep coming." : {
+      "comment" : "Intro screen, How it works, point 1. Shortcuts is Apple's app; use its name in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Докосвате Instagram → вместо него се отваря Unreel. Това прави автоматизация в Бързи команди; ще я настроите след малко, а известията продължават да идват." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Du tippst auf Instagram → stattdessen öffnet sich Unreel. Das macht eine Automation in Kurzbefehle; du richtest sie gleich ein, und deine Mitteilungen kommen weiter." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tocas Instagram → se abre Unreel. Lo hace una automatización de Atajos; la configurarás en un momento y tus notificaciones seguirán llegando." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous touchez Instagram → Unreel s’ouvre à la place. Une automatisation Raccourcis s’en charge ; vous la configurerez dans un instant, et vos notifications continuent d’arriver." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você toca no Instagram → o Unreel abre no lugar. Uma automação do Atalhos faz isso; você vai configurá-la daqui a pouco, e suas notificações continuam chegando." } }
+      }
+    },
     "You'll lose your %lld-day streak." : {
       "comment" : "Alert on every open while stopping protection waits its 48 hours: %lld is the streak, full days in a row with protection on (at least 1).",
       "localizations" : {
@@ -1309,16 +1499,6 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sua automação abre o Unreel com **Abrir App**. Substitua pela ação **Abrir Unreel** do Unreel (ícone do Unreel)." } }
       }
     },
-    "Your feed, stories and messages. No Reels." : {
-      "comment" : "Onboarding, first screen: point 1.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Вашата емисия, истории и съобщения. Без Reels." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dein Feed, deine Stories und Nachrichten. Keine Reels." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu feed, historias y mensajes. Sin reels." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre fil, vos stories et vos messages. Sans Reels." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu feed, stories e mensagens. Sem Reels." } }
-      }
-    },
     "Your first full day counts after midnight." : {
       "comment" : "Unreel tab, under the streak (0 days so far): a day counts once it has passed with protection on.",
       "localizations" : {
@@ -1327,6 +1507,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu primer día completo cuenta después de medianoche." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre premier jour complet compte après minuit." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu primeiro dia completo conta depois da meia-noite." } }
+      }
+    },
+    "Your friends' posts, stories and messages, inside Unreel. Reels are gone for good." : {
+      "comment" : "Onboarding, first intro screen: text.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Публикациите, историите и съобщенията на приятелите ви, в Unreel. Reels изчезват завинаги." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Beiträge, Stories und Nachrichten deiner Freunde, in Unreel. Reels sind für immer weg." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Las publicaciones, historias y mensajes de tus amigos, dentro de Unreel. Los reels desaparecen para siempre." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les publications, stories et messages de vos amis, dans Unreel. Les Reels disparaissent pour de bon." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Os posts, stories e mensagens dos seus amigos, dentro do Unreel. Os Reels somem de vez." } }
       }
     },
     "Your story" : {

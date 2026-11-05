@@ -45,6 +45,9 @@ final class Redirect {
     private(set) var outcome: Outcome?
     // From "Test now" until the outcome.
     private(set) var isTesting = false
+    // The automation's last run this launch (onboarding's proof: the user opened Instagram and landed
+    // here).
+    private(set) var automationRanAt: Date?
 
     @ObservationIgnored private var testLeftApp = false
     // When Unreel was active again during the test.
@@ -61,8 +64,10 @@ final class Redirect {
     }
 
     func didOpenByAutomation() {
-        Self.defaults?.set(Date(), forKey: Self.redirectedAtKey)
-        write("redirect: opened by automation")
+        let now = Date()
+        Self.defaults?.set(now, forKey: Self.redirectedAtKey)
+        automationRanAt = now
+        write("redirect: opened by automation" + (testStartedAt.map { " (test running, \(Self.milliseconds(since: $0)) ms after its start, app \(Self.stateName))" } ?? ""))
         // The action can run just after Unreel is active again (see appDidBecomeActive).
         if testLeftApp, UIApplication.shared.applicationState == .active {
             finishTest()
@@ -75,6 +80,7 @@ final class Redirect {
         isTesting = true
         testLeftApp = false
         testStartedAt = Date()
+        write("redirect test: started (automation last ran " + (redirectedAt.map { "\(Self.milliseconds(since: $0)) ms ago" } ?? "never") + ")")
         Task {
             let opened = await UIApplication.shared.open(URL(string: "instagram://")!)
             guard !opened else { return }
@@ -89,6 +95,7 @@ final class Redirect {
     func appWillResignActive() {
         if isTesting {
             testLeftApp = true
+            write("redirect test: left Unreel")
         }
     }
 
@@ -99,9 +106,11 @@ final class Redirect {
         testLeftApp = true
         testBackAt = Date()
         if let redirectedAt, redirectedAt >= startedAt {
+            write("redirect test: back after \(Self.milliseconds(since: startedAt)) ms, the automation ran")
             finishTest()
             return
         }
+        write("redirect test: back after \(Self.milliseconds(since: startedAt)) ms, the automation hasn't run yet: waiting 1 s")
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
             MainActor.assumeIsolated {
                 self?.finishTest()
@@ -132,6 +141,19 @@ final class Redirect {
             } else {
                 write("redirect test: failed (not opened by the automation)")
             }
+        }
+    }
+
+    private static func milliseconds(since date: Date) -> Int {
+        Int(Date().timeIntervalSince(date) * 1000)
+    }
+
+    private static var stateName: String {
+        switch UIApplication.shared.applicationState {
+        case .active: "active"
+        case .inactive: "inactive"
+        case .background: "background"
+        @unknown default: "unknown"
         }
     }
 

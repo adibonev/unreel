@@ -23,6 +23,8 @@ final class Onboarding {
 
     private(set) var isDone: Bool
     private(set) var step = Step.welcome
+    // The automation must run after this (see OnboardingView's proof).
+    private(set) var proofStartedAt: Date?
 
     private init() {
         if let done = Penalty.defaults?.object(forKey: Self.doneKey) as? Bool {
@@ -42,6 +44,9 @@ final class Onboarding {
             return
         }
         step = next
+        if next == .proof {
+            proofStartedAt = Date()
+        }
         HomeLog.write("onboarding: \(next)")
     }
 
