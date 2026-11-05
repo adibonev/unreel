@@ -7,7 +7,7 @@ struct AppHopVisual: View {
 
     var body: some View {
         HStack(spacing: 18) {
-            AppIconTile(app: .instagram, isHighlighted: true)
+            AppIconTile(app: .instagram)
             Image(systemName: "arrow.right")
                 .font(.title2.bold())
                 .foregroundStyle(Color.unreelAccent)

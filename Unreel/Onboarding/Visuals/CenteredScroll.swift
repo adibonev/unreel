@@ -12,6 +12,7 @@ struct CenteredScroll<Content: View>: View {
                     .frame(maxWidth: .infinity, minHeight: proxy.size.height)
             }
             .scrollBounceBehavior(.basedOnSize)
+            .scrollIndicatorsFlash(onAppear: true)
         }
     }
 }

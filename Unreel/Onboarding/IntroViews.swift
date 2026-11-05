@@ -10,15 +10,16 @@ enum IntroScreen: Int, CaseIterable, Identifiable {
     var id: Self { self }
 }
 
-// One intro screen: a picture first, then a short title and line (show, don't tell). Centered on tall
-// phones, scrolling on small ones and at large text sizes.
+// One intro screen: a picture first, then a short title and line (show, don't tell). A plain scroll
+// view that flashes its indicator, so a long page (How it works, large text) is seen to go on (build
+// 85: its last footnote looked cut).
 struct IntroPage: View {
     let screen: IntroScreen
 
     private let columns = [GridItem(.adaptive(minimum: 140), spacing: 12)]
 
     var body: some View {
-        CenteredScroll {
+        ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 switch screen {
                 case .welcome: welcome
@@ -27,9 +28,12 @@ struct IntroPage: View {
                 }
             }
             .padding(.horizontal, 24)
-            .padding(.vertical, 16)
+            .padding(.top, 16)
+            .padding(.bottom, 32)
             .entranceEffect()
         }
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollIndicatorsFlash(onAppear: true)
     }
 
     private var welcome: some View {

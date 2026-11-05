@@ -9,7 +9,6 @@ struct AppIconTile: View {
     }
 
     let app: App
-    var isHighlighted = false
     @ScaledMetric(relativeTo: .body) private var size: CGFloat = 60
 
     var body: some View {
@@ -26,13 +25,6 @@ struct AppIconTile: View {
                                 .foregroundStyle(.white)
                         }
                         .frame(width: size, height: size)
-                }
-            }
-            .overlay {
-                if isHighlighted {
-                    RoundedRectangle(cornerRadius: size * 0.3)
-                        .strokeBorder(Color.unreelAccent, lineWidth: 3)
-                        .padding(-6)
                 }
             }
             .shadow(color: .black.opacity(0.15), radius: 6, y: 3)

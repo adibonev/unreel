@@ -163,6 +163,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Dias protegidos" } }
       }
     },
+    "Delete" : {
+      "comment" : "PIN keypad: VoiceOver name of the key that deletes the last typed digit.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Изтрий" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Löschen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Borrar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Supprimer" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apagar" } }
+      }
+    },
     "Didn't work" : {
       "comment" : "Redirect test result: the automation didn't bring you back within 3 s.",
       "localizations" : {
@@ -770,6 +780,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "PIN" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Code PIN" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "PIN" } }
+      }
+    },
+    "PIN digits entered: %lld of %lld" : {
+      "comment" : "PIN screen: VoiceOver reading of the four PIN dots. The first number is how many digits are typed, the second is the PIN length (4).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Въведени цифри на PIN: %1$lld от %2$lld" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Eingegebene PIN-Ziffern: %1$lld von %2$lld" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Dígitos del PIN introducidos: %1$lld de %2$lld" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Chiffres du code PIN saisis : %1$lld sur %2$lld" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Dígitos do PIN digitados: %1$lld de %2$lld" } }
       }
     },
     "PIN set" : {
@@ -1396,14 +1416,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Isso leva 48 horas" } }
       }
     },
-    "Too many wrong attempts. Try again at %@." : {
-      "comment" : "PIN screen: after 5 wrong PINs the PIN can't be entered for 1 hour. %@ is a time of day, e.g. 15:42.",
+    "Too many wrong attempts. Try again in %@." : {
+      "comment" : "PIN screen: after 5 wrong PINs the keypad is off for 1 hour. %@ is a live countdown of minutes and seconds, e.g. 59:12.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Твърде много грешни опити. Опитайте отново в %@." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zu viele falsche Versuche. Versuche es um %@ wieder." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Demasiados intentos incorrectos. Vuelve a intentarlo a las %@." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Trop de tentatives erronées. Réessayez à %@." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Muitas tentativas erradas. Tente de novo às %@." } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Твърде много грешни опити. Опитайте отново след %@." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zu viele falsche Versuche. Versuche es in %@ wieder." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Demasiados intentos incorrectos. Vuelve a intentarlo en %@." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Trop de tentatives erronées. Réessayez dans %@." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Muitas tentativas erradas. Tente de novo em %@." } }
       }
     },
     "Turn on Reels sent in DMs" : {
