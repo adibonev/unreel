@@ -65,6 +65,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Permitido" } }
       }
     },
+    "Automation" : {
+      "comment" : "Unreel tab, Setup card: row title for the Shortcuts automation that brings the user from Instagram to Unreel. Use the word the Shortcuts app uses for its Automation tab.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Автоматизация" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Automation" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Automatización" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Automatisation" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Automação" } }
+      }
+    },
     "Back in %@ s." : {
       "comment" : "Redirect test result: seconds from the test start until the automation opened Unreel (e.g. 1.4).",
       "localizations" : {
@@ -151,6 +161,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Continuar" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Continuer" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Continuar" } }
+      }
+    },
+    "Continue without it" : {
+      "comment" : "Onboarding, proof step: secondary button shown when the Shortcuts automation didn't bring the user back. Goes on with setup without the automation (\"it\" = the automation).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Продължете без нея" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Ohne sie fortfahren" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Continuar sin ella" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Continuer sans elle" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Continuar sem ela" } }
       }
     },
     "Days protected" : {
@@ -435,6 +455,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "App e site do Instagram" } }
       }
     },
+    "Instagram didn't send you back to Unreel. Screen Time still locks it after a minute." : {
+      "comment" : "Unreel tab, Setup card: explanation under \"Not working\" for the automation. \"it\" = the real Instagram app. Screen Time is Apple's feature name; use its name in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram не ви върна в Unreel. Екранно време пак го заключва след минута." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram hat dich nicht zu Unreel zurückgeschickt. Bildschirmzeit sperrt es trotzdem nach einer Minute." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram no te devolvió a Unreel. Tiempo de uso lo sigue bloqueando al cabo de un minuto." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram ne vous a pas renvoyé vers Unreel. Temps d’écran le verrouille quand même au bout d’une minute." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram não mandou você de volta ao Unreel. O Tempo de Uso ainda o bloqueia depois de um minuto." } }
+      }
+    },
     "Instagram isn't installed" : {
       "comment" : "Redirect test result: Instagram couldn't be opened.",
       "localizations" : {
@@ -680,6 +710,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Ahora no" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Pas maintenant" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Agora não" } }
+      }
+    },
+    "Not working" : {
+      "comment" : "Unreel tab, Setup card: status under \"Automation\" when the automation doesn't seem to run. Keep it short.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Не работи" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Funktioniert nicht" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No funciona" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ne fonctionne pas" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não está funcionando" } }
       }
     },
     "OK" : {
@@ -1302,6 +1342,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque no Instagram." } }
       }
     },
+    "Test again" : {
+      "comment" : "Unreel tab, Setup card: button that runs the automation check again (open Instagram from the Home Screen, Unreel should open by itself).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Тествайте отново" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Erneut testen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Probar de nuevo" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Tester à nouveau" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Testar de novo" } }
+      }
+    },
     "Test it" : {
       "comment" : "Redirect screen: section header of the test.",
       "localizations" : {
@@ -1344,6 +1394,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "La app y la web de Instagram están seleccionadas." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "L’app et le site Instagram sont sélectionnés." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O app e o site do Instagram estão selecionados." } }
+      }
+    },
+    "The automation brings you back from Instagram." : {
+      "comment" : "Unreel tab, Setup card: VoiceOver label of the green check mark on the Automation row.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Автоматизацията ви връща от Instagram." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Automation bringt dich von Instagram zurück." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La automatización te devuelve desde Instagram." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "L’automatisation vous ramène depuis Instagram." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A automação traz você de volta do Instagram." } }
       }
     },
     "The automation didn't open Unreel." : {
@@ -1557,6 +1617,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel usa Tiempo de uso solo para detectar cuándo se usa el Instagram real." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel utilise Temps d’écran uniquement pour savoir quand le vrai Instagram est utilisé." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel usa o Tempo de Uso só para perceber quando o Instagram de verdade é usado." } }
+      }
+    },
+    "Unreel will still protect you: if you open the real Instagram, Screen Time locks it after a minute and sends you here." : {
+      "comment" : "Onboarding, proof step: one line under \"Continue without it\". Screen Time is Apple's feature name; use its name in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel пак ще ви пази: ако отворите истинския Instagram, Екранно време го заключва след минута и ви праща тук." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel schützt dich trotzdem: Wenn du das echte Instagram öffnest, sperrt Bildschirmzeit es nach einer Minute und schickt dich hierher." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel te seguirá protegiendo: si abres el Instagram real, Tiempo de uso lo bloquea al cabo de un minuto y te envía aquí." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel vous protège quand même : si vous ouvrez le vrai Instagram, Temps d’écran le verrouille au bout d’une minute et vous renvoie ici." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel continua protegendo você: se você abrir o Instagram de verdade, o Tempo de Uso o bloqueia depois de um minuto e manda você para cá." } }
       }
     },
     "Waiting" : {

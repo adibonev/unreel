@@ -19,6 +19,7 @@ struct UnreelView: View {
     // A less strict change asked for with no PIN set: it waits 48 hours once confirmed.
     @State private var withoutPIN: LessStrictChange?
     @State private var isHowItWorksShown = false
+    @State private var isTestingAutomation = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .largeTitle) private var streakSize: CGFloat = 64
@@ -30,6 +31,7 @@ struct UnreelView: View {
     private var toggles: PINToggles { PINToggles.shared }
     private var pinLock: PINLock { PINLock.shared }
     private var pending: PendingChanges { PendingChanges.shared }
+    private var redirect: Redirect { Redirect.shared }
 
     // After "Stop protection": also over Instagram when the 48 hours end while Unreel is closed.
     static var stoppedText: Text {
@@ -79,6 +81,9 @@ struct UnreelView: View {
         .tint(.unreelAccent)
         .sheet(isPresented: $isHowItWorksShown) {
             HowUnreelWorksView()
+        }
+        .sheet(isPresented: $isTestingAutomation) {
+            AutomationTestView()
         }
         .sheet(item: $pinEntry) { entry in
             PINEntryView(purpose: entry.purpose)
@@ -539,8 +544,49 @@ struct UnreelView: View {
                         selectionProblems
                     }
                 }
+                Divider().padding(.leading, 58)
+                automationRow
             }
             .unreelCard()
+        }
+    }
+
+    // Not working: the proof was skipped in onboarding, or the real Instagram was used with no run of
+    // the action for 24 hours (build 86: on iOS 27.2 automations may not fire at all). The shield
+    // still guards Instagram; "Test again" is onboarding's proof.
+    @ViewBuilder
+    private var automationRow: some View {
+        if redirect.looksBroken {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 12) {
+                    IconTile(symbol: "arrow.uturn.backward", color: .blue)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Automation")
+                        Label("Not working", systemImage: "exclamationmark.triangle.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.orange)
+                    }
+                    Spacer()
+                }
+                Text("Instagram didn't send you back to Unreel. Screen Time still locks it after a minute.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button {
+                    tap("Test again") {
+                        isTestingAutomation = true
+                    }
+                } label: {
+                    Text("Test again")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+        } else {
+            statusRow(symbol: "arrow.uturn.backward", color: .blue, Text("Automation"),
+                      okLabel: Text("The automation brings you back from Instagram."))
         }
     }
 

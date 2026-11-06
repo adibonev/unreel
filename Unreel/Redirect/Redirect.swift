@@ -40,6 +40,7 @@ final class Redirect {
     private static let defaults = UserDefaults(suiteName: "group.com.adi.unreel")
     private static let redirectedAtKey = "redirectedAt"
     private static let testStartedAtKey = "redirectTestStartedAt"
+    private static let proofSkippedKey = "proofSkipped"
     private static let actionWindowMilliseconds = 15000
 
     private(set) var outcome: Outcome?
@@ -52,8 +53,16 @@ final class Redirect {
     // by Unreel (builds 80–81, 5 tries), while Instagram opened from the Home Screen ran it within a
     // second. It watches instead; coming back without the automation shows the help.
     private(set) var cameBackWithoutAutomation = false
+    // ~30 s into the proof without the automation: the help shows too (build 86: on iOS 27.2 no
+    // "App Is Opened" automation fired at all, so the user may never come back by it).
+    private(set) var hasWaitedLong = false
+    // The action must run after this to pass the proof.
+    private(set) var watchStartedAt: Date?
+    // Onboarding's proof was skipped ("Continue without it"); cleared when a later proof passes.
+    private(set) var isProofSkipped = Redirect.defaults?.bool(forKey: Redirect.proofSkippedKey) ?? false
     @ObservationIgnored private var isWatching = false
     @ObservationIgnored private var watchLeftAt: Date?
+    @ObservationIgnored private var waitTask: Task<Void, Never>?
 
     @ObservationIgnored private var testLeftApp = false
     // When Unreel was active again during the test.
@@ -69,12 +78,38 @@ final class Redirect {
         set { Self.defaults?.set(newValue, forKey: Self.testStartedAtKey) }
     }
 
+    var hasPassedProof: Bool {
+        guard let ranAt = automationRanAt, let watchStartedAt else { return false }
+        return ranAt >= watchStartedAt
+    }
+
+    var needsProofHelp: Bool {
+        cameBackWithoutAutomation || hasWaitedLong
+    }
+
+    // The Unreel tab's "Not working": the proof was skipped, or the real Instagram was used (the
+    // monitor's last event) after the action last ran, and that was over 24 hours ago.
+    var looksBroken: Bool {
+        if isProofSkipped {
+            return true
+        }
+        guard let event = Penalty.lastEvent else { return false }
+        let lastRun = automationRanAt ?? redirectedAt ?? .distantPast
+        return event.time > lastRun && Date().timeIntervalSince(lastRun) > 24 * 3600
+    }
+
+    // The intent can't tell the automation's trigger from a run by hand (▶ in Shortcuts), so the log
+    // says only that the action ran.
     func didOpenByAutomation() {
         let now = Date()
         Self.defaults?.set(now, forKey: Self.redirectedAtKey)
         automationRanAt = now
         cameBackWithoutAutomation = false
-        write("redirect: opened by automation" + (testStartedAt.map { " (test running, \(Self.milliseconds(since: $0)) ms after its start, app \(Self.stateName))" } ?? ""))
+        if isWatching, isProofSkipped {
+            setProofSkipped(false)
+            write("proof: passed, no longer skipped")
+        }
+        write("redirect: Open Unreel action ran" + (testStartedAt.map { " (test running, \(Self.milliseconds(since: $0)) ms after its start, app \(Self.stateName))" } ?? ""))
         // The action can run just after Unreel is active again (see appDidBecomeActive).
         if testLeftApp, UIApplication.shared.applicationState == .active {
             finishTest()
@@ -84,13 +119,29 @@ final class Redirect {
     func startWatching() {
         isWatching = true
         watchLeftAt = nil
+        watchStartedAt = Date()
         cameBackWithoutAutomation = false
+        hasWaitedLong = false
         write("proof: waiting for Instagram (opened from the Home Screen)")
+        waitTask?.cancel()
+        waitTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(30))
+            guard let self, !Task.isCancelled, self.isWatching, !self.hasPassedProof else { return }
+            self.hasWaitedLong = true
+            self.write("proof: still waiting after 30 s")
+        }
+    }
+
+    func setProofSkipped(_ skipped: Bool) {
+        isProofSkipped = skipped
+        Self.defaults?.set(skipped, forKey: Self.proofSkippedKey)
     }
 
     func stopWatching() {
         isWatching = false
         watchLeftAt = nil
+        waitTask?.cancel()
+        waitTask = nil
     }
 
     // Instagram's URL scheme is listed in LSApplicationQueriesSchemes, so this needs no launch.

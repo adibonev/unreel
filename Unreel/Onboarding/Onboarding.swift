@@ -23,8 +23,6 @@ final class Onboarding {
 
     private(set) var isDone: Bool
     private(set) var step = Step.welcome
-    // The automation must run after this (see OnboardingView's proof).
-    private(set) var proofStartedAt: Date?
 
     private init() {
         if let done = Penalty.defaults?.object(forKey: Self.doneKey) as? Bool {
@@ -48,10 +46,18 @@ final class Onboarding {
         }
         step = next
         if next == .proof {
-            proofStartedAt = Date()
             Redirect.shared.startWatching()
         }
         HomeLog.write("onboarding: \(next)")
+    }
+
+    // "Continue without it": the automation never brought the user back. Kept, so the Unreel tab shows
+    // it as not working with "Test again".
+    func skipProof() {
+        let redirect = Redirect.shared
+        HomeLog.write("onboarding: proof skipped (" + (redirect.cameBackWithoutAutomation ? "came back without the automation" : "waited 30 s") + ")")
+        redirect.setProofSkipped(true)
+        next()
     }
 
     // Debug tool (until Phase 7): run it again on a set-up phone, like a fresh install: the PIN (a
@@ -62,6 +68,7 @@ final class Onboarding {
             PINLock.shared.remove()
         }
         PendingChanges.shared.cancelAll()
+        Redirect.shared.setProofSkipped(false)
         step = .welcome
         isDone = false
         Penalty.defaults?.set(false, forKey: Self.doneKey)

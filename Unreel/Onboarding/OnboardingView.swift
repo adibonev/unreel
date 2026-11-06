@@ -190,51 +190,29 @@ struct OnboardingView: View {
         }
     }
 
-    // The automation must bring the user back before setup goes on, from Instagram opened on the Home
-    // Screen. Unreel doesn't open Instagram itself: iOS never ran the automation for a launch made by
-    // Unreel (builds 80–81). Coming back without the automation shows what to check.
+    // The automation must bring the user back before setup goes on (see AutomationProofView). It may
+    // never fire (build 86: on iOS 27.2 no "App Is Opened" automation ran at all), so once the help
+    // shows, the user can go on without it: Screen Time's shield still guards the real Instagram.
     private var proof: some View {
         page(symbol: "checkmark.seal.fill", title: "Check that it works",
              text: "Go to your Home Screen and open Instagram. Unreel should open by itself.",
-             canContinue: automationRanSinceProof) {
+             canContinue: redirect.hasPassedProof) {
             VStack(alignment: .leading, spacing: 16) {
-                AppHopVisual()
-                if !redirect.isInstagramInstalled {
-                    Label("Instagram isn't installed", systemImage: "exclamationmark.triangle.fill")
-                        .font(.headline)
-                        .foregroundStyle(.orange)
-                    Text("Install Instagram from the App Store, then come back here.")
-                } else if automationRanSinceProof {
-                    done("It works: the automation brought you back.")
-                } else {
-                    VStack(alignment: .leading, spacing: 12) {
-                        proofStep(1, "Go to your Home Screen.")
-                        proofStep(2, "Tap Instagram.")
-                        proofStep(3, "Unreel opens by itself.")
-                    }
-                    .padding(16)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .unreelCard()
-                    HStack(spacing: 10) {
-                        ProgressView()
-                        Text("Waiting for Instagram…")
+                AutomationProofView()
+                if redirect.isInstagramInstalled, !redirect.hasPassedProof, redirect.needsProofHelp {
+                    VStack(spacing: 8) {
+                        wideButton("Continue without it", prominent: false) {
+                            onboarding.skipProof()
+                        }
+                        Text("Unreel will still protect you: if you open the real Instagram, Screen Time locks it after a minute and sends you here.")
+                            .font(.footnote)
                             .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
-                    if redirect.cameBackWithoutAutomation {
-                        AutomationHelp()
-                    }
+                    .padding(.top, 4)
                 }
             }
-        }
-    }
-
-    private func proofStep(_ number: Int, _ text: LocalizedStringKey) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text(number.formatted())
-                .font(.headline.monospacedDigit())
-                .foregroundStyle(Color.unreelAccent)
-                .frame(minWidth: 18)
-            Text(text)
         }
     }
 
@@ -265,11 +243,6 @@ struct OnboardingView: View {
     }
 
     // MARK: Parts
-
-    private var automationRanSinceProof: Bool {
-        guard let ranAt = redirect.automationRanAt, let startedAt = onboarding.proofStartedAt else { return false }
-        return ranAt >= startedAt
-    }
 
     // One step per capsule, the current and earlier ones in the accent.
     private var progress: some View {
