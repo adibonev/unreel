@@ -875,9 +875,13 @@ final class WebTab: NSObject {
         return true
     }
 
-    // Right after the web filter is off (back in the foreground).
+    // Back in the foreground, the web filter off: the last load failed with error 105 (blocked by the
+    // content filter) loads again.
     func filterDidTurnOff() {
         filterReloads = 0
+        if filterBlockedURL != nil {
+            logEvent("foreground: last load was blocked by the content filter (105), loading again")
+        }
         reloadFilterBlockedPage()
     }
 

@@ -18,4 +18,10 @@ class MonitorExtension: DeviceActivityMonitor {
         guard let minute = Penalty.minute(of: event) else { return }
         Penalty.reached(minute: minute)
     }
+
+    // Diagnostics (build 89): Penalty.warningTime before a mark; logged only, no rule.
+    override func eventWillReachThresholdWarning(_ event: DeviceActivityEvent.Name, activity: DeviceActivityName) {
+        super.eventWillReachThresholdWarning(event, activity: activity)
+        Penalty.log("monitor: \(event.rawValue) warning (\(Penalty.warningTime.second ?? 0) s before the mark)")
+    }
 }

@@ -60,6 +60,9 @@ final class BrowserStore {
     // Set when the state may be outdated (back in the app); the Profile tab reloads when you open it.
     @ObservationIgnored private var ownStoryStale = false
     @ObservationIgnored private var preloadScheduled = false
+    // A preload came due in the background: it waits for the foreground (build 88: preloads started
+    // after "app background" were all blocked by protection's web filter, error 105).
+    @ObservationIgnored private var preloadWaitsForForeground = false
     // Your story is open in the Profile tab because you tapped Home's circle; back to Home when you
     // close it. Set only once it opened, so our own loads of Profile never count as closing it.
     @ObservationIgnored private var ownStoryFromCircle = false
@@ -375,7 +378,10 @@ final class BrowserStore {
             MainActor.assumeIsolated {
                 guard let self else { return }
                 self.preloadScheduled = false
-                if self.isUserScrolling {
+                if UIApplication.shared.applicationState != .active {
+                    self.preloadWaitsForForeground = true
+                    self.selectedWebTab?.logEvent("preload waits: app in background")
+                } else if self.isUserScrolling {
                     self.selectedWebTab?.logEvent("preload waits: you are scrolling")
                     self.schedulePreload(after: 1)
                 } else {
@@ -399,6 +405,11 @@ final class BrowserStore {
     // SceneDelegate: on launch and every return to the foreground.
     func didReturnToForeground() {
         returnedAt = .now
+        if preloadWaitsForForeground {
+            preloadWaitsForForeground = false
+            selectedWebTab?.logEvent("preload resumes: app in foreground")
+            schedulePreload()
+        }
     }
 
     // Phase 5: a PIN toggle changed. The filters are made again without the rules it lifts (or with
@@ -416,7 +427,7 @@ final class BrowserStore {
         }
     }
 
-    // Right after Unreel turned protection's web filter off (back in the foreground).
+    // On every return to the foreground, after protection's web filter is off: tabs it blocked load again.
     func filterDidTurnOff() {
         for webTab in createdWebTabs {
             webTab.filterDidTurnOff()

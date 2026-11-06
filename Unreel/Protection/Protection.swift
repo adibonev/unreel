@@ -316,6 +316,7 @@ final class Protection {
             try center.startMonitoring(Penalty.activity, during: Penalty.schedule, events: events)
             Self.defaults?.set(Penalty.setup, forKey: Penalty.setupKey)
             HomeLog.write("monitor: started (\(Penalty.setup))")
+            logRegistered(events, center: center)
             watchExtensionStart(since: startedAt)
         } catch {
             HomeLog.write("monitor: start failed: \(error)")
@@ -352,6 +353,22 @@ final class Protection {
         }
     }
 
+    // Diagnostics (build 89: the extension starts, but no minute mark arrives): what was registered,
+    // what iOS lists back, and the saved selection the events were made from.
+    private func logRegistered(_ events: [DeviceActivityEvent.Name: DeviceActivityEvent], center: DeviceActivityCenter) {
+        let minutes = events.values.compactMap(\.threshold.minute).sorted()
+        let apps = Set(events.values.map(\.applications.count)).sorted().map(String.init).joined(separator: "/")
+        let thresholds = minutes.first.map { "\($0)–\(minutes.last ?? $0) min" } ?? "none"
+        HomeLog.write("monitor: registered \(events.count) event(s), thresholds \(thresholds), \(apps) app(s) each; "
+            + "iOS lists \(center.events(for: Penalty.activity).count) event(s); " + Self.savedSelectionDescription)
+    }
+
+    private static var savedSelectionDescription: String {
+        guard let saved = Penalty.selection else { return "no saved selection" }
+        return "saved selection: \(saved.applicationTokens.count) app(s), \(saved.categoryTokens.count) categories, "
+            + "\(saved.webDomainTokens.count) web domain(s)"
+    }
+
     // At launch: what iOS has scheduled (build 87: started, but the extension never ran).
     private static func logActivities() {
         let center = DeviceActivityCenter()
@@ -360,7 +377,8 @@ final class Protection {
             "scheduled \(time(schedule.intervalStart))–\(time(schedule.intervalEnd))" + (schedule.repeats ? ", repeats" : "")
         } ?? "no schedule"
         let started = Penalty.intervalStartedAt.map { $0.formatted(.dateTime.month().day().hour().minute().second()) } ?? "never"
-        HomeLog.write("monitor: activities [\(names)], \(Penalty.activity.rawValue): \(ours), interval last started \(started)")
+        HomeLog.write("monitor: activities [\(names)], \(Penalty.activity.rawValue): \(ours), \(center.events(for: Penalty.activity).count) event(s), "
+            + "interval last started \(started); " + savedSelectionDescription)
     }
 
     private static func time(_ components: DateComponents) -> String {

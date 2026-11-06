@@ -42,9 +42,9 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     func sceneWillEnterForeground(_ scene: UIScene) {
         // First, before any page resumes or reloads.
-        if Protection.shared.turnOffAwayFilter("app foreground") {
-            store.filterDidTurnOff()
-        }
+        // Every time, not only when the filter was on: any tab whose last load it blocked loads again.
+        _ = Protection.shared.turnOffAwayFilter("app foreground")
+        store.filterDidTurnOff()
         store.logEvent("app foreground")
         store.didReturnToForeground()
         if wasInBackground {

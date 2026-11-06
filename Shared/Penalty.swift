@@ -21,16 +21,20 @@ enum Penalty {
     // Named stores are shared between the app and its extensions.
     static let store = ManagedSettingsStore(named: .init("penalty"))
     static let activity = DeviceActivityName("instagramUse")
+    // Diagnostics (build 89): the warning time makes iOS call the extension 30 s before each minute
+    // mark, so the log shows whether iOS gets close (build 88: no mark since 2 Nov).
+    static let warningTime = DateComponents(second: 30)
     static let schedule = DeviceActivitySchedule(
         intervalStart: DateComponents(hour: 0, minute: 0),
         intervalEnd: DateComponents(hour: 23, minute: 59),
-        repeats: true
+        repeats: true,
+        warningTime: warningTime
     )
     // Marks for up to 30 minutes of Instagram a day; the redirects use 1–3 of them.
     static let markCount = 30
     static let window: TimeInterval = 5 * 60
     // Also the log's description of the setup; a change restarts monitoring.
-    static let setup = "minute marks 1–\(markCount) a day, shield at 1 min within \(Int(window / 60)) min"
+    static let setup = "minute marks 1–\(markCount) a day, shield at 1 min within \(Int(window / 60)) min, warning \(warningTime.second ?? 0) s before"
 
     static let selectionKey = "protectionSelection"
     static let setupKey = "monitorSetup"
