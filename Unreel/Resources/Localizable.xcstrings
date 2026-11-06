@@ -105,6 +105,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Alterar PIN" } }
       }
     },
+    "Check again" : {
+      "comment" : "Unreel tab, Setup card: button on the Screen Time lock row that starts Unreel's Screen Time check again.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Проверете отново" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Erneut prüfen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Comprobar de nuevo" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vérifier à nouveau" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Verificar de novo" } }
+      }
+    },
     "Check that it works" : {
       "comment" : "Onboarding: proof step title.",
       "localizations" : {
@@ -1078,6 +1088,26 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O acesso ao Tempo de Uso está permitido." } }
       }
     },
+    "Screen Time lock" : {
+      "comment" : "Unreel tab, Setup card: row title for Unreel's check that locks the real Instagram app through Apple's Screen Time. Screen Time is Apple's feature name; use its name in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Заключване с Екранно време" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Bildschirmzeit-Sperre" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Bloqueo de Tiempo de uso" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Verrouillage Temps d’écran" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Bloqueio do Tempo de Uso" } }
+      }
+    },
+    "Screen Time locks the real Instagram after a minute." : {
+      "comment" : "Unreel tab, Setup card: VoiceOver label of the green check mark on the Screen Time lock row. Screen Time is Apple's feature name; use its name in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Екранно време заключва истинския Instagram след минута." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Bildschirmzeit sperrt das echte Instagram nach einer Minute." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tiempo de uso bloquea el Instagram real al cabo de un minuto." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Temps d’écran verrouille le vrai Instagram au bout d’une minute." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Tempo de Uso bloqueia o Instagram de verdade depois de um minuto." } }
+      }
+    },
     "Search" : {
       "comment" : "Tab bar: Instagram search.",
       "localizations" : {
@@ -1847,6 +1877,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu historia" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre story" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu story" } }
+      }
+    },
+    "iOS isn't running Unreel's Screen Time check. Make sure Settings → Screen Time → App & Website Activity is on, then restart the iPhone." : {
+      "comment" : "Unreel tab, Setup card: shown under \"Not working\" on the Screen Time lock row. Settings → Screen Time → App & Website Activity is a path in Apple's Settings app: use the exact names iOS shows in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "iOS не изпълнява проверката на Unreel чрез Екранно време. Уверете се, че Настройки → Екранно време → Активност в приложения и уебсайтове е включено, след това рестартирайте iPhone." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "iOS führt die Bildschirmzeit-Prüfung von Unreel nicht aus. Stelle sicher, dass Einstellungen → Bildschirmzeit → App- & Websiteaktivität aktiviert ist, und starte dann das iPhone neu." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "iOS no está ejecutando la comprobación de Tiempo de uso de Unreel. Asegúrate de que Ajustes → Tiempo de uso → Actividad de apps y sitios web esté activado y reinicia el iPhone." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "iOS n’exécute pas la vérification Temps d’écran d’Unreel. Vérifiez que Réglages → Temps d’écran → Activité des apps et sites web est activé, puis redémarrez l’iPhone." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O iOS não está executando a verificação do Tempo de Uso do Unreel. Confira se Ajustes → Tempo de Uso → Atividade de Apps e Sites está ativado e reinicie o iPhone." } }
       }
     }
   },

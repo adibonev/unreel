@@ -5,8 +5,7 @@ import Foundation
 class MonitorExtension: DeviceActivityMonitor {
     override func intervalDidStart(for activity: DeviceActivityName) {
         super.intervalDidStart(for: activity)
-        Penalty.countDidStart()
-        Penalty.log("monitor: interval started")
+        Penalty.intervalDidStart()
     }
 
     override func intervalDidEnd(for activity: DeviceActivityName) {

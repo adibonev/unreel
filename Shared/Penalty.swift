@@ -38,6 +38,7 @@ enum Penalty {
     private static let marksKey = "monitorMarks"
     private static let lastEventKey = "monitorLastEvent"
     private static let logKey = "monitorLog"
+    private static let intervalStartedAtKey = "monitorIntervalStartedAt"
     private static let markPrefix = "minute-"
 
     static func eventName(minute: Int) -> DeviceActivityEvent.Name {
@@ -96,6 +97,19 @@ enum Penalty {
     static func countDidStart(at now: Date = Date()) {
         defaults?.removeObject(forKey: marksKey)
         defaults?.set(now.timeIntervalSince1970, forKey: countStartedAtKey)
+    }
+
+    // The monitor's interval started (in UnreelMonitor): when the app starts monitoring, and every
+    // midnight. The app's "Screen Time lock" health check reads the time (build 87: on the owner's
+    // iPhone it never came after "monitor: started").
+    static func intervalDidStart(at now: Date = Date()) {
+        countDidStart(at: now)
+        defaults?.set(now.timeIntervalSince1970, forKey: intervalStartedAtKey)
+        log("monitor: interval started")
+    }
+
+    static var intervalStartedAt: Date? {
+        (defaults?.object(forKey: intervalStartedAtKey) as? Double).map { Date(timeIntervalSince1970: $0) }
     }
 
     // The monitor's rule (runs in UnreelMonitor). Marks in the first minute after the count started

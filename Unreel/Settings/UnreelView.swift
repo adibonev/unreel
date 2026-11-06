@@ -546,6 +546,10 @@ struct UnreelView: View {
                 }
                 Divider().padding(.leading, 58)
                 automationRow
+                if protection.status == .on {
+                    Divider().padding(.leading, 58)
+                    screenTimeLockRow
+                }
             }
             .unreelCard()
         }
@@ -557,37 +561,69 @@ struct UnreelView: View {
     @ViewBuilder
     private var automationRow: some View {
         if redirect.looksBroken {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 12) {
-                    IconTile(symbol: "arrow.uturn.backward", color: .blue)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Automation")
-                        Label("Not working", systemImage: "exclamationmark.triangle.fill")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.orange)
-                    }
-                    Spacer()
-                }
-                Text("Instagram didn't send you back to Unreel. Screen Time still locks it after a minute.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                Button {
-                    tap("Test again") {
-                        isTestingAutomation = true
-                    }
-                } label: {
-                    Text("Test again")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
+            notWorkingRow(symbol: "arrow.uturn.backward", color: .blue, Text("Automation"),
+                          text: "Instagram didn't send you back to Unreel. Screen Time still locks it after a minute.",
+                          button: "Test again", log: "Test again") {
+                isTestingAutomation = true
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 12)
         } else {
             statusRow(symbol: "arrow.uturn.backward", color: .blue, Text("Automation"),
                       okLabel: Text("The automation brings you back from Instagram."))
         }
+    }
+
+    // The monitor that shields the real Instagram: not working when iOS doesn't run its extension
+    // (build 87). "Check again" starts it over and waits up to 15 s for the extension.
+    @ViewBuilder
+    private var screenTimeLockRow: some View {
+        if protection.isCheckingMonitor {
+            HStack(spacing: 12) {
+                IconTile(symbol: "lock.fill", color: .purple)
+                Text("Screen Time lock")
+                Spacer(minLength: 8)
+                ProgressView()
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+        } else if protection.isMonitorWorking {
+            statusRow(symbol: "lock.fill", color: .purple, Text("Screen Time lock"),
+                      okLabel: Text("Screen Time locks the real Instagram after a minute."))
+        } else {
+            notWorkingRow(symbol: "lock.fill", color: .purple, Text("Screen Time lock"),
+                          text: "iOS isn't running Unreel's Screen Time check. Make sure Settings → Screen Time → App & Website Activity is on, then restart the iPhone.",
+                          button: "Check again", log: "Check again (Screen Time lock)") {
+                protection.restartMonitoring()
+            }
+        }
+    }
+
+    private func notWorkingRow(symbol: String, color: Color, _ title: Text, text: LocalizedStringKey,
+                               button: LocalizedStringKey, log: String, action: @escaping () -> Void) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 12) {
+                IconTile(symbol: symbol, color: color)
+                VStack(alignment: .leading, spacing: 2) {
+                    title
+                    Label("Not working", systemImage: "exclamationmark.triangle.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.orange)
+                }
+                Spacer()
+            }
+            Text(text)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Button {
+                tap(log, action)
+            } label: {
+                Text(button)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
     }
 
     // One check mark for both rows: same symbol, size and weight (build 78: they differed).

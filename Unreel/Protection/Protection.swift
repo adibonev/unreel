@@ -56,6 +56,12 @@ final class Protection {
     private(set) var isStopped: Bool
     // The streak "days protected" counts the full days since then (App Group: a reinstall resets it).
     private(set) var protectedSince: Date?
+    // The Screen Time lock works: the monitor runs and its extension started an interval (at the
+    // start or at midnight) within the last 26 hours. Build 87: "monitor: started", but iOS never ran
+    // the extension, and no event since 2 Nov although protection was on.
+    private(set) var isMonitorWorking = true
+    // Up to 15 s after a start, until the extension logs its interval.
+    private(set) var isCheckingMonitor = false
 
     @ObservationIgnored private var authorizationUpdates: AnyCancellable?
     @ObservationIgnored private var loggedState: String?
@@ -96,6 +102,7 @@ final class Protection {
                     self?.update(status)
                 }
             }
+        Self.logActivities()
         DispatchQueue.main.asyncAfter(deadline: .now() + Self.settleDelay) { [weak self] in
             MainActor.assumeIsolated {
                 self?.settle()
@@ -197,6 +204,15 @@ final class Protection {
         statusMayHaveChanged()
     }
 
+    // The Unreel tab's "Check again": the monitor starts over (its count restarts too).
+    func restartMonitoring() {
+        guard status == .on else { return }
+        let center = DeviceActivityCenter()
+        center.stopMonitoring([Penalty.activity])
+        HomeLog.write("monitor: restarting (Check again)")
+        startMonitoring(center)
+    }
+
     // Debug tool (until Phase 7).
     func shieldNow() {
         HomeLog.write("shield now (debug): \(Penalty.shield()) app(s)")
@@ -295,14 +311,60 @@ final class Protection {
             (Penalty.eventName(minute: minute), Self.event(applications: selection.applicationTokens, minutes: minute))
         })
         Penalty.countDidStart()
+        let startedAt = Date()
         do {
             try center.startMonitoring(Penalty.activity, during: Penalty.schedule, events: events)
             Self.defaults?.set(Penalty.setup, forKey: Penalty.setupKey)
             HomeLog.write("monitor: started (\(Penalty.setup))")
+            watchExtensionStart(since: startedAt)
         } catch {
             HomeLog.write("monitor: start failed: \(error)")
         }
         requestNotifications()
+    }
+
+    // The extension logs "interval started" within milliseconds of a start (build 64: 1 ms); checked
+    // every second for 15 s.
+    private func watchExtensionStart(since startedAt: Date) {
+        isCheckingMonitor = true
+        Task {
+            for _ in 0..<15 {
+                if let started = Penalty.intervalStartedAt, started >= startedAt {
+                    break
+                }
+                try? await Task.sleep(for: .seconds(1))
+            }
+            if let started = Penalty.intervalStartedAt, started >= startedAt {
+                HomeLog.write("monitor: extension started \(Int(started.timeIntervalSince(startedAt) * 1000)) ms after the start")
+            } else {
+                HomeLog.write("monitor: extension didn't start")
+            }
+            isCheckingMonitor = false
+            updateMonitorHealth()
+        }
+    }
+
+    private func updateMonitorHealth() {
+        let isRunning = DeviceActivityCenter().activities.contains(Penalty.activity)
+        let working = isRunning && Penalty.intervalStartedAt.map { Date().timeIntervalSince($0) < 26 * 3600 } == true
+        if working != isMonitorWorking {
+            isMonitorWorking = working
+        }
+    }
+
+    // At launch: what iOS has scheduled (build 87: started, but the extension never ran).
+    private static func logActivities() {
+        let center = DeviceActivityCenter()
+        let names = center.activities.map(\.rawValue).sorted().joined(separator: ", ")
+        let ours = center.schedule(for: Penalty.activity).map { schedule in
+            "scheduled \(time(schedule.intervalStart))–\(time(schedule.intervalEnd))" + (schedule.repeats ? ", repeats" : "")
+        } ?? "no schedule"
+        let started = Penalty.intervalStartedAt.map { $0.formatted(.dateTime.month().day().hour().minute().second()) } ?? "never"
+        HomeLog.write("monitor: activities [\(names)], \(Penalty.activity.rawValue): \(ours), interval last started \(started)")
+    }
+
+    private static func time(_ components: DateComponents) -> String {
+        String(format: "%02d:%02d", components.hour ?? 0, components.minute ?? 0)
     }
 
     // Only Instagram's time after monitoring started counts.
@@ -336,9 +398,11 @@ final class Protection {
         HomeLog.write(state)
     }
 
-    // Debug tool (until Phase 7): the extensions' lines since the last look (at their own times),
-    // then the monitor's state when it changed.
+    // On every foreground (sceneDidBecomeActive → refresh) and status change: the extensions' lines since
+    // the last look (at their own times), then the monitor's state when it changed. Debug tool until
+    // Phase 7, and the Screen Time lock's health.
     private func logMonitorState() {
+        updateMonitorHealth()
         let entries = Penalty.logEntries(after: Self.defaults?.double(forKey: Self.monitorLogReadKey) ?? 0)
         for entry in entries {
             HomeLog.write(entry.line, at: Date(timeIntervalSince1970: entry.time))
