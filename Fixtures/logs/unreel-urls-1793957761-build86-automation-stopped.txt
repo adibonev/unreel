@@ -1,0 +1,135 @@
+== home ==
+11:35:54,539 url https://www.instagram.com/
+11:35:54,541 own story at start: none (read 694 min ago) -
+11:35:54,386 filter (c) off (launch, 14 ms) -
+11:35:54,440 protection: Screen Time not determined, checking -
+11:35:54,449 monitor: running, shield off, last event 1 min at 2 Nov at 21:24:02 -
+11:35:54,456 protection: Screen Time approved, on -
+11:35:54,612 navigate (start) https://www.instagram.com/
+11:35:54,643 trusted time: Fri, 06 Nov 2026 09:35:54 GMT, device clock 1 s off -
+11:35:55,405 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…aOEciKmr64qYMcVb_.js:1572:2125 < (anonymous)@…aOEciKmr64qYMcVb_.js:1572:2205 < bs@…aOEciKmr64qYMcVb_.js:978:102375 https://www.instagram.com/
+11:35:57,479 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 1600px, other children 0 (0px) https://www.instagram.com/
+11:35:57,572 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 1600px, other children 0 (0px) https://www.instagram.com/
+11:35:57,626 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 2 at bottom (460px) | spacer error top 0px, bottom -1140px | padding-top 0px → 0px, padding-bottom 1600px → 0px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 1600px; padding-top: 0px;" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfZKF7FDUAL https://www.instagram.com/
+11:35:57,630 first draw https://www.instagram.com/
+11:35:57,734 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/
+11:35:59,914 perf / | observer 9 runs (1.8/s), 2 ms, max 1 ms | top silenceHiddenReels 2, appBanner 0, markSuggestedPost 0 | nav 5 runs, 0 ms | mutations 1190 | stalls 4: 64ms@0.5s /, 66ms@0.8s /, 69ms@2.6s /, 54ms@2.7s / -
+11:36:00,794 dm badge: none (home) -
+
+== messages ==
+11:35:59,744 url https://www.instagram.com/direct/inbox/
+11:35:59,812 navigate (preload) https://www.instagram.com/direct/inbox/
+11:36:00,310 first draw https://www.instagram.com/direct/inbox/
+11:36:00,366 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+11:36:00,398 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…ECl3_nGSag-xAwTy9.js:874:2125 < (anonymous)@…ECl3_nGSag-xAwTy9.js:874:2205 < bs@…ECl3_nGSag-xAwTy9.js:430:102375 https://www.instagram.com/direct/inbox/
+
+=== previous run: ended normally (last went to the background) ===
+
+== home ==
+00:01:33,406 url https://www.instagram.com/
+00:01:33,408 own story at start: none (read 25 min ago) -
+00:01:33,335 filter (c) off (launch, 3 ms) -
+00:01:33,366 protection: Screen Time not determined, checking -
+00:01:33,368 monitor: running, shield off, last event 1 min at 2 Nov at 21:24:02 -
+00:01:33,373 protection: Screen Time approved, on -
+00:01:33,530 trusted time: Thu, 05 Nov 2026 22:01:33 GMT, device clock 1 s off -
+00:01:33,547 navigate (start) https://www.instagram.com/
+00:01:34,520 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…_1lbbKXgIAH8fwiYQ.js:1571:2125 < (anonymous)@…_1lbbKXgIAH8fwiYQ.js:1571:2205 < bs@…_1lbbKXgIAH8fwiYQ.js:977:102375 https://www.instagram.com/
+00:01:36,869 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 1600px, other children 0 (0px) https://www.instagram.com/
+00:01:37,007 feed list found: 2 children, 2 articles, padding-top 0px, padding-bottom 1600px, other children 0 (0px) https://www.instagram.com/
+00:01:37,038 first draw https://www.instagram.com/
+00:01:37,072 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 2 at bottom (1569px) | spacer error top 0px, bottom -31px | padding-top 0px → 0px, padding-bottom 1600px → 0px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 1600px; padding-top: 0px;" → "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" | content shift 0px at y 0px, first visible DfYCwtFCvIJ https://www.instagram.com/
+00:01:37,183 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/
+00:01:38,487 pin: removed -
+00:01:38,487 onboarding: reset -
+00:01:38,992 perf / | observer 10 runs (2/s), 2 ms, max 1 ms | top markSuggestedPost 1, appBanner 0, silenceHiddenReels 0 | nav 5 runs, 1 ms | mutations 1165 | stalls 6: 65ms@0.5s /, 63ms@0.5s /, 58ms@0.9s /, 91ms@3s /, 52ms@3.1s /, 63ms@3.2s / -
+00:01:40,213 dm badge: none (home) -
+00:01:41,386 feed list: removed 0 at top (0px), 0 at bottom (0px), added 0 at top (0px), 1 at bottom (662px) | spacer error top 0px, bottom 3862px | padding-top 0px → 0px, padding-bottom 0px → 3200px, other children 0 (0px) → 0 (0px) | style "display: flex; flex-direction: column; padding-bottom: 0px; padding-top: 0px; po" → "display: flex; flex-direction: column; padding-bottom: 3200px; padding-top: 0px;" | content shift 0px at y 0px, first visible DfYCwtFCvIJ https://www.instagram.com/
+00:01:42,045 feed: suggested post hidden, post 4 in the feed https://www.instagram.com/
+00:01:43,991 perf / | observer 3 runs (0.6/s), 2 ms, max 1 ms | top silenceHiddenReels 1, appBanner 0, markSuggestedPost 0 | nav 3 runs, 0 ms | mutations 12 | stalls 0 -
+00:01:48,992 perf / | observer 2 runs (0.4/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, markSuggestedPost 0 | nav 2 runs, 0 ms | mutations 3 | stalls 0 -
+00:01:50,318 dm badge: none (search) -
+00:01:51,098 dm badge: none (profile) -
+00:01:53,992 perf / | observer 2 runs (0.4/s), 1 ms, max 1 ms | top silenceDmSharedReel 1, appBanner 0, silenceHiddenReels 0 | nav 2 runs, 0 ms | mutations 4 | stalls 0 -
+00:01:54,875 onboarding: login -
+00:01:56,705 onboarding: screenTime -
+00:01:58,992 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, markSuggestedPost 0 | nav 1 runs, 0 ms | mutations 2 | stalls 0 -
+00:02:01,664 onboarding: automation -
+00:02:03,344 page seen posts 4 | feed 4 posts: 0 hidden as Reels, 1 hidden as suggested (at 4), 3 shown | list changes 2, content shifts 0, scroll jumps 0 | nodes 1331 | articles 5 (in filtered 1) | img 29, decoded 29, 10.3 MP (in filtered 3, decoded 3, 2.6 MP) | videos 4 (media loaded 0) | in filtered 0 (media loaded 0) | 2 ms https://www.instagram.com/
+00:02:03,993 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, markSuggestedPost 0 | nav 1 runs, 0 ms | mutations 2 | stalls 0 -
+00:02:08,998 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top silenceHiddenReels 1, appBanner 0, markSuggestedPost 0 | nav 1 runs, 0 ms | mutations 2 | stalls 0 -
+00:02:11,762 app background -
+00:02:11,783 filter (c) on (app background, 19 ms) -
+00:02:27,814 filter (c) off (app foreground, 7 ms) -
+00:02:27,815 app foreground -
+00:02:28,184 perf / | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, markSuggestedPost 0 | nav 1 runs, 0 ms | mutations 2 | stalls 0 -
+00:02:29,358 proof: waiting for Instagram (opened from the Home Screen) -
+00:02:29,358 onboarding: proof -
+00:02:31,595 proof: left Unreel -
+00:02:32,205 app background -
+00:02:32,225 filter (c) on (app background, 17 ms) -
+00:02:33,009 perf / | observer 3 runs (0.6/s), 3 ms, max 2 ms | top markSuggestedPost 2, appBanner 0, silenceHiddenReels 0 | nav 3 runs, 0 ms | mutations 4 | stalls 2: 51ms@53.9s /, 313ms@54.2s / -
+00:03:31,518 filter (c) off (app foreground, 6 ms) -
+00:03:31,518 app foreground -
+00:03:31,882 redirect: opened by automation -
+00:03:31,882 redirect: ran, not shielded -
+00:03:31,950 proof: back in Unreel after 60355 ms -
+00:03:33,344 page seen posts 4 | feed 4 posts: 0 hidden as Reels, 1 hidden as suggested (at 4), 3 shown | list changes 2, content shifts 0, scroll jumps 0 | nodes 1331 | articles 5 (in filtered 1) | img 29, decoded 29, 10.3 MP (in filtered 3, decoded 3, 2.6 MP) | videos 4 (media loaded 0) | in filtered 0 (media loaded 0) | 3 ms https://www.instagram.com/
+00:03:33,972 onboarding: pin -
+00:03:36,525 perf / | observer 3 runs (0.6/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, markSuggestedPost 0 | nav 3 runs, 0 ms | mutations 4 | stalls 1: 302ms@117.9s / -
+00:03:41,528 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, markSuggestedPost 0 | nav 1 runs, 0 ms | mutations 2 | stalls 0 -
+00:03:42,588 pin: set -
+00:03:43,657 onboarding: paywall -
+00:03:45,289 onboarding: done -
+00:03:46,533 perf / | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, markSuggestedPost 0 | nav 1 runs, 0 ms | mutations 2 | stalls 0 -
+00:03:48,336 app background -
+00:03:48,355 filter (c) on (app background, 16 ms) -
+
+== messages ==
+00:01:39,151 url https://www.instagram.com/direct/inbox/
+00:01:39,215 navigate (preload) https://www.instagram.com/direct/inbox/
+00:01:39,680 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…DEndjkKeHWrECl3_n.js:874:2125 < (anonymous)@…DEndjkKeHWrECl3_n.js:874:2205 < bs@…DEndjkKeHWrECl3_n.js:430:102375 https://www.instagram.com/direct/inbox/
+00:01:39,704 first draw https://www.instagram.com/direct/inbox/
+00:01:39,705 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/direct/inbox/
+00:01:44,495 perf /direct/inbox/ | observer 6 runs (1.2/s), 2 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, markSuggestedPost 0 | nav 3 runs, 0 ms | mutations 354 | stalls 2: 55ms@0.2s /direct/inbox/, 54ms@0.9s /direct/inbox/ -
+00:01:54,496 perf /direct/inbox/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, markSuggestedPost 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+00:02:11,762 app background -
+00:02:27,815 app foreground -
+00:02:32,206 app background -
+00:02:33,009 perf /direct/inbox/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, markSuggestedPost 0 | nav 1 runs, 0 ms | mutations 0 | stalls 1: 279ms@48.7s /direct/inbox/ -
+00:03:31,518 app foreground -
+00:03:36,573 perf /direct/inbox/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, markSuggestedPost 0 | nav 1 runs, 0 ms | mutations 0 | stalls 1: 254ms@112.4s /direct/inbox/ -
+00:03:48,336 app background -
+
+== search ==
+00:01:41,806 url https://www.instagram.com/explore/search/
+00:01:41,849 navigate (preload) https://www.instagram.com/explore/search/
+00:01:42,568 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…JJiBq2OSD5zBWW6Bi.js:1571:2125 < (anonymous)@…JJiBq2OSD5zBWW6Bi.js:1571:2205 < bs@…JJiBq2OSD5zBWW6Bi.js:977:102375 https://www.instagram.com/explore/search/
+00:01:42,738 first draw https://www.instagram.com/explore/search/
+00:01:42,749 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/explore/search/
+00:01:42,880 scroll call input.focus () at y 0 → 0 | Ps@…JJiBq2OSD5zBWW6Bi.js:977:104401 < Ku@…JJiBq2OSD5zBWW6Bi.js:977:129132 < Ku@…JJiBq2OSD5zBWW6Bi.js:977:128665 https://www.instagram.com/explore/search/
+00:01:47,316 perf /explore/search/ | observer 6 runs (1.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, markSuggestedPost 0 | nav 2 runs, 0 ms | mutations 359 | stalls 2: 73ms@0.3s /explore/search/, 53ms@0.4s /explore/search/ -
+00:01:57,318 perf /explore/search/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, markSuggestedPost 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+00:02:11,762 app background -
+00:02:27,815 app foreground -
+00:02:32,205 app background -
+00:02:33,010 perf /explore/search/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, markSuggestedPost 0 | nav 1 runs, 0 ms | mutations 0 | stalls 1: 251ms@45.9s /explore/search/ -
+00:03:31,518 app foreground -
+00:03:36,619 perf /explore/search/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, markSuggestedPost 0 | nav 1 runs, 0 ms | mutations 0 | stalls 1: 217ms@109.6s /explore/search/ -
+00:03:48,336 app background -
+
+== profile ==
+00:01:44,847 url https://www.instagram.com/adibonev/
+00:01:44,891 navigate (preload) https://www.instagram.com/adibonev/
+00:01:45,274 scroll call window.scrollTo 0, 0 at y 0 → 0 | (anonymous)@…wMswRtKWJWT_1lbbK.js:1571:2125 < (anonymous)@…wMswRtKWJWT_1lbbK.js:1571:2205 < bs@…wMswRtKWJWT_1lbbK.js:977:102375 https://www.instagram.com/adibonev/
+00:01:45,457 first draw https://www.instagram.com/adibonev/
+00:01:45,461 page sees: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1 | window.webkit visible to page: false https://www.instagram.com/adibonev/
+00:01:50,096 perf /adibonev/ | observer 8 runs (1.6/s), 1 ms, max 1 ms | top appBanner 0, silenceHiddenReels 0, markSuggestedPost 0 | nav 4 runs, 1 ms | mutations 379 | stalls 1: 59ms@1.5s /adibonev/ -
+00:02:00,098 perf /adibonev/ | observer 1 runs (0.2/s), 0 ms, max 0 ms | top appBanner 0, silenceHiddenReels 0, markSuggestedPost 0 | nav 1 runs, 0 ms | mutations 1 | stalls 0 -
+00:02:11,762 app background -
+00:02:27,815 app foreground -
+00:02:32,206 app background -
+00:02:33,010 perf /adibonev/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top appBanner 1, silenceHiddenReels 0, markSuggestedPost 0 | nav 1 runs, 0 ms | mutations 0 | stalls 1: 213ms@43.1s /adibonev/ -
+00:03:31,518 app foreground -
+00:03:36,651 perf /adibonev/ | observer 1 runs (0.2/s), 1 ms, max 1 ms | top ownStoryState 1, appBanner 0, silenceHiddenReels 0 | nav 1 runs, 0 ms | mutations 0 | stalls 1: 206ms@106.8s /adibonev/ -
+00:03:48,336 app background -
