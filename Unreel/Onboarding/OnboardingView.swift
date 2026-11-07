@@ -11,6 +11,9 @@ struct OnboardingView: View {
     // web view above it.
     @Binding var loginCardHeight: CGFloat
     @State private var loginCardContentHeight: CGFloat = 0
+    // While Instagram's login form has the keyboard up, the card steps aside (build 91: it rode up with
+    // the keyboard and the web view above it had no room left for the fields).
+    @State private var isKeyboardShown = false
     @State private var selection = Protection.shared.selection
     @State private var isPickerPresented = false
     @State private var isChoosingPIN = false
@@ -103,27 +106,41 @@ struct OnboardingView: View {
 
     // Instagram's login above, this card below; the feed shows once logged in. The web view ends above
     // the card (never under it: build 90 covered Instagram's cookie dialog), and the card scrolls when
-    // it would take more than half the screen (small phones, large text).
+    // it would take more than half the screen (small phones, large text). While the keyboard is up the
+    // card is hidden and the web view gets the whole screen, handling the keyboard itself.
     private var login: some View {
         GeometryReader { proxy in
             VStack {
                 Spacer()
-                ScrollView {
-                    loginCardContent
-                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { loginCardContentHeight = $0 }
+                if !isKeyboardShown {
+                    ScrollView {
+                        loginCardContent
+                            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { loginCardContentHeight = $0 }
+                    }
+                    .scrollBounceBehavior(.basedOnSize)
+                    .frame(height: min(loginCardContentHeight, proxy.size.height / 2))
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                    .shadow(color: .black.opacity(0.15), radius: 20, y: 6)
+                    .padding(.horizontal, 12)
+                    .padding(.bottom, 8)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { loginCardHeight = $0 }
+                    .onDisappear {
+                        loginCardHeight = 0
+                    }
                 }
-                .scrollBounceBehavior(.basedOnSize)
-                .frame(height: min(loginCardContentHeight, proxy.size.height / 2))
-                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-                .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-                .shadow(color: .black.opacity(0.15), radius: 20, y: 6)
-                .padding(.horizontal, 12)
-                .padding(.bottom, 8)
-                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { loginCardHeight = $0 }
             }
+        }
+        .ignoresSafeArea(.keyboard)
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
+            isKeyboardShown = true
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
+            isKeyboardShown = false
         }
         .onDisappear {
             loginCardHeight = 0
+            isKeyboardShown = false
         }
     }
 
@@ -335,17 +352,25 @@ struct OnboardingView: View {
         .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
     }
 
+    // Disabled, a tinted grey pill (build 91: the system's disabled prominent fill was a black pill).
+    @ViewBuilder
     private func continueButton(enabled: Bool, title: LocalizedStringKey) -> some View {
-        Button {
+        let button = Button {
             onboarding.next()
         } label: {
             Text(title)
                 .font(.headline)
                 .frame(maxWidth: .infinity)
         }
-        .buttonStyle(.borderedProminent)
-        .controlSize(.large)
-        .disabled(!enabled)
+        if enabled {
+            button
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+        } else {
+            button
+                .buttonStyle(DisabledButtonStyle())
+                .disabled(true)
+        }
     }
 
     @ViewBuilder
