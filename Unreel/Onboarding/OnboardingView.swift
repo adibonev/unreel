@@ -17,7 +17,7 @@ struct OnboardingView: View {
     @State private var selection = Protection.shared.selection
     @State private var isPickerPresented = false
     @State private var isChoosingPIN = false
-    @State private var introScreen = IntroScreen.welcome
+    @State private var introScreen = IntroScreen.story
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var onboarding: Onboarding { Onboarding.shared }
@@ -31,6 +31,7 @@ struct OnboardingView: View {
             case .welcome: welcome
             case .login: login
             case .screenTime: screenTime
+            case .whenYouOpen: whenYouOpen
             case .automation: automation
             case .proof: proof
             case .pin: pin
@@ -61,7 +62,7 @@ struct OnboardingView: View {
 
     // MARK: Steps
 
-    // What the customer gets, in three swipeable screens; "Get started" on the last. The pager gets
+    // What the customer gets, in four swipeable screens; "Get started" on the last. The pager gets
     // the width it's offered: a page-style TabView sizes itself from its pages' ideal widths, and
     // unwrapped titles made the first screen wider than the phone (build 81).
     private var welcome: some View {
@@ -204,6 +205,27 @@ struct OnboardingView: View {
                         isPickerPresented = true
                     }
                 }
+            }
+        }
+    }
+
+    // Before the automation is set up: what happens from now on when you tap Instagram, that its
+    // notifications still work, and what Screen Time does without the automation.
+    private var whenYouOpen: some View {
+        page(symbol: "hand.tap.fill", title: "When you open Instagram",
+             text: "From now on, Unreel opens instead of Instagram. It takes about a second.",
+             canContinue: true) {
+            VStack(alignment: .leading, spacing: 16) {
+                OpenSequenceVisual()
+                FeatureList(mark: .none, items: [
+                    .init(symbol: "bell.fill", color: .orange, title: "Notifications",
+                          detail: "They still come from Instagram. Tap one and it opens in Unreel."),
+                    .init(symbol: "lock.fill", color: .unreelAccent, title: "Without the automation",
+                          detail: "Screen Time locks the real Instagram after a minute and sends you here."),
+                ])
+                .padding(.horizontal, 16)
+                .padding(.vertical, 4)
+                .unreelCard()
             }
         }
     }

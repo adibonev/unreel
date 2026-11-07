@@ -23,3 +23,5 @@ Instagram's official glyph from Meta's brand resources, used unmodified on a whi
 
 - swiftui-pro by Paul Hudson ([twostraws/SwiftUI-Agent-Skill](https://github.com/twostraws/SwiftUI-Agent-Skill)), MIT License.
 - mobile-ios-design by Seth Hobson ([wshobson/agents](https://github.com/wshobson/agents)), MIT License.
+- humanizer by Siqi Chen ([blader/humanizer](https://github.com/blader/humanizer), 0ef9fe5, SKILL.md only), MIT License.
+- stop-slop by Hardik Pandya ([hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop), 8da1f03, SKILL.md and references), MIT License.

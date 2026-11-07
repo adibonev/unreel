@@ -620,7 +620,7 @@ struct UnreelView: View {
     }
 
     // One check mark for both rows: same symbol, size and weight (build 78: they differed).
-    // A nil symbol is Instagram's own icon (the system-rendered one from the selection).
+    // A nil symbol is Instagram's own icon (Meta's glyph on its white tile, see InstagramAppIcon).
     private func statusRow(symbol: String?, color: Color, _ title: Text, okLabel: Text, showsChevron: Bool = false) -> some View {
         HStack(spacing: 12) {
             if let symbol {

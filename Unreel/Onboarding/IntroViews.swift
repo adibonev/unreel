@@ -1,29 +1,30 @@
 import SwiftUI
 
-// Phase 6b: what the customer gets, before setup starts (three swipeable screens), and again from the
-// Unreel tab ("How Unreel works": What changes, How it works). Same look as the Unreel tab.
+// Phase 6b, reworked 2026-11-07 (owner): what the customer gets, before setup starts (four swipeable
+// screens: the story, what Unreel hides, what you keep, how it works), and again from the Unreel tab
+// ("How Unreel works": the last three). Same look as the Unreel tab.
 enum IntroScreen: Int, CaseIterable, Identifiable {
-    case welcome
-    case whatChanges
+    case story
+    case hidden
+    case kept
     case howItWorks
 
     var id: Self { self }
 }
 
-// One intro screen: a picture first, then a short title and line (show, don't tell). A plain scroll
-// view that flashes its indicator, so a long page (How it works, large text) is seen to go on (build
-// 85: its last footnote looked cut).
+// One intro screen: a picture or a title first, then short lines. A plain scroll view that flashes its
+// indicator, so a long page (How it works, large text) is seen to go on (build 85: its last footnote
+// looked cut).
 struct IntroPage: View {
     let screen: IntroScreen
-
-    private let columns = [GridItem(.adaptive(minimum: 140), spacing: 12)]
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 switch screen {
-                case .welcome: welcome
-                case .whatChanges: whatChanges
+                case .story: story
+                case .hidden: hidden
+                case .kept: kept
                 case .howItWorks: howItWorks
                 }
             }
@@ -36,14 +37,14 @@ struct IntroPage: View {
         .scrollIndicatorsFlash(onAppear: true)
     }
 
-    private var welcome: some View {
+    // Why Unreel exists, over the feed mock where a Reel gets removed.
+    private var story: some View {
         VStack(spacing: 28) {
             PhoneFeedMock()
-            VStack(spacing: 10) {
-                Text("Instagram, without Reels.")
-                    .font(.system(.largeTitle, design: .rounded, weight: .bold))
-                Text("Your friends' posts, stories and messages, inside Unreel. Reels are gone for good.")
-                    .font(.title3)
+            VStack(spacing: 12) {
+                Text("You open Instagram to see your friends.")
+                    .font(.system(.title, design: .rounded, weight: .bold))
+                Text("Twenty minutes later you're still watching videos of strangers. Reels are made to keep you watching. We made Unreel so you get your friends and your messages without them.")
                     .foregroundStyle(.secondary)
             }
             .multilineTextAlignment(.center)
@@ -52,25 +53,49 @@ struct IntroPage: View {
         .frame(maxWidth: .infinity)
     }
 
-    private var whatChanges: some View {
+    private var hidden: some View {
         VStack(alignment: .leading, spacing: 16) {
-            title("What changes")
-            groupLabel("Hidden", color: .red)
-            LazyVGrid(columns: columns, spacing: 12) {
-                FeatureTile(symbol: "play.rectangle.fill", color: .red, title: "Reels", detail: "Feed, profiles and search", isKept: false)
-                FeatureTile(symbol: "square.grid.3x3.fill", color: .orange, title: "Explore", detail: "Random posts and reels", isKept: false)
-                FeatureTile(symbol: "person.crop.circle.badge.plus", color: .pink, title: "Suggested posts", detail: "From accounts you don't follow", isKept: false)
-            }
-            groupLabel("Kept", color: .green)
-            LazyVGrid(columns: columns, spacing: 12) {
-                FeatureTile(symbol: "person.2.fill", color: .unreelAccent, title: "Friends", detail: "Their posts and stories", isKept: true)
-                FeatureTile(symbol: "paperplane.fill", color: .blue, title: "Messages", detail: "With their notifications", isKept: true)
-                FeatureTile(symbol: "plus.app.fill", color: .teal, title: "Posting", detail: "Photos and stories", isKept: true)
-                FeatureTile(symbol: "magnifyingglass", color: .gray, title: "Search", detail: "People, tags and profiles", isKept: true)
-            }
-            Text("Someone sends you a reel? You can allow just that one later.")
+            title("What Unreel hides")
+            FeatureList(mark: .hidden, items: [
+                .init(symbol: "play.rectangle.fill", color: .red, title: "Reels",
+                      detail: "The Reels tab and the Reels in your feed, on profiles and in search."),
+                .init(symbol: "square.grid.3x3.fill", color: .orange, title: "Explore",
+                      detail: "The grid that keeps loading videos from accounts you don't know."),
+                .init(symbol: "person.crop.circle.badge.plus", color: .pink, title: "Suggested posts",
+                      detail: "Posts from accounts you don't follow."),
+                .init(symbol: "bubble.left.fill", color: .purple, title: "Reels in messages",
+                      detail: "Reels friends send you stay closed until you allow them in the Unreel tab."),
+            ])
+            .padding(.horizontal, 16)
+            .padding(.vertical, 4)
+            .unreelCard()
+        }
+    }
+
+    private var kept: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            title("What you keep")
+            FeatureList(mark: .kept, items: [
+                .init(symbol: "house.fill", color: .unreelAccent, title: "Your feed",
+                      detail: "People you follow, friends first or newest first."),
+                .init(symbol: "circle.dashed", color: .pink, title: "Stories",
+                      detail: "Your friends' stories and your own."),
+                .init(symbol: "paperplane.fill", color: .blue, title: "Messages",
+                      detail: "Your chats, with the unread badge."),
+                .init(symbol: "plus.app.fill", color: .teal, title: "Posting",
+                      detail: "Share photos and stories."),
+                .init(symbol: "magnifyingglass", color: .gray, title: "Search and profiles",
+                      detail: "Look people up and open their profiles."),
+                .init(symbol: "bell.fill", color: .orange, title: "Notifications",
+                      detail: "Instagram keeps sending them."),
+            ])
+            .padding(.horizontal, 16)
+            .padding(.vertical, 4)
+            .unreelCard()
+            Text("Calls, Live, Repost and music on posts aren't on Instagram's website, so Unreel doesn't have them either.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -80,38 +105,43 @@ struct IntroPage: View {
             AppHopVisual()
             VStack(alignment: .leading, spacing: 14) {
                 step(1, "Tap Instagram", "On your Home Screen, as always.")
-                step(2, "Unreel opens instead", "A Shortcuts automation does it. Notifications keep coming.")
-                step(3, "Instagram without the Reels", "Your feed, stories and messages, inside Unreel.")
+                step(2, "Unreel opens instead", "It takes about a second. A Shortcuts automation does it.")
+                step(3, "Instagram without the Reels", "You scroll your feed and chat with friends inside Unreel.")
             }
-            VStack(alignment: .leading, spacing: 12) {
-                Label {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Strict on purpose")
-                            .font(.headline)
-                        Text("Turning something off is instant. Turning it back on, or stopping protection, needs a PIN held by someone you trust, or 48 hours.")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
-                } icon: {
-                    IconTile(symbol: "lock.fill", color: .unreelAccent)
+            // How Unreel keeps you from slipping back, in a card tinted with its accent.
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 8) {
+                    UnreelMarkShape()
+                        .fill(LinearGradient.unreelIcon)
+                        .frame(width: 18 * UnreelMarkShape.aspectRatio, height: 18)
+                        .accessibilityHidden(true)
+                    Text("So you don't slip back")
+                        .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
                 }
-                Label {
-                    Text("Remove the automation and Screen Time locks the real Instagram until it's back.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                } icon: {
-                    IconTile(symbol: "hourglass", color: .indigo)
-                }
+                .padding(.top, 12)
+                FeatureList(mark: .none, items: [
+                    .init(symbol: "lock.fill", color: .unreelAccent, title: "The Instagram app locks",
+                          detail: "After a minute of use, Screen Time locks it until the automation is back."),
+                    .init(symbol: "safari.fill", color: .blue, title: "instagram.com is blocked",
+                          detail: "Safari and other browsers can't open it while you're out of Unreel."),
+                    .init(symbol: "clock.fill", color: .orange, title: "Changes wait 48 hours",
+                          detail: "This covers turning anything back on and stopping protection."),
+                    .init(symbol: "key.fill", color: .indigo, title: "A PIN skips the wait",
+                          detail: "It's optional. Someone you trust keeps it."),
+                ])
             }
-            .padding(16)
+            .padding(.horizontal, 16)
+            .padding(.bottom, 4)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .unreelCard()
-            VStack(alignment: .leading, spacing: 6) {
-                Text("Not available on Instagram's website, so not in Unreel: calls, Live, Repost, music on posts.")
-                Text("Unreel is not affiliated with Instagram or Meta.")
+            .background(Color.unreelAccent.opacity(0.08), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .strokeBorder(Color.unreelAccent.opacity(0.25), lineWidth: 1)
             }
-            .font(.footnote)
-            .foregroundStyle(.secondary)
+            Text("Unreel is not affiliated with Instagram or Meta.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
         }
     }
 
@@ -119,13 +149,7 @@ struct IntroPage: View {
         Text(text)
             .font(.system(.largeTitle, design: .rounded, weight: .bold))
             .fixedSize(horizontal: false, vertical: true)
-    }
-
-    private func groupLabel(_ text: LocalizedStringKey, color: Color) -> some View {
-        Text(text)
-            .font(.subheadline.bold())
-            .textCase(.uppercase)
-            .foregroundStyle(color)
+            .accessibilityAddTraits(.isHeader)
     }
 
     private func step(_ number: Int, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
@@ -149,10 +173,12 @@ struct IntroPage: View {
     }
 }
 
-// The Unreel tab's "How Unreel works": What changes and How it works again.
+// The Unreel tab's "How Unreel works": the intro's pages 2–4 again.
 struct HowUnreelWorksView: View {
+    private static let screens: [IntroScreen] = [.hidden, .kept, .howItWorks]
+
     @Environment(\.dismiss) private var dismiss
-    @State private var screen = IntroScreen.whatChanges
+    @State private var screen = IntroScreen.hidden
 
     var body: some View {
         NavigationStack {
@@ -160,15 +186,15 @@ struct HowUnreelWorksView: View {
                 // The width it's offered (see OnboardingView's welcome).
                 GeometryReader { proxy in
                     TabView(selection: $screen) {
-                        IntroPage(screen: .whatChanges)
-                            .tag(IntroScreen.whatChanges)
-                        IntroPage(screen: .howItWorks)
-                            .tag(IntroScreen.howItWorks)
+                        ForEach(Self.screens) { screen in
+                            IntroPage(screen: screen)
+                                .tag(screen)
+                        }
                     }
                     .tabViewStyle(.page(indexDisplayMode: .never))
                     .frame(width: proxy.size.width, height: proxy.size.height)
                 }
-                PageDots(count: 2, current: screen == .whatChanges ? 0 : 1)
+                PageDots(count: Self.screens.count, current: Self.screens.firstIndex(of: screen) ?? 0)
                     .padding(.bottom, 8)
             }
             .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())

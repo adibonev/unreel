@@ -2,7 +2,8 @@ import Foundation
 import Observation
 
 // Phase 6b: onboarding for a fresh install, in order: welcome, Instagram login (the feed without Reels),
-// Screen Time, the automation, proof that it works, an optional PIN, the paywall (6c). Done is kept in
+// Screen Time, what happens when you open Instagram (2026-11-07), the automation, proof that it works,
+// an optional PIN, the paywall (6c). Done is kept in
 // the App Group, which goes with the app: a reinstall starts over.
 @MainActor
 @Observable
@@ -11,6 +12,7 @@ final class Onboarding {
         case welcome
         case login
         case screenTime
+        case whenYouOpen
         case automation
         case proof
         case pin

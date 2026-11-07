@@ -28,4 +28,5 @@ Full agent instructions: `.github/copilot-instructions.md`. Phase plan: `docs/PL
 - State assumptions; ask when unclear. Simplest solution; no speculative abstractions or features.
 - Change only what the task needs. Every phase ends with a concrete on-device check.
 - Avoid for v1: own backend, RevenueCat, SwiftData, fetch/GraphQL patching, DI containers.
+- User-facing text (onboarding, paywall, Unreel tab, notifications, App Store copy): use `.claude/skills/humanizer` and `.claude/skills/stop-slop` (owner, 2026-11-07: warm and plain, short; no colon-heavy lines, rule-of-three lists, dramatic fragments, em dashes, hype or claims we can't back). bg/de/es/fr/pt-BR written the way people talk in each language, not translated word for word. String Catalog rules still win.
 - UI work: use `.claude/skills/swiftui-pro` and `.claude/skills/mobile-ios-design`; our rules win on conflicts (iOS 17 + Swift 5 mode, custom tab bar over the web views, literal String Catalog keys, no refactors of working code; see copilot-instructions §3).
