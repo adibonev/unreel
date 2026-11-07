@@ -195,14 +195,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Verifique o seguinte:" } }
       }
     },
-    "Choose Instagram and instagram.com" : {
-      "comment" : "Protection screen: button that opens Screen Time's app and website picker.",
+    "Choose Instagram" : {
+      "comment" : "Onboarding and Unreel tab: button that opens Screen Time's app picker to select the Instagram app.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Изберете Instagram и instagram.com" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram und instagram.com auswählen" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elegir Instagram e instagram.com" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Choisir Instagram et instagram.com" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolher Instagram e instagram.com" } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Изберете Instagram" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram auswählen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elegir Instagram" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Choisir Instagram" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolher Instagram" } }
       }
     },
     "Choose a new 4-digit PIN" : {
@@ -541,24 +541,24 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não tenho o PIN" } }
       }
     },
-    "In the list, select the Instagram app, then search for instagram.com and select it too." : {
+    "In the list, select the Instagram app." : {
       "comment" : "Onboarding, Screen Time step: how to use Apple's app picker.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "В списъка изберете приложението Instagram, после потърсете instagram.com и го изберете и него." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wähle in der Liste die Instagram-App, suche dann nach instagram.com und wähle es ebenfalls." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "En la lista, selecciona la app de Instagram, luego busca instagram.com y selecciónalo también." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Dans la liste, sélectionnez l’app Instagram, puis recherchez instagram.com et sélectionnez-le aussi." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Na lista, selecione o app do Instagram, depois busque instagram.com e selecione também." } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "В списъка изберете приложението Instagram." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wähle in der Liste die Instagram-App." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "En la lista, selecciona la app de Instagram." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Dans la liste, sélectionnez l’app Instagram." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Na lista, selecione o app do Instagram." } }
       }
     },
-    "Instagram app & website" : {
-      "comment" : "Unreel tab, setup card: the Instagram app and the instagram.com website selected for Screen Time. Keep it short: it must fit on one line next to an icon and a check mark.",
+    "Instagram app" : {
+      "comment" : "Unreel tab, setup card: the Instagram app selected for Screen Time. Keep it short: it must fit on one line next to an icon and a check mark.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Приложение и сайт Instagram" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram-App & Website" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "App y web de Instagram" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "App et site Instagram" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "App e site do Instagram" } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Приложението Instagram" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram-App" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "App de Instagram" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "App Instagram" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "App do Instagram" } }
       }
     },
     "Instagram didn't send you back to Unreel. Screen Time still locks it after a minute." : {
@@ -1672,14 +1672,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Testando…" } }
       }
     },
-    "The Instagram app and website are selected." : {
-      "comment" : "Unreel tab, setup card: spoken label of the check mark when the Instagram app and the instagram.com website are selected.",
+    "The Instagram app is selected." : {
+      "comment" : "Onboarding (Screen Time step) and Unreel tab: shown, or spoken for the check mark, when the Instagram app is selected for Screen Time.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Приложението и сайтът на Instagram са избрани." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Instagram-App und die Website sind ausgewählt." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "La app y la web de Instagram están seleccionadas." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "L’app et le site Instagram sont sélectionnés." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O app e o site do Instagram estão selecionados." } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Приложението Instagram е избрано." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Instagram-App ist ausgewählt." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La app de Instagram está seleccionada." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "L’app Instagram est sélectionnée." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O app do Instagram está selecionado." } }
       }
     },
     "The automation brings you back from Instagram." : {
@@ -1710,16 +1710,6 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "La automatización es para **Instagram** con **Se abre**." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "L’automatisation concerne **Instagram** avec **Est ouverte**." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A automação é para o **Instagram** com **For Aberto**." } }
-      }
-    },
-    "The instagram.com website is missing. In the picker, search for instagram.com and select it." : {
-      "comment" : "Protection screen: selection problem (no website selected).",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Липсва уебсайтът instagram.com. В избора потърсете instagram.com и го изберете." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Website instagram.com fehlt. Suche in der Auswahl nach instagram.com und wähle sie aus." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Falta el sitio web instagram.com. En el selector, busca instagram.com y selecciónalo." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Le site web instagram.com manque. Dans le sélecteur, recherchez instagram.com et sélectionnez-le." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Falta o site instagram.com. No seletor, busque instagram.com e selecione." } }
       }
     },
     "The two PINs don't match. Choose again." : {
@@ -1830,6 +1820,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Vuelve a activar la protección para empezar una nueva racha." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Réactivez la protection pour commencer une nouvelle série." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reative a proteção para começar uma nova sequência." } }
+      }
+    },
+    "Turning protection off or making it less strict needs the PIN, or waits 48 hours." : {
+      "comment" : "Paywall: one calm line under the benefits about Unreel's rule: stopping protection or loosening a setting needs the PIN (held by someone the user trusts), or takes effect after 48 hours.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Изключването или облекчаването на защитата изисква ПИН кода или отнема 48 часа." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Schutz ausschalten oder lockern geht nur mit der PIN oder nach 48 Stunden." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Desactivar la protección o hacerla menos estricta requiere el PIN o tarda 48 horas." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Désactiver la protection ou l’assouplir demande le code PIN, ou prend 48 heures." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Desativar a proteção ou deixá-la menos rígida exige o PIN ou leva 48 horas." } }
       }
     },
     "Turning something off is instant. Turning it back on, or stopping protection, needs a PIN held by someone you trust, or 48 hours." : {

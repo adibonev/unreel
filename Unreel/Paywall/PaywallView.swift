@@ -54,6 +54,12 @@ struct PaywallView: View {
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+                // The 48-hour rule (copilot-instructions §2.5), said before buying.
+                Text("Turning protection off or making it less strict needs the PIN, or waits 48 hours.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
                 if purchases.productsFailed, purchases.products.isEmpty {
                     VStack(spacing: 12) {
                         Label("Couldn't load the plans. Check your internet connection and try again.", systemImage: "wifi.exclamationmark")

@@ -531,14 +531,14 @@ struct UnreelView: View {
                 }
                 if protection.authorization == .approved {
                     Divider().padding(.leading, 58)
-                    if protection.hasOneApp, !protection.hasCategories, protection.hasWebsite {
+                    if protection.isSetUp {
                         Button {
-                            tap("Choose Instagram and instagram.com") {
+                            tap("Choose Instagram") {
                                 isPickerPresented = true
                             }
                         } label: {
-                            statusRow(symbol: nil, color: .teal, Text("Instagram app & website"),
-                                      okLabel: Text("The Instagram app and website are selected."), showsChevron: true)
+                            statusRow(symbol: nil, color: .teal, Text("Instagram app"),
+                                      okLabel: Text("The Instagram app is selected."), showsChevron: true)
                         }
                         .buttonStyle(.plain)
                     } else {
@@ -664,7 +664,7 @@ struct UnreelView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 12) {
                 InstagramAppIcon(size: tileSize)
-                Text("Instagram app & website")
+                Text("Instagram app")
                 Spacer()
                 Image(systemName: "exclamationmark.triangle.fill")
                     .foregroundStyle(.orange)
@@ -685,15 +685,12 @@ struct UnreelView: View {
             if protection.hasCategories {
                 problem("Don't select categories, only the Instagram app.")
             }
-            if !protection.hasWebsite {
-                problem("The instagram.com website is missing. In the picker, search for instagram.com and select it.")
-            }
             Button {
-                tap("Choose Instagram and instagram.com") {
+                tap("Choose Instagram") {
                     isPickerPresented = true
                 }
             } label: {
-                Text("Choose Instagram and instagram.com")
+                Text("Choose Instagram")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)

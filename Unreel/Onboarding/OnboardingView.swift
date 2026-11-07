@@ -185,10 +185,10 @@ struct OnboardingView: View {
                     .disabled(protection.isRequestingAuthorization)
                 }
                 if protection.authorization == .approved {
-                    if protection.hasOneApp, !protection.hasCategories, protection.hasWebsite {
-                        done("The Instagram app and website are selected.")
+                    if protection.isSetUp {
+                        done("The Instagram app is selected.")
                     } else {
-                        Text("In the list, select the Instagram app, then search for instagram.com and select it too.")
+                        Text("In the list, select the Instagram app.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                         if !protection.selection.applicationTokens.isEmpty || !protection.selection.webDomainTokens.isEmpty {
@@ -198,12 +198,9 @@ struct OnboardingView: View {
                             if protection.hasCategories {
                                 problem("Don't select categories, only the Instagram app.")
                             }
-                            if !protection.hasWebsite {
-                                problem("The instagram.com website is missing. In the picker, search for instagram.com and select it.")
-                            }
                         }
                     }
-                    wideButton("Choose Instagram and instagram.com", prominent: !protection.isSetUp) {
+                    wideButton("Choose Instagram", prominent: !protection.isSetUp) {
                         isPickerPresented = true
                     }
                 }

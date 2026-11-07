@@ -8,8 +8,8 @@ import UIKit
 import UserNotifications
 
 // Phase 4: Screen Time (FamilyControls, `.individual`) is only the penalty for using the real
-// Instagram. The authorization, the selection of the Instagram app and instagram.com (persisted in
-// the App Group), the web filter on instagram.com while Unreel isn't in the foreground (the browser
+// Instagram. The authorization, the selection of the Instagram app (persisted in the App Group; a
+// website picked with it is kept but unused), the web filter on instagram.com while Unreel isn't in the foreground (the browser
 // hole), and the monitor that shields the real Instagram (see Penalty).
 @MainActor
 @Observable
@@ -73,11 +73,20 @@ final class Protection {
     // Tokens are opaque: only their counts can be checked.
     var hasOneApp: Bool { selection.applicationTokens.count == 1 }
     var hasCategories: Bool { !selection.categoryTokens.isEmpty }
-    var hasWebsite: Bool { !selection.webDomainTokens.isEmpty }
 
     // Screen Time access and the Instagram selection are done (onboarding's step; the paywall comes later).
     var isSetUp: Bool {
-        authorization == .approved && hasOneApp && !hasCategories && hasWebsite
+        Self.isSetUp(isApproved: authorization == .approved, apps: selection.applicationTokens.count,
+                     categories: selection.categoryTokens.count, websites: selection.webDomainTokens.count)
+    }
+
+    // Exactly one app (Instagram) and no categories. A website is accepted, never required (owner, build
+    // 90): the picker lists only websites in Screen Time's history, so after App & Website Activity was
+    // turned off and on, or for anyone who never opened instagram.com in Safari, there's none to pick;
+    // and the token isn't used: the web filter (c) blocks instagram.com by name (instagramDomains), the
+    // monitor and the shield use only the app.
+    nonisolated static func isSetUp(isApproved: Bool, apps: Int, categories: Int, websites: Int) -> Bool {
+        isApproved && apps == 1 && categories == 0
     }
 
     var status: Status {
