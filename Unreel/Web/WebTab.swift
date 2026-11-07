@@ -283,6 +283,8 @@ final class WebTab: NSObject {
     private(set) var isPageVisible = false
     // An Instagram sheet or menu ([role="dialog"]) is open; the tab bar hides so it doesn't cover it.
     private(set) var isDialogOpen = false
+    // Instagram's cookie consent is on this page (see FilterScript.js reportDialog).
+    @ObservationIgnored private(set) var isCookieDialogOpen = false
     private(set) var path: String
 
     @ObservationIgnored private unowned let store: BrowserStore
@@ -718,10 +720,14 @@ final class WebTab: NSObject {
         case "contentReady":
             hideRefreshCover()
         case "dialog":
+            isCookieDialogOpen = body["cookies"] as? Bool ?? false
             if let open = body["open"] as? Bool, open != isDialogOpen {
                 isDialogOpen = open
                 log(open ? "dialog open" : "dialog closed", webView.url)
             }
+        case "cookiesAnswered":
+            isCookieDialogOpen = false
+            store.cookieDialogWasAnswered(in: self)
         case "perf":
             if let text = body["text"] as? String {
                 log("perf " + text, nil)
@@ -807,6 +813,13 @@ final class WebTab: NSObject {
     func reload(reason: String) {
         pendingNavigationReason = reason
         webView.reload()
+    }
+
+    // The cookie consent was answered in another tab: the answer is in the shared cookies, so this
+    // page shows it no more once it loads again.
+    func reloadAfterCookieAnswer() {
+        isCookieDialogOpen = false
+        reload(reason: "cookies answered in another tab")
     }
 
     // Phase 5: a PIN toggle changed (see BrowserStore.applyPINToggles). User scripts apply from the next

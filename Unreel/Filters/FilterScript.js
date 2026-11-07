@@ -502,14 +502,40 @@ const yourStory = function (rule) {
   list.insertBefore(makeYourStoryItem(rule), list.firstChild);
 };
 
+// Instagram's cookie consent (Fixtures/home-cookie-consent-dialog.html), by structure only (its labels
+// are localized): a [role="dialog"] with the cookie settings link and its choice buttons. Never
+// clicked or answered for the user.
+const COOKIE_DIALOG = '[role="dialog"]:has(a[href*="/legal/cookies/"])';
+window.__unreelCookieDialog = function () {
+  for (const dialog of document.querySelectorAll(COOKIE_DIALOG)) {
+    if (dialog.querySelectorAll("button").length >= 2) {
+      return true;
+    }
+  }
+  return false;
+};
+
 // Instagram's sheets and menus (Share, "+", post options) are [role="dialog"]; the app hides its
-// tab bar while one is open. Reported once per page and then on every change.
+// tab bar while one is open. Reported once per page and then on every change, with whether it's the
+// cookie consent. Each tab's web view shows that one on its own: once it goes from a page that showed
+// it, the user answered it here, and the app reloads the other tabs still showing it. A reload is a
+// new page that never saw it, so it never counts as an answer.
 let reportedDialog = null;
+let reportedCookies = null;
+let sawCookieDialog = false;
 const reportDialog = function () {
   const open = document.querySelector('[role="dialog"]') !== null;
-  if (open !== reportedDialog) {
+  const cookies = open && window.__unreelCookieDialog();
+  if (open !== reportedDialog || cookies !== reportedCookies) {
     reportedDialog = open;
-    postToApp({ type: "dialog", open: open });
+    reportedCookies = cookies;
+    postToApp({ type: "dialog", open: open, cookies: cookies });
+  }
+  if (cookies) {
+    sawCookieDialog = true;
+  } else if (sawCookieDialog) {
+    sawCookieDialog = false;
+    postToApp({ type: "cookiesAnswered" });
   }
 };
 

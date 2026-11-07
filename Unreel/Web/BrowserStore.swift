@@ -434,6 +434,18 @@ final class BrowserStore {
         }
     }
 
+    // Instagram's cookie consent shows in each tab's web view on its own (build 93: Home, Search and
+    // Profile). Answered in one, the other tabs still showing it load again; tabs that never showed
+    // it, and the one where it was answered, stay as they are.
+    func cookieDialogWasAnswered(in answered: WebTab) {
+        let others = createdWebTabs.filter { $0 !== answered && $0.isCookieDialogOpen }
+        let names = others.map(\.tab.rawValue).joined(separator: ", ")
+        answered.logEvent("cookies: answered in \(answered.tab.rawValue), reloading " + (names.isEmpty ? "none" : names))
+        for webTab in others {
+            webTab.reloadAfterCookieAnswer()
+        }
+    }
+
     // Debug tool (until Phase 7): app lifecycle in every tab's URL log.
     func logEvent(_ event: String) {
         for webTab in createdWebTabs {

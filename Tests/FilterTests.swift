@@ -31,6 +31,8 @@ final class FilterTests: XCTestCase {
         var didLeave = false
         var ownStory: Bool?
         var dmBadge: String?
+        var cookieDialog: Bool?
+        var cookiesAnswered = 0
 
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
             guard let body = message.body as? [String: Any] else { return }
@@ -38,6 +40,8 @@ final class FilterTests: XCTestCase {
             case "leave": didLeave = true
             case "ownStory": ownStory = body["active"] as? Bool
             case "dmBadge": dmBadge = body["badge"] as? String
+            case "dialog": cookieDialog = body["cookies"] as? Bool
+            case "cookiesAnswered": cookiesAnswered += 1
             default: break
             }
         }
@@ -177,6 +181,28 @@ final class FilterTests: XCTestCase {
         XCTAssertEqual(results["loaderOnScreen"] as? Bool, false, "loader right after the collapsed posts")
         XCTAssertEqual(results["short"] as? Bool, true, "all posts hidden, loader below the screen")
         XCTAssertEqual(results["filled"] as? Bool, false, "a post on show fills the screen")
+    }
+
+    // Instagram's cookie consent, by structure only (a dialog with the /legal/cookies/ link and its choice
+    // buttons; the labels are localized): found in its capture, not in other dialogs ("+" menu, a story's
+    // share sheet). When it goes from the page (the user answered), the app hears it once, so it can
+    // reload the other tabs still showing it. Nothing in it is clicked.
+    func testCookieDialog() async throws {
+        let filters = await FilterEngine.load()
+        for (name, isCookieDialog) in [("home-cookie-consent-dialog.html", true), ("home-plus-menu-open.html", false),
+                                       ("story-shared-post-dialog.html", false)] {
+            let (html, baseURL) = try fixture(name)
+            let page = await load(html: html, baseURL: baseURL, filters: filters)
+            let found = try await page.webView.callAsyncJavaScript("return window.__unreelCookieDialog();", contentWorld: .defaultClient)
+            XCTAssertEqual(found as? Bool, isCookieDialog, name)
+            XCTAssertEqual(page.recorder.cookieDialog, isCookieDialog, name)
+            _ = try await page.webView.callAsyncJavaScript(
+                "document.querySelector('[role=\"dialog\"]').remove(); await new Promise(r => setTimeout(r, 600));",
+                contentWorld: .page
+            )
+            page.close()
+            XCTAssertEqual(page.recorder.cookiesAnswered, isCookieDialog ? 1 : 0, name)
+        }
     }
 
     // The Messages tab badge: Instagram's unread DM count in its hidden nav, read structurally. The
