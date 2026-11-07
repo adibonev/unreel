@@ -9,7 +9,7 @@ struct AppIconTile: View {
     }
 
     let app: App
-    @ScaledMetric(relativeTo: .body) private var size: CGFloat
+    @ScaledMetric private var size: CGFloat
 
     init(app: App, size: CGFloat = 60) {
         self.app = app
