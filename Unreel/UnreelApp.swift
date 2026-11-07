@@ -6,6 +6,8 @@ import UIKit
 final class AppDelegate: UIResponder, UIApplicationDelegate {
     // Before the scene and its first page: protection's web filter may still be on from the last run.
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        // The cached entitlement first (protection's status depends on it), and Transaction.updates from launch.
+        _ = Purchases.shared
         _ = Protection.shared.turnOffAwayFilter("launch")
         // A fresh install deletes a PIN the Keychain kept from an earlier one.
         _ = PINLock.shared
@@ -54,6 +56,10 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Phase 5b: changes whose 48 hours are over, and the stop prompt on every open; again once
         // the server's time is known.
         PendingChanges.shared.appDidOpen()
+        // 6c: a subscription may have ended or renewed meanwhile.
+        Task {
+            await Purchases.shared.refresh("foreground")
+        }
         Task {
             if await TrustedClock.shared.syncIfNeeded() {
                 PendingChanges.shared.update()

@@ -155,7 +155,7 @@ struct UnreelView: View {
         switch protection.status {
         case .on: "checkmark.shield.fill"
         case .off: "exclamationmark.shield.fill"
-        case .stopped: "shield.slash.fill"
+        case .stopped, .noEntitlement: "shield.slash.fill"
         case .checking, .notSetUp: "shield.fill"
         }
     }
@@ -173,7 +173,8 @@ struct UnreelView: View {
             return Text("Turn protection back on to start a new streak.")
         case .notSetUp:
             return Text("Set up Screen Time below to start.")
-        case .checking:
+        // Unreel shows only the paywall then.
+        case .checking, .noEntitlement:
             return nil
         }
     }
@@ -205,7 +206,7 @@ struct UnreelView: View {
             }
             let time = Duration.seconds(remaining).formatted(.units(allowed: [.days, .hours, .minutes], width: .narrow, maximumUnitCount: 2))
             return Text("Stopping in \(time)")
-        case .off:
+        case .off, .noEntitlement:
             return Text("Protection is off")
         case .stopped:
             return Text("Protection is stopped")
@@ -218,7 +219,7 @@ struct UnreelView: View {
         switch protection.status {
         case .on: pending.isPending(.stopProtection) ? Color.orange : Color.green
         case .off: Color.red
-        case .stopped, .checking, .notSetUp: Color.white.opacity(0.22)
+        case .stopped, .checking, .notSetUp, .noEntitlement: Color.white.opacity(0.22)
         }
     }
 

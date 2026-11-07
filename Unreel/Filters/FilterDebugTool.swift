@@ -56,9 +56,9 @@ private extension String {
 }
 
 // Hidden debug tool until Phase 7 (long-press the tab bar for 2 s, or shake the phone): shows how
-// many elements each filter rule matches, shares a structure-only copy of the page and the URL log,
-// times the reel route guard, shields or lifts the real Instagram, and turns filter layers off one
-// by one.
+// many elements each filter rule matches (under the entitlement line), shares a structure-only copy of
+// the page and the URL log, times the reel route guard, shields or lifts the real Instagram, shows the
+// paywall, and turns filter layers off one by one.
 @MainActor
 enum FilterDebugTool {
     static func present(store: BrowserStore) {
@@ -67,7 +67,7 @@ enum FilterDebugTool {
             let report = await webTab.filterReport()
             let alert = UIAlertController(
                 title: String(localized: "Filter debug", comment: "Debug tool title; removed before App Store submission."),
-                message: report,
+                message: Purchases.shared.debugLine + "\n\n" + report,
                 preferredStyle: .actionSheet
             )
             alert.addAction(UIAlertAction(
@@ -112,6 +112,13 @@ enum FilterDebugTool {
                 style: .default
             ) { _ in
                 Protection.shared.liftShield()
+            })
+            // Phase 6c: the paywall as a sheet (swipe down to close), whatever the entitlement.
+            alert.addAction(UIAlertAction(
+                title: String(localized: "Paywall: show now", comment: "Debug tool action; removed before App Store submission."),
+                style: .default
+            ) { _ in
+                topViewController()?.present(UIHostingController(rootView: PaywallView()), animated: true)
             })
             alert.addAction(UIAlertAction(
                 title: String(localized: "Reset onboarding", comment: "Debug tool action; removed before App Store submission."),

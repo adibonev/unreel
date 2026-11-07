@@ -183,6 +183,10 @@ schemes:
     build:
       targets:
         Unreel: all
+    # Local StoreKit testing in Xcode (prices from docs/PLAN.md, US); TestFlight uses the sandbox.
+    run:
+      config: Debug
+      storeKitConfiguration: Unreel.storekit
     test:
       targets:
         - UnreelTests

@@ -9,6 +9,9 @@ struct ContentView: View {
             InstagramBrowserView(store: store)
             if !Onboarding.shared.isDone {
                 OnboardingView(store: store)
+            } else if Purchases.shared.isEntitled == false {
+                // 6c's hard paywall: only the paywall without an entitlement (protection is off then).
+                PaywallView()
             }
         }
     }

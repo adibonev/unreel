@@ -1,6 +1,26 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ per month" : {
+      "comment" : "Paywall: under the yearly plan's name, its price divided by 12. %@ is a price with currency, e.g. $1.67.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "%@ на месец" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "%@ pro Monat" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%@ al mes" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "%@ par mois" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%@ por mês" } }
+      }
+    },
+    "%lld days free" : {
+      "comment" : "Paywall: on a subscription plan while the user can still get its free trial. %lld is the trial's length in days, e.g. 7.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "%lld дни безплатно" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "%lld Tage gratis" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%lld días gratis" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "%lld jours gratuits" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%lld dias grátis" } }
+      }
+    },
     "**Run Immediately** is selected and **Notify When Run** is off." : {
       "comment" : "Redirect test: thing to check. Bold: the Shortcuts app's own labels (as in the setup steps).",
       "localizations" : {
@@ -83,6 +103,46 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "De vuelta en %@ s." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "De retour en %@ s." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "De volta em %@ s." } }
+      }
+    },
+    "Best value" : {
+      "comment" : "Paywall: small badge next to the yearly plan's name. Keep it short.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Най-изгоден" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Bester Preis" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Mejor precio" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Meilleur prix" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Melhor preço" } }
+      }
+    },
+    "Billed %@ per month." : {
+      "comment" : "Paywall: billing terms under the button for the monthly plan without a free trial. %@ is the price with currency.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Таксува се %@ на месец." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Abrechnung: %@ pro Monat." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Se cobra %@ al mes." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Facturé %@ par mois." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cobrança de %@ por mês." } }
+      }
+    },
+    "Billed %@ per year." : {
+      "comment" : "Paywall: billing terms under the button for the yearly plan without a free trial. %@ is the price with currency.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Таксува се %@ на година." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Abrechnung: %@ pro Jahr." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Se cobra %@ al año." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Facturé %@ par an." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cobrança de %@ por ano." } }
+      }
+    },
+    "Buy lifetime" : {
+      "comment" : "Paywall: main button when the lifetime plan (a one-time purchase) is selected.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Купете доживотен достъп" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Lebenslang kaufen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Comprar de por vida" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Acheter à vie" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Comprar vitalício" } }
       }
     },
     "Cancel" : {
@@ -181,6 +241,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Continuar sin ella" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Continuer sans elle" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Continuar sem ela" } }
+      }
+    },
+    "Couldn't load the plans. Check your internet connection and try again." : {
+      "comment" : "Paywall: shown instead of the plans when the App Store's prices couldn't be loaded (e.g. offline).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Плановете не можаха да се заредят. Проверете интернет връзката си и опитайте отново." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Abos konnten nicht geladen werden. Prüfe deine Internetverbindung und versuche es erneut." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudieron cargar los planes. Comprueba tu conexión a internet y vuelve a intentarlo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de charger les formules. Vérifiez votre connexion internet et réessayez." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível carregar os planos. Confira sua conexão com a internet e tente de novo." } }
       }
     },
     "Days protected" : {
@@ -288,12 +358,38 @@
       "shouldTranslate" : false
     },
     "Finish setup" : {
-      "comment" : "Placeholder until Phase 6c's paywall; removed then.",
-      "shouldTranslate" : false
+      "comment" : "Onboarding, last step: button that finishes setup and opens Instagram inside Unreel.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Завършете настройката" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Einrichtung abschließen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Terminar la configuración" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Terminer la configuration" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Concluir configuração" } }
+      }
     },
     "Following correction" : {
       "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
+    },
+    "Free for %lld days, then %@ per month." : {
+      "comment" : "Paywall: billing terms under the button for the monthly plan with its free trial. %lld is the trial's length in days, %@ the monthly price with currency.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Безплатно за %lld дни, след това %@ на месец." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "%lld Tage gratis, danach %@ pro Monat." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Gratis durante %lld días; después, %@ al mes." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Gratuit pendant %lld jours, puis %@ par mois." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Grátis por %lld dias, depois %@ por mês." } }
+      }
+    },
+    "Free for %lld days, then %@ per year." : {
+      "comment" : "Paywall: billing terms under the button for the yearly plan with its free trial. %lld is the trial's length in days, %@ the yearly price with currency.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Безплатно за %lld дни, след това %@ на година." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "%lld Tage gratis, danach %@ pro Jahr." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Gratis durante %lld días; después, %@ al año." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Gratuit pendant %lld jours, puis %@ par an." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Grátis por %lld dias, depois %@ por ano." } }
+      }
     },
     "Friends" : {
       "comment" : "What changes, kept tile: people the user follows.",
@@ -615,6 +711,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Deixe marcado apenas **For Aberto**." } }
       }
     },
+    "Lifetime" : {
+      "comment" : "Paywall: name of the one-time purchase plan (no subscription, Unreel for good).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Доживотен" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Lebenslang" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "De por vida" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "À vie" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Vitalício" } }
+      }
+    },
     "Lift shield" : {
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
@@ -663,6 +769,26 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mensagens" } }
       }
     },
+    "Messages stay, with their notifications." : {
+      "comment" : "Paywall: third benefit line: Instagram's direct messages keep working, notifications included.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Съобщенията остават, с известията за тях." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nachrichten bleiben, mit ihren Mitteilungen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Los mensajes se quedan, con sus notificaciones." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les messages restent, avec leurs notifications." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "As mensagens continuam, com as notificações." } }
+      }
+    },
+    "Monthly" : {
+      "comment" : "Paywall: name of the monthly subscription plan.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Месечен" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Monatlich" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Mensual" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Mensuel" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mensal" } }
+      }
+    },
     "Needs the PIN" : {
       "comment" : "Unreel tab: spoken label of the lock badge next to a setting that needs the PIN to turn on.",
       "localizations" : {
@@ -691,6 +817,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin PIN" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun code PIN" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem PIN" } }
+      }
+    },
+    "No earlier purchase was found for this Apple Account." : {
+      "comment" : "Paywall: note after Restore Purchases found nothing to restore. Apple Account is Apple's name for the user's account: use its name in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Не е намерена предишна покупка за този Apple акаунт." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Für diesen Apple Account wurde kein früherer Kauf gefunden." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se encontró ninguna compra anterior para esta cuenta de Apple." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun achat antérieur n’a été trouvé pour ce compte Apple." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhuma compra anterior foi encontrada para esta Conta Apple." } }
       }
     },
     "No products found" : {
@@ -760,6 +896,26 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "En la pantalla de inicio, como siempre." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Sur l’écran d’accueil, comme d’habitude." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Na Tela de Início, como sempre." } }
+      }
+    },
+    "One payment of %@. No subscription." : {
+      "comment" : "Paywall: billing terms under the button for the lifetime plan. %@ is the price with currency.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Еднократно плащане от %@. Без абонамент." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Einmalige Zahlung von %@. Kein Abo." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Un solo pago de %@. Sin suscripción." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Un seul paiement de %@. Sans abonnement." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pagamento único de %@. Sem assinatura." } }
+      }
+    },
+    "One payment, yours forever" : {
+      "comment" : "Paywall: description of the lifetime plan: paid once, no subscription.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Едно плащане, ваш завинаги" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Einmal zahlen, für immer deins" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Un solo pago, tuyo para siempre" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Un seul paiement, à vous pour toujours" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Um pagamento, seu para sempre" } }
       }
     },
     "Only to notice if the real Instagram is used. Apple keeps the details private; we never see them." : {
@@ -852,8 +1008,8 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "PIN definido" } }
       }
     },
-    "Paywall (coming in 6c)" : {
-      "comment" : "Placeholder until Phase 6c's paywall; removed then.",
+    "Paywall: show now" : {
+      "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
     },
     "People, tags and profiles" : {
@@ -890,6 +1046,16 @@
       "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
     },
+    "Privacy Policy" : {
+      "comment" : "Paywall: link to Unreel's privacy policy.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Политика за поверителност" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Datenschutzrichtlinie" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Política de privacidad" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Politique de confidentialité" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Política de Privacidade" } }
+      }
+    },
     "Profile" : {
       "comment" : "Tab bar: the user's own Instagram profile.",
       "localizations" : {
@@ -908,6 +1074,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "La protección está desactivada" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "La protection est désactivée" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A proteção está desativada" } }
+      }
+    },
+    "Protection is off: Screen Time no longer locks the real Instagram. To open it without coming here, delete the Unreel automation: in Shortcuts, tap Automation, swipe left on it and tap Delete." : {
+      "comment" : "Paywall: message of the one-time alert after the plan ended. \"it\" = the real Instagram app. Screen Time, Shortcuts, Automation and Delete are Apple's names: use the exact names iOS shows in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Защитата е изключена: Екранно време вече не заключва истинския Instagram. За да го отваряте, без да идвате тук, изтрийте автоматизацията на Unreel: в Бързи команди докоснете Автоматизация, плъзнете наляво върху нея и докоснете Изтрий." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Der Schutz ist aus: Bildschirmzeit sperrt das echte Instagram nicht mehr. Um es zu öffnen, ohne hierher zu kommen, lösche die Unreel-Automation: Tippe in Kurzbefehle auf Automation, wische darauf nach links und tippe auf Löschen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La protección está desactivada: Tiempo de uso ya no bloquea el Instagram real. Para abrirlo sin venir aquí, elimina la automatización de Unreel: en Atajos, toca Automatización, desliza hacia la izquierda sobre ella y toca Eliminar." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "La protection est désactivée : Temps d’écran ne verrouille plus le vrai Instagram. Pour l’ouvrir sans passer par ici, supprimez l’automatisation Unreel : dans Raccourcis, touchez Automatisation, balayez-la vers la gauche et touchez Supprimer." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A proteção está desativada: o Tempo de Uso não bloqueia mais o Instagram de verdade. Para abri-lo sem vir para cá, apague a automação do Unreel: no Atalhos, toque em Automação, deslize para a esquerda sobre ela e toque em Apagar." } }
       }
     },
     "Protection is on" : {
@@ -1004,6 +1180,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reels enviados por mensagem" } }
       }
     },
+    "Reels, Explore and suggested posts are hidden." : {
+      "comment" : "Paywall: first of three benefit lines under the title \"Instagram, without Reels.\" Reels and Explore are Instagram's feature names.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Reels, Explore и предложените публикации са скрити." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Reels, Erkunden und vorgeschlagene Beiträge sind ausgeblendet." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Los reels, Explorar y las publicaciones sugeridas están ocultos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les Reels, Explorer et les publications suggérées sont masqués." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reels, Explorar e posts sugeridos ficam ocultos." } }
+      }
+    },
     "Remove PIN" : {
       "comment" : "Protection screen: button; asks for the current PIN, then removes it.",
       "localizations" : {
@@ -1044,9 +1230,39 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Removido" } }
       }
     },
+    "Renews automatically until you cancel. Cancel anytime in Settings at least 24 hours before the current period ends." : {
+      "comment" : "Paywall: renewal terms after a subscription's billing line (no free trial). Settings is Apple's Settings app: use its name in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Подновява се автоматично, докато не го откажете. Откажете по всяко време в Настройки поне 24 часа преди края на текущия период." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Verlängert sich automatisch, bis du kündigst. Kündige jederzeit in den Einstellungen mindestens 24 Stunden vor Ende des laufenden Zeitraums." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Se renueva automáticamente hasta que canceles. Cancela cuando quieras en Ajustes al menos 24 horas antes de que termine el periodo actual." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Renouvellement automatique jusqu’à résiliation. Résiliez à tout moment dans Réglages au moins 24 heures avant la fin de la période en cours." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Renova automaticamente até você cancelar. Cancele quando quiser em Ajustes pelo menos 24 horas antes do fim do período atual." } }
+      }
+    },
+    "Renews automatically until you cancel. Cancel anytime in Settings at least 24 hours before the trial ends and you won't be charged." : {
+      "comment" : "Paywall: renewal terms after the trial's billing line. Settings is Apple's Settings app: use its name in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Подновява се автоматично, докато не го откажете. Откажете по всяко време в Настройки поне 24 часа преди края на пробния период и няма да бъдете таксувани." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Verlängert sich automatisch, bis du kündigst. Kündige jederzeit in den Einstellungen mindestens 24 Stunden vor Ende des Testzeitraums, dann zahlst du nichts." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Se renueva automáticamente hasta que canceles. Cancela cuando quieras en Ajustes al menos 24 horas antes de que termine la prueba y no se te cobrará." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Renouvellement automatique jusqu’à résiliation. Résiliez à tout moment dans Réglages au moins 24 heures avant la fin de l’essai et rien ne vous sera facturé." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Renova automaticamente até você cancelar. Cancele quando quiser em Ajustes pelo menos 24 horas antes do fim do teste e você não será cobrado." } }
+      }
+    },
     "Reset onboarding" : {
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
+    },
+    "Restore Purchases" : {
+      "comment" : "Paywall: link-style button that restores earlier purchases from the user's Apple Account. Use the wording Apple uses in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Възстановете покупките" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Käufe wiederherstellen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Restaurar compras" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Restaurer les achats" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Restaurar compras" } }
+      }
     },
     "Run Immediately" : {
       "comment" : "Shortcuts automation mock: Apple's Shortcuts option. Use the exact label Shortcuts shows in this language.",
@@ -1224,6 +1440,26 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Alguém mandou um reel? Depois você pode permitir só ele." } }
       }
     },
+    "Something went wrong with the App Store. Check your internet connection and try again." : {
+      "comment" : "Paywall: note after a purchase or restore failed (e.g. offline). The user can tap the button again.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Нещо се обърка с App Store. Проверете интернет връзката си и опитайте отново." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Mit dem App Store ist etwas schiefgelaufen. Prüfe deine Internetverbindung und versuche es erneut." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Algo salió mal con el App Store. Comprueba tu conexión a internet y vuelve a intentarlo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Un problème est survenu avec l’App Store. Vérifiez votre connexion internet et réessayez." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Algo deu errado com a App Store. Confira sua conexão com a internet e tente de novo." } }
+      }
+    },
+    "Start %lld-day free trial" : {
+      "comment" : "Paywall: main button for a subscription plan with a free trial. %lld is the trial's length in days, e.g. 7.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Започнете %lld дни безплатно" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "%lld Tage gratis testen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Empezar prueba gratis de %lld días" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Commencer l’essai gratuit de %lld jours" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Começar teste grátis de %lld dias" } }
+      }
+    },
     "Start the 48 hours" : {
       "comment" : "Protection and PIN screens: button that starts the 48-hour wait for a change made without the PIN.",
       "localizations" : {
@@ -1292,6 +1528,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Estricto a propósito" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Strict exprès" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Rígido de propósito" } }
+      }
+    },
+    "Subscribe" : {
+      "comment" : "Paywall: main button for a subscription plan when the user already used the free trial.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Абонирайте се" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Abonnieren" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Suscribirse" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "S’abonner" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Assinar" } }
       }
     },
     "Suggested posts" : {
@@ -1370,6 +1616,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Toca Instagram." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Touchez Instagram." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque no Instagram." } }
+      }
+    },
+    "Terms of Use" : {
+      "comment" : "Paywall: link to the Terms of Use (Apple's standard license agreement).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Условия за ползване" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nutzungsbedingungen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Términos de uso" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Conditions d’utilisation" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Termos de Uso" } }
       }
     },
     "Test again" : {
@@ -1514,6 +1770,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Demasiados intentos incorrectos. Vuelve a intentarlo en %@." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Trop de tentatives erronées. Réessayez dans %@." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Muitas tentativas erradas. Tente de novo em %@." } }
+      }
+    },
+    "Try again" : {
+      "comment" : "Paywall: button that loads the plans again after they failed to load.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Опитайте отново" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Erneut versuchen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reintentar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Réessayer" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tentar de novo" } }
       }
     },
     "Turn on Reels sent in DMs" : {
@@ -1679,6 +1945,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aguardando o Instagram…" } }
       }
     },
+    "Waiting for approval. Unreel unlocks as soon as the purchase is approved." : {
+      "comment" : "Paywall: note after a purchase that needs approval first (e.g. Ask to Buy for a child's account).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Очаква се одобрение. Unreel се отключва веднага щом покупката бъде одобрена." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Warte auf Freigabe. Unreel wird freigeschaltet, sobald der Kauf genehmigt ist." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esperando aprobación. Unreel se desbloquea en cuanto se apruebe la compra." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En attente d’approbation. Unreel se débloque dès que l’achat est approuvé." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aguardando aprovação. O Unreel é liberado assim que a compra for aprovada." } }
+      }
+    },
     "What changes" : {
       "comment" : "Intro screen title: what Unreel hides and keeps.",
       "localizations" : {
@@ -1789,6 +2065,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ação errada" } }
       }
     },
+    "Yearly" : {
+      "comment" : "Paywall: name of the yearly subscription plan.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Годишен" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Jährlich" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Anual" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Annuel" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Anual" } }
+      }
+    },
     "You tap Instagram, and Unreel opens by itself." : {
       "comment" : "Spoken label of the picture showing the Instagram icon, an arrow and the Unreel icon.",
       "localizations" : {
@@ -1859,6 +2145,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu primeiro dia completo conta depois da meia-noite." } }
       }
     },
+    "Your friends' posts and stories stay." : {
+      "comment" : "Paywall: second benefit line: what Unreel keeps from Instagram.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Публикациите и историите на приятелите ви остават." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Beiträge und Stories deiner Freunde bleiben." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Las publicaciones e historias de tus amigos se quedan." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les publications et stories de vos amis restent." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Os posts e stories dos seus amigos continuam." } }
+      }
+    },
     "Your friends' posts, stories and messages, inside Unreel. Reels are gone for good." : {
       "comment" : "Onboarding, first intro screen: text.",
       "localizations" : {
@@ -1867,6 +2163,26 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Las publicaciones, historias y mensajes de tus amigos, dentro de Unreel. Los reels desaparecen para siempre." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les publications, stories et messages de vos amis, dans Unreel. Les Reels disparaissent pour de bon." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Os posts, stories e mensagens dos seus amigos, dentro do Unreel. Os Reels somem de vez." } }
+      }
+    },
+    "Your plan has ended" : {
+      "comment" : "Paywall: title of the one-time alert after the free trial, subscription or purchase ended (expired or refunded).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Планът ви приключи" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dein Abo ist abgelaufen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu plan ha terminado" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre formule a pris fin" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu plano terminou" } }
+      }
+    },
+    "Your plan is active" : {
+      "comment" : "Onboarding, last step: title when the user already has an active trial, subscription or lifetime purchase (e.g. restored after reinstalling).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Планът ви е активен" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dein Abo ist aktiv" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu plan está activo" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre formule est active" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu plano está ativo" } }
       }
     },
     "Your story" : {
@@ -1887,6 +2203,26 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "iOS no está ejecutando la comprobación de Tiempo de uso de Unreel. Asegúrate de que Ajustes → Tiempo de uso → Actividad de apps y sitios web esté activado y reinicia el iPhone." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "iOS n’exécute pas la vérification Temps d’écran d’Unreel. Vérifiez que Réglages → Temps d’écran → Activité des apps et sites web est activé, puis redémarrez l’iPhone." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O iOS não está executando a verificação do Tempo de Uso do Unreel. Confira se Ajustes → Tempo de Uso → Atividade de Apps e Sites está ativado e reinicie o iPhone." } }
+      }
+    },
+    "per month" : {
+      "comment" : "Paywall: small text under the monthly plan's price.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "на месец" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "pro Monat" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "al mes" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "par mois" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "por mês" } }
+      }
+    },
+    "per year" : {
+      "comment" : "Paywall: small text under the yearly plan's price.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "на година" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "pro Jahr" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "al año" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "par an" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "por ano" } }
       }
     }
   },

@@ -3,8 +3,8 @@ import SwiftUI
 
 // Phase 6b: over the browser until onboarding is done. The login step is a card at the bottom, so
 // Instagram's own login (and then the feed without Reels) stays usable above it; every other step is
-// a full page. Continue is enabled once the step is done: logged in, protection on, the automation
-// proven by opening Instagram, a PIN set or skipped.
+// a full page. Continue is enabled once the step is done: logged in, Screen Time set up, the automation
+// proven by opening Instagram, a PIN set or skipped; the paywall finishes setup once a plan is active.
 struct OnboardingView: View {
     var store: BrowserStore
     @State private var selection = Protection.shared.selection
@@ -16,6 +16,7 @@ struct OnboardingView: View {
     private var onboarding: Onboarding { Onboarding.shared }
     private var protection: Protection { Protection.shared }
     private var redirect: Redirect { Redirect.shared }
+    private var purchases: Purchases { Purchases.shared }
 
     var body: some View {
         Group {
@@ -39,6 +40,12 @@ struct OnboardingView: View {
         }
         .sheet(isPresented: $isChoosingPIN) {
             PINEntryView(purpose: .choose)
+        }
+        // A trial started, a plan bought or restored: setup is done.
+        .onChange(of: purchases.isEntitled) { _, isEntitled in
+            if isEntitled == true, onboarding.step == .paywall {
+                onboarding.next()
+            }
         }
         // A light tap on Continue (a new step or intro screen).
         .sensoryFeedback(.impact(weight: .light), trigger: onboarding.step)
@@ -124,7 +131,7 @@ struct OnboardingView: View {
     private var screenTime: some View {
         page(symbol: "hourglass", title: "Turn on protection",
              text: "Only to notice if the real Instagram is used. Apple keeps the details private; we never see them.",
-             canContinue: protection.status == .on) {
+             canContinue: protection.isSetUp) {
             VStack(spacing: 14) {
                 if protection.authorization == .approved {
                     done("Screen Time access is allowed.")
@@ -156,7 +163,7 @@ struct OnboardingView: View {
                             }
                         }
                     }
-                    wideButton("Choose Instagram and instagram.com", prominent: protection.status != .on) {
+                    wideButton("Choose Instagram and instagram.com", prominent: !protection.isSetUp) {
                         isPickerPresented = true
                     }
                 }
@@ -235,10 +242,16 @@ struct OnboardingView: View {
         }
     }
 
-    // Placeholder until 6c's paywall.
+    // 6c: the plans. Protection turns on with the trial or purchase; a reinstall with a plan still
+    // active (or one just restored) shows it as active.
+    @ViewBuilder
     private var paywall: some View {
-        page(symbol: "sparkles", title: "Paywall (coming in 6c)", canContinue: true, continueTitle: "Finish setup") {
-            EmptyView()
+        if purchases.isEntitled == true {
+            page(symbol: "checkmark.seal.fill", title: "Your plan is active", canContinue: true, continueTitle: "Finish setup") {
+                EmptyView()
+            }
+        } else {
+            PaywallView()
         }
     }
 

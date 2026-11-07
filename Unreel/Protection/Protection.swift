@@ -26,6 +26,9 @@ final class Protection {
         case off
         // "Stop protection" (5b): with the PIN, or after 48 hours. Unreel still hides Reels.
         case stopped
+        // No trial, subscription or lifetime (6c): Unreel shows only the paywall and never locks the real
+        // Instagram. Back on with an entitlement.
+        case noEntitlement = "no entitlement"
     }
 
     static let shared = Protection()
@@ -72,12 +75,22 @@ final class Protection {
     var hasCategories: Bool { !selection.categoryTokens.isEmpty }
     var hasWebsite: Bool { !selection.webDomainTokens.isEmpty }
 
+    // Screen Time access and the Instagram selection are done (onboarding's step; the paywall comes later).
+    var isSetUp: Bool {
+        authorization == .approved && hasOneApp && !hasCategories && hasWebsite
+    }
+
     var status: Status {
         if isStopped {
             return .stopped
         }
+        switch Purchases.shared.isEntitled {
+        case nil: return .checking
+        case false?: return .noEntitlement
+        case true?: break
+        }
         return switch authorization {
-        case .approved: hasOneApp && !hasCategories && hasWebsite ? .on : .notSetUp
+        case .approved: isSetUp ? .on : .notSetUp
         case .denied: .off
         default: isSettled ? (wasApproved ? .off : .notSetUp) : .checking
         }
@@ -196,6 +209,19 @@ final class Protection {
         statusMayHaveChanged()
     }
 
+    // 6c: an entitlement started or ended. Without one the monitor stops (updateMonitoring), and the shield
+    // and the web filter go; with one again, protection is back as it was (on, unless the user stopped it).
+    func entitlementDidChange() {
+        if status == .noEntitlement {
+            if Penalty.isShielded {
+                Penalty.lift()
+                HomeLog.write("protection: no entitlement → shield lifted")
+            }
+            _ = turnOffAwayFilter("no entitlement")
+        }
+        statusMayHaveChanged()
+    }
+
     // Stricter: free.
     func resume() {
         isStopped = false
@@ -266,7 +292,7 @@ final class Protection {
             protectedSince = .now
             Self.defaults?.set(protectedSince, forKey: Self.protectedSinceKey)
             HomeLog.write("streak: counting from now")
-        case .notSetUp, .off, .stopped:
+        case .notSetUp, .off, .stopped, .noEntitlement:
             guard protectedSince != nil else { return }
             HomeLog.write("streak: reset after \(streakDays) day(s) (protection \(status.rawValue))")
             protectedSince = nil
@@ -298,7 +324,7 @@ final class Protection {
             guard !isRequestingAuthorization,
                   !isRunning || Self.defaults?.string(forKey: Penalty.setupKey) != Penalty.setup else { return }
             startMonitoring(center)
-        case .notSetUp, .off, .stopped:
+        case .notSetUp, .off, .stopped, .noEntitlement:
             guard isRunning else { return }
             center.stopMonitoring([Penalty.activity])
             Self.defaults?.removeObject(forKey: Penalty.setupKey)
