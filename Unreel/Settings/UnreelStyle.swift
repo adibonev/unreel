@@ -18,6 +18,15 @@ extension LinearGradient {
         startPoint: .topLeading,
         endPoint: .bottomTrailing
     )
+
+    // The app icon's (Design/app-icon.svg): #3B2FD9 → #7C3AED → #C026D3, only behind Unreel's mark
+    // (UnreelIcon).
+    static let unreelIcon = LinearGradient(
+        colors: [Color(red: 0x3B / 255, green: 0x2F / 255, blue: 0xD9 / 255), Color(red: 0x7C / 255, green: 0x3A / 255, blue: 0xED / 255),
+                 Color(red: 0xC0 / 255, green: 0x26 / 255, blue: 0xD3 / 255)],
+        startPoint: .topLeading,
+        endPoint: .bottomTrailing
+    )
 }
 
 // A Settings-style icon: an SF Symbol in a tinted rounded square, sized with Dynamic Type.

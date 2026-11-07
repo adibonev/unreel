@@ -127,14 +127,20 @@ struct InstagramTabBar: View {
             ForEach(items, id: \.self) { item in
                 switch item {
                 case .web(let tab):
-                    button(selected: !showsUnreel && tab == selectedTab, symbol: tab.symbol, selectedSymbol: tab.selectedSymbol,
-                           title: Text(tab.title), badge: tab == .messages ? messagesBadge : .none) {
+                    let selected = !showsUnreel && tab == selectedTab
+                    button(selected: selected, title: Text(tab.title), badge: tab == .messages ? messagesBadge : .none) {
                         onSelect(tab)
+                    } icon: {
+                        Image(systemName: selected ? tab.selectedSymbol : tab.symbol)
+                            .font(.system(size: 22, weight: selected ? .semibold : .regular))
                     }
                 case .unreel:
-                    button(selected: showsUnreel, symbol: "shield", selectedSymbol: "shield.fill", title: Text(verbatim: "Unreel"), badge: .none,
-                           tint: .unreelAccent) {
+                    // Unreel's mark (the app icon's): outlined, solid when selected, like Instagram's icons.
+                    button(selected: showsUnreel, title: Text(verbatim: "Unreel"), badge: .none, tint: .unreelAccent) {
                         onSelectUnreel()
+                    } icon: {
+                        UnreelMarkShape(isFilled: showsUnreel)
+                            .frame(width: 24 * UnreelMarkShape.aspectRatio, height: 24)
                     }
                 }
             }
@@ -147,11 +153,10 @@ struct InstagramTabBar: View {
     }
 
     // Unreel's own tab carries its accent; Instagram's tabs stay neutral.
-    private func button(selected: Bool, symbol: String, selectedSymbol: String, title: Text, badge: BrowserStore.DMBadge,
-                        tint: Color = .primary, action: @escaping () -> Void) -> some View {
+    private func button<Icon: View>(selected: Bool, title: Text, badge: BrowserStore.DMBadge, tint: Color = .primary,
+                                    action: @escaping () -> Void, @ViewBuilder icon: () -> Icon) -> some View {
         Button(action: action) {
-            Image(systemName: selected ? selectedSymbol : symbol)
-                .font(.system(size: 22, weight: selected ? .semibold : .regular))
+            icon()
                 .foregroundStyle(tint)
                 .overlay(alignment: .topTrailing) {
                     DMBadgeView(badge: badge)

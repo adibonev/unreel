@@ -118,9 +118,10 @@ struct UnreelView: View {
                     .fill(.white.opacity(0.28))
                     .frame(width: 96, height: 96)
                     .blur(radius: 20)
-                Image(systemName: heroSymbol)
-                    .font(.system(size: 52, weight: .semibold))
-                    .symbolRenderingMode(.hierarchical)
+                // Unreel's mark (the app icon's); the pill below says the status.
+                UnreelMarkShape()
+                    .fill(.white)
+                    .frame(width: 56 * UnreelMarkShape.aspectRatio, height: 56)
                     .shadow(color: .white.opacity(0.45), radius: 12)
             }
             .accessibilityHidden(true)
@@ -149,15 +150,6 @@ struct UnreelView: View {
         .background(LinearGradient.unreel, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
         .shadow(color: Color.unreelAccent.opacity(0.3), radius: 18, y: 8)
         .accessibilityElement(children: .combine)
-    }
-
-    private var heroSymbol: String {
-        switch protection.status {
-        case .on: "checkmark.shield.fill"
-        case .off: "exclamationmark.shield.fill"
-        case .stopped, .noEntitlement: "shield.slash.fill"
-        case .checking, .notSetUp: "shield.fill"
-        }
     }
 
     private var heroLine: Text? {

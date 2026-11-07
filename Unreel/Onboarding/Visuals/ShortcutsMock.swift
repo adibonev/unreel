@@ -51,14 +51,6 @@ struct ShortcutsMock: View {
     }
 
     private var unreelTile: some View {
-        RoundedRectangle(cornerRadius: 6)
-            .fill(LinearGradient.unreel)
-            .overlay {
-                Image(systemName: "checkmark.shield.fill")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(.white)
-            }
-            .frame(width: 24, height: 24)
-            .accessibilityHidden(true)
+        UnreelIcon(size: 24, cornerRadius: 6)
     }
 }

@@ -30,13 +30,8 @@ struct PaywallView: View {
         ScrollView {
             VStack(spacing: 24) {
                 VStack(spacing: 16) {
-                    Image(systemName: "checkmark.shield.fill")
-                        .font(.system(size: 34, weight: .semibold))
-                        .foregroundStyle(.white)
-                        .frame(width: 76, height: 76)
-                        .background(LinearGradient.unreel, in: RoundedRectangle(cornerRadius: 22))
+                    UnreelIcon(size: 76, cornerRadius: 22)
                         .shadow(color: Color.unreelAccent.opacity(0.35), radius: 16, y: 8)
-                        .accessibilityHidden(true)
                     Text("Instagram, without Reels.")
                         .font(.system(.title, design: .rounded, weight: .bold))
                         .multilineTextAlignment(.center)
