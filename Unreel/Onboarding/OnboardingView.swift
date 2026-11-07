@@ -7,6 +7,10 @@ import SwiftUI
 // proven by opening Instagram, a PIN set or skipped; the paywall finishes setup once a plan is active.
 struct OnboardingView: View {
     var store: BrowserStore
+    // The login card's height from the bottom of the safe area (0 on other steps): ContentView ends the
+    // web view above it.
+    @Binding var loginCardHeight: CGFloat
+    @State private var loginCardContentHeight: CGFloat = 0
     @State private var selection = Protection.shared.selection
     @State private var isPickerPresented = false
     @State private var isChoosingPIN = false
@@ -97,35 +101,54 @@ struct OnboardingView: View {
         .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
     }
 
-    // Instagram's login above, this card below; the feed shows once logged in.
+    // Instagram's login above, this card below; the feed shows once logged in. The web view ends above
+    // the card (never under it: build 90 covered Instagram's cookie dialog), and the card scrolls when
+    // it would take more than half the screen (small phones, large text).
     private var login: some View {
-        VStack {
-            Spacer()
-            VStack(spacing: 12) {
-                progress
-                Image(systemName: "person.crop.circle.badge.checkmark")
-                    .font(.title2)
-                    .foregroundStyle(.white)
-                    .frame(width: 48, height: 48)
-                    .background(LinearGradient.unreel, in: RoundedRectangle(cornerRadius: 14))
-                    .accessibilityHidden(true)
-                Text("Log in to Instagram")
-                    .font(.system(.title3, design: .rounded, weight: .bold))
-                if store.username == nil {
-                    Text("Instagram runs inside Unreel. You log in once; it stays on this iPhone.")
-                } else {
-                    Label("You're in. This is your feed, without Reels.", systemImage: "checkmark.circle.fill")
-                        .foregroundStyle(.green)
+        GeometryReader { proxy in
+            VStack {
+                Spacer()
+                ScrollView {
+                    loginCardContent
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { loginCardContentHeight = $0 }
                 }
-                continueButton(enabled: store.username != nil, title: "Continue")
+                .scrollBounceBehavior(.basedOnSize)
+                .frame(height: min(loginCardContentHeight, proxy.size.height / 2))
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                .shadow(color: .black.opacity(0.15), radius: 20, y: 6)
+                .padding(.horizontal, 12)
+                .padding(.bottom, 8)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { loginCardHeight = $0 }
             }
-            .multilineTextAlignment(.center)
-            .padding(20)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-            .shadow(color: .black.opacity(0.15), radius: 20, y: 6)
-            .padding(.horizontal, 12)
-            .padding(.bottom, 8)
         }
+        .onDisappear {
+            loginCardHeight = 0
+        }
+    }
+
+    private var loginCardContent: some View {
+        VStack(spacing: 12) {
+            progress
+            Image(systemName: "person.crop.circle.badge.checkmark")
+                .font(.title2)
+                .foregroundStyle(.white)
+                .frame(width: 48, height: 48)
+                .background(LinearGradient.unreel, in: RoundedRectangle(cornerRadius: 14))
+                .accessibilityHidden(true)
+            Text("Log in to Instagram")
+                .font(.system(.title3, design: .rounded, weight: .bold))
+            if store.username == nil {
+                Text("Instagram runs inside Unreel. You log in once; it stays on this iPhone.")
+            } else {
+                Label("You're in. This is your feed, without Reels.", systemImage: "checkmark.circle.fill")
+                    .foregroundStyle(.green)
+            }
+            continueButton(enabled: store.username != nil, title: "Continue")
+        }
+        .multilineTextAlignment(.center)
+        .padding(20)
+        .frame(maxWidth: .infinity)
     }
 
     private var screenTime: some View {

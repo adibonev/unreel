@@ -114,5 +114,11 @@
     "inLayout": ["article[data-unreel-suggested]"],
     "counts": {"article[data-unreel-suggested]": 1, "article:not([data-unreel-suggested])": 4},
     "leaves": false
+  },
+  "home-cookie-consent-dialog.html": {
+    "hidden": [],
+    "visible": ["[role=\"dialog\"]", "[role=\"dialog\"] h2", "[role=\"dialog\"] button", "[role=\"dialog\"] [role=\"button\"]"],
+    "counts": {"[role=\"dialog\"]": 1},
+    "leaves": false
   }
 }
