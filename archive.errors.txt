@@ -1,0 +1,2 @@
+/Users/runner/work/unreel/unreel/Unreel/Onboarding/Visuals/AppIconTile.swift:12:19: error: missing argument for parameter 'wrappedValue' in call
+** ARCHIVE FAILED **
