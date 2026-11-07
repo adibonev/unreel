@@ -594,7 +594,7 @@
     "Instagram runs inside Unreel. You log in once and stay logged in on this iPhone." : {
       "comment" : "Onboarding, login card: why logging in is needed.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram работи в Unreel. Влизаш веднъж и после си вътре на този iPhone." } },
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram работи в Unreel. Влизаш веднъж и оставаш влязъл на този iPhone." } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram läuft in Unreel. Du meldest dich einmal an und bleibst auf diesem iPhone angemeldet." } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram funciona dentro de Unreel. Inicias sesión una vez y sigues conectado en este iPhone." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram fonctionne dans Unreel. Vous vous connectez une fois et restez connecté sur cet iPhone." } },
@@ -951,7 +951,7 @@
     "One payment, yours forever" : {
       "comment" : "Paywall: description of the lifetime plan: paid once, no subscription.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Едно плащане, твой завинаги" } },
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Плащаш веднъж, ползваш завинаги" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Einmal zahlen, für immer deins" } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Un solo pago, tuyo para siempre" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Un seul paiement, à vous pour toujours" } },
@@ -1493,7 +1493,7 @@
     "Start %lld-day free trial" : {
       "comment" : "Paywall: main button for a subscription plan with a free trial. %lld is the trial's length in days, e.g. 7.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Започни %lld дни безплатно" } },
+        "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Пробвай %lld ден безплатно"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Пробвай %lld дни безплатно"}}}}},
         "de" : { "stringUnit" : { "state" : "translated", "value" : "%lld Tage gratis testen" } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Empezar prueba gratis de %lld días" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Commencer l’essai gratuit de %lld jours" } },
@@ -2088,7 +2088,7 @@
     "When it's off, Unreel hides stories and highlights." : {
       "comment" : "Protection screen: what turning the Stories toggle off does. Story tray = the row of story circles at the top of the feed; highlights = saved stories on profiles (use Instagram's terms in this language).",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Когато е изключено, Unreel скрива Stories и акцентите." } },
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Когато е изключено, Unreel скрива Stories и Highlights." } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Wenn es aus ist, blendet Unreel Stories und Highlights aus." } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Si está desactivado, Unreel oculta las historias y las historias destacadas." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Désactivé, Unreel masque les stories et les stories à la une." } },
@@ -2175,14 +2175,15 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Funciona!" } }
       }
     },
-    "Wrong PIN. Attempts left: %lld" : {
+    "Wrong PIN. %lld attempts left." : {
       "comment" : "PIN screen: a wrong PIN. %lld is how many attempts are left before a 1-hour lock (1–4).",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Грешен ПИН код. Оставащи опити: %lld" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Falsche PIN. Verbleibende Versuche: %lld" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "PIN incorrecto. Intentos restantes: %lld" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Code PIN incorrect. Tentatives restantes : %lld" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "PIN incorreto. Tentativas restantes: %lld" } }
+        "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Грешен ПИН код. Остава ти %lld опит."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Грешен ПИН код. Остават ти %lld опита."}}}}},
+        "de" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Falsche PIN. Noch %lld Versuch."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Falsche PIN. Noch %lld Versuche."}}}}},
+        "en" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Wrong PIN. %lld attempt left."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Wrong PIN. %lld attempts left."}}}}},
+        "es" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "PIN incorrecto. Te queda %lld intento."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "PIN incorrecto. Te quedan %lld intentos."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "PIN incorrecto. Te quedan %lld intentos."}}}}},
+        "fr" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Code PIN incorrect. Il vous reste %lld tentative."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Code PIN incorrect. Il vous reste %lld tentatives."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Code PIN incorrect. Il vous reste %lld tentatives."}}}}},
+        "pt-BR" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "PIN incorreto. Resta %lld tentativa."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "PIN incorreto. Restam %lld tentativas."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "PIN incorreto. Restam %lld tentativas."}}}}}
       }
     },
     "Wrong action" : {
@@ -2368,7 +2369,7 @@
     "Your story" : {
       "comment" : "Story tray: our own first circle to add or view your story.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Твоето story" } },
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Твоето Story" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Deine Story" } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu historia" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre story" } },

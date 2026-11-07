@@ -229,7 +229,7 @@ struct PINEntryView: View {
                 step = .choose
             }
         case .wrong(let attemptsLeft):
-            message = Text("Wrong PIN. Attempts left: \(attemptsLeft)")
+            message = Text("Wrong PIN. \(attemptsLeft) attempts left.")
             shake()
         case .locked:
             // Shown from the stored lock instead.
