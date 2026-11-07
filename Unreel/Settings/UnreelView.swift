@@ -35,7 +35,7 @@ struct UnreelView: View {
 
     // After "Stop protection": also over Instagram when the 48 hours end while Unreel is closed.
     static var stoppedText: Text {
-        Text("Unreel still hides Reels. To open the real Instagram again, delete the Unreel automation: in Shortcuts, tap Automation, swipe left on it and tap Delete.")
+        Text("Unreel still hides Reels. To open the real Instagram again, delete the Unreel automation. In Shortcuts, tap Automation, swipe left on it and tap Delete.")
     }
 
     init(store: BrowserStore) {
@@ -160,7 +160,7 @@ struct UnreelView: View {
             }
             return Text("Full days in a row with protection on.")
         case .off:
-            return Text("Screen Time access for Unreel was turned off. Allow it again to turn protection back on.")
+            return Text("Unreel lost its Screen Time access. Allow it again to turn protection back on.")
         case .stopped:
             return Text("Turn protection back on to start a new streak.")
         case .notSetUp:
@@ -256,8 +256,8 @@ struct UnreelView: View {
                 ? AnyLayout(VStackLayout(spacing: 12))
                 : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
             layout {
-                feedCard(.friendsFirst, symbol: "person.2.fill", "Friends first", "Instagram's order: friends' posts and stories first. Ads stay.")
-                feedCard(.newestFirst, symbol: "clock.fill", "Newest first", "Accounts you follow, newest first. No ads.")
+                feedCard(.friendsFirst, symbol: "person.2.fill", "Friends first", "Instagram's own order, with friends' posts and stories first. You'll still see ads.")
+                feedCard(.newestFirst, symbol: "clock.fill", "Newest first", "Accounts you follow, newest first, with no ads.")
             }
             .fixedSize(horizontal: false, vertical: true)
         }
@@ -368,7 +368,7 @@ struct UnreelView: View {
         section("Allowed", footer: "Turning something off works right away. Turning it back on needs the PIN, or takes 48 hours without it.") {
             VStack(spacing: 0) {
                 toggleRow(.stories, symbol: "circle.dashed.inset.filled", color: .orange,
-                          "Stories", "Off hides the story tray, highlights and stories.")
+                          "Stories", "When it's off, Unreel hides stories and highlights.")
                 Divider().padding(.leading, 58)
                 toggleRow(.reelsInDMs, symbol: "paperplane.fill", color: .blue,
                           "Reels sent in DMs", "A reel someone sends you plays on its own, without the next ones.")
@@ -442,7 +442,7 @@ struct UnreelView: View {
     }
 
     private var pinSection: some View {
-        section("PIN", footer: "Optional. Someone you trust chooses the PIN and keeps it.") {
+        section("PIN", footer: "It's optional. Someone you trust picks the PIN and keeps it.") {
             // The state, then centered buttons: side by side, stacked at accessibility text sizes.
             VStack(spacing: 14) {
                 HStack(spacing: 12) {
@@ -672,7 +672,7 @@ struct UnreelView: View {
                 Label(token)
             }
             if !protection.hasOneApp {
-                problem("Select exactly one app: Instagram.")
+                problem("Select only one app, Instagram.")
             }
             if protection.hasCategories {
                 problem("Don't select categories, only the Instagram app.")

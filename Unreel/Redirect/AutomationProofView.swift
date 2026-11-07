@@ -15,7 +15,7 @@ struct AutomationProofView: View {
                     .foregroundStyle(.orange)
                 Text("Install Instagram from the App Store, then come back here.")
             } else if redirect.hasPassedProof {
-                Label("It works: the automation brought you back.", systemImage: "checkmark.circle.fill")
+                Label("It works. The automation brought you back.", systemImage: "checkmark.circle.fill")
                     .font(.body.weight(.semibold))
                     .foregroundStyle(.green)
             } else {

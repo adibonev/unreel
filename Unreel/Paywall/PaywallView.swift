@@ -123,7 +123,7 @@ struct PaywallView: View {
                 HomeLog.write("ended notice: OK")
             }
         } message: {
-            Text("Protection is off: Screen Time no longer locks the real Instagram. To open it without coming here, delete the Unreel automation: in Shortcuts, tap Automation, swipe left on it and tap Delete.")
+            Text("Protection is off, so Screen Time won't lock the real Instagram anymore. To open it without landing here, delete the Unreel automation. In Shortcuts, tap Automation, swipe left on it and tap Delete.")
         }
     }
 }

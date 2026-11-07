@@ -42,9 +42,9 @@ struct IntroPage: View {
         VStack(spacing: 28) {
             PhoneFeedMock()
             VStack(spacing: 12) {
-                Text("You open Instagram to see your friends.")
+                Text("Lost hours to Reels again?")
                     .font(.system(.title, design: .rounded, weight: .bold))
-                Text("Twenty minutes later you're still watching videos of strangers. Reels are made to keep you watching. We made Unreel so you get your friends and your messages without them.")
+                Text("You open Instagram to see your friends, and twenty minutes later you're watching strangers' videos. Reels are made to keep you there. We made Unreel so you get your friends and your messages without them.")
                     .foregroundStyle(.secondary)
             }
             .multilineTextAlignment(.center)

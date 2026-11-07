@@ -124,7 +124,7 @@ struct PINEntryView: View {
         } else if let message {
             message
         } else if step == .choose {
-            Text("Hand the phone to someone you trust: they choose the 4 digits and keep them.")
+            Text("Give the phone to someone you trust. They choose the 4 digits and keep them.")
         } else {
             Text(verbatim: " ")
         }

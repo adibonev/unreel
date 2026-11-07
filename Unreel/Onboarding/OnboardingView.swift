@@ -157,7 +157,7 @@ struct OnboardingView: View {
             Text("Log in to Instagram")
                 .font(.system(.title3, design: .rounded, weight: .bold))
             if store.username == nil {
-                Text("Instagram runs inside Unreel. You log in once; it stays on this iPhone.")
+                Text("Instagram runs inside Unreel. You log in once and stay logged in on this iPhone.")
             } else {
                 Label("You're in. This is your feed, without Reels.", systemImage: "checkmark.circle.fill")
                     .foregroundStyle(.green)
@@ -171,7 +171,7 @@ struct OnboardingView: View {
 
     private var screenTime: some View {
         page(symbol: "hourglass", title: "Turn on protection",
-             text: "Only to notice if the real Instagram is used. Apple keeps the details private; we never see them.",
+             text: "Unreel only uses it to notice when you open the real Instagram. Apple keeps the details private, and we never see them.",
              canContinue: protection.isSetUp) {
             VStack(spacing: 14) {
                 if protection.authorization == .approved {
@@ -194,7 +194,7 @@ struct OnboardingView: View {
                             .foregroundStyle(.secondary)
                         if !protection.selection.applicationTokens.isEmpty || !protection.selection.webDomainTokens.isEmpty {
                             if !protection.hasOneApp {
-                                problem("Select exactly one app: Instagram.")
+                                problem("Select only one app, Instagram.")
                             }
                             if protection.hasCategories {
                                 problem("Don't select categories, only the Instagram app.")
@@ -232,7 +232,7 @@ struct OnboardingView: View {
 
     private var automation: some View {
         page(symbol: "arrow.triangle.branch", title: "Open Unreel instead of Instagram",
-             text: "This is what sends you here when you tap Instagram.",
+             text: "The automation sends you here when you tap Instagram.",
              canContinue: true) {
             VStack(alignment: .leading, spacing: 16) {
                 // The finished automation (the owner's video once it's bundled).
@@ -270,7 +270,7 @@ struct OnboardingView: View {
                         wideButton("Continue without it", prominent: false) {
                             onboarding.skipProof()
                         }
-                        Text("Unreel will still protect you: if you open the real Instagram, Screen Time locks it after a minute and sends you here.")
+                        Text("That's fine. If you open the real Instagram, Screen Time locks it after a minute and sends you here.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
@@ -283,8 +283,8 @@ struct OnboardingView: View {
     }
 
     private var pin: some View {
-        page(symbol: "lock.fill", title: "Make it strict",
-             text: "Optional. Hand your phone to someone you trust: they choose a 4-digit PIN and keep it. Turning things back on or stopping protection then needs it. Without the PIN, such a change waits 48 hours.",
+        page(symbol: "lock.fill", title: "Want it stricter?",
+             text: "You can skip this. Give your phone to someone you trust and let them pick a 4-digit PIN they keep. Then turning something back on or stopping protection needs that PIN, or waits 48 hours.",
              canContinue: true, continueTitle: PINLock.shared.isSet ? "Continue" : "Not now") {
             // Centered like the rest of the page.
             VStack(spacing: 18) {

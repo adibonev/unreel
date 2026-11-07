@@ -4,7 +4,7 @@
     "Close" : {
       "comment" : "Shield over the real Instagram app: second button; closes Instagram.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Затваряне" } },
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Затвори" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Schließen" } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Cerrar" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Fermer" } },
@@ -24,7 +24,7 @@
     "Instagram's notifications are paused until the Unreel automation is back on." : {
       "comment" : "Shield over the real Instagram app: text under the title. iOS mutes a blocked app's notifications; the block ends when the Unreel automation (in Apple's Shortcuts app) runs again.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Известията на Instagram са спрени, докато автоматизацията на Unreel не бъде включена отново." } },
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Известията на Instagram са спрени, докато не включиш пак автоматизацията на Unreel." } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Mitteilungen von Instagram sind pausiert, bis die Unreel-Automation wieder eingeschaltet ist." } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Las notificaciones de Instagram están en pausa hasta que la automatización de Unreel vuelva a estar activada." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les notifications d’Instagram sont en pause jusqu’à ce que l’automatisation Unreel soit réactivée." } },
@@ -34,7 +34,7 @@
     "Open Unreel" : {
       "comment" : "Shield over the real Instagram app: main button, and the title of the notification it sends (tapping it opens Unreel).",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отваряне на Unreel" } },
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отвори Unreel" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel öffnen" } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Abrir Unreel" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrir Unreel" } },
@@ -44,7 +44,7 @@
     "Tap to use Instagram in Unreel." : {
       "comment" : "Notification after the shield's main button: text.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Докоснете, за да използвате Instagram в Unreel." } },
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Докосни, за да ползваш Instagram в Unreel." } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Tippe, um Instagram in Unreel zu nutzen." } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Toca para usar Instagram en Unreel." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Touchez pour utiliser Instagram dans Unreel." } },

@@ -127,7 +127,7 @@ struct AutomationHelp: View {
                 .font(.headline)
                 .foregroundStyle(.red)
             Text("The automation didn't open Unreel.")
-            Text("Check that:")
+            Text("Things to check")
                 .padding(.top, 4)
             ForEach(checks.indices, id: \.self) { index in
                 HStack(alignment: .firstTextBaseline, spacing: 8) {

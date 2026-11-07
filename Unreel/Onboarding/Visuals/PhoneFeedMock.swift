@@ -77,7 +77,7 @@ struct PhoneFeedMock: View {
         }
         .shadow(color: Color.unreelAccent.opacity(0.3), radius: 24, y: 12)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Your feed: friends' posts and stories stay, Reels are removed."))
+        .accessibilityLabel(Text("Your feed, with friends' posts and stories and no Reels."))
         .task {
             guard !reduceMotion else {
                 reelState = .removed
