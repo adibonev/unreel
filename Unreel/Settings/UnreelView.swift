@@ -32,6 +32,7 @@ struct UnreelView: View {
     private var pinLock: PINLock { PINLock.shared }
     private var pending: PendingChanges { PendingChanges.shared }
     private var redirect: Redirect { Redirect.shared }
+    private var hiddenToday: HiddenToday { HiddenToday.shared }
 
     // After "Stop protection": also over Instagram when the 48 hours end while Unreel is closed.
     static var stoppedText: Text {
@@ -135,6 +136,17 @@ struct UnreelView: View {
                     .sensoryFeedback(.increase, trigger: protection.streakDays) { old, new in new > old }
                 Text("Days protected")
                     .font(.headline)
+                if let hiddenTodayLine {
+                    hiddenTodayLine
+                        .font(.footnote)
+                        .foregroundStyle(.white.opacity(0.85))
+                        .multilineTextAlignment(.center)
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                        .minimumScaleFactor(0.8)
+                        .contentTransition(.numericText())
+                        .animation(reduceMotion ? nil : .snappy, value: [hiddenToday.counts.reels, hiddenToday.counts.suggested])
+                        .padding(.top, 6)
+                }
             }
             if let heroLine {
                 heroLine
@@ -150,6 +162,20 @@ struct UnreelView: View {
         .background(LinearGradient.unreel, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
         .shadow(color: Color.unreelAccent.opacity(0.3), radius: 18, y: 8)
         .accessibilityElement(children: .combine)
+    }
+
+    // What Unreel hid in Home's feed today (owner, 2026-11-09): only once something was, without a zero part.
+    private var hiddenTodayLine: Text? {
+        switch (hiddenToday.counts.reels, hiddenToday.counts.suggested) {
+        case (0, 0):
+            nil
+        case (let reels, 0):
+            Text("Hidden today: \(reels) Reels")
+        case (0, let suggested):
+            Text("Hidden today: \(suggested) suggested posts")
+        case (let reels, let suggested):
+            Text("Hidden today: \(reels) Reels and \(suggested) suggested posts")
+        }
     }
 
     private var heroLine: Text? {

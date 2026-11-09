@@ -491,6 +491,75 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Oculto" } }
       }
     },
+    "Hidden today: %lld Reels" : {
+      "comment" : "Unreel tab, small line under \"Days protected\": how many Reels Unreel hid in the Home feed today (no suggested posts hidden yet). Reels is Instagram's name, keep it in English.",
+      "localizations" : {
+        "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Днес скрихме %lld Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Днес скрихме %lld Reels"}}}}},
+        "de" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Heute ausgeblendet: %lld Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Heute ausgeblendet: %lld Reels"}}}}},
+        "en" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Hidden today: %lld Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Hidden today: %lld Reels"}}}}},
+        "es" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Hoy ocultamos %lld reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Hoy ocultamos %lld reels"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Hoy ocultamos %lld reels"}}}}},
+        "fr" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Masqué aujourd’hui : %lld Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Masqués aujourd’hui : %lld Reels"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Masqués aujourd’hui : %lld Reels"}}}}},
+        "pt-BR" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Hoje escondemos %lld Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Hoje escondemos %lld Reels"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Hoje escondemos %lld Reels"}}}}}
+      }
+    },
+    "Hidden today: %lld Reels and %lld suggested posts" : {
+      "comment" : "Unreel tab, small line under \"Days protected\": how many Reels (first number) and suggested posts (second number; posts from accounts the user doesn't follow) Unreel hid in the Home feed today. Both are at least 1. Reels is Instagram's name, keep it in English.",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {"state" : "translated", "value" : "Днес скрихме %#@reels@ и %#@suggested@"},
+          "substitutions" : {
+            "reels" : {"argNum" : 1, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reels"}}}}},
+            "suggested" : {"argNum" : 2, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg предложен пост"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg предложени поста"}}}}}
+          }
+        },
+        "de" : {
+          "stringUnit" : {"state" : "translated", "value" : "Heute ausgeblendet: %#@reels@ und %#@suggested@"},
+          "substitutions" : {
+            "reels" : {"argNum" : 1, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reels"}}}}},
+            "suggested" : {"argNum" : 2, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg vorgeschlagener Beitrag"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg vorgeschlagene Beiträge"}}}}}
+          }
+        },
+        "en" : {
+          "stringUnit" : {"state" : "translated", "value" : "Hidden today: %#@reels@ and %#@suggested@"},
+          "substitutions" : {
+            "reels" : {"argNum" : 1, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reels"}}}}},
+            "suggested" : {"argNum" : 2, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg suggested post"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg suggested posts"}}}}}
+          }
+        },
+        "es" : {
+          "stringUnit" : {"state" : "translated", "value" : "Hoy ocultamos %#@reels@ y %#@suggested@"},
+          "substitutions" : {
+            "reels" : {"argNum" : 1, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg reels"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "%arg reels"}}}}},
+            "suggested" : {"argNum" : 2, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg publicación sugerida"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg publicaciones sugeridas"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "%arg publicaciones sugeridas"}}}}}
+          }
+        },
+        "fr" : {
+          "stringUnit" : {"state" : "translated", "value" : "Masqués aujourd’hui : %#@reels@ et %#@suggested@"},
+          "substitutions" : {
+            "reels" : {"argNum" : 1, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reels"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reels"}}}}},
+            "suggested" : {"argNum" : 2, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg publication suggérée"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg publications suggérées"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "%arg publications suggérées"}}}}}
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {"state" : "translated", "value" : "Hoje escondemos %#@reels@ e %#@suggested@"},
+          "substitutions" : {
+            "reels" : {"argNum" : 1, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reels"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reels"}}}}},
+            "suggested" : {"argNum" : 2, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg post sugerido"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg posts sugeridos"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "%arg posts sugeridos"}}}}}
+          }
+        }
+      }
+    },
+    "Hidden today: %lld suggested posts" : {
+      "comment" : "Unreel tab, small line under \"Days protected\": how many suggested posts (posts from accounts the user doesn't follow) Unreel hid in the Home feed today (no Reels hidden yet).",
+      "localizations" : {
+        "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Днес скрихме %lld предложен пост"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Днес скрихме %lld предложени поста"}}}}},
+        "de" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Heute ausgeblendet: %lld vorgeschlagener Beitrag"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Heute ausgeblendet: %lld vorgeschlagene Beiträge"}}}}},
+        "en" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Hidden today: %lld suggested post"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Hidden today: %lld suggested posts"}}}}},
+        "es" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Hoy ocultamos %lld publicación sugerida"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Hoy ocultamos %lld publicaciones sugeridas"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Hoy ocultamos %lld publicaciones sugeridas"}}}}},
+        "fr" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Masquée aujourd’hui : %lld publication suggérée"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Masquées aujourd’hui : %lld publications suggérées"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Masquées aujourd’hui : %lld publications suggérées"}}}}},
+        "pt-BR" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Hoje escondemos %lld post sugerido"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Hoje escondemos %lld posts sugeridos"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Hoje escondemos %lld posts sugeridos"}}}}}
+      }
+    },
     "Home" : {
       "comment" : "Tab bar: Instagram home feed.",
       "localizations" : {

@@ -1130,9 +1130,11 @@ const checkReturnToFeed = function () {
 // so it keeps growing while Instagram removes old articles.
 const seenPosts = new Set();
 
-// Debug tool (until Phase 7): Home's posts by what the filters did with them, each post once, in the
-// order the feed showed them (positions from 1), for the page line ("feed …"), and a line for each
-// suggested post hidden (at most 30 per page).
+// Home's posts by what the filters did with them, each post once per page, in the order the feed
+// showed them (positions from 1). Each Reel and suggested post hidden goes to the app ("feedHidden",
+// with its post id) for the Unreel tab's "Hidden today", which counts an id once a day (owner,
+// 2026-11-09). Debug tool (until Phase 7): the page line ("feed …") and a line for each suggested post
+// hidden (at most 30 per page).
 const feedPosts = new Map();
 const recordFeedPosts = (function () {
   const reelRule = config.css.find(function (rule) { return rule.id === "feedReelPost"; });
@@ -1151,6 +1153,9 @@ const recordFeedPosts = (function () {
         continue;
       }
       feedPosts.set(match[1], reel ? "reel" : (suggested ? "suggested" : "shown"));
+      if (reel || suggested) {
+        postToApp({ type: "feedHidden", kind: reel ? "reel" : "suggested", id: match[1] });
+      }
       if (suggested && suggestedLines > 0) {
         suggestedLines -= 1;
         postToApp({ type: "log", text: "feed: suggested post hidden, post " + feedPosts.size + " in the feed" });
@@ -1158,6 +1163,12 @@ const recordFeedPosts = (function () {
     }
   };
 })();
+// Every second while Home's feed is on screen (Friends first and Newest first are both "/").
+setInterval(function () {
+  if (location.pathname === "/" && document.visibilityState === "visible") {
+    recordFeedPosts();
+  }
+}, 1000);
 const feedSummary = function () {
   if (!feedPosts.size) {
     return "";
@@ -1207,7 +1218,6 @@ const feedSummary = function () {
         stallLogged = false;
       }
     }
-    recordFeedPosts();
     if (!stallLogged && now - lastScroll < 1000 && now - scrollingSince > 10000 && now - lastNewArticle > 10000) {
       stallLogged = true;
       postToApp({ type: "log", text: "feed stalled (no new articles 10 s while scrolling)" });

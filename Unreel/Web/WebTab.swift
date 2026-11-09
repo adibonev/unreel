@@ -747,6 +747,11 @@ final class WebTab: NSObject {
             if let badge = body["badge"] as? String {
                 store.didReadDMBadge(badge, from: tab)
             }
+        // The Unreel tab's "Hidden today": Home's feed only.
+        case "feedHidden":
+            if tab == .home, let kind = (body["kind"] as? String).flatMap({ HiddenDay.Kind(rawValue: $0) }), let id = body["id"] as? String {
+                HiddenToday.shared.record(kind, id: id)
+            }
         default:
             break
         }
