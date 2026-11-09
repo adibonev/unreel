@@ -72,6 +72,8 @@ final class Protection {
     @ObservationIgnored private var loggedMonitorState: String?
     // Set on every foreground: the streak's line is logged once the status is known.
     @ObservationIgnored private var isStreakLogDue = false
+    // The web filter was on when Unreel launched and hasn't reached the foreground since.
+    @ObservationIgnored private var wasAwayFilterOnAtLaunch = false
 
     // Tokens are opaque: only their counts can be checked.
     var hasOneApp: Bool { selection.applicationTokens.count == 1 }
@@ -139,6 +141,7 @@ final class Protection {
     // monitor may have run.
     func refresh() {
         isStreakLogDue = true
+        wasAwayFilterOnAtLaunch = false
         update(AuthorizationCenter.shared.authorizationStatus)
     }
 
@@ -181,6 +184,24 @@ final class Protection {
         if task != .invalid {
             UIApplication.shared.endBackgroundTask(task)
         }
+    }
+
+    // Before the first page, whether or not Unreel comes to the foreground.
+    func turnOffAwayFilterAtLaunch() {
+        wasAwayFilterOnAtLaunch = turnOffAwayFilter("launch")
+    }
+
+    // iOS 26+: the Open Unreel action launched Unreel in the background and left it there (a post
+    // window, or iOS didn't let it come forward). The launch turned the web filter off and no trip to
+    // the background follows to turn it on, so Safari would open instagram.com until then. Status
+    // "checking" counts: a launch in the background may not have Screen Time's answer yet.
+    func actionStayedInBackground() {
+        guard wasAwayFilterOnAtLaunch, status == .on || status == .checking,
+              UIApplication.shared.applicationState == .background,
+              Self.awayStore.webContent.blockedByFilter == nil else { return }
+        wasAwayFilterOnAtLaunch = false
+        Self.awayStore.webContent.blockedByFilter = .specific(Self.instagramDomains)
+        Penalty.log("filter (c) on (Unreel launched in the background by the Open Unreel action)")
     }
 
     // At launch and when Unreel comes back, before any page loads or resumes; also when protection

@@ -8,7 +8,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         // The cached entitlement first (protection's status depends on it), and Transaction.updates from launch.
         _ = Purchases.shared
-        _ = Protection.shared.turnOffAwayFilter("launch")
+        Protection.shared.turnOffAwayFilterAtLaunch()
         // A fresh install deletes a PIN the Keychain kept from an earlier one.
         _ = PINLock.shared
         return true
@@ -70,6 +70,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func sceneDidBecomeActive(_ scene: UIScene) {
         Redirect.shared.appDidBecomeActive()
         Protection.shared.refresh()
+        PostMode.shared.refresh()
     }
 
     func sceneWillResignActive(_ scene: UIScene) {

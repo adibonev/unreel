@@ -3,9 +3,10 @@ import SwiftUI
 import UIKit
 
 // Phase 6a: Unreel's own screen, the tab in the middle of the tab bar (where Instagram has Reels).
-// A hero card (protection's status and the streak), then cards: Home's feed, changes waiting 48 hours,
-// the PIN toggles, the PIN, Screen Time and the Instagram selection (until Phase 6b's onboarding), and
-// Stop protection / Turn back on. The shield's debug buttons are in the debug menu.
+// A hero card (protection's status and the streak), "Post in Instagram" (iOS 26+), then cards: Home's
+// feed, changes waiting 48 hours, the PIN toggles, the PIN, Screen Time and the Instagram selection
+// (until Phase 6b's onboarding), and Stop protection / Turn back on. The shield's debug buttons are in
+// the debug menu.
 struct UnreelView: View {
     private struct PINEntry: Identifiable {
         let id = UUID()
@@ -60,6 +61,10 @@ struct UnreelView: View {
                 hero
                 if protection.status == .stopped {
                     stoppedCard
+                }
+                // While Instagram is locked, the banner says how to get it back instead.
+                if PostMode.isAvailable, protection.status == .on, !protection.isShielded {
+                    PostWindowCard()
                 }
                 homeFeedSection
                 if !pending.all.isEmpty {

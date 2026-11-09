@@ -4,15 +4,56 @@ import UIKit
 
 // Phase 3: Instagram → Unreel. A Shortcuts automation (App: Instagram, Is Opened, Run Immediately)
 // runs this action, which opens Unreel; Instagram stays installed, so its notifications still come.
+// iOS 26+ (post windows, owner 2026-11-09): the action runs in the background and brings Unreel
+// forward only when no post window is open, or Instagram → Unreel → Instagram would loop.
 struct OpenUnreelIntent: AppIntent {
     static let title: LocalizedStringResource = "Open Unreel"
+    // iOS 17–25: Unreel always comes forward. Deprecated from iOS 26, where supportedModes decides.
     static let openAppWhenRun = true
+
+    @available(iOS 26.0, *)
+    static var supportedModes: IntentModes {
+        [.background, .foreground(.dynamic)]
+    }
 
     @MainActor
     func perform() async throws -> some IntentResult {
         Redirect.shared.didOpenByAutomation()
         Protection.shared.automationDidRun()
+        if #available(iOS 26.0, *) {
+            await comeForwardUnlessPostWindow()
+        }
         return .result()
+    }
+
+    // The lines that may be written while Unreel stays in the background go to the App Group's log
+    // (Penalty.log), read into the URL log on the next foreground: iOS can end a background launch
+    // before then.
+    @available(iOS 26.0, *)
+    @MainActor
+    private func comeForwardUnlessPostWindow() async {
+        let isForeground = systemContext.currentMode == .foreground
+        if PostMode.shared.remaining != nil {
+            Protection.shared.actionStayedInBackground()
+            Penalty.log("redirect: window open, stayed in Instagram (ran in the \(isForeground ? "foreground" : "background"))")
+            return
+        }
+        if isForeground {
+            HomeLog.write("redirect: ran in the foreground")
+            return
+        }
+        guard systemContext.currentMode.canContinueInForeground else {
+            Protection.shared.actionStayedInBackground()
+            Penalty.log("redirect: can't bring Unreel forward")
+            return
+        }
+        do {
+            try await continueInForeground(alwaysConfirm: false)
+            HomeLog.write("redirect: brought Unreel forward")
+        } catch {
+            Protection.shared.actionStayedInBackground()
+            Penalty.log("redirect: bringing Unreel forward failed: \(error)")
+        }
     }
 }
 
