@@ -273,8 +273,18 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível carregar os planos. Confira sua conexão com a internet e tente de novo." } }
       }
     },
+    "Days in a row with protection on." : {
+      "comment" : "Unreel tab, under the streak number (2 or more): what it counts. The day protection was turned on counts as the first.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Поредни дни с включена защита." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Tage am Stück mit aktivem Schutz." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Días seguidos con la protección activada." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Jours d’affilée avec la protection activée." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Dias seguidos com a proteção ativada." } }
+      }
+    },
     "Days protected" : {
-      "comment" : "Unreel tab: label under the streak number (full days in a row with protection on).",
+      "comment" : "Unreel tab: label under the streak number (days in a row with protection on; the day it was turned on is day 1).",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Дни със защита" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Geschützte Tage" } },
@@ -419,16 +429,6 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "A partir de ahora, Unreel se abre en lugar de Instagram. Tarda alrededor de un segundo." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Désormais, Unreel s’ouvre à la place d’Instagram. Ça prend environ une seconde." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A partir de agora, o Unreel abre no lugar do Instagram. Leva cerca de um segundo." } }
-      }
-    },
-    "Full days in a row with protection on." : {
-      "comment" : "Unreel tab, under the streak number: what it counts.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Поредни пълни дни с включена защита." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Volle Tage am Stück mit aktivem Schutz." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Días completos seguidos con la protección activada." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Jours complets d’affilée avec la protection activée." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Dias completos seguidos com a proteção ativada." } }
       }
     },
     "Get started" : {
@@ -1842,6 +1842,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Isso leva 48 horas" } }
       }
     },
+    "Today counts as your first day." : {
+      "comment" : "Unreel tab, under the streak number on the day protection was turned on (the number shows 1): today already counts.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Днес е първият ти ден." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Heute zählt schon als dein erster Tag." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Hoy ya cuenta como tu primer día." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aujourd’hui compte déjà comme votre premier jour." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Hoje já conta como seu primeiro dia." } }
+      }
+    },
     "Too many wrong attempts. Try again in %@." : {
       "comment" : "PIN screen: after 5 wrong PINs the keypad is off for 1 hour. %@ is a live countdown of minutes and seconds, e.g. 59:12.",
       "localizations" : {
@@ -2257,7 +2267,7 @@
       }
     },
     "You'll lose your %lld-day streak." : {
-      "comment" : "Alert on every open while stopping protection waits its 48 hours: %lld is the streak, full days in a row with protection on (at least 1).",
+      "comment" : "Alert on every open while stopping protection waits its 48 hours: %lld is the streak, days in a row with protection on, the first day included (at least 1).",
       "localizations" : {
         "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Ще загубиш поредицата си от %lld ден."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Ще загубиш поредицата си от %lld дни."}}}}},
         "de" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Du verlierst deine Serie von %lld Tag."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Du verlierst deine Serie von %lld Tagen."}}}}},
@@ -2314,16 +2324,6 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu feed, con publicaciones e historias de amigos y sin reels." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre fil, avec les publications et stories de vos amis, sans Reels." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu feed, com posts e stories dos amigos e sem Reels." } }
-      }
-    },
-    "Your first full day counts after midnight." : {
-      "comment" : "Unreel tab, under the streak (0 days so far): a day counts once it has passed with protection on.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Първият ти пълен ден се брои след полунощ." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dein erster voller Tag zählt nach Mitternacht." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu primer día completo cuenta después de medianoche." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre premier jour complet compte après minuit." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu primeiro dia completo conta depois da meia-noite." } }
       }
     },
     "Your friends' posts and stories stay." : {

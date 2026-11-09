@@ -1,15 +1,14 @@
 import Foundation
 
-// Phase 5b: the streak "days protected". A day counts once it's over and protection was on all of it:
-// the full calendar days between the start of protection and now (device dates; DST-safe). Device
-// only; Protection resets the start when protection stops or is off, and a reinstall clears it.
+// Phase 5b: the streak "days protected". Owner, 2026-11-09: the day protection turns on is day 1, and
+// each calendar day after it adds one: the calendar days from the start's day to today, both included
+// (device dates; DST-safe). Device only; Protection resets the start only when protection definitely
+// ended, and a reinstall clears it.
 enum Streak {
     static func days(since start: Date?, now: Date, calendar: Calendar) -> Int {
-        guard let start, now > start else { return 0 }
-        let startDay = calendar.startOfDay(for: start)
-        // A start at midnight sharp counts that day.
-        guard let firstFullDay = startDay == start ? startDay : calendar.date(byAdding: .day, value: 1, to: startDay) else { return 0 }
-        let today = calendar.startOfDay(for: now)
-        return max(0, calendar.dateComponents([.day], from: firstFullDay, to: today).day ?? 0)
+        guard let start else { return 0 }
+        let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: start), to: calendar.startOfDay(for: now)).day ?? 0
+        // 0 when the clock was set back before the start's day.
+        return max(0, days + 1)
     }
 }

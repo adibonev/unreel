@@ -155,10 +155,10 @@ struct UnreelView: View {
     private var heroLine: Text? {
         switch protection.status {
         case .on:
-            if protection.streakDays == 0 {
-                return Text("Your first full day counts after midnight.")
+            if protection.streakDays <= 1 {
+                return Text("Today counts as your first day.")
             }
-            return Text("Full days in a row with protection on.")
+            return Text("Days in a row with protection on.")
         case .off:
             return Text("Unreel lost its Screen Time access. Allow it again to turn protection back on.")
         case .stopped:

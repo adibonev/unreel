@@ -57,7 +57,8 @@ final class Protection {
     // The real Instagram is shielded: Unreel shows a banner until the automation is back.
     private(set) var isShielded = Penalty.isShielded
     private(set) var isStopped: Bool
-    // The streak "days protected" counts the full days since then (App Group: a reinstall resets it).
+    // The streak "days protected" counts the calendar days since then, that day included (App Group: a
+    // reinstall resets it).
     private(set) var protectedSince: Date?
     // The Screen Time lock works: the monitor runs and its extension started an interval (at the
     // start or at midnight) within the last 26 hours. Build 87: "monitor: started", but iOS never ran
@@ -69,6 +70,8 @@ final class Protection {
     @ObservationIgnored private var authorizationUpdates: AnyCancellable?
     @ObservationIgnored private var loggedState: String?
     @ObservationIgnored private var loggedMonitorState: String?
+    // Set on every foreground: the streak's line is logged once the status is known.
+    @ObservationIgnored private var isStreakLogDue = false
 
     // Tokens are opaque: only their counts can be checked.
     var hasOneApp: Bool { selection.applicationTokens.count == 1 }
@@ -135,6 +138,7 @@ final class Protection {
     // On every foreground: Screen Time access can be turned off in Settings meanwhile, and the
     // monitor may have run.
     func refresh() {
+        isStreakLogDue = true
         update(AuthorizationCenter.shared.authorizationStatus)
     }
 
@@ -148,7 +152,7 @@ final class Protection {
             HomeLog.write("protection: Screen Time request failed: \(error)")
         }
         isRequestingAuthorization = false
-        refresh()
+        update(AuthorizationCenter.shared.authorizationStatus)
     }
 
     func save(_ newSelection: FamilyActivitySelection) {
@@ -201,7 +205,7 @@ final class Protection {
         updateShieldState()
     }
 
-    // Full days protected so far.
+    // Days protected so far, the day protection turned on included.
     var streakDays: Int {
         Streak.days(since: protectedSince, now: .now, calendar: .current)
     }
@@ -290,23 +294,51 @@ final class Protection {
         updateStreak()
     }
 
-    // The streak runs while protection is on. It resets when protection is off at any look (stopped,
-    // Screen Time access turned off, Instagram no longer selected): when that happened isn't known.
+    // The streak runs while protection is on and resets only when protection definitely ended (owner,
+    // 2026-11-09). Build 87 reset it at launch: Screen Time still said "not determined" after the 2 s
+    // settle (17:48:23, "off" since access was approved once), then "approved" 3.5 minutes later.
     private func updateStreak() {
-        switch status {
-        case .checking:
-            return
-        case .on:
-            guard protectedSince == nil else { return }
+        guard status != .checking else { return }
+        if status == .on, protectedSince == nil {
             protectedSince = .now
             Self.defaults?.set(protectedSince, forKey: Self.protectedSinceKey)
             HomeLog.write("streak: counting from now")
-        case .notSetUp, .off, .stopped, .noEntitlement:
-            guard protectedSince != nil else { return }
-            HomeLog.write("streak: reset after \(streakDays) day(s) (protection \(status.rawValue))")
+        } else if status != .on, protectedSince != nil, let reason = streakResetReason {
+            HomeLog.write("streak: reset after \(streakDays) day(s): \(reason)")
             protectedSince = nil
             Self.defaults?.removeObject(forKey: Self.protectedSinceKey)
         }
+        if isStreakLogDue {
+            isStreakLogDue = false
+            HomeLog.write(streakLine)
+        }
+    }
+
+    // Nil while the state can still change by itself: Screen Time "not determined" (at launch for
+    // minutes, build 87; revoking access in Settings reads the same, build 67), or an entitlement known
+    // only from the App Group's cache.
+    private var streakResetReason: String? {
+        switch status {
+        case .stopped:
+            "protection stopped"
+        case .off:
+            authorization == .denied ? "Screen Time access denied" : nil
+        case .notSetUp:
+            authorization == .approved ? "Instagram is no longer the one selected app (\(selection.applicationTokens.count) app(s), "
+                + "\(selection.categoryTokens.count) categories)" : nil
+        case .noEntitlement:
+            Purchases.shared.hasStoreKitAnswer ? "no entitlement, StoreKit's answer (expected in TestFlight once a sandbox subscription runs out)" : nil
+        case .on, .checking:
+            nil
+        }
+    }
+
+    private var streakLine: String {
+        guard let protectedSince else { return "streak: not counting (protection \(status.rawValue))" }
+        let since = protectedSince.formatted(.dateTime.year().month().day().hour().minute().second())
+        return status == .on
+            ? "streak: \(streakDays) day(s) since \(since)"
+            : "streak: not counting (protection \(status.rawValue)), \(streakDays) day(s) kept since \(since)"
     }
 
     // On every foreground too: the monitor may have shielded Instagram meanwhile.

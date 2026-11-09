@@ -111,7 +111,7 @@ Selector rules (critical — the app is worldwide):
 ### 2.5b Deleting Unreel — accepted loophole, made costly (decided)
 - iOS cannot block deleting only our app (under `.individual` Apple guarantees the authorized app is always deletable, and deletion removes our restrictions). We do NOT use the global "Deleting Apps: Don't Allow" restriction — the owner decided not to restrict other apps.
 - Instead make leaving costly:
-  - **Streak**: "days protected" counter on the main screen (stored on device only, App Group). A day counts when protection was on all day. It resets when protection is stopped or the app is reinstalled.
+  - **Streak**: "days protected" counter on the main screen (stored on device only, App Group). The day protection turns on counts as day 1, and each calendar day after it adds one (owner, 2026-11-09). It resets when protection definitely ends (the user's stop, Screen Time denied, Instagram no longer the one selected app, no entitlement in StoreKit's own answer) or the app is reinstalled; a status that is still settling (Screen Time "not determined", a cached entitlement) never resets it.
   - Stopping protection from inside the app = the 48h cool-off; while counting down the app works normally and on every open asks "Still want to stop? You'll lose your N-day streak" with a prominent "Keep protection" button.
   - Deleting the app loses the streak, stats and settings (nothing in iCloud). Re-setup after reinstall goes through the full onboarding again (pause + Screen Time + redirect check; no habit questions in v1, owner 2026-11-05) — no "quick restore".
 - Never shame or guilt-trip in copy; state facts ("Your 23-day streak will reset").
