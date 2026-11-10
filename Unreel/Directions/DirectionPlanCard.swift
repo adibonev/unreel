@@ -25,16 +25,27 @@ struct DirectionPlanCard: View {
                         .foregroundStyle(isSelected ? theme.mark : theme.secondary)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: theme.space / 2) {
-                        // Name and badge on one line, the badge under the name at accessibility sizes (run
-                        // 42892287362: Bulgarian broke "Годишен" mid-word beside "Най-изгоден", and the badge
-                        // wrapped inside its capsule). Run 42903295878 tried ViewThatFits: inside the row it
-                        // stacked English even on the Pro Max.
-                        let nameLayout = dynamicTypeSize.isAccessibilitySize
-                            ? AnyLayout(VStackLayout(alignment: .leading, spacing: theme.space / 2))
-                            : AnyLayout(HStackLayout(spacing: theme.space))
-                        nameLayout {
-                            name()
-                            badge()
+                        // Name and badge on one line when they fit, else the badge under the name; always
+                        // under it at accessibility sizes. Run 42892287362: Bulgarian broke "Годишен" mid-word
+                        // beside "Най-изгоден". Run 42903295878: ViewThatFits stacked English even on the Pro
+                        // Max, as the row gave this text too little width; it now gets the width first
+                        // (layoutPriority below). Run 42906406223: one line alone broke "Годи/шен" on the SE.
+                        if dynamicTypeSize.isAccessibilitySize {
+                            VStack(alignment: .leading, spacing: theme.space / 2) {
+                                name()
+                                badge()
+                            }
+                        } else {
+                            ViewThatFits(in: .horizontal) {
+                                HStack(spacing: theme.space) {
+                                    name()
+                                    badge()
+                                }
+                                VStack(alignment: .leading, spacing: theme.space / 2) {
+                                    name()
+                                    badge()
+                                }
+                            }
                         }
                         if plan == .lifetime {
                             Text("One payment, yours forever")
