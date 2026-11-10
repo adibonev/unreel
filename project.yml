@@ -170,6 +170,9 @@ targets:
       - path: Fixtures
         type: folder
         buildPhase: resources
+      # The screenshot tests' trial-ended paywall runs a local StoreKit session on it (SKTestSession).
+      - path: Unreel.storekit
+        buildPhase: resources
     dependencies:
       - target: Unreel
     settings:

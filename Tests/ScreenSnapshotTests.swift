@@ -1,3 +1,4 @@
+import StoreKitTest
 import SwiftUI
 import UIKit
 import XCTest
@@ -9,7 +10,12 @@ import XCTest
 // Each screen is drawn full screen in its own window on the simulator the workflow picked, so the safe
 // areas and the size are that phone's. Light and dark, default and a large text size; the language is
 // the run's (`xcodebuild -testLanguage`, also in SNAPSHOT_LANG for the file names). Nothing is compared:
-// the PNGs are the output.
+// the PNGs are the output, named <screen>[-<state>][-p<page>]__<lang>-<variant>.png.
+//
+// States the simulator can't reach (no Screen Time; the 48 hours run on uptime) are set through two
+// DEBUG-only seams, Protection.setSnapshotState and PendingChanges.setForSnapshots; the PIN lock and the
+// ended trial go through the app's own rules (PINLock, a local StoreKit session). Each test puts back
+// what it changed.
 @MainActor
 final class ScreenSnapshotTests: XCTestCase {
     private struct Variant {
@@ -23,6 +29,9 @@ final class ScreenSnapshotTests: XCTestCase {
         Variant(name: "dark", style: .dark, typeSize: .large),
         Variant(name: "light-xxxl", style: .light, typeSize: .accessibility2),
     ]
+
+    // Full length: at most this many pictures per variant (the largest text size is the longest).
+    private static let maxPages = 15
 
     private var outputDirectory: URL!
     private var language = "en"
@@ -44,33 +53,137 @@ final class ScreenSnapshotTests: XCTestCase {
         }
     }
 
-    func testIntroScreens() throws {
+    func testIntroScreens() async throws {
         for screen in IntroScreen.allCases {
-            try snapshot("intro-\(screen)") { IntroPage(screen: screen) }
+            try await snapshot("intro-\(screen)") { IntroPage(screen: screen) }
         }
     }
 
-    func testPaywall() throws {
-        try snapshot("paywall") { PaywallView() }
+    func testPaywall() async throws {
+        try await snapshot("paywall", fullLength: true) { PaywallView() }
     }
 
-    func testPINChoose() throws {
-        try snapshot("pin-choose") { PINEntryView(purpose: .choose) }
+    func testPINChoose() async throws {
+        try await snapshot("pin-choose") { PINEntryView(purpose: .choose) }
     }
 
-    func testUnreelTab() throws {
+    func testUnreelTab() async throws {
         let store = try appStore
-        try snapshot("unreel-tab") { UnreelView(store: store) }
+        try await snapshot("unreel-tab") { UnreelView(store: store) }
     }
 
-    func testHowUnreelWorks() throws {
-        try snapshot("how-unreel-works") { HowUnreelWorksView() }
+    func testHowUnreelWorks() async throws {
+        try await snapshot("how-unreel-works") { HowUnreelWorksView() }
+    }
+
+    // MARK: - States
+
+    // Protection on with a 7, 30 and 100-day streak (the day it turned on is day 1). The longer ones only
+    // change the hero, so only the 7-day one is shot at full length.
+    func testUnreelTabStreaks() async throws {
+        let store = try appStore
+        defer { Protection.shared.setSnapshotState(status: nil, protectedSince: nil) }
+        for days in [7, 30, 100] {
+            Protection.shared.setSnapshotState(status: .on, protectedSince: Self.streakStart(days: days))
+            XCTAssertEqual(Protection.shared.streakDays, days)
+            try await snapshot("unreel-tab-on-\(days)d", fullLength: days == 7) { UnreelView(store: store) }
+        }
+    }
+
+    // A less strict change waiting its 48 hours without the PIN: about 47 hours left, and about 5 minutes.
+    func testUnreelTabPending() async throws {
+        let store = try appStore
+        defer {
+            PendingChanges.shared.setForSnapshots(nil)
+            Protection.shared.setSnapshotState(status: nil, protectedSince: nil)
+        }
+        Protection.shared.setSnapshotState(status: .on, protectedSince: Self.streakStart(days: 7))
+        for (name, elapsed) in [("47h", 3_600.0), ("5min", PendingChanges.delay - 300)] {
+            PendingChanges.shared.setForSnapshots([Self.pending(.turnOn(.reelsInDMs), elapsed: elapsed)])
+            try await snapshot("unreel-tab-pending-\(name)", fullLength: true) { UnreelView(store: store) }
+        }
+    }
+
+    // "Stop protection" without the PIN: the pill says "Stopping in …" for about 47 hours.
+    func testUnreelTabStopping() async throws {
+        let store = try appStore
+        defer {
+            PendingChanges.shared.setForSnapshots(nil)
+            Protection.shared.setSnapshotState(status: nil, protectedSince: nil)
+        }
+        Protection.shared.setSnapshotState(status: .on, protectedSince: Self.streakStart(days: 7))
+        PendingChanges.shared.setForSnapshots([Self.pending(.stopProtection, elapsed: 3_600)])
+        try await snapshot("unreel-tab-stopping", fullLength: true) { UnreelView(store: store) }
+    }
+
+    // 5 wrong PINs: the keypad is off for an hour, with its countdown. Through PINLock's own rules; the
+    // PIN is removed again afterwards.
+    func testPINLocked() async throws {
+        let pinLock = PINLock.shared
+        guard !pinLock.isSet else {
+            throw XCTSkip("A PIN is already set in this simulator; not touching it.")
+        }
+        await pinLock.set("2580")
+        defer { pinLock.remove() }
+        for _ in 0..<PINRecord.maxAttempts {
+            _ = await pinLock.check("0000")
+        }
+        XCTAssertNotNil(pinLock.record?.lockRemaining(at: TrustedClock.shared.reading), "PIN entry isn't locked")
+        try await snapshot("pin-locked") { PINEntryView(purpose: .allow(.stopProtection)) }
+    }
+
+    // A trial that ended without a purchase, the real way: a local StoreKit session (Unreel.storekit, in
+    // the test bundle) buys the yearly trial and expires it. Purchases then shows its one-time notice,
+    // and the trial is used, so the button offers the plan without one.
+    func testPaywallTrialEnded() async throws {
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "Unreel", withExtension: "storekit"))
+        let session = try SKTestSession(contentsOf: url)
+        session.disableDialogs = true
+        session.clearTransactions()
+        defer {
+            session.clearTransactions()
+            Purchases.shared.dismissEndedNotice()
+        }
+        try await session.buyProduct(identifier: ProductID.yearly)
+        try await waitForEntitlement(true)
+        try session.expireSubscription(productIdentifier: ProductID.yearly)
+        try await waitForEntitlement(false)
+        XCTAssertTrue(Purchases.shared.isEndedNoticeShown, "No ended notice after the trial expired")
+        try await snapshot("paywall-trial-ended", fullLength: true) { PaywallView() }
+    }
+
+    // MARK: - States: helpers
+
+    private static func streakStart(days: Int) -> Date {
+        Calendar.current.date(byAdding: .day, value: -(days - 1), to: .now) ?? .now
+    }
+
+    // Started `elapsed` seconds ago by the uptime clock, the 48 hours' own.
+    private static func pending(_ change: LessStrictChange, elapsed: TimeInterval) -> PendingChanges.Pending {
+        let start = ClockReading(uptime: TrustedClock.uptime - elapsed, server: nil)
+        return PendingChanges.Pending(change: change, countdown: TrustedCountdown(duration: PendingChanges.delay, at: start))
+    }
+
+    // StoreKit's local session can take a moment to show a change in the current entitlements.
+    private func waitForEntitlement(_ entitled: Bool) async throws {
+        for _ in 0..<20 {
+            await Purchases.shared.refresh("snapshot test")
+            if Purchases.shared.isEntitled == entitled {
+                return
+            }
+            try await Task.sleep(for: .milliseconds(250))
+        }
+        XCTFail("The entitlement never became \(entitled)")
     }
 
     // MARK: - Drawing
 
-    private func snapshot<Content: View>(_ name: String, @ViewBuilder _ content: () -> Content) throws {
+    // Every variant's window stays until the screen is done: an alert on one (the trial-ended notice)
+    // must not be dismissed by tearing its window down before the next variant is drawn.
+    private func snapshot<Content: View>(_ name: String, fullLength: Bool = false,
+                                         @ViewBuilder _ content: () -> Content) async throws {
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
+        var windows: [UIWindow] = []
         for variant in Self.variants {
             let host = UIHostingController(rootView: content().environment(\.dynamicTypeSize, variant.typeSize))
             let window = UIWindow(windowScene: scene)
@@ -78,24 +191,64 @@ final class ScreenSnapshotTests: XCTestCase {
             window.overrideUserInterfaceStyle = variant.style
             window.rootViewController = host
             window.makeKeyAndVisible()
+            windows.append(window)
 
             // Lets SwiftUI lay out, load images and finish entrance animations.
-            RunLoop.main.run(until: Date(timeIntervalSinceNow: 1.5))
+            try await Task.sleep(for: .seconds(1.5))
+            try save(window, name, variant)
 
-            let renderer = UIGraphicsImageRenderer(bounds: window.bounds)
-            let image = renderer.image { _ in
-                window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+            if fullLength, let scrollView = Self.mainScrollView(in: host.view) {
+                try await savePages(window, scrollView, name, variant)
             }
             window.isHidden = true
-
-            let data = try XCTUnwrap(image.pngData())
-            let file = outputDirectory.appendingPathComponent("\(name)__\(language)-\(variant.name).png")
-            try data.write(to: file)
-
-            let attachment = XCTAttachment(image: image)
-            attachment.name = "\(name)__\(language)-\(variant.name)"
-            attachment.lifetime = .keepAlways
-            add(attachment)
         }
+        withExtendedLifetime(windows) {}
+    }
+
+    // One screen further each time (with a little overlap), the last one at the very bottom.
+    private func savePages(_ window: UIWindow, _ scrollView: UIScrollView, _ name: String, _ variant: Variant) async throws {
+        var page = 2
+        while page <= Self.maxPages {
+            let inset = scrollView.adjustedContentInset
+            let bottom = scrollView.contentSize.height + inset.bottom - scrollView.bounds.height
+            let offset = scrollView.contentOffset.y
+            guard bottom - offset > 1 else { return }
+            let visible = scrollView.bounds.height - inset.top - inset.bottom
+            let next = min(offset + max(visible - 48, 100), bottom)
+            scrollView.setContentOffset(CGPoint(x: scrollView.contentOffset.x, y: next), animated: false)
+            // The large title collapses and SwiftUI lays out what scrolled in.
+            try await Task.sleep(for: .milliseconds(500))
+            try save(window, "\(name)-p\(page)", variant)
+            page += 1
+        }
+    }
+
+    // SwiftUI's ScrollView is a UIScrollView underneath; the page's own one is the tallest.
+    private static func mainScrollView(in view: UIView) -> UIScrollView? {
+        var scrollViews: [UIScrollView] = []
+        var queue = [view]
+        while let next = queue.popLast() {
+            if let scrollView = next as? UIScrollView {
+                scrollViews.append(scrollView)
+            }
+            queue.append(contentsOf: next.subviews)
+        }
+        return scrollViews.max { $0.contentSize.height < $1.contentSize.height }
+    }
+
+    private func save(_ window: UIWindow, _ name: String, _ variant: Variant) throws {
+        let renderer = UIGraphicsImageRenderer(bounds: window.bounds)
+        let image = renderer.image { _ in
+            window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        }
+
+        let data = try XCTUnwrap(image.pngData())
+        let file = outputDirectory.appendingPathComponent("\(name)__\(language)-\(variant.name).png")
+        try data.write(to: file)
+
+        let attachment = XCTAttachment(image: image)
+        attachment.name = "\(name)__\(language)-\(variant.name)"
+        attachment.lifetime = .keepAlways
+        add(attachment)
     }
 }

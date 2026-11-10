@@ -115,6 +115,27 @@ final class PendingChanges {
         }
     }
 
+    #if DEBUG
+    // Screenshot tests only (Tests/ScreenSnapshotTests.swift). Debug builds only: TestFlight archives
+    // Release, so testers never get it. Waiting changes at any point of their 48 hours (each with a real
+    // TrustedCountdown), in memory; nil puts the real list back and saves it, in case the minute's
+    // update saved the test's list meanwhile.
+    @ObservationIgnored private var beforeSnapshot: [Pending]?
+
+    func setForSnapshots(_ pending: [Pending]?) {
+        if let pending {
+            if beforeSnapshot == nil {
+                beforeSnapshot = all
+            }
+            all = pending
+        } else if let beforeSnapshot {
+            all = beforeSnapshot
+            self.beforeSnapshot = nil
+            save()
+        }
+    }
+    #endif
+
     // Debug tool (until Phase 7): Reset onboarding starts over like a fresh install.
     func cancelAll() {
         guard !all.isEmpty else { return }
