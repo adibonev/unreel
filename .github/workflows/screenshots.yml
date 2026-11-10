@@ -1,11 +1,23 @@
 name: Screenshots
 
-# D0 of the design plan: PNGs of every screen (Tests/ScreenSnapshotTests.swift) on a small and a large
-# iPhone, in English and Bulgarian, plus one contact sheet per screen. Download with
-# `gh run download <run id>`, or from the `screenshots` branch (publish job). By hand, or when the app's UI or the tests change on a design branch
-# (macOS minutes cost money, so never on main and never for the TestFlight build).
+# D0 of the design plan: PNGs of every screen (Tests/ScreenSnapshotTests.swift), plus one contact sheet per
+# screen. Download with `gh run download <run id>`, or from the `screenshots` branch (publish job). By hand,
+# or when the app's UI or the tests change on a design branch (macOS minutes cost money, so never on main
+# and never for the TestFlight build). Pushes and a plain run are cheap (owner, 2026-11-10): the iPhone SE,
+# English, light and dark at the default text size. "full" adds the Pro Max, Bulgarian and the largest
+# text size; "only" draws just the screens whose names contain it, e.g.
+#   gh workflow run screenshots.yml --ref design/d2-directions -f full=true -f only=d2-B2-paywall
 on:
   workflow_dispatch:
+    inputs:
+      full:
+        description: "Both phones, English and Bulgarian, and the largest text size"
+        type: boolean
+        default: false
+      only:
+        description: "Only the screens whose names contain this (e.g. d2-B2); empty for all"
+        type: string
+        default: ""
   push:
     branches: ["design/**"]
     paths:
@@ -21,7 +33,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        phone: ["iPhone SE", "Pro Max"]
+        # Pushes have no inputs, so they get the cheap run too.
+        phone: ${{ fromJSON(inputs.full && '["iPhone SE", "Pro Max"]' || '["iPhone SE"]') }}
     steps:
       - uses: actions/checkout@v4
 
@@ -63,13 +76,19 @@ jobs:
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tail -n 50
 
-      - name: Screenshots (en, bg)
+      - name: Screenshots
+        env:
+          FULL: ${{ inputs.full && 'true' || 'false' }}
+          ONLY: ${{ inputs.only }}
         run: |
           set -o pipefail
-          for PAIR in en:US bg:BG; do
+          if [ "$FULL" = "true" ]; then PAIRS="en:US bg:BG"; else PAIRS="en:US"; fi
+          echo "full: $FULL, only: '${ONLY}', languages: $PAIRS"
+          for PAIR in $PAIRS; do
             LANG_CODE=${PAIR%%:*}
             REGION=${PAIR##*:}
             TEST_RUNNER_SNAPSHOT_DIR="$PWD/shots/raw" TEST_RUNNER_SNAPSHOT_LANG="$LANG_CODE" \
+            TEST_RUNNER_SNAPSHOT_FULL="$FULL" TEST_RUNNER_SNAPSHOT_ONLY="$ONLY" \
             xcodebuild test-without-building \
               -project Unreel.xcodeproj -scheme Unreel \
               -destination "platform=iOS Simulator,id=$DEVICE" \
