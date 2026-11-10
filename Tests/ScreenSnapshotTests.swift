@@ -91,6 +91,17 @@ final class ScreenSnapshotTests: XCTestCase {
         try await snapshot("how-unreel-works") { HowUnreelWorksView() }
     }
 
+    // D2 (owner, 2026-11-10): the four visual directions (Unreel/Directions, DEBUG only) of the Unreel tab
+    // with protection on and a 7-day streak, and of the paywall, at full length. contact_sheets.py also
+    // puts the directions side by side (d2-compare-*). The plans load first, so the paywalls have prices.
+    func testD2Directions() async throws {
+        await Purchases.shared.loadProducts()
+        for theme in DirectionTheme.all {
+            try await snapshot("d2-\(theme.id)-unreel", fullLength: true) { DirectionUnreelView(theme: theme) }
+            try await snapshot("d2-\(theme.id)-paywall", fullLength: true) { DirectionPaywallView(theme: theme) }
+        }
+    }
+
     // MARK: - States
 
     // Protection on with a 7, 30 and 100-day streak (the day it turned on is day 1). The longer ones only
