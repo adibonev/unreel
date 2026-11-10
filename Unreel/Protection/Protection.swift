@@ -78,24 +78,30 @@ final class Protection {
     #if DEBUG
     // Screenshot tests only (Tests/ScreenSnapshotTests.swift). Debug builds only: TestFlight archives
     // Release, so testers never get it. The simulator has no Screen Time, so the Unreel tab's protection
-    // states are set here: while set, `status` is the given one and Screen Time reads approved with
-    // Instagram selected. Nothing is saved; the monitor, the shield and the web filter aren't touched.
+    // states are set here: while set, `status` is the given one, Screen Time reads approved with
+    // Instagram selected, and the Screen Time lock reads working (no monitor runs on the simulator).
+    // Nothing is saved; the monitor, the shield and the web filter aren't touched.
     @ObservationIgnored private var snapshotStatus: Status?
-    @ObservationIgnored private var beforeSnapshot: (authorization: AuthorizationStatus, protectedSince: Date?)?
+    @ObservationIgnored private var beforeSnapshot: (authorization: AuthorizationStatus, protectedSince: Date?,
+                                                     isMonitorWorking: Bool, isCheckingMonitor: Bool)?
 
     // Nil puts the real state back.
     func setSnapshotState(status: Status?, protectedSince: Date?) {
         if let status {
             if beforeSnapshot == nil {
-                beforeSnapshot = (authorization, self.protectedSince)
+                beforeSnapshot = (authorization, self.protectedSince, isMonitorWorking, isCheckingMonitor)
             }
             snapshotStatus = status
             authorization = .approved
             self.protectedSince = protectedSince
+            isMonitorWorking = true
+            isCheckingMonitor = false
         } else if let beforeSnapshot {
             snapshotStatus = nil
             authorization = beforeSnapshot.authorization
             self.protectedSince = beforeSnapshot.protectedSince
+            isMonitorWorking = beforeSnapshot.isMonitorWorking
+            isCheckingMonitor = beforeSnapshot.isCheckingMonitor
             self.beforeSnapshot = nil
         }
     }

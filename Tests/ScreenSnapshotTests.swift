@@ -236,6 +236,9 @@ final class ScreenSnapshotTests: XCTestCase {
     }
 
     // One screen further each time (with a little overlap), the last one at the very bottom.
+    // These pictures don't show the inline title's bar as it is: drawHierarchy doesn't draw the system's
+    // blur under it, so the content under "Unreel" looks sharp here. On a device it's blurred, as on the
+    // owner's iPhone (iOS 27.2, build 88: Fixtures/logs/unreel-tab-setup-build88.png).
     private func savePages(_ window: UIWindow, _ scrollView: UIScrollView, _ name: String, _ variant: Variant) async throws {
         var page = 2
         while page <= Self.maxPages {
