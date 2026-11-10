@@ -120,6 +120,12 @@ enum FilterDebugTool {
             ) { _ in
                 topViewController()?.present(UIHostingController(rootView: PaywallView()), animated: true)
             })
+            #if DEBUG
+            // D2: the four visual directions of the Unreel tab and the paywall (Debug builds only).
+            alert.addAction(UIAlertAction(title: "Design directions (D2)", style: .default) { _ in
+                topViewController()?.present(UIHostingController(rootView: DirectionPreviewsView()), animated: true)
+            })
+            #endif
             alert.addAction(UIAlertAction(
                 title: String(localized: "Reset onboarding", comment: "Debug tool action; removed before App Store submission."),
                 style: .default

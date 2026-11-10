@@ -8,9 +8,11 @@ import XCTest
 // Runs only from .github/workflows/screenshots.yml, which sets TEST_RUNNER_SNAPSHOT_DIR (xcodebuild
 // passes it to the test as SNAPSHOT_DIR); everywhere else (filter-tests.yml) every test is skipped.
 // Each screen is drawn full screen in its own window on the simulator the workflow picked, so the safe
-// areas and the size are that phone's. Light and dark, default and a large text size; the language is
-// the run's (`xcodebuild -testLanguage`, also in SNAPSHOT_LANG for the file names). Nothing is compared:
-// the PNGs are the output, named <screen>[-<state>][-p<page>]__<lang>-<variant>.png.
+// areas and the size are that phone's. Light and dark at the default text size; with SNAPSHOT_FULL (the
+// workflow's "full" input) the largest text size too. SNAPSHOT_ONLY (its "only" input) draws just the
+// screens whose names contain it. The language is the run's (`xcodebuild -testLanguage`, also in
+// SNAPSHOT_LANG for the file names). Nothing is compared: the PNGs are the output, named
+// <screen>[-<state>][-p<page>]__<lang>-<variant>.png.
 //
 // States the simulator can't reach (no Screen Time; the 48 hours run on uptime) are set through two
 // DEBUG-only seams, Protection.setSnapshotState and PendingChanges.setForSnapshots; the PIN lock and the
@@ -24,7 +26,7 @@ final class ScreenSnapshotTests: XCTestCase {
         let typeSize: DynamicTypeSize
     }
 
-    private static let variants: [Variant] = [
+    private static let allVariants: [Variant] = [
         Variant(name: "light", style: .light, typeSize: .large),
         Variant(name: "dark", style: .dark, typeSize: .large),
         Variant(name: "light-xxxl", style: .light, typeSize: .accessibility2),
@@ -38,6 +40,13 @@ final class ScreenSnapshotTests: XCTestCase {
 
     private var outputDirectory: URL!
     private var language = "en"
+    private var isFull = false
+    private var only = ""
+
+    // The cheap default: light and dark; the full run adds the largest text size.
+    private var variants: [Variant] {
+        isFull ? Self.allVariants : Array(Self.allVariants.prefix(2))
+    }
 
     override func setUpWithError() throws {
         guard let path = ProcessInfo.processInfo.environment["SNAPSHOT_DIR"], !path.isEmpty else {
@@ -45,6 +54,8 @@ final class ScreenSnapshotTests: XCTestCase {
         }
         outputDirectory = URL(fileURLWithPath: path)
         language = ProcessInfo.processInfo.environment["SNAPSHOT_LANG"] ?? "en"
+        isFull = ProcessInfo.processInfo.environment["SNAPSHOT_FULL"] == "true"
+        only = ProcessInfo.processInfo.environment["SNAPSHOT_ONLY"] ?? ""
         try FileManager.default.createDirectory(at: outputDirectory, withIntermediateDirectories: true)
         // Before any paywall loads its plans, so every paywall gets plans, prices and trial eligibility
         // from the same place. Run 42864494825's trial-ended paywall said "Start 7-day free trial", most
@@ -91,6 +102,21 @@ final class ScreenSnapshotTests: XCTestCase {
         try await snapshot("how-unreel-works") { HowUnreelWorksView() }
     }
 
+    // D2 (owner, 2026-11-10): the four visual directions (Unreel/Directions, DEBUG only) of the Unreel tab
+    // with protection on and a 7-day streak, and of the paywall, at full length. contact_sheets.py also
+    // puts the directions side by side (d2-compare-*). The plans load first, so the paywalls have prices.
+    func testD2Directions() async throws {
+        await Purchases.shared.loadProducts()
+        for theme in DirectionTheme.all {
+            try await snapshot("d2-\(theme.id)-unreel", fullLength: true) { DirectionUnreelView(theme: theme) }
+            try await snapshot("d2-\(theme.id)-paywall", fullLength: true) { DirectionPaywallView(theme: theme) }
+        }
+        // B2's milestone glow (owner, 2026-11-10): none at 1 day, the glow at 7 and 100.
+        for days in [1, 7, 100] {
+            try await snapshot("d2-B2-unreel-\(days)d") { DirectionUnreelView(theme: .warmPaper2, streakDays: days) }
+        }
+    }
+
     // MARK: - States
 
     // Protection on with a 7, 30 and 100-day streak (the day it turned on is day 1). The longer ones only
@@ -134,6 +160,7 @@ final class ScreenSnapshotTests: XCTestCase {
     // 5 wrong PINs: the keypad is off for an hour, with its countdown. Through PINLock's own rules; the
     // PIN is removed again afterwards.
     func testPINLocked() async throws {
+        try skipUnlessWanted("pin-locked")
         let pinLock = PINLock.shared
         guard !pinLock.isSet else {
             throw XCTSkip("A PIN is already set in this simulator; not touching it.")
@@ -151,6 +178,7 @@ final class ScreenSnapshotTests: XCTestCase {
     // yearly trial and expires it. Purchases then shows its one-time notice, and the trial is used, so
     // the button offers the plan without one.
     func testPaywallTrialEnded() async throws {
+        try skipUnlessWanted("paywall-trial-ended")
         let session = try XCTUnwrap(Self.storeKitSession)
         session.clearTransactions()
         defer {
@@ -167,6 +195,18 @@ final class ScreenSnapshotTests: XCTestCase {
     }
 
     // MARK: - States: helpers
+
+    // SNAPSHOT_ONLY: only the screens whose names contain it.
+    private func isWanted(_ name: String) -> Bool {
+        only.isEmpty || name.contains(only)
+    }
+
+    // For the tests that set up a state first (a PIN, a StoreKit purchase): skip it when its screen isn't wanted.
+    private func skipUnlessWanted(_ name: String) throws {
+        guard isWanted(name) else {
+            throw XCTSkip("Not in SNAPSHOT_ONLY (\(only)).")
+        }
+    }
 
     private static func streakStart(days: Int) -> Date {
         Calendar.current.date(byAdding: .day, value: -(days - 1), to: .now) ?? .now
@@ -212,9 +252,10 @@ final class ScreenSnapshotTests: XCTestCase {
     // must not be dismissed by tearing its window down before the next variant is drawn.
     private func snapshot<Content: View>(_ name: String, fullLength: Bool = false,
                                          @ViewBuilder _ content: () -> Content) async throws {
+        guard isWanted(name) else { return }
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
         var windows: [UIWindow] = []
-        for variant in Self.variants {
+        for variant in variants {
             let host = UIHostingController(rootView: content().environment(\.dynamicTypeSize, variant.typeSize))
             let window = UIWindow(windowScene: scene)
             window.windowLevel = .alert + 1
