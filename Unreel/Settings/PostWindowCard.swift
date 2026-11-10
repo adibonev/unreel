@@ -2,7 +2,9 @@ import SwiftUI
 
 // v1 addition (owner, 2026-11-09): the real Instagram for 15 minutes, twice a day, no PIN, for what
 // instagram.com can't do (PostMode). UnreelView shows it on iOS 26+ while protection is on and Instagram
-// isn't locked. Idle: what it's for and how many are left today; running: the time left and End now.
+// isn't locked. Idle: what it's for and how many are left today (under the description, never beside it);
+// running: the time left and End now. D3: in the design system (a ThemeRow; at accessibility sizes the
+// symbol is left out so the text gets the width).
 struct PostWindowCard: View {
     @State private var isConfirming = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -17,7 +19,7 @@ struct PostWindowCard: View {
                 idle
             }
         }
-        .unreelCard()
+        .themeCard()
         .confirmationDialog(Text("Post in Instagram"), isPresented: $isConfirming, titleVisibility: .visible) {
             Button("Open Instagram") {
                 HomeLog.write("unreel tap: Open Instagram (post window)")
@@ -37,18 +39,29 @@ struct PostWindowCard: View {
             HomeLog.write("unreel tap: Post in Instagram")
             isConfirming = true
         } label: {
-            HStack(spacing: 12) {
-                header(showsCount: true)
-                Spacer(minLength: 8)
+            ThemeRow(symbol: "plus.app.fill") {
+                VStack(alignment: .leading, spacing: Theme.Space.xxs) {
+                    Text("Post in Instagram")
+                    Group {
+                        Text("Use the real app for music or Close Friends.")
+                        if isLeft {
+                            Text("\(postMode.leftToday) left today")
+                        } else {
+                            Text("Back tomorrow")
+                        }
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(Theme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+            } trailing: {
                 if isLeft {
                     Image(systemName: "chevron.right")
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(Theme.secondary)
                         .accessibilityHidden(true)
                 }
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 12)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -57,16 +70,18 @@ struct PostWindowCard: View {
 
     // The time left, read every second while the card is on screen.
     private var running: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            header(showsCount: false)
+        VStack(alignment: .leading, spacing: Theme.Space.s) {
+            ThemeRow(symbol: "plus.app.fill", title: Text("Post in Instagram"),
+                     description: Text("Use the real app for music or Close Friends."), isPadded: false)
             let layout = dynamicTypeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
-                : AnyLayout(HStackLayout(spacing: 12))
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Space.xs))
+                : AnyLayout(HStackLayout(spacing: Theme.Space.s))
             layout {
                 TimelineView(.periodic(from: .now, by: 1)) { _ in
                     let time = Duration.seconds((postMode.remaining ?? 0).rounded(.up)).formatted(.time(pattern: .minuteSecond))
                     Text("\(time) left")
-                        .font(.title3.weight(.semibold).monospacedDigit())
+                        .font(.body.weight(.semibold).monospacedDigit())
+                        .foregroundStyle(Theme.primary)
                 }
                 Spacer(minLength: 0)
                 Button {
@@ -74,42 +89,10 @@ struct PostWindowCard: View {
                     postMode.end()
                 } label: {
                     Text("End now")
-                        .font(.body.weight(.semibold))
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(SecondaryButtonStyle(isCompact: true))
             }
         }
-        .padding(14)
-    }
-
-    // The icon beside the text, above it at accessibility text sizes (like the Home feed cards); the count
-    // under the description, never beside it (Bulgarian squeezed the text into a narrow column).
-    private func header(showsCount: Bool) -> some View {
-        let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
-            : AnyLayout(HStackLayout(spacing: 12))
-        return layout {
-            IconTile(symbol: "plus.app.fill", color: .pink)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Post in Instagram")
-                    .foregroundStyle(.primary)
-                Text("Use the real app for music or Close Friends.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                if showsCount {
-                    Group {
-                        if postMode.leftToday > 0 {
-                            Text("\(postMode.leftToday) left today")
-                        } else {
-                            Text("Back tomorrow")
-                        }
-                    }
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-        }
+        .padding(Theme.Space.m)
     }
 }

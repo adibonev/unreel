@@ -5,8 +5,8 @@ name: Screenshots
 # or when the app's UI or the tests change on a design branch (macOS minutes cost money, so never on main
 # and never for the TestFlight build). Pushes and a plain run are cheap (owner, 2026-11-10): the iPhone SE,
 # English, light and dark at the default text size. "full" adds the Pro Max, Bulgarian and the largest
-# text size; "only" draws just the screens whose names contain it, e.g.
-#   gh workflow run screenshots.yml --ref design/d2-directions -f full=true -f only=d2-B2-paywall
+# text size; "only" draws just the screens whose names contain it (or any comma-separated part), e.g.
+#   gh workflow run screenshots.yml --ref design/<branch> -f full=true -f only=unreel-tab,paywall
 on:
   workflow_dispatch:
     inputs:
@@ -15,7 +15,7 @@ on:
         type: boolean
         default: false
       only:
-        description: "Only the screens whose names contain this (e.g. d2-B2); empty for all"
+        description: "Only the screens whose names contain this, or any of its comma-separated parts (e.g. unreel-tab,paywall); empty for all"
         type: string
         default: ""
   push:

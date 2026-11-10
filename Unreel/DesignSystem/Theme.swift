@@ -1,0 +1,84 @@
+import SwiftUI
+import UIKit
+
+// D3 (owner, 2026-11-10): Unreel's design system, direction B2 "Warm paper" from the D2 previews: a warm
+// off-white with white cards (a warm near-black in dark mode), one accent (#5B3FF5), SF Pro with SF Mono
+// for the streak and the section labels, the 8-point grid, two corner radii, no card outlines and no
+// gradient (it stays only in the app icon). The Unreel tab and the paywall use it; the other screens move
+// over in D4. Screens and components use these tokens, never raw values.
+enum Theme {
+    // MARK: Colors (light, dark)
+
+    static let background = Theme.color(0xF7F4EF, 0x16130F)
+    static let card = Theme.color(0xFFFFFF, 0x221E19)
+    // Hairlines between rows, the beige secondary button and neutral badges.
+    static let separator = Theme.color(0xECE6DC, 0x322C25)
+    static let primary = Theme.color(0x1F1B16, 0xF4EFE7)
+    // Secondary text and every SF Symbol (one color).
+    static let secondary = Theme.color(0x6B6359, 0xADA497)
+    // Fills: the primary button, toggles, progress. In dark mode the same hue a little lighter, so toggles
+    // reach 3:1 on the dark cards and white button text stays at 5:1.
+    static let accent = Theme.color(0x5B3FF5, 0x6A50FF)
+    // The accent as a symbol or text: checks, selection marks, the shield, the trial line.
+    static let mark = Theme.color(0x5B3FF5, 0x8E7BFF)
+    static let onAccent = Theme.color(0xFFFFFF, 0xFFFFFF)
+    // Real warnings only (owner, 2026-11-10): problems in orange; "off" and destructive actions in red.
+    // Apple's increased-contrast system orange, and a red just as dark, so text keeps 4.5:1 on the cards and
+    // the beige button (the default system orange is 2.2:1 on white).
+    static let warning = Theme.color(0xC93400, 0xFF9F0A)
+    static let danger = Theme.color(0xCA0013, 0xFF6961)
+
+    // MARK: Spacing (the 8-point grid) and radius
+
+    enum Space {
+        static let xxs: CGFloat = 4
+        static let xs: CGFloat = 8
+        static let s: CGFloat = 12
+        static let m: CGFloat = 16
+        static let l: CGFloat = 24
+        static let xl: CGFloat = 32
+        static let xxl: CGFloat = 48
+    }
+
+    enum Radius {
+        static let card: CGFloat = 16
+        // Buttons and other controls.
+        static let control: CGFloat = 12
+    }
+
+    // MARK: Type: four sizes per screen (titles, body, footnote, the streak), SF Mono for the streak and labels
+
+    static let title = Font.title.bold()
+    static let sectionLabel = Font.system(.footnote, design: .monospaced, weight: .semibold)
+    static let sectionLabelTracking: CGFloat = 1.6
+    // Scaled with Dynamic Type where it's used (@ScaledMetric).
+    static let streakSize: CGFloat = 64
+
+    static func streak(size: CGFloat) -> Font {
+        .system(size: size, weight: .bold, design: .monospaced)
+    }
+
+    // MARK: Moments
+
+    // The milestone glow behind the shield: a soft accent glow at 7, 30 and 100 days, static. For now it
+    // shows on those days; the "first open on or after the milestone, gone the day after it was seen" rule
+    // comes in D5.
+    enum Glow {
+        static let milestones: Set<Int> = [7, 30, 100]
+        static let opacity = 0.45
+        // Relative to the shield's height.
+        static let size: CGFloat = 1.8
+        static let blur: CGFloat = 0.5
+    }
+
+    // The paywall's soft fade above its button, so the plans visibly scroll under it.
+    static let fadeHeight: CGFloat = 40
+
+    private static func color(_ light: UInt32, _ dark: UInt32) -> Color {
+        Color(uiColor: UIColor { traits in
+            let hex = traits.userInterfaceStyle == .dark ? dark : light
+            return UIColor(red: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
+                           blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+        })
+    }
+}

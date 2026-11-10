@@ -10,7 +10,7 @@ import XCTest
 // Each screen is drawn full screen in its own window on the simulator the workflow picked, so the safe
 // areas and the size are that phone's. Light and dark at the default text size; with SNAPSHOT_FULL (the
 // workflow's "full" input) the largest text size too. SNAPSHOT_ONLY (its "only" input) draws just the
-// screens whose names contain it. The language is the run's (`xcodebuild -testLanguage`, also in
+// screens whose names contain it, or any of its comma-separated parts. The language is the run's (`xcodebuild -testLanguage`, also in
 // SNAPSHOT_LANG for the file names). Nothing is compared: the PNGs are the output, named
 // <screen>[-<state>][-p<page>]__<lang>-<variant>.png.
 //
@@ -102,29 +102,15 @@ final class ScreenSnapshotTests: XCTestCase {
         try await snapshot("how-unreel-works") { HowUnreelWorksView() }
     }
 
-    // D2 (owner, 2026-11-10): the four visual directions (Unreel/Directions, DEBUG only) of the Unreel tab
-    // with protection on and a 7-day streak, and of the paywall, at full length. contact_sheets.py also
-    // puts the directions side by side (d2-compare-*). The plans load first, so the paywalls have prices.
-    func testD2Directions() async throws {
-        await Purchases.shared.loadProducts()
-        for theme in DirectionTheme.all {
-            try await snapshot("d2-\(theme.id)-unreel", fullLength: true) { DirectionUnreelView(theme: theme) }
-            try await snapshot("d2-\(theme.id)-paywall", fullLength: true) { DirectionPaywallView(theme: theme) }
-        }
-        // B2's milestone glow (owner, 2026-11-10): none at 1 day, the glow at 7 and 100.
-        for days in [1, 7, 100] {
-            try await snapshot("d2-B2-unreel-\(days)d") { DirectionUnreelView(theme: .warmPaper2, streakDays: days) }
-        }
-    }
-
     // MARK: - States
 
-    // Protection on with a 7, 30 and 100-day streak (the day it turned on is day 1). The longer ones only
-    // change the hero, so only the 7-day one is shot at full length.
+    // Protection on with a 1, 7, 30 and 100-day streak (the day it turned on is day 1): the milestone glow
+    // shows at 7, 30 and 100, not at 1. The others only change the hero, so only the 7-day one is shot at
+    // full length.
     func testUnreelTabStreaks() async throws {
         let store = try appStore
         defer { Protection.shared.setSnapshotState(status: nil, protectedSince: nil) }
-        for days in [7, 30, 100] {
+        for days in [1, 7, 30, 100] {
             Protection.shared.setSnapshotState(status: .on, protectedSince: Self.streakStart(days: days))
             XCTAssertEqual(Protection.shared.streakDays, days)
             try await snapshot("unreel-tab-on-\(days)d", fullLength: days == 7) { UnreelView(store: store) }
@@ -196,9 +182,11 @@ final class ScreenSnapshotTests: XCTestCase {
 
     // MARK: - States: helpers
 
-    // SNAPSHOT_ONLY: only the screens whose names contain it.
+    // SNAPSHOT_ONLY: only the screens whose names contain it, or any of its comma-separated parts
+    // ("unreel-tab,paywall").
     private func isWanted(_ name: String) -> Bool {
-        only.isEmpty || name.contains(only)
+        let parts = only.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        return parts.isEmpty || parts.contains { name.contains($0) }
     }
 
     // For the tests that set up a state first (a PIN, a StoreKit purchase): skip it when its screen isn't wanted.

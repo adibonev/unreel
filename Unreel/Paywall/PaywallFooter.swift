@@ -3,7 +3,7 @@ import SwiftUI
 
 // Under the plans: a note (Ask to Buy, a failed purchase, nothing to restore), the button for the
 // selected plan, what it bills and how it renews (App Review's required terms), then Restore Purchases,
-// Terms of Use and Privacy Policy.
+// Terms of Use and Privacy Policy. D3: in the design system (the primary button, footnote terms).
 struct PaywallFooter: View {
     let plan: Plan
     @Environment(\.purchase) private var purchase
@@ -13,7 +13,7 @@ struct PaywallFooter: View {
     private var trialDays: Int? { purchases.trialDays(for: plan) }
 
     var body: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: Theme.Space.s) {
             if let notice = purchases.notice {
                 Group {
                     switch notice {
@@ -21,12 +21,13 @@ struct PaywallFooter: View {
                         Label("Waiting for approval. Unreel unlocks as soon as the purchase is approved.", systemImage: "hourglass")
                     case .failed:
                         Label("Something went wrong with the App Store. Check your internet connection and try again.", systemImage: "exclamationmark.triangle.fill")
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(Theme.warning)
                     case .nothingToRestore:
                         Label("No earlier purchase was found for this Apple Account.", systemImage: "info.circle")
                     }
                 }
                 .font(.footnote)
+                .foregroundStyle(Theme.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             }
             Button {
@@ -37,7 +38,7 @@ struct PaywallFooter: View {
                 Group {
                     if purchases.isPurchasing {
                         ProgressView()
-                            .tint(.white)
+                            .tint(Theme.onAccent)
                     } else if plan == .lifetime {
                         Text("Buy lifetime")
                     } else if let trialDays {
@@ -46,28 +47,26 @@ struct PaywallFooter: View {
                         Text("Subscribe")
                     }
                 }
-                .font(.headline)
-                .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
+            .buttonStyle(PrimaryButtonStyle())
             .disabled(product == nil || purchases.isPurchasing || purchases.isRestoring)
             if let product {
                 terms(price: product.displayPrice)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .font(.footnote)
+                    .foregroundStyle(Theme.secondary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 16) {
+                HStack(spacing: Theme.Space.m) {
                     PaywallLinks()
                 }
-                VStack(spacing: 8) {
+                VStack(spacing: Theme.Space.xs) {
                     PaywallLinks()
                 }
             }
-            .font(.caption.weight(.semibold))
+            .font(.footnote.weight(.semibold))
+            .tint(Theme.secondary)
         }
     }
 
