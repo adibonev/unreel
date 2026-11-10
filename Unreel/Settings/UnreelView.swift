@@ -319,7 +319,7 @@ struct UnreelView: View {
             VStack(spacing: 0) {
                 ForEach(Array(pending.all.enumerated()), id: \.element.id) { index, item in
                     if index > 0 {
-                        RowDivider(leading: Theme.Space.m * 2 + ringSize)
+                        RowDivider(leading: dynamicTypeSize.isAccessibilitySize ? Theme.Space.m : Theme.Space.m * 2 + ringSize)
                     }
                     waitingRow(item.change)
                 }
@@ -329,13 +329,20 @@ struct UnreelView: View {
     }
 
     // What, a ring with the share of the 48 hours that has passed, the time left (trusted, read every
-    // second) and Cancel.
+    // second) and Cancel. At accessibility sizes the ring is left out and Cancel goes under the text, so
+    // the words get the width.
     private func waitingRow(_ change: LessStrictChange) -> some View {
         TimelineView(.periodic(from: .now, by: 1)) { _ in
             let remaining = pending.remaining(change) ?? 0
-            HStack(spacing: Theme.Space.m) {
-                ProgressRing(progress: 1 - remaining / PendingChanges.delay)
-                    .frame(width: ringSize, height: ringSize)
+            let isLarge = dynamicTypeSize.isAccessibilitySize
+            let layout = isLarge
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Space.s))
+                : AnyLayout(HStackLayout(spacing: Theme.Space.m))
+            layout {
+                if !isLarge {
+                    ProgressRing(progress: 1 - remaining / PendingChanges.delay)
+                        .frame(width: ringSize, height: ringSize)
+                }
                 VStack(alignment: .leading, spacing: Theme.Space.xxs) {
                     Group {
                         switch change {
@@ -350,7 +357,9 @@ struct UnreelView: View {
                         .font(.footnote.monospacedDigit())
                         .foregroundStyle(Theme.secondary)
                 }
-                Spacer(minLength: Theme.Space.xs)
+                if !isLarge {
+                    Spacer(minLength: Theme.Space.xs)
+                }
                 Button("Cancel") {
                     tap("Cancel \(change.logName)") {
                         withAnimation(reduceMotion ? nil : .smooth) {
@@ -360,6 +369,7 @@ struct UnreelView: View {
                 }
                 .buttonStyle(SecondaryButtonStyle(isCompact: true))
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(Theme.Space.m)
         }
     }
