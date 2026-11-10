@@ -23,7 +23,8 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
 
-    private let store = BrowserStore()
+    // Not private: the screenshot tests (Tests/ScreenSnapshotTests.swift) draw the Unreel tab with it.
+    let store = BrowserStore()
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = scene as? UIWindowScene else { return }

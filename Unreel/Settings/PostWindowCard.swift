@@ -38,18 +38,8 @@ struct PostWindowCard: View {
             isConfirming = true
         } label: {
             HStack(spacing: 12) {
-                header
+                header(showsCount: true)
                 Spacer(minLength: 8)
-                Group {
-                    if isLeft {
-                        Text("\(postMode.leftToday) left today")
-                    } else {
-                        Text("Back tomorrow")
-                    }
-                }
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.trailing)
                 if isLeft {
                     Image(systemName: "chevron.right")
                         .font(.footnote.weight(.semibold))
@@ -68,7 +58,7 @@ struct PostWindowCard: View {
     // The time left, read every second while the card is on screen.
     private var running: some View {
         VStack(alignment: .leading, spacing: 12) {
-            header
+            header(showsCount: false)
             let layout = dynamicTypeSize.isAccessibilitySize
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
                 : AnyLayout(HStackLayout(spacing: 12))
@@ -92,8 +82,13 @@ struct PostWindowCard: View {
         .padding(14)
     }
 
-    private var header: some View {
-        HStack(spacing: 12) {
+    // The icon beside the text, above it at accessibility text sizes (like the Home feed cards); the count
+    // under the description, never beside it (Bulgarian squeezed the text into a narrow column).
+    private func header(showsCount: Bool) -> some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+            : AnyLayout(HStackLayout(spacing: 12))
+        return layout {
             IconTile(symbol: "plus.app.fill", color: .pink)
             VStack(alignment: .leading, spacing: 2) {
                 Text("Post in Instagram")
@@ -102,6 +97,18 @@ struct PostWindowCard: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                if showsCount {
+                    Group {
+                        if postMode.leftToday > 0 {
+                            Text("\(postMode.leftToday) left today")
+                        } else {
+                            Text("Back tomorrow")
+                        }
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                }
             }
         }
     }

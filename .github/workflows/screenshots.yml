@@ -1,0 +1,116 @@
+name: Screenshots
+
+# D0 of the design plan: PNGs of every screen (Tests/ScreenSnapshotTests.swift) on a small and a large
+# iPhone, in English and Bulgarian, plus one contact sheet per screen. Download with
+# `gh run download <run id>`, or from the `screenshots` branch (publish job). By hand, or when the app's UI or the tests change on a design branch
+# (macOS minutes cost money, so never on main and never for the TestFlight build).
+on:
+  workflow_dispatch:
+  push:
+    branches: ["design/**"]
+    paths:
+      - Unreel/**
+      - Tests/ScreenSnapshotTests.swift
+      - .github/workflows/screenshots.yml
+      - .github/scripts/contact_sheets.py
+
+jobs:
+  shots:
+    runs-on: macos-15
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        phone: ["iPhone SE", "Pro Max"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -n 1)
+          echo "Using $XCODE"
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Pick the simulator
+        run: |
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          want = sys.argv[1]
+          devices = json.load(sys.stdin)["devices"]
+          ios = [(runtime, d) for runtime, ds in devices.items() if "iOS" in runtime for d in ds
+                 if d["name"].startswith("iPhone") and want in d["name"]]
+          runtime, device = sorted(ios, key=lambda x: x[0])[-1]
+          print(device["udid"], file=sys.stdout)
+          print(device["name"], runtime, file=sys.stderr)' "${{ matrix.phone }}")
+          echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
+          xcrun simctl boot "$DEVICE" || true
+          # A clean status bar: 9:41, full battery and signal.
+          xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 \
+            --cellularBars 4 --wifiBars 3 || true
+
+      - name: Build for testing
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project Unreel.xcodeproj -scheme Unreel \
+            -destination "platform=iOS Simulator,id=$DEVICE" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tail -n 50
+
+      - name: Screenshots (en, bg)
+        run: |
+          set -o pipefail
+          for PAIR in en:US bg:BG; do
+            LANG_CODE=${PAIR%%:*}
+            REGION=${PAIR##*:}
+            TEST_RUNNER_SNAPSHOT_DIR="$PWD/shots/raw" TEST_RUNNER_SNAPSHOT_LANG="$LANG_CODE" \
+            xcodebuild test-without-building \
+              -project Unreel.xcodeproj -scheme Unreel \
+              -destination "platform=iOS Simulator,id=$DEVICE" \
+              -derivedDataPath build \
+              -only-testing:UnreelTests/ScreenSnapshotTests \
+              -testLanguage "$LANG_CODE" -testRegion "$REGION" \
+              2>&1 | tail -n 40
+          done
+          ls shots/raw | wc -l
+
+      - name: Contact sheets
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow
+          python3 .github/scripts/contact_sheets.py shots/raw shots/sheets
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-${{ matrix.phone == 'iPhone SE' && 'se' || 'promax' }}
+          path: shots
+          retention-days: 14
+
+  # Artifacts live in blob storage that Claude's sandbox can't reach, so the pictures also go to the
+  # orphan branch `screenshots` (force-pushed each run, so no history piles up): `git fetch origin
+  # screenshots`. Never merged anywhere.
+  publish:
+    needs: shots
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+      - name: Push to the screenshots branch
+        run: |
+          cd out
+          echo "Run ${{ github.run_id }}, ${{ github.ref_name }} @ ${{ github.sha }}" > README.md
+          git init -q -b screenshots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Screenshots: ${{ github.ref_name }} @ ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" screenshots
