@@ -17,15 +17,21 @@ struct PostWindowTests {
 
     @Test func twiceADay() {
         var window = PostWindow()
-        #expect(window.start(day: date(9, 10), now: date(9, 10), uptime: 1_000, calendar: calendar))
+        // #expect can't take a mutating call, so each result goes in a local first.
+        let first = window.start(day: date(9, 10), now: date(9, 10), uptime: 1_000, calendar: calendar)
+        #expect(first)
         // Not while one is open.
-        #expect(!window.start(day: date(9, 10, 5), now: date(9, 10, 5), uptime: 1_300, calendar: calendar))
-        #expect(window.start(day: date(9, 14), now: date(9, 14), uptime: 15_400, calendar: calendar))
+        let whileOpen = window.start(day: date(9, 10, 5), now: date(9, 10, 5), uptime: 1_300, calendar: calendar)
+        #expect(!whileOpen)
+        let second = window.start(day: date(9, 14), now: date(9, 14), uptime: 15_400, calendar: calendar)
+        #expect(second)
         #expect(window.used(on: date(9, 23), calendar: calendar) == 2)
-        #expect(!window.start(day: date(9, 20), now: date(9, 20), uptime: 37_000, calendar: calendar))
+        let third = window.start(day: date(9, 20), now: date(9, 20), uptime: 37_000, calendar: calendar)
+        #expect(!third)
         // The next day it's 2 again.
         #expect(window.used(on: date(10, 0, 1), calendar: calendar) == 0)
-        #expect(window.start(day: date(10, 9), now: date(10, 9), uptime: 83_000, calendar: calendar))
+        let nextDay = window.start(day: date(10, 9), now: date(10, 9), uptime: 83_000, calendar: calendar)
+        #expect(nextDay)
     }
 
     @Test func fifteenMinutesByUptime() {
