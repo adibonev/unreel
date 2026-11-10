@@ -33,6 +33,9 @@ final class ScreenSnapshotTests: XCTestCase {
     // Full length: at most this many pictures per variant (the largest text size is the longest).
     private static let maxPages = 15
 
+    // One local StoreKit session for the whole run (Unreel.storekit, copied into the test bundle).
+    private static var storeKitSession: SKTestSession?
+
     private var outputDirectory: URL!
     private var language = "en"
 
@@ -43,6 +46,17 @@ final class ScreenSnapshotTests: XCTestCase {
         outputDirectory = URL(fileURLWithPath: path)
         language = ProcessInfo.processInfo.environment["SNAPSHOT_LANG"] ?? "en"
         try FileManager.default.createDirectory(at: outputDirectory, withIntermediateDirectories: true)
+        // Before any paywall loads its plans, so every paywall gets plans, prices and trial eligibility
+        // from the same place. Run 42864494825's trial-ended paywall said "Start 7-day free trial", most
+        // likely because the plain paywall had loaded the plans from Apple's sandbox before the session
+        // existed, and the trial was used only in the session.
+        if Self.storeKitSession == nil {
+            let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "Unreel", withExtension: "storekit"))
+            let session = try SKTestSession(contentsOf: url)
+            session.disableDialogs = true
+            session.clearTransactions()
+            Self.storeKitSession = session
+        }
     }
 
     // The app's own store (the test runs inside the app), so no second BrowserStore with its side effects.
@@ -61,6 +75,7 @@ final class ScreenSnapshotTests: XCTestCase {
 
     func testPaywall() async throws {
         try await snapshot("paywall", fullLength: true) { PaywallView() }
+        try await saveStoreKitState("paywall")
     }
 
     func testPINChoose() async throws {
@@ -132,13 +147,11 @@ final class ScreenSnapshotTests: XCTestCase {
         try await snapshot("pin-locked") { PINEntryView(purpose: .allow(.stopProtection)) }
     }
 
-    // A trial that ended without a purchase, the real way: a local StoreKit session (Unreel.storekit, in
-    // the test bundle) buys the yearly trial and expires it. Purchases then shows its one-time notice,
-    // and the trial is used, so the button offers the plan without one.
+    // A trial that ended without a purchase, the real way: the run's local StoreKit session buys the
+    // yearly trial and expires it. Purchases then shows its one-time notice, and the trial is used, so
+    // the button offers the plan without one.
     func testPaywallTrialEnded() async throws {
-        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "Unreel", withExtension: "storekit"))
-        let session = try SKTestSession(contentsOf: url)
-        session.disableDialogs = true
+        let session = try XCTUnwrap(Self.storeKitSession)
         session.clearTransactions()
         defer {
             session.clearTransactions()
@@ -150,6 +163,7 @@ final class ScreenSnapshotTests: XCTestCase {
         try await waitForEntitlement(false)
         XCTAssertTrue(Purchases.shared.isEndedNoticeShown, "No ended notice after the trial expired")
         try await snapshot("paywall-trial-ended", fullLength: true) { PaywallView() }
+        try await saveStoreKitState("paywall-trial-ended")
     }
 
     // MARK: - States: helpers
@@ -162,6 +176,22 @@ final class ScreenSnapshotTests: XCTestCase {
     private static func pending(_ change: LessStrictChange, elapsed: TimeInterval) -> PendingChanges.Pending {
         let start = ClockReading(uptime: TrustedClock.uptime - elapsed, server: nil)
         return PendingChanges.Pending(change: change, countdown: TrustedCountdown(duration: PendingChanges.delay, at: start))
+    }
+
+    // What StoreKit said when the paywall was drawn, next to its pictures (<screen>__<lang>-storekit.txt;
+    // the contact sheets take only PNGs): the trial wording depends on it.
+    private func saveStoreKitState(_ name: String) async throws {
+        let purchases = Purchases.shared
+        let askedAgain = await purchases.products[ProductID.yearly]?.subscription?.isEligibleForIntroOffer
+        let lines = [
+            "isTrialEligible (what the paywall uses): " + (purchases.isTrialEligible.map { "\($0)" } ?? "nil (not known)"),
+            "isEligibleForIntroOffer asked again now: " + (askedAgain.map { "\($0)" } ?? "no yearly product"),
+            "trialDays(for: .yearly): " + (purchases.trialDays(for: .yearly).map { "\($0)" } ?? "nil"),
+            "entitlement: " + (purchases.entitlement?.logDescription ?? "unknown") + ", ended notice: \(purchases.isEndedNoticeShown)",
+            "products loaded: \(purchases.products.count) of \(ProductID.all.count)",
+        ]
+        let file = outputDirectory.appendingPathComponent("\(name)__\(language)-storekit.txt")
+        try (lines.joined(separator: "\n") + "\n").write(to: file, atomically: true, encoding: .utf8)
     }
 
     // StoreKit's local session can take a moment to show a change in the current entitlements.
