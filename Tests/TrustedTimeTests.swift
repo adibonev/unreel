@@ -50,7 +50,7 @@ struct TrustedCountdownTests {
     }
 }
 
-// Phase 5b: the streak counts full calendar days of protection, with injected dates.
+// Phase 5b, owner 2026-11-09: the day protection turns on is day 1, with injected dates.
 struct StreakTests {
     private let calendar: Calendar = {
         var calendar = Calendar(identifier: .gregorian)
@@ -62,28 +62,33 @@ struct StreakTests {
         calendar.date(from: DateComponents(year: 2026, month: month, day: day, hour: hour, minute: minute))!
     }
 
-    @Test func countsOnlyFullDays() {
+    @Test func startDayCountsAsDayOne() {
         let start = date(3, 11, 15)
         #expect(Streak.days(since: nil, now: date(10, 11, 12), calendar: calendar) == 0)
-        // The day protection started isn't a full day; the next one counts once it's over.
-        #expect(Streak.days(since: start, now: date(4, 11, 23, 59), calendar: calendar) == 0)
-        #expect(Streak.days(since: start, now: date(5, 11, 0, 1), calendar: calendar) == 1)
-        #expect(Streak.days(since: start, now: date(5, 11, 23), calendar: calendar) == 1)
+        #expect(Streak.days(since: start, now: start, calendar: calendar) == 1)
+        #expect(Streak.days(since: start, now: date(3, 11, 23, 59), calendar: calendar) == 1)
+        // Yesterday's start: 2.
+        #expect(Streak.days(since: start, now: date(4, 11, 0, 1), calendar: calendar) == 2)
+        #expect(Streak.days(since: start, now: date(4, 11, 23), calendar: calendar) == 2)
         // Once per day.
-        #expect(Streak.days(since: start, now: date(8, 11, 9), calendar: calendar) == 4)
+        #expect(Streak.days(since: start, now: date(8, 11, 9), calendar: calendar) == 6)
     }
 
-    @Test func startAtMidnightCountsThatDay() {
-        #expect(Streak.days(since: date(4, 11, 0), now: date(5, 11, 0), calendar: calendar) == 1)
+    @Test func startAtMidnight() {
+        #expect(Streak.days(since: date(4, 11, 0), now: date(4, 11, 0), calendar: calendar) == 1)
+        #expect(Streak.days(since: date(4, 11, 0), now: date(5, 11, 0), calendar: calendar) == 2)
     }
 
-    // 29 March 2026 has 23 hours in Sofia.
-    @Test func daylightSavingDay() {
-        #expect(Streak.days(since: date(28, 3, 12), now: date(30, 3, 1), calendar: calendar) == 1)
+    // 29 March 2026 has 23 hours in Sofia, 25 October 25.
+    @Test func daylightSavingDays() {
+        #expect(Streak.days(since: date(28, 3, 12), now: date(30, 3, 1), calendar: calendar) == 3)
+        #expect(Streak.days(since: date(29, 3, 2), now: date(29, 3, 23), calendar: calendar) == 1)
+        #expect(Streak.days(since: date(25, 10, 0, 30), now: date(26, 10, 0, 10), calendar: calendar) == 2)
     }
 
-    // The clock set back before the start.
+    // The clock set back: earlier the same day still counts that day, a day before the start counts none.
     @Test func clockBeforeStart() {
+        #expect(Streak.days(since: date(4, 11, 12), now: date(4, 11, 9), calendar: calendar) == 1)
         #expect(Streak.days(since: date(4, 11, 12), now: date(3, 11, 12), calendar: calendar) == 0)
     }
 }

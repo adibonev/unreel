@@ -34,6 +34,9 @@ final class Purchases {
     var notice: Notice?
     // An entitlement ended: the paywall tells once how to remove the automation.
     private(set) var isEndedNoticeShown: Bool
+    // StoreKit answered this launch; until then the entitlement is the App Group's cache, which never
+    // resets the streak.
+    @ObservationIgnored private(set) var hasStoreKitAnswer = false
 
     @ObservationIgnored private var updates: Task<Void, Never>?
     @ObservationIgnored private var expiryCheck: Task<Void, Never>?
@@ -180,13 +183,21 @@ final class Purchases {
 
     private func update(_ newEntitlement: Entitlement, reason: String) {
         let old = entitlement
+        let isFirstAnswer = !hasStoreKitAnswer
+        hasStoreKitAnswer = true
         if newEntitlement != old {
             entitlement = newEntitlement
             Penalty.defaults?.set(try? JSONEncoder().encode(newEntitlement), forKey: Self.entitlementKey)
             HomeLog.write("entitlement: \(newEntitlement.logDescription) (\(reason))")
         }
         scheduleExpiryCheck()
-        guard old?.isActive != newEntitlement.isActive else { return }
+        guard old?.isActive != newEntitlement.isActive else {
+            // StoreKit confirmed the cache: protection looks again (the streak waits for this answer).
+            if isFirstAnswer {
+                Protection.shared.entitlementDidChange()
+            }
+            return
+        }
         if old?.isActive == true {
             isEndedNoticeShown = true
             Penalty.defaults?.set(true, forKey: Self.endedNoticeKey)

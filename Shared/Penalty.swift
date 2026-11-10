@@ -30,8 +30,9 @@ enum Penalty {
         repeats: true,
         warningTime: warningTime
     )
-    // Marks for up to 30 minutes of Instagram a day; the redirects use 1–3 of them.
-    static let markCount = 30
+    // Marks for up to 40 minutes of Instagram a day: two post windows (PostWindow) can use 30, the
+    // redirects 1–3. Apple documents no limit on events per activity (build 89: iOS listed all 30).
+    static let markCount = 40
     static let window: TimeInterval = 5 * 60
     // Also the log's description of the setup; a change restarts monitoring.
     static let setup = "minute marks 1–\(markCount) a day, shield at 1 min within \(Int(window / 60)) min, warning \(warningTime.second ?? 0) s before"
@@ -117,10 +118,13 @@ enum Penalty {
     }
 
     // The monitor's rule (runs in UnreelMonitor). Marks in the first minute after the count started
-    // are only recorded: thresholds already passed can fire at once then (1 min of use can't).
+    // are only recorded: thresholds already passed can fire at once then (1 min of use can't). During a
+    // post window marks are only recorded, and its end is a new count start: from then the rule applies.
     static func reached(minute: Int, at now: Date = Date()) {
         var marks = defaults?.dictionary(forKey: marksKey) as? [String: Double] ?? [:]
-        let countStartedAt = defaults?.double(forKey: countStartedAtKey) ?? 0
+        let postWindow = PostWindow.load()
+        let postWindowEnd = postWindow.endsAt <= now ? postWindow.endsAt.timeIntervalSince1970 : 0
+        let countStartedAt = max(defaults?.double(forKey: countStartedAtKey) ?? 0, postWindowEnd)
         let gap = Int(now.timeIntervalSince1970 - (marks[String(minute - 1)] ?? countStartedAt))
         marks[String(minute)] = now.timeIntervalSince1970
         defaults?.set(marks, forKey: marksKey)
@@ -128,7 +132,9 @@ enum Penalty {
         defaults?.set(lastEvent, forKey: lastEventKey)
 
         let line = "monitor: \(minute) min of Instagram today, 1 min in " + (gap < 600 ? "\(gap) s" : "\(gap / 60) min")
-        if now.timeIntervalSince1970 - countStartedAt < 60 {
+        if postWindow.remaining(atUptime: PostWindow.uptime) != nil {
+            log("monitor: minute \(minute) during post window, no shield")
+        } else if now.timeIntervalSince1970 - countStartedAt < 60 {
             log(line + " (only recorded: the count just started)")
         } else if TimeInterval(gap) <= window {
             log(line + " → shielded (\(shield(waitingForNotification: true)) app(s))")

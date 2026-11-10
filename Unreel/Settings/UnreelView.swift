@@ -3,9 +3,10 @@ import SwiftUI
 import UIKit
 
 // Phase 6a: Unreel's own screen, the tab in the middle of the tab bar (where Instagram has Reels).
-// A hero card (protection's status and the streak), then cards: Home's feed, changes waiting 48 hours,
-// the PIN toggles, the PIN, Screen Time and the Instagram selection (until Phase 6b's onboarding), and
-// Stop protection / Turn back on. The shield's debug buttons are in the debug menu.
+// A hero card (protection's status and the streak), "Post in Instagram" (iOS 26+), then cards: Home's
+// feed, changes waiting 48 hours, the PIN toggles, the PIN, Screen Time and the Instagram selection
+// (until Phase 6b's onboarding), and Stop protection / Turn back on. The shield's debug buttons are in
+// the debug menu.
 struct UnreelView: View {
     private struct PINEntry: Identifiable {
         let id = UUID()
@@ -32,6 +33,7 @@ struct UnreelView: View {
     private var pinLock: PINLock { PINLock.shared }
     private var pending: PendingChanges { PendingChanges.shared }
     private var redirect: Redirect { Redirect.shared }
+    private var hiddenToday: HiddenToday { HiddenToday.shared }
 
     // After "Stop protection": also over Instagram when the 48 hours end while Unreel is closed.
     static var stoppedText: Text {
@@ -59,6 +61,10 @@ struct UnreelView: View {
                 hero
                 if protection.status == .stopped {
                     stoppedCard
+                }
+                // While Instagram is locked, the banner says how to get it back instead.
+                if PostMode.isAvailable, protection.status == .on, !protection.isShielded {
+                    PostWindowCard()
                 }
                 homeFeedSection
                 if !pending.all.isEmpty {
@@ -135,6 +141,17 @@ struct UnreelView: View {
                     .sensoryFeedback(.increase, trigger: protection.streakDays) { old, new in new > old }
                 Text("Days protected")
                     .font(.headline)
+                if let hiddenTodayLine {
+                    hiddenTodayLine
+                        .font(.footnote)
+                        .foregroundStyle(.white.opacity(0.85))
+                        .multilineTextAlignment(.center)
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                        .minimumScaleFactor(0.8)
+                        .contentTransition(.numericText())
+                        .animation(reduceMotion ? nil : .snappy, value: [hiddenToday.counts.reels, hiddenToday.counts.suggested])
+                        .padding(.top, 6)
+                }
             }
             if let heroLine {
                 heroLine
@@ -152,13 +169,27 @@ struct UnreelView: View {
         .accessibilityElement(children: .combine)
     }
 
+    // What Unreel hid in Home's feed today (owner, 2026-11-09): only once something was, without a zero part.
+    private var hiddenTodayLine: Text? {
+        switch (hiddenToday.counts.reels, hiddenToday.counts.suggested) {
+        case (0, 0):
+            nil
+        case (let reels, 0):
+            Text("Hidden today: \(reels) Reels")
+        case (0, let suggested):
+            Text("Hidden today: \(suggested) suggested posts")
+        case (let reels, let suggested):
+            Text("Hidden today: \(reels) Reels and \(suggested) suggested posts")
+        }
+    }
+
     private var heroLine: Text? {
         switch protection.status {
         case .on:
-            if protection.streakDays == 0 {
-                return Text("Your first full day counts after midnight.")
+            if protection.streakDays <= 1 {
+                return Text("Today counts as your first day.")
             }
-            return Text("Full days in a row with protection on.")
+            return Text("Days in a row with protection on.")
         case .off:
             return Text("Unreel lost its Screen Time access. Allow it again to turn protection back on.")
         case .stopped:

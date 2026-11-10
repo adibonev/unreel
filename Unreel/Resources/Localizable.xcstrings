@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ left" : {
+      "comment" : "Unreel tab, card \"Post in Instagram\" while the real Instagram app is open: the time left, %@ is a live countdown of minutes and seconds, e.g. 12:34.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Остават %@" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Noch %@" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Quedan %@" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Encore %@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Faltam %@" } }
+      }
+    },
     "%@ per month" : {
       "comment" : "Paywall: under the yearly plan's name, its price divided by 12. %@ is a price with currency, e.g. $1.67.",
       "localizations" : {
@@ -21,6 +31,17 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%lld dias grátis" } }
       }
     },
+    "%lld left today" : {
+      "comment" : "Unreel tab, card \"Post in Instagram\": how many times the real Instagram app can still be opened today (1 or 2).",
+      "localizations" : {
+        "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Остава ти %lld за днес"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Остават ти %lld за днес"}}}}},
+        "de" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Heute noch %lld"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Heute noch %lld"}}}}},
+        "en" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%lld left today"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%lld left today"}}}}},
+        "es" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Te queda %lld hoy"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Te quedan %lld hoy"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Te quedan %lld hoy"}}}}},
+        "fr" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Encore %lld aujourd’hui"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Encore %lld aujourd’hui"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Encore %lld aujourd’hui"}}}}},
+        "pt-BR" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Resta %lld hoje"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Restam %lld hoje"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Restam %lld hoje"}}}}}
+      }
+    },
     "**Run Immediately** is selected and **Notify When Run** is off." : {
       "comment" : "Redirect test: thing to check. Bold: the Shortcuts app's own labels (as in the setup steps).",
       "localizations" : {
@@ -29,6 +50,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "**Ejecutar inmediatamente** está elegido y **Notificar al ejecutar** está desactivado." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "**Exécuter immédiatement** est choisi et **Avertir lors de l’exécution** est désactivé." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "**Executar Imediatamente** está escolhido e **Notificar ao Executar** está desativado." } }
+      }
+    },
+    "1 minute left in Instagram" : {
+      "comment" : "Notification 1 minute before the 15 minutes in the real Instagram app end: title.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Остава ти 1 минута в Instagram" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Noch 1 Minute in Instagram" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Te queda 1 minuto en Instagram" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Plus qu’une minute dans Instagram" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Falta 1 minuto no Instagram" } }
       }
     },
     "A PIN skips the wait" : {
@@ -69,6 +100,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Tras un minuto de uso, Tiempo de uso la bloquea hasta que vuelvas a poner la automatización." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Après une minute d’utilisation, Temps d’écran la verrouille jusqu’au retour de l’automatisation." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Depois de um minuto de uso, o Tempo de Uso bloqueia o app até a automação voltar." } }
+      }
+    },
+    "After that, Unreel opens instead of Instagram again." : {
+      "comment" : "Notification 1 minute before the 15 minutes in the real Instagram app end: text. Opening Instagram then brings the user to Unreel.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "След това пак ще се отваря Unreel вместо Instagram." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Danach öffnet sich wieder Unreel statt Instagram." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Después, se abrirá Unreel otra vez en lugar de Instagram." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ensuite, Unreel s’ouvrira de nouveau à la place d’Instagram." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Depois disso, o Unreel volta a abrir no lugar do Instagram." } }
       }
     },
     "All filters off" : {
@@ -113,6 +154,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "De vuelta en %@ s." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "De retour en %@ s." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "De volta em %@ s." } }
+      }
+    },
+    "Back tomorrow" : {
+      "comment" : "Unreel tab, card \"Post in Instagram\": both times for today are used; it's available again tomorrow.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Пак утре" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Morgen wieder" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Vuelve mañana" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "De retour demain" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Volta amanhã" } }
       }
     },
     "Best value" : {
@@ -273,8 +324,18 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível carregar os planos. Confira sua conexão com a internet e tente de novo." } }
       }
     },
+    "Days in a row with protection on." : {
+      "comment" : "Unreel tab, under the streak number (2 or more): what it counts. The day protection was turned on counts as the first.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Поредни дни с включена защита." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Tage am Stück mit aktivem Schutz." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Días seguidos con la protección activada." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Jours d’affilée avec la protection activée." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Dias seguidos com a proteção ativada." } }
+      }
+    },
     "Days protected" : {
-      "comment" : "Unreel tab: label under the streak number (full days in a row with protection on).",
+      "comment" : "Unreel tab: label under the streak number (days in a row with protection on; the day it was turned on is day 1).",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Дни със защита" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Geschützte Tage" } },
@@ -331,6 +392,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "OK" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "OK" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "OK" } }
+      }
+    },
+    "End now" : {
+      "comment" : "Unreel tab, card \"Post in Instagram\" while the real Instagram app is open: button that ends the 15 minutes early.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Спри сега" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Jetzt beenden" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Terminar ahora" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Terminer maintenant" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Encerrar agora" } }
       }
     },
     "Enter the PIN" : {
@@ -421,16 +492,6 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A partir de agora, o Unreel abre no lugar do Instagram. Leva cerca de um segundo." } }
       }
     },
-    "Full days in a row with protection on." : {
-      "comment" : "Unreel tab, under the streak number: what it counts.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Поредни пълни дни с включена защита." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Volle Tage am Stück mit aktivem Schutz." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Días completos seguidos con la protección activada." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Jours complets d’affilée avec la protection activée." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Dias completos seguidos com a proteção ativada." } }
-      }
-    },
     "Get started" : {
       "comment" : "Onboarding, first screen: button to begin setup.",
       "localizations" : {
@@ -489,6 +550,75 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Oculto" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Masqué" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Oculto" } }
+      }
+    },
+    "Hidden today: %lld Reels" : {
+      "comment" : "Unreel tab, small line under \"Days protected\": how many Reels Unreel hid in the Home feed today (no suggested posts hidden yet). Reels is Instagram's name, keep it in English.",
+      "localizations" : {
+        "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Днес скрихме %lld Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Днес скрихме %lld Reels"}}}}},
+        "de" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Heute ausgeblendet: %lld Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Heute ausgeblendet: %lld Reels"}}}}},
+        "en" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Hidden today: %lld Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Hidden today: %lld Reels"}}}}},
+        "es" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Hoy ocultamos %lld reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Hoy ocultamos %lld reels"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Hoy ocultamos %lld reels"}}}}},
+        "fr" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Masqué aujourd’hui : %lld Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Masqués aujourd’hui : %lld Reels"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Masqués aujourd’hui : %lld Reels"}}}}},
+        "pt-BR" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Hoje escondemos %lld Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Hoje escondemos %lld Reels"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Hoje escondemos %lld Reels"}}}}}
+      }
+    },
+    "Hidden today: %lld Reels and %lld suggested posts" : {
+      "comment" : "Unreel tab, small line under \"Days protected\": how many Reels (first number) and suggested posts (second number; posts from accounts the user doesn't follow) Unreel hid in the Home feed today. Both are at least 1. Reels is Instagram's name, keep it in English.",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {"state" : "translated", "value" : "Днес скрихме %#@reels@ и %#@suggested@"},
+          "substitutions" : {
+            "reels" : {"argNum" : 1, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reels"}}}}},
+            "suggested" : {"argNum" : 2, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg предложен пост"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg предложени поста"}}}}}
+          }
+        },
+        "de" : {
+          "stringUnit" : {"state" : "translated", "value" : "Heute ausgeblendet: %#@reels@ und %#@suggested@"},
+          "substitutions" : {
+            "reels" : {"argNum" : 1, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reels"}}}}},
+            "suggested" : {"argNum" : 2, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg vorgeschlagener Beitrag"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg vorgeschlagene Beiträge"}}}}}
+          }
+        },
+        "en" : {
+          "stringUnit" : {"state" : "translated", "value" : "Hidden today: %#@reels@ and %#@suggested@"},
+          "substitutions" : {
+            "reels" : {"argNum" : 1, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reels"}}}}},
+            "suggested" : {"argNum" : 2, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg suggested post"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg suggested posts"}}}}}
+          }
+        },
+        "es" : {
+          "stringUnit" : {"state" : "translated", "value" : "Hoy ocultamos %#@reels@ y %#@suggested@"},
+          "substitutions" : {
+            "reels" : {"argNum" : 1, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg reels"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "%arg reels"}}}}},
+            "suggested" : {"argNum" : 2, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg publicación sugerida"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg publicaciones sugeridas"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "%arg publicaciones sugeridas"}}}}}
+          }
+        },
+        "fr" : {
+          "stringUnit" : {"state" : "translated", "value" : "Masqués aujourd’hui : %#@reels@ et %#@suggested@"},
+          "substitutions" : {
+            "reels" : {"argNum" : 1, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reels"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reels"}}}}},
+            "suggested" : {"argNum" : 2, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg publication suggérée"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg publications suggérées"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "%arg publications suggérées"}}}}}
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {"state" : "translated", "value" : "Hoje escondemos %#@reels@ e %#@suggested@"},
+          "substitutions" : {
+            "reels" : {"argNum" : 1, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reel"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reels"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "%arg Reels"}}}}},
+            "suggested" : {"argNum" : 2, "formatSpecifier" : "lld", "variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%arg post sugerido"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%arg posts sugeridos"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "%arg posts sugeridos"}}}}}
+          }
+        }
+      }
+    },
+    "Hidden today: %lld suggested posts" : {
+      "comment" : "Unreel tab, small line under \"Days protected\": how many suggested posts (posts from accounts the user doesn't follow) Unreel hid in the Home feed today (no Reels hidden yet).",
+      "localizations" : {
+        "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Днес скрихме %lld предложен пост"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Днес скрихме %lld предложени поста"}}}}},
+        "de" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Heute ausgeblendet: %lld vorgeschlagener Beitrag"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Heute ausgeblendet: %lld vorgeschlagene Beiträge"}}}}},
+        "en" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Hidden today: %lld suggested post"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Hidden today: %lld suggested posts"}}}}},
+        "es" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Hoy ocultamos %lld publicación sugerida"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Hoy ocultamos %lld publicaciones sugeridas"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Hoy ocultamos %lld publicaciones sugeridas"}}}}},
+        "fr" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Masquée aujourd’hui : %lld publication suggérée"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Masquées aujourd’hui : %lld publications suggérées"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Masquées aujourd’hui : %lld publications suggérées"}}}}},
+        "pt-BR" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Hoje escondemos %lld post sugerido"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Hoje escondemos %lld posts sugeridos"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Hoje escondemos %lld posts sugeridos"}}}}}
       }
     },
     "Home" : {
@@ -589,6 +719,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram te las sigue mandando." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram continue de vous les envoyer." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram continua mandando." } }
+      }
+    },
+    "Instagram opens for 15 minutes. You can do this twice a day." : {
+      "comment" : "Unreel tab, confirmation of \"Post in Instagram\": the rule in one sentence. The real Instagram app stays open for 15 minutes; at most twice a day.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram се отваря за 15 минути. Можеш да го правиш два пъти на ден." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram öffnet sich für 15 Minuten. Das geht zweimal am Tag." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram se abre durante 15 minutos. Puedes hacerlo dos veces al día." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram s’ouvre pendant 15 minutes. Vous pouvez le faire deux fois par jour." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram abre por 15 minutos. Você pode fazer isso duas vezes por dia." } }
       }
     },
     "Instagram runs inside Unreel. You log in once and stay logged in on this iPhone." : {
@@ -958,6 +1098,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Um pagamento, seu para sempre" } }
       }
     },
+    "Open Instagram" : {
+      "comment" : "Unreel tab, confirmation of \"Post in Instagram\": button that starts the 15 minutes and opens the real Instagram app.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отвори Instagram" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram öffnen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abrir Instagram" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrir Instagram" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abrir o Instagram" } }
+      }
+    },
     "Open Unreel" : {
       "comment" : "Shortcuts action (App Intent) the Instagram automation runs; the setup steps name it.",
       "localizations" : {
@@ -1030,6 +1180,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "La gente que sigues, primero los amigos o lo más reciente." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les personnes que vous suivez, amis d’abord ou plus récents d’abord." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Quem você segue, amigos primeiro ou mais recentes primeiro." } }
+      }
+    },
+    "Post in Instagram" : {
+      "comment" : "Unreel tab: card title, and the title of its confirmation. Opens the real Instagram app for 15 minutes (twice a day) to post what the website can't.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Публикувай в Instagram" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "In Instagram posten" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Publicar en Instagram" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Publier dans Instagram" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Postar no Instagram" } }
       }
     },
     "Posting" : {
@@ -1842,6 +2002,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Isso leva 48 horas" } }
       }
     },
+    "Today counts as your first day." : {
+      "comment" : "Unreel tab, under the streak number on the day protection was turned on (the number shows 1): today already counts.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Днес е първият ти ден." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Heute zählt schon als dein erster Tag." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Hoy ya cuenta como tu primer día." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aujourd’hui compte déjà comme votre premier jour." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Hoje já conta como seu primeiro dia." } }
+      }
+    },
     "Too many wrong attempts. Try again in %@." : {
       "comment" : "PIN screen: after 5 wrong PINs the keypad is off for 1 hour. %@ is a live countdown of minutes and seconds, e.g. 59:12.",
       "localizations" : {
@@ -2013,6 +2183,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel usa Tiempo de uso solo para detectar cuándo se usa el Instagram real." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel utilise Temps d’écran uniquement pour savoir quand le vrai Instagram est utilisé." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel usa o Tempo de Uso só para perceber quando o Instagram de verdade é usado." } }
+      }
+    },
+    "Use the real app for music or Close Friends." : {
+      "comment" : "Unreel tab, card \"Post in Instagram\": one line on what it's for. The real Instagram app can add music and share with Close Friends (Instagram's feature: use Instagram's own name for it in this language; Bulgarian keeps Close Friends in English); the website can't.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Ползвай истинското приложение за музика или Close Friends." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nutze die echte App für Musik oder Enge Freunde." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Usa la app de verdad para música o Mejores amigos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Utilisez la vraie app pour la musique ou les Amis proches." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Use o app de verdade para música ou Melhores Amigos." } }
       }
     },
     "Waiting" : {
@@ -2257,7 +2437,7 @@
       }
     },
     "You'll lose your %lld-day streak." : {
-      "comment" : "Alert on every open while stopping protection waits its 48 hours: %lld is the streak, full days in a row with protection on (at least 1).",
+      "comment" : "Alert on every open while stopping protection waits its 48 hours: %lld is the streak, days in a row with protection on, the first day included (at least 1).",
       "localizations" : {
         "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Ще загубиш поредицата си от %lld ден."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Ще загубиш поредицата си от %lld дни."}}}}},
         "de" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Du verlierst deine Serie von %lld Tag."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Du verlierst deine Serie von %lld Tagen."}}}}},
@@ -2314,16 +2494,6 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu feed, con publicaciones e historias de amigos y sin reels." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre fil, avec les publications et stories de vos amis, sans Reels." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu feed, com posts e stories dos amigos e sem Reels." } }
-      }
-    },
-    "Your first full day counts after midnight." : {
-      "comment" : "Unreel tab, under the streak (0 days so far): a day counts once it has passed with protection on.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Първият ти пълен ден се брои след полунощ." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dein erster voller Tag zählt nach Mitternacht." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu primer día completo cuenta después de medianoche." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre premier jour complet compte après minuit." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu primeiro dia completo conta depois da meia-noite." } }
       }
     },
     "Your friends' posts and stories stay." : {

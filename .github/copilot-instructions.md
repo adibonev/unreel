@@ -84,7 +84,7 @@ Selector rules (critical — the app is worldwide):
 - The user creates a personal automation: App → Instagram → "Is Opened" → Run Immediately → action "Open App: Unreel" (later: our own App Intent).
 - iOS 27+: automations can be shared inside a shortcut (installed off, one toggle). iOS 17–26: manual setup with short textless video + localized captions.
 - Verification: our App Intent / app launch writes a timestamp to the App Group; onboarding asks the user to open Instagram and checks for a fresh timestamp within a few seconds. Fail clearly if the automation is missing.
-- `openAppWhenRun` is static; conditional logic (e.g. "posting mode" bypass window) needs iOS 26 `supportedModes`/`continueInForeground` — test on device before relying on it.
+- `openAppWhenRun` is static; conditional logic (e.g. "posting mode" bypass window) needs iOS 26 `supportedModes`/`continueInForeground` — test on device before relying on it. Built for post windows (owner, 2026-11-09, `docs/PLAN.md` "v1 addition: Post Mode"): iOS 26+ `[.background, .foreground(.dynamic)]`, `openAppWhenRun` kept for iOS 17–25.
 
 ### 2.4 Protection layer (Screen Time, penalty only)
 - `AuthorizationCenter.shared.requestAuthorization(for: .individual)`. Re-check `authorizationStatus` on every foreground and in extension callbacks (the publisher is unreliable). If revoked → show "Protection is off".
@@ -111,7 +111,7 @@ Selector rules (critical — the app is worldwide):
 ### 2.5b Deleting Unreel — accepted loophole, made costly (decided)
 - iOS cannot block deleting only our app (under `.individual` Apple guarantees the authorized app is always deletable, and deletion removes our restrictions). We do NOT use the global "Deleting Apps: Don't Allow" restriction — the owner decided not to restrict other apps.
 - Instead make leaving costly:
-  - **Streak**: "days protected" counter on the main screen (stored on device only, App Group). A day counts when protection was on all day. It resets when protection is stopped or the app is reinstalled.
+  - **Streak**: "days protected" counter on the main screen (stored on device only, App Group). The day protection turns on counts as day 1, and each calendar day after it adds one (owner, 2026-11-09). It resets when protection definitely ends (the user's stop, Screen Time denied, Instagram no longer the one selected app, no entitlement in StoreKit's own answer) or the app is reinstalled; a status that is still settling (Screen Time "not determined", a cached entitlement) never resets it.
   - Stopping protection from inside the app = the 48h cool-off; while counting down the app works normally and on every open asks "Still want to stop? You'll lose your N-day streak" with a prominent "Keep protection" button.
   - Deleting the app loses the streak, stats and settings (nothing in iCloud). Re-setup after reinstall goes through the full onboarding again (pause + Screen Time + redirect check; no habit questions in v1, owner 2026-11-05) — no "quick restore".
 - Never shame or guilt-trip in copy; state facts ("Your 23-day streak will reset").
@@ -172,4 +172,4 @@ UI work also uses the agent skills in `.claude/skills/` (installed 2026-11-05): 
 - Keep Instagram's ads (we're not an ad blocker) — lowers conflict with Meta.
 
 ## 7. Known limits of instagram.com mobile web (accept them)
-No voice/video calls, no Live, limited Stories interactions, no Notes, voice messages may not work, no Reels camera. Posting mode (later) lets the user open the real app for 10 minutes for such cases.
+No voice/video calls, no Live, limited Stories interactions, no Notes, voice messages may not work, no Reels camera. "Post in Instagram" (iOS 26+, owner 2026-11-09) opens the real app for 15 minutes, twice a day, for such cases.

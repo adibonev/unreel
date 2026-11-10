@@ -33,6 +33,8 @@ final class FilterTests: XCTestCase {
         var dmBadge: String?
         var cookieDialog: Bool?
         var cookiesAnswered = 0
+        // "kind id", in the order they came.
+        var feedHidden: [String] = []
 
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
             guard let body = message.body as? [String: Any] else { return }
@@ -42,6 +44,7 @@ final class FilterTests: XCTestCase {
             case "dmBadge": dmBadge = body["badge"] as? String
             case "dialog": cookieDialog = body["cookies"] as? Bool
             case "cookiesAnswered": cookiesAnswered += 1
+            case "feedHidden": feedHidden.append("\(body["kind"] as? String ?? "?") \(body["id"] as? String ?? "?")")
             default: break
             }
         }
@@ -202,6 +205,24 @@ final class FilterTests: XCTestCase {
             )
             page.close()
             XCTAssertEqual(page.recorder.cookiesAnswered, isCookieDialog ? 1 : 0, name)
+        }
+    }
+
+    // "Hidden today" (owner, 2026-11-09): each Reel and suggested post hidden in Home's feed goes to the
+    // app with its post id, once per page however many passes run; shown posts and ads never do.
+    func testFeedHidden() async throws {
+        let filters = await FilterEngine.load()
+        let cases: [(name: String, hidden: [String])] = [
+            ("home-following-top.html", ["reel De7gM1FNB4E", "reel De7gOzAvjwh"]),
+            ("home-foryou-suggested.html", ["suggested DfUdOV3DGA0"]),
+        ]
+        for (name, hidden) in cases {
+            let (html, baseURL) = try fixture(name)
+            let page = await load(html: html, baseURL: baseURL, filters: filters)
+            // Two more passes (one a second).
+            _ = try? await page.webView.callAsyncJavaScript("await new Promise(r => setTimeout(r, 2100));", contentWorld: .page)
+            page.close()
+            XCTAssertEqual(page.recorder.feedHidden.sorted(), hidden, name)
         }
     }
 
