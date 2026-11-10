@@ -6,18 +6,17 @@ import Testing
 struct HiddenDayTests {
     @Test func countsEachPostOnce() {
         var day = HiddenDay(day: "2026-11-09")
-        // #expect can't take a mutating call, so each result goes in a local first.
-        let firstReel = day.record(.reel, id: "a", today: "2026-11-09")
-        #expect(firstReel)
-        let firstSuggested = day.record(.suggested, id: "b", today: "2026-11-09")
-        #expect(firstSuggested)
-        let secondReel = day.record(.reel, id: "c", today: "2026-11-09")
-        #expect(secondReel)
+        let ok1 = day.record(.reel, id: "a", today: "2026-11-09")
+        #expect(ok1)
+        let ok2 = day.record(.suggested, id: "b", today: "2026-11-09")
+        #expect(ok2)
+        let ok3 = day.record(.reel, id: "c", today: "2026-11-09")
+        #expect(ok3)
         // A reload or a re-render sends them again.
-        let reelAgain = day.record(.reel, id: "a", today: "2026-11-09")
-        #expect(!reelAgain)
-        let suggestedAgain = day.record(.suggested, id: "b", today: "2026-11-09")
-        #expect(!suggestedAgain)
+        let ok4 = day.record(.reel, id: "a", today: "2026-11-09")
+        #expect(!ok4)
+        let ok5 = day.record(.suggested, id: "b", today: "2026-11-09")
+        #expect(!ok5)
         #expect(day.reels == 2)
         #expect(day.suggested == 1)
     }
@@ -27,8 +26,8 @@ struct HiddenDayTests {
         _ = day.record(.reel, id: "a", today: "2026-11-09")
         _ = day.record(.suggested, id: "b", today: "2026-11-09")
         // The same post on the next day counts again, on its own.
-        let nextDay = day.record(.reel, id: "a", today: "2026-11-10")
-        #expect(nextDay)
+        let ok6 = day.record(.reel, id: "a", today: "2026-11-10")
+        #expect(ok6)
         #expect(day == HiddenDay(day: "2026-11-10", reels: 1, suggested: 0, ids: ["a"]))
     }
 

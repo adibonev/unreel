@@ -27,8 +27,9 @@ final class Purchases {
     private(set) var products: [String: Product] = [:]
     private(set) var isLoadingProducts = false
     private(set) var productsFailed = false
-    // Per subscription group: false once the trial was used.
-    private(set) var isTrialEligible = true
+    // Per subscription group: false once the trial was used. Nil until StoreKit answers, and it stays nil
+    // if it doesn't (the plans didn't load): the paywall then shows no trial wording, never a guess.
+    private(set) var isTrialEligible: Bool?
     private(set) var isPurchasing = false
     private(set) var isRestoring = false
     var notice: Notice?
@@ -104,20 +105,27 @@ final class Purchases {
         }
         if let subscription = products[ProductID.yearly]?.subscription {
             isTrialEligible = await subscription.isEligibleForIntroOffer
-            HomeLog.write("paywall: trial " + (isTrialEligible ? "available" : "already used"))
+            HomeLog.write("paywall: trial " + (isTrialEligible == true ? "available" : "already used"))
         }
         isLoadingProducts = false
     }
 
-    // The free trial's length, when this plan has one and the user hasn't used it.
+    // The free trial's length, when this plan has one and the user hasn't used it. Every bit of trial
+    // wording on the paywall (button, badge, price line) comes from here.
     func trialDays(for plan: Plan) -> Int? {
-        guard isTrialEligible, let offer = products[plan.productID]?.subscription?.introductoryOffer,
-              offer.paymentMode == .freeTrial else { return nil }
-        return switch offer.period.unit {
-        case .day: offer.period.value
-        case .week: offer.period.value * 7
-        case .month: offer.period.value * 30
-        case .year: offer.period.value * 365
+        guard let offer = products[plan.productID]?.subscription?.introductoryOffer else { return nil }
+        return Self.trialDays(isEligible: isTrialEligible, isFreeTrial: offer.paymentMode == .freeTrial,
+                              unit: offer.period.unit, value: offer.period.value)
+    }
+
+    // Only when StoreKit said eligible: not known (nil) shows the plain plan, like a used trial.
+    nonisolated static func trialDays(isEligible: Bool?, isFreeTrial: Bool, unit: Product.SubscriptionPeriod.Unit, value: Int) -> Int? {
+        guard isEligible == true, isFreeTrial else { return nil }
+        return switch unit {
+        case .day: value
+        case .week: value * 7
+        case .month: value * 30
+        case .year: value * 365
         @unknown default: nil
         }
     }
