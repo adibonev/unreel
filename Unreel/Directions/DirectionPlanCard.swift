@@ -25,23 +25,17 @@ struct DirectionPlanCard: View {
                         .foregroundStyle(isSelected ? theme.mark : theme.secondary)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: theme.space / 2) {
-                        HStack(spacing: theme.space) {
-                            Group {
-                                switch plan {
-                                case .yearly: Text("Yearly")
-                                case .monthly: Text("Monthly")
-                                case .lifetime: Text("Lifetime")
-                                }
+                        // Name and badge on one line when they fit, else the badge under the name (run
+                        // 42892287362: Bulgarian broke "Годишен" mid-word beside "Най-изгоден", and the badge
+                        // wrapped inside its capsule).
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: theme.space) {
+                                name()
+                                badge()
                             }
-                            .font(.body.weight(.semibold))
-                            .foregroundStyle(theme.primary)
-                            if plan == .yearly {
-                                Text("Best value")
-                                    .font(.footnote.weight(.semibold))
-                                    .foregroundStyle(theme.primary)
-                                    .padding(.horizontal, theme.space)
-                                    .padding(.vertical, theme.space / 2)
-                                    .background(theme.separator, in: Capsule())
+                            VStack(alignment: .leading, spacing: theme.space / 2) {
+                                name()
+                                badge()
                             }
                         }
                         if plan == .lifetime {
@@ -85,6 +79,33 @@ struct DirectionPlanCard: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    private func name() -> some View {
+        Group {
+            switch plan {
+            case .yearly: Text("Yearly")
+            case .monthly: Text("Monthly")
+            case .lifetime: Text("Lifetime")
+            }
+        }
+        .font(.body.weight(.semibold))
+        .foregroundStyle(theme.primary)
+    }
+
+    // Yearly only; one line, never wrapped inside its capsule.
+    @ViewBuilder
+    private func badge() -> some View {
+        if plan == .yearly {
+            Text("Best value")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(theme.primary)
+                .lineLimit(1)
+                .fixedSize()
+                .padding(.horizontal, theme.space)
+                .padding(.vertical, theme.space / 2)
+                .background(theme.separator, in: Capsule())
+        }
     }
 }
 #endif

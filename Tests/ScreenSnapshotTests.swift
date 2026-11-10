@@ -100,6 +100,10 @@ final class ScreenSnapshotTests: XCTestCase {
             try await snapshot("d2-\(theme.id)-unreel", fullLength: true) { DirectionUnreelView(theme: theme) }
             try await snapshot("d2-\(theme.id)-paywall", fullLength: true) { DirectionPaywallView(theme: theme) }
         }
+        // B2's milestone glow (owner, 2026-11-10): none at 1 day, the glow at 7 and 100.
+        for days in [1, 7, 100] {
+            try await snapshot("d2-B2-unreel-\(days)d") { DirectionUnreelView(theme: .warmPaper2, streakDays: days) }
+        }
     }
 
     // MARK: - States

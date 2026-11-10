@@ -6,6 +6,7 @@ import SwiftUI
 // DMs off, setup all working, Post in Instagram with 2 left), drawn static, only to compare directions.
 struct DirectionUnreelView: View {
     let theme: DirectionTheme
+    var streakDays = 7
     @State private var stories = true
     @State private var reelsInDMs = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -19,7 +20,7 @@ struct DirectionUnreelView: View {
                     .font(theme.title)
                     .foregroundStyle(theme.primary)
                     .padding(.horizontal, theme.space)
-                DirectionHero(theme: theme, streakDays: 7)
+                DirectionHero(theme: theme, streakDays: streakDays)
                 postCard()
                 DirectionSection(theme: theme, title: "Home feed", footer: "Reels and suggested posts stay hidden either way.") {
                     let layout = dynamicTypeSize.isAccessibilitySize
@@ -166,9 +167,13 @@ struct DirectionUnreelView: View {
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
+    // At accessibility sizes the row drops its icon: the text and the switch need the width (run
+    // 42892287362: the description was squeezed into a narrow column).
     private func toggleRow(symbol: String, _ title: LocalizedStringKey, _ description: LocalizedStringKey, isOn: Binding<Bool>) -> some View {
         HStack(spacing: theme.space * 2) {
-            icon(symbol)
+            if !dynamicTypeSize.isAccessibilitySize {
+                icon(symbol)
+            }
             Toggle(isOn: isOn) {
                 VStack(alignment: .leading, spacing: theme.space / 2) {
                     Text(title)
@@ -196,10 +201,11 @@ struct DirectionUnreelView: View {
         .directionCard(theme)
     }
 
-    // A nil symbol is Instagram's own icon (Meta's glyph on its white tile), as in the app.
+    // A nil symbol is the Instagram row: the direction's one-color stand-in (B2), or Instagram's own icon
+    // (Meta's glyph on its white tile) as in the app.
     private func setupRow(symbol: String?, _ title: LocalizedStringKey, okLabel: LocalizedStringKey) -> some View {
         HStack(spacing: theme.space * 2) {
-            if let symbol {
+            if let symbol = symbol ?? theme.instagramSymbol {
                 icon(symbol)
             } else {
                 InstagramAppIcon(size: iconWidth)

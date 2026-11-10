@@ -13,6 +13,10 @@ struct DirectionPaywallView: View {
 
     private var purchases: Purchases { Purchases.shared }
 
+    private var fadeHeight: CGFloat {
+        theme.space * 5
+    }
+
     var body: some View {
         ScrollView {
             VStack(spacing: theme.space * 3) {
@@ -52,6 +56,8 @@ struct DirectionPaywallView: View {
             }
             .padding(.horizontal, theme.space * 3)
             .padding(.vertical, theme.space * 2)
+            // B2: room to scroll the last plan clear of the fade.
+            .padding(.bottom, theme.fadesAboveFooter ? fadeHeight : 0)
         }
         .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom) {
@@ -61,6 +67,17 @@ struct DirectionPaywallView: View {
                     .padding(.top, theme.space * 2)
                     .padding(.bottom, theme.space)
                     .background(theme.background)
+                    // B2: the plans fade out above the button instead of ending at a hard edge, so a plan
+                    // under it reads as "scroll for more" (run 42892287362: on the iPhone SE only Yearly's
+                    // top showed, Monthly and Lifetime were hidden under the button).
+                    .background(alignment: .top) {
+                        if theme.fadesAboveFooter {
+                            LinearGradient(colors: [theme.background.opacity(0), theme.background], startPoint: .top, endPoint: .bottom)
+                                .frame(height: fadeHeight)
+                                .offset(y: -fadeHeight)
+                                .allowsHitTesting(false)
+                        }
+                    }
             }
         }
         .background(theme.background.ignoresSafeArea())

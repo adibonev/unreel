@@ -35,6 +35,12 @@ struct DirectionTheme: Identifiable {
     let shield: Shield
     // B: section labels in SF Mono caps with wide tracking, the streak in SF Mono bold.
     let isMono: Bool
+    // B2: C's soft glow behind the shield, only as a milestone moment (DirectionHero).
+    var glowsOnMilestones = false
+    // B2: a soft fade above the paywall's button instead of a hard edge, so the plans visibly scroll under it.
+    var fadesAboveFooter = false
+    // B2: the Instagram setup row as a one-color SF Symbol like the other rows (nil: Meta's glyph on its tile).
+    var instagramSymbol: String?
 
     let cardRadius: CGFloat = 16
     let controlRadius: CGFloat = 12
@@ -57,7 +63,8 @@ struct DirectionTheme: Identifiable {
         .system(size: size, weight: .bold, design: isMono ? .monospaced : .default)
     }
 
-    static let all: [DirectionTheme] = [DirectionTheme.quiet, DirectionTheme.quietGradient, DirectionTheme.warmPaper, DirectionTheme.nightCalm]
+    static let all: [DirectionTheme] = [DirectionTheme.quiet, DirectionTheme.quietGradient, DirectionTheme.warmPaper,
+                                        DirectionTheme.warmPaper2, DirectionTheme.nightCalm]
 
     // A "Quiet": white / near-black, black text, light grey cards; the accent only on the main button,
     // the checks, the toggles and the shield.
@@ -98,6 +105,22 @@ struct DirectionTheme: Identifiable {
         accent: DirectionTheme.color(0x5B3FF5, 0x6A50FF),
         mark: DirectionTheme.color(0x5B3FF5, 0x8E7BFF),
         shield: .accent, isMono: true
+    )
+
+    // B2, B refined (owner, 2026-11-10: B wins; the gradient stays only in the app icon): no gradient
+    // anywhere, C's glow behind the shield as a milestone moment, a soft fade above the paywall's button,
+    // and a one-color SF Symbol for the Instagram setup row (owner: a stand-in, not a recolored glyph).
+    static let warmPaper2 = DirectionTheme(
+        id: "B2", name: "Warm paper, refined",
+        background: DirectionTheme.color(0xF7F4EF, 0x16130F),
+        card: DirectionTheme.color(0xFFFFFF, 0x221E19),
+        separator: DirectionTheme.color(0xECE6DC, 0x322C25),
+        primary: DirectionTheme.color(0x1F1B16, 0xF4EFE7),
+        secondary: DirectionTheme.color(0x6B6359, 0xADA497),
+        accent: DirectionTheme.color(0x5B3FF5, 0x6A50FF),
+        mark: DirectionTheme.color(0x5B3FF5, 0x8E7BFF),
+        shield: .accent, isMono: true,
+        glowsOnMilestones: true, fadesAboveFooter: true, instagramSymbol: "camera"
     )
 
     // C "Night calm": dark blue-grey (pale lavender-grey in light mode); purple only as the shield's soft
