@@ -158,10 +158,12 @@ struct UnreelView: View {
         .accessibilityElement(children: .combine)
     }
 
-    // The milestone moment (owner, 2026-11-10): the glow on 7, 30 and 100 days while protection is on. The
-    // "first open on or after the milestone, gone the day after it was seen" rule comes in D5.
+    // The milestone moment (owner, 2026-11-10): the glow on 7, 30 and 100 days while protection is on and
+    // no stop is waiting (owner, 2026-11-11; off, stopping or no entitlement: no glow). The "first open on
+    // or after the milestone, gone the day after it was seen" rule comes in D5.
     private var showsMilestoneGlow: Bool {
-        protection.status == .on && Theme.Glow.milestones.contains(protection.streakDays)
+        protection.status == .on && !pending.isPending(.stopProtection)
+            && Theme.Glow.milestones.contains(protection.streakDays)
     }
 
     // What Unreel hid in Home's feed today (owner, 2026-11-09): only once something was, without a zero part.
@@ -224,8 +226,9 @@ struct UnreelView: View {
     private var pillDot: Color {
         switch protection.status {
         case .on: pending.isPending(.stopProtection) ? Theme.warning : Theme.mark
-        case .off: Theme.danger
-        case .stopped, .checking, .notSetUp, .noEntitlement: Theme.secondary
+        // "Protection is off" is a real warning (owner, 2026-11-11), whichever the reason.
+        case .off, .noEntitlement: Theme.danger
+        case .stopped, .checking, .notSetUp: Theme.secondary
         }
     }
 

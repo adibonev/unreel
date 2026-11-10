@@ -3,7 +3,7 @@ import UIKit
 
 // D3 (owner, 2026-11-10): Unreel's design system, direction B2 "Warm paper" from the D2 previews: a warm
 // off-white with white cards (a warm near-black in dark mode), one accent (#5B3FF5), SF Pro with SF Mono
-// for the streak and the section labels, the 8-point grid, two corner radii, no card outlines and no
+// for the section labels, the 8-point grid, two corner radii, no card outlines and no
 // gradient (it stays only in the app icon). The Unreel tab and the paywall use it; the other screens move
 // over in D4. Screens and components use these tokens, never raw values.
 enum Theme {
@@ -46,7 +46,7 @@ enum Theme {
         static let control: CGFloat = 12
     }
 
-    // MARK: Type: four sizes per screen (titles, body, footnote, the streak), SF Mono for the streak and labels
+    // MARK: Type: four sizes per screen (titles, body, footnote, the streak), SF Mono for the section labels
 
     static let title = Font.title.bold()
     static let sectionLabel = Font.system(.footnote, design: .monospaced, weight: .semibold)
@@ -54,8 +54,9 @@ enum Theme {
     // Scaled with Dynamic Type where it's used (@ScaledMetric).
     static let streakSize: CGFloat = 64
 
+    // SF Pro, not SF Mono (owner, 2026-11-11: no slashed zero); the screen adds .monospacedDigit().
     static func streak(size: CGFloat) -> Font {
-        .system(size: size, weight: .bold, design: .monospaced)
+        .system(size: size, weight: .bold)
     }
 
     // MARK: Moments

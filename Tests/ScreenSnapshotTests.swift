@@ -143,6 +143,17 @@ final class ScreenSnapshotTests: XCTestCase {
         try await snapshot("unreel-tab-stopping", fullLength: true) { UnreelView(store: store) }
     }
 
+    // "Protection is off" (Screen Time access lost) and the ended trial, on a milestone day: a red dot and
+    // no glow.
+    func testUnreelTabOff() async throws {
+        let store = try appStore
+        defer { Protection.shared.setSnapshotState(status: nil, protectedSince: nil) }
+        for (name, status) in [("off", Protection.Status.off), ("no-entitlement", .noEntitlement)] {
+            Protection.shared.setSnapshotState(status: status, protectedSince: Self.streakStart(days: 7))
+            try await snapshot("unreel-tab-\(name)") { UnreelView(store: store) }
+        }
+    }
+
     // 5 wrong PINs: the keypad is off for an hour, with its countdown. Through PINLock's own rules; the
     // PIN is removed again afterwards.
     func testPINLocked() async throws {
