@@ -25,18 +25,16 @@ struct DirectionPlanCard: View {
                         .foregroundStyle(isSelected ? theme.mark : theme.secondary)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: theme.space / 2) {
-                        // Name and badge on one line when they fit, else the badge under the name (run
+                        // Name and badge on one line, the badge under the name at accessibility sizes (run
                         // 42892287362: Bulgarian broke "Годишен" mid-word beside "Най-изгоден", and the badge
-                        // wrapped inside its capsule).
-                        ViewThatFits(in: .horizontal) {
-                            HStack(spacing: theme.space) {
-                                name()
-                                badge()
-                            }
-                            VStack(alignment: .leading, spacing: theme.space / 2) {
-                                name()
-                                badge()
-                            }
+                        // wrapped inside its capsule). Run 42903295878 tried ViewThatFits: inside the row it
+                        // stacked English even on the Pro Max.
+                        let nameLayout = dynamicTypeSize.isAccessibilitySize
+                            ? AnyLayout(VStackLayout(alignment: .leading, spacing: theme.space / 2))
+                            : AnyLayout(HStackLayout(spacing: theme.space))
+                        nameLayout {
+                            name()
+                            badge()
                         }
                         if plan == .lifetime {
                             Text("One payment, yours forever")
@@ -55,6 +53,8 @@ struct DirectionPlanCard: View {
                     }
                     .fixedSize(horizontal: false, vertical: true)
                 }
+                // The plan's text gets the width first; the price keeps its own size.
+                .layoutPriority(1)
                 Spacer(minLength: 0)
                 VStack(alignment: dynamicTypeSize.isAccessibilitySize ? .leading : .trailing, spacing: theme.space / 4) {
                     if let product {
@@ -70,6 +70,7 @@ struct DirectionPlanCard: View {
                         ProgressView()
                     }
                 }
+                .fixedSize()
             }
             .padding(theme.space * 2)
             .frame(maxWidth: .infinity, alignment: .leading)
