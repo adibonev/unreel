@@ -41,6 +41,9 @@ struct DirectionTheme: Identifiable {
     var fadesAboveFooter = false
     // B2: the Instagram setup row as a one-color SF Symbol like the other rows (nil: Meta's glyph on its tile).
     var instagramSymbol: String?
+    // B2: on heights where the paywall's Yearly and Monthly wouldn't show above the button, a smaller
+    // shield and the benefits and the 48-hour line below the plans (DirectionPaywallView).
+    var compactsOnShortHeights = false
 
     let cardRadius: CGFloat = 16
     let controlRadius: CGFloat = 12
@@ -120,7 +123,7 @@ struct DirectionTheme: Identifiable {
         accent: DirectionTheme.color(0x5B3FF5, 0x6A50FF),
         mark: DirectionTheme.color(0x5B3FF5, 0x8E7BFF),
         shield: .accent, isMono: true,
-        glowsOnMilestones: true, fadesAboveFooter: true, instagramSymbol: "camera"
+        glowsOnMilestones: true, fadesAboveFooter: true, instagramSymbol: "camera", compactsOnShortHeights: true
     )
 
     // C "Night calm": dark blue-grey (pale lavender-grey in light mode); purple only as the shield's soft
