@@ -144,12 +144,22 @@ final class ScreenSnapshotTests: XCTestCase {
     }
 
     // "Protection is off" (Screen Time access lost) and the ended trial, on a milestone day: a red dot and
-    // no glow.
+    // no glow. "off" and "no-entitlement" keep the days, as while the end isn't definite (Screen Time "not
+    // determined", the entitlement only from the cache); "off-denied" is Screen Time's definite "denied",
+    // after which the streak was reset (Protection.updateStreak), so 0.
     func testUnreelTabOff() async throws {
         let store = try appStore
         defer { Protection.shared.setSnapshotState(status: nil, protectedSince: nil) }
-        for (name, status) in [("off", Protection.Status.off), ("no-entitlement", .noEntitlement)] {
-            Protection.shared.setSnapshotState(status: status, protectedSince: Self.streakStart(days: 7))
+        let states: [(String, Protection.Status, Date?)] = [
+            ("off", .off, Self.streakStart(days: 7)),
+            ("off-denied", .off, nil),
+            ("no-entitlement", .noEntitlement, Self.streakStart(days: 7)),
+        ]
+        for (name, status, protectedSince) in states {
+            Protection.shared.setSnapshotState(status: status, protectedSince: protectedSince)
+            if protectedSince == nil {
+                XCTAssertEqual(Protection.shared.streakDays, 0)
+            }
             try await snapshot("unreel-tab-\(name)") { UnreelView(store: store) }
         }
     }
