@@ -6,7 +6,7 @@ import UIKit
 // A hero card (protection's status and the streak), "Post in Instagram" (iOS 26+), then cards: Home's
 // feed, changes waiting 48 hours, the PIN toggles, the PIN, Screen Time and the Instagram selection
 // (until Phase 6b's onboarding), and Stop protection / Turn back on. The shield's debug buttons are in
-// the debug menu.
+// the debug menu. D3 (owner, 2026-11-10): in the design system (Theme, direction B2 "Warm paper").
 struct UnreelView: View {
     private struct PINEntry: Identifiable {
         let id = UUID()
@@ -23,10 +23,10 @@ struct UnreelView: View {
     @State private var isTestingAutomation = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @ScaledMetric(relativeTo: .largeTitle) private var streakSize: CGFloat = 64
+    @ScaledMetric(relativeTo: .largeTitle) private var streakSize: CGFloat = Theme.streakSize
+    @ScaledMetric(relativeTo: .largeTitle) private var shieldHeight: CGFloat = 48
     @ScaledMetric(relativeTo: .title3) private var checkSize: CGFloat = 24
-    // The same size as IconTile.
-    @ScaledMetric(relativeTo: .body) private var tileSize: CGFloat = 30
+    @ScaledMetric(relativeTo: .body) private var ringSize: CGFloat = 40
 
     private var protection: Protection { Protection.shared }
     private var toggles: PINToggles { PINToggles.shared }
@@ -57,7 +57,7 @@ struct UnreelView: View {
 
     private var content: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 28) {
+            VStack(alignment: .leading, spacing: Theme.Space.l) {
                 hero
                 if protection.status == .stopped {
                     stoppedCard
@@ -78,13 +78,13 @@ struct UnreelView: View {
                     stopSection
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 8)
+            .padding(.horizontal, Theme.Space.m)
+            .padding(.top, Theme.Space.xs)
             // Room for the floating tab bar.
-            .padding(.bottom, 96)
+            .padding(.bottom, Theme.Space.xxl * 2)
         }
-        .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
-        .tint(.unreelAccent)
+        .background(Theme.background.ignoresSafeArea())
+        .tint(Theme.accent)
         .sheet(isPresented: $isHowItWorksShown) {
             HowUnreelWorksView()
         }
@@ -118,55 +118,52 @@ struct UnreelView: View {
     // MARK: Hero
 
     private var hero: some View {
-        VStack(spacing: 14) {
-            ZStack {
-                Circle()
-                    .fill(.white.opacity(0.28))
-                    .frame(width: 96, height: 96)
-                    .blur(radius: 20)
-                // Unreel's mark (the app icon's); the pill below says the status.
-                UnreelMarkShape()
-                    .fill(.white)
-                    .frame(width: 56 * UnreelMarkShape.aspectRatio, height: 56)
-                    .shadow(color: .white.opacity(0.45), radius: 12)
-            }
-            .accessibilityHidden(true)
+        VStack(spacing: Theme.Space.m) {
+            // Unreel's mark; the pill below says the status.
+            ShieldMark(height: shieldHeight, glows: showsMilestoneGlow)
+                .padding(.top, Theme.Space.xs)
             statusPill
-            VStack(spacing: 2) {
+            VStack(spacing: Theme.Space.xxs) {
                 Text(protection.streakDays, format: .number)
-                    .font(.system(size: streakSize, weight: .bold, design: .rounded))
+                    .font(Theme.streak(size: streakSize))
                     .monospacedDigit()
+                    .foregroundStyle(Theme.primary)
                     .contentTransition(.numericText())
                     .animation(reduceMotion ? nil : .snappy, value: protection.streakDays)
                     .sensoryFeedback(.increase, trigger: protection.streakDays) { old, new in new > old }
-                Text("Days protected")
-                    .font(.headline)
+                SectionLabel("Days protected")
                 if let hiddenTodayLine {
                     hiddenTodayLine
                         .font(.footnote)
-                        .foregroundStyle(.white.opacity(0.85))
+                        .foregroundStyle(Theme.secondary)
                         .multilineTextAlignment(.center)
                         .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
                         .minimumScaleFactor(0.8)
                         .contentTransition(.numericText())
                         .animation(reduceMotion ? nil : .snappy, value: [hiddenToday.counts.reels, hiddenToday.counts.suggested])
-                        .padding(.top, 6)
+                        .padding(.top, Theme.Space.xs)
                 }
             }
             if let heroLine {
                 heroLine
-                    .font(.subheadline)
-                    .foregroundStyle(.white.opacity(0.85))
+                    .font(.footnote)
+                    .foregroundStyle(Theme.secondary)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .foregroundStyle(.white)
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 28)
-        .padding(.horizontal, 20)
-        .background(LinearGradient.unreel, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-        .shadow(color: Color.unreelAccent.opacity(0.3), radius: 18, y: 8)
+        .padding(Theme.Space.l)
+        .themeCard()
         .accessibilityElement(children: .combine)
+    }
+
+    // The milestone moment (owner, 2026-11-10): the glow on 7, 30 and 100 days while protection is on and
+    // no stop is waiting (owner, 2026-11-11; off, stopping or no entitlement: no glow). The "first open on
+    // or after the milestone, gone the day after it was seen" rule comes in D5.
+    private var showsMilestoneGlow: Bool {
+        protection.status == .on && !pending.isPending(.stopProtection)
+            && Theme.Glow.milestones.contains(protection.streakDays)
     }
 
     // What Unreel hid in Home's feed today (owner, 2026-11-09): only once something was, without a zero part.
@@ -202,22 +199,10 @@ struct UnreelView: View {
         }
     }
 
-    // Green on, orange while a stop waits (with the time left), red off.
+    // The dot says it: the accent on, orange while a stop waits (with the time left), red off.
     private var statusPill: some View {
         TimelineView(.periodic(from: .now, by: 60)) { _ in
-            HStack(spacing: 6) {
-                if protection.status == .checking {
-                    ProgressView()
-                        .tint(.white)
-                        .controlSize(.small)
-                } else {
-                    pillText
-                        .font(.subheadline.weight(.semibold))
-                }
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 6)
-            .background(pillColor, in: Capsule())
+            StatusPill(pillText, dot: pillDot, isLoading: protection.status == .checking)
         }
     }
 
@@ -238,19 +223,20 @@ struct UnreelView: View {
         }
     }
 
-    private var pillColor: Color {
+    private var pillDot: Color {
         switch protection.status {
-        case .on: pending.isPending(.stopProtection) ? Color.orange : Color.green
-        case .off: Color.red
-        case .stopped, .checking, .notSetUp, .noEntitlement: Color.white.opacity(0.22)
+        case .on: pending.isPending(.stopProtection) ? Theme.warning : Theme.mark
+        // "Protection is off" is a real warning (owner, 2026-11-11), whichever the reason.
+        case .off, .noEntitlement: Theme.danger
+        case .stopped, .checking, .notSetUp: Theme.secondary
         }
     }
 
     // Stopped: how to remove the automation, and the way back.
     private var stoppedCard: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: Theme.Space.m) {
             Self.stoppedText
-                .font(.subheadline)
+                .foregroundStyle(Theme.primary)
                 .fixedSize(horizontal: false, vertical: true)
             Button {
                 tap("Turn protection back on") {
@@ -258,11 +244,8 @@ struct UnreelView: View {
                 }
             } label: {
                 Text("Turn protection back on")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
+            .buttonStyle(PrimaryButtonStyle())
             Button {
                 tap("Open Shortcuts") {
                     UIApplication.shared.open(URL(string: "shortcuts://")!)
@@ -270,12 +253,11 @@ struct UnreelView: View {
             } label: {
                 Text("Open Shortcuts", tableName: "Penalty",
                      comment: "Banner in Unreel while the real Instagram app is blocked: button that opens Apple's Shortcuts app (use its name in this language).")
-                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(SecondaryButtonStyle())
         }
-        .padding(16)
-        .unreelCard()
+        .padding(Theme.Space.m)
+        .themeCard()
     }
 
     // MARK: Home feed
@@ -284,8 +266,8 @@ struct UnreelView: View {
     private var homeFeedSection: some View {
         section("Home feed", footer: "Reels and suggested posts stay hidden either way.") {
             let layout = dynamicTypeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(spacing: 12))
-                : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
+                ? AnyLayout(VStackLayout(spacing: Theme.Space.s))
+                : AnyLayout(HStackLayout(alignment: .top, spacing: Theme.Space.s))
             layout {
                 feedCard(.friendsFirst, symbol: "person.2.fill", "Friends first", "Instagram's own order, with friends' posts and stories first. You'll still see ads.")
                 feedCard(.newestFirst, symbol: "clock.fill", "Newest first", "Accounts you follow, newest first, with no ads.")
@@ -294,6 +276,7 @@ struct UnreelView: View {
         }
     }
 
+    // Centered; the mark at the bottom of both cards (they keep one height) shows the choice, no outline.
     private func feedCard(_ feed: BrowserStore.HomeFeed, symbol: String, _ title: LocalizedStringKey, _ description: LocalizedStringKey) -> some View {
         let isSelected = store.homeFeed == feed
         return Button {
@@ -304,39 +287,29 @@ struct UnreelView: View {
                 }
             }
         } label: {
-            // Centered; the mark sits at the bottom of both cards, which keep one height.
-            VStack(spacing: 10) {
-                IconTile(symbol: symbol, color: .unreelAccent)
+            VStack(spacing: Theme.Space.xs) {
+                Image(systemName: symbol)
+                    .font(.body)
+                    .foregroundStyle(Theme.secondary)
+                    .accessibilityHidden(true)
                 Text(title)
-                    .font(.headline)
-                    .foregroundStyle(.primary)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Theme.primary)
                 Text(description)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 4)
-                Group {
-                    if isSelected {
-                        Image(systemName: "checkmark.circle.fill")
-                            .symbolRenderingMode(.palette)
-                            .foregroundStyle(.white, Color.unreelAccent)
-                    } else {
-                        Image(systemName: "circle")
-                            .foregroundStyle(.tertiary)
-                    }
-                }
-                .font(.title2)
-                .accessibilityHidden(true)
+                Spacer(minLength: Theme.Space.xxs)
+                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    .font(.title2)
+                    .foregroundStyle(isSelected ? Theme.mark : Theme.secondary)
+                    .accessibilityHidden(true)
             }
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .padding(14)
-            .unreelCard()
-            .overlay {
-                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .strokeBorder(isSelected ? Color.unreelAccent : Color.primary.opacity(0.08), lineWidth: isSelected ? 2 : 1)
-            }
-            .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .padding(Theme.Space.m)
+            .themeCard()
+            .contentShape(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -349,35 +322,47 @@ struct UnreelView: View {
             VStack(spacing: 0) {
                 ForEach(Array(pending.all.enumerated()), id: \.element.id) { index, item in
                     if index > 0 {
-                        Divider().padding(.leading, 70)
+                        RowDivider(leading: dynamicTypeSize.isAccessibilitySize ? Theme.Space.m : Theme.Space.m * 2 + ringSize)
                     }
                     waitingRow(item.change)
                 }
             }
-            .unreelCard()
+            .themeCard()
         }
     }
 
     // What, a ring with the share of the 48 hours that has passed, the time left (trusted, read every
-    // second) and Cancel.
+    // second) and Cancel. At accessibility sizes the ring is left out and Cancel goes under the text, so
+    // the words get the width.
     private func waitingRow(_ change: LessStrictChange) -> some View {
         TimelineView(.periodic(from: .now, by: 1)) { _ in
             let remaining = pending.remaining(change) ?? 0
-            HStack(spacing: 14) {
-                ProgressRing(progress: 1 - remaining / PendingChanges.delay)
-                    .frame(width: 40, height: 40)
-                VStack(alignment: .leading, spacing: 2) {
-                    switch change {
-                    case .turnOn(.reelsInDMs): Text("Turn on Reels sent in DMs")
-                    case .turnOn(.stories): Text("Turn on Stories")
-                    case .removePIN: Text("Remove the PIN")
-                    case .stopProtection: Text("Stop protection")
+            let isLarge = dynamicTypeSize.isAccessibilitySize
+            let layout = isLarge
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Space.s))
+                : AnyLayout(HStackLayout(spacing: Theme.Space.m))
+            layout {
+                if !isLarge {
+                    ProgressRing(progress: 1 - remaining / PendingChanges.delay)
+                        .frame(width: ringSize, height: ringSize)
+                }
+                VStack(alignment: .leading, spacing: Theme.Space.xxs) {
+                    Group {
+                        switch change {
+                        case .turnOn(.reelsInDMs): Text("Turn on Reels sent in DMs")
+                        case .turnOn(.stories): Text("Turn on Stories")
+                        case .removePIN: Text("Remove the PIN")
+                        case .stopProtection: Text("Stop protection")
+                        }
                     }
+                    .foregroundStyle(Theme.primary)
                     Text("Happens in \(Duration.seconds(remaining).formatted(.time(pattern: .hourMinuteSecond)))")
                         .font(.footnote.monospacedDigit())
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.secondary)
                 }
-                Spacer(minLength: 8)
+                if !isLarge {
+                    Spacer(minLength: Theme.Space.xs)
+                }
                 Button("Cancel") {
                     tap("Cancel \(change.logName)") {
                         withAnimation(reduceMotion ? nil : .smooth) {
@@ -385,11 +370,10 @@ struct UnreelView: View {
                         }
                     }
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
+                .buttonStyle(SecondaryButtonStyle(isCompact: true))
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(Theme.Space.m)
         }
     }
 
@@ -398,19 +382,17 @@ struct UnreelView: View {
     private var togglesSection: some View {
         section("Allowed", footer: "Turning something off works right away. Turning it back on needs the PIN, or takes 48 hours without it.") {
             VStack(spacing: 0) {
-                toggleRow(.stories, symbol: "circle.dashed.inset.filled", color: .orange,
-                          "Stories", "When it's off, Unreel hides stories and highlights.")
-                Divider().padding(.leading, 58)
-                toggleRow(.reelsInDMs, symbol: "paperplane.fill", color: .blue,
-                          "Reels sent in DMs", "A reel someone sends you plays on its own, without the next ones.")
+                toggleRow(.stories, symbol: "circle.dashed.inset.filled", "Stories", "When it's off, Unreel hides stories and highlights.")
+                RowDivider()
+                toggleRow(.reelsInDMs, symbol: "paperplane.fill", "Reels sent in DMs", "A reel someone sends you plays on its own, without the next ones.")
             }
-            .unreelCard()
+            .themeCard()
         }
     }
 
     // Turning a toggle off is stricter and always free; turning it on needs the PIN (the lock badge)
     // or, without one set, 48 hours.
-    private func toggleRow(_ toggle: PINToggle, symbol: String, color: Color, _ title: LocalizedStringKey, _ description: LocalizedStringKey) -> some View {
+    private func toggleRow(_ toggle: PINToggle, symbol: String, _ title: LocalizedStringKey, _ description: LocalizedStringKey) -> some View {
         let isOn = toggles.on.contains(toggle)
         return Toggle(isOn: Binding(
             get: { isOn },
@@ -424,27 +406,19 @@ struct UnreelView: View {
                 }
             }
         )) {
-            HStack(spacing: 12) {
-                IconTile(symbol: symbol, color: color)
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: 6) {
-                        Text(title)
-                        if !isOn, pinLock.isSet {
-                            Image(systemName: "lock.fill")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                                .accessibilityLabel(Text("Needs the PIN"))
-                        }
+            ThemeRow(symbol: symbol, description: Text(description), isPadded: false) {
+                HStack(spacing: Theme.Space.xs) {
+                    Text(title)
+                    if !isOn, pinLock.isSet {
+                        Image(systemName: "lock.fill")
+                            .font(.footnote)
+                            .foregroundStyle(Theme.secondary)
+                            .accessibilityLabel(Text("Needs the PIN"))
                     }
-                    Text(description)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
+        .padding(Theme.Space.m)
     }
 
     // Onboarding's What changes and How it works again.
@@ -454,57 +428,45 @@ struct UnreelView: View {
                 isHowItWorksShown = true
             }
         } label: {
-            HStack(spacing: 12) {
-                IconTile(symbol: "questionmark", color: .unreelAccent)
-                Text("How Unreel works")
-                    .foregroundStyle(.primary)
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
-                    .accessibilityHidden(true)
+            ThemeRow(symbol: "questionmark.circle", title: Text("How Unreel works")) {
+                chevron()
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 12)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .unreelCard()
+        .themeCard()
     }
 
     private var pinSection: some View {
         section("PIN", footer: "It's optional. Someone you trust picks the PIN and keeps it.") {
-            // The state, then centered buttons: side by side, stacked at accessibility text sizes.
-            VStack(spacing: 14) {
-                HStack(spacing: 12) {
-                    IconTile(symbol: "lock.fill", color: .gray)
-                    pinLock.isSet ? Text("PIN set") : Text("No PIN")
-                    Spacer()
-                }
+            // The state, then the buttons: side by side, stacked at accessibility text sizes.
+            VStack(spacing: Theme.Space.m) {
+                ThemeRow(symbol: "lock.fill", title: pinLock.isSet ? Text("PIN set") : Text("No PIN"), isPadded: false)
                 if pinLock.isSet {
                     let layout = dynamicTypeSize.isAccessibilitySize
-                        ? AnyLayout(VStackLayout(spacing: 10))
-                        : AnyLayout(HStackLayout(spacing: 12))
+                        ? AnyLayout(VStackLayout(spacing: Theme.Space.xs))
+                        : AnyLayout(HStackLayout(spacing: Theme.Space.s))
                     layout {
-                        pinButton("Change PIN", log: "Change PIN", tint: .unreelAccent) {
+                        pinButton("Change PIN", log: "Change PIN") {
                             pinEntry = PINEntry(purpose: .change)
                         }
-                        pinButton("Remove PIN", log: "Remove PIN", tint: .red, role: .destructive) {
+                        pinButton("Remove PIN", log: "Remove PIN", role: .destructive) {
                             pinEntry = PINEntry(purpose: .allow(.removePIN))
                         }
                     }
                 } else {
-                    pinButton("Set PIN", log: "Set PIN", tint: .unreelAccent) {
+                    pinButton("Set PIN", log: "Set PIN") {
                         pinEntry = PINEntry(purpose: .choose)
                     }
                 }
             }
-            .padding(14)
-            .unreelCard()
+            .padding(Theme.Space.m)
+            .themeCard()
         }
     }
 
-    private func pinButton(_ title: LocalizedStringKey, log: String, tint: Color, role: ButtonRole? = nil,
+    // The beige button; a destructive one has red text.
+    private func pinButton(_ title: LocalizedStringKey, log: String, role: ButtonRole? = nil,
                            action: @escaping () -> Void) -> some View {
         Button(role: role) {
             tap(log) {
@@ -512,12 +474,8 @@ struct UnreelView: View {
             }
         } label: {
             Text(title)
-                .font(.body.weight(.semibold))
-                .frame(maxWidth: .infinity)
         }
-        .buttonStyle(.bordered)
-        .controlSize(.large)
-        .tint(tint)
+        .buttonStyle(SecondaryButtonStyle())
     }
 
     // MARK: Setup
@@ -527,14 +485,10 @@ struct UnreelView: View {
         section("Setup", footer: "Unreel uses Screen Time only to notice when the real Instagram is used.") {
             VStack(spacing: 0) {
                 if protection.authorization == .approved {
-                    statusRow(symbol: "hourglass", color: .indigo, Text("Screen Time"), okLabel: Text("Screen Time access is allowed."))
+                    statusRow(symbol: "hourglass", Text("Screen Time"), okLabel: Text("Screen Time access is allowed."))
                 } else {
-                    VStack(alignment: .leading, spacing: 10) {
-                        HStack(spacing: 12) {
-                            IconTile(symbol: "hourglass", color: .indigo)
-                            Text("Screen Time")
-                            Spacer()
-                        }
+                    VStack(alignment: .leading, spacing: Theme.Space.s) {
+                        ThemeRow(symbol: "hourglass", title: Text("Screen Time"), isPadded: false)
                         Button {
                             let start = ContinuousClock.now
                             logTap("Allow Screen Time access", since: start)
@@ -544,23 +498,21 @@ struct UnreelView: View {
                             }
                         } label: {
                             Text("Allow Screen Time access")
-                                .frame(maxWidth: .infinity)
                         }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(PrimaryButtonStyle())
                         .disabled(protection.isRequestingAuthorization)
                     }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 12)
+                    .padding(Theme.Space.m)
                 }
                 if protection.authorization == .approved {
-                    Divider().padding(.leading, 58)
+                    RowDivider()
                     if protection.isSetUp {
                         Button {
                             tap("Choose Instagram") {
                                 isPickerPresented = true
                             }
                         } label: {
-                            statusRow(symbol: nil, color: .teal, Text("Instagram app"),
+                            statusRow(symbol: Self.instagramSymbol, Text("Instagram app"),
                                       okLabel: Text("The Instagram app is selected."), showsChevron: true)
                         }
                         .buttonStyle(.plain)
@@ -568,16 +520,20 @@ struct UnreelView: View {
                         selectionProblems
                     }
                 }
-                Divider().padding(.leading, 58)
+                RowDivider()
                 automationRow
                 if protection.status == .on {
-                    Divider().padding(.leading, 58)
+                    RowDivider()
                     screenTimeLockRow
                 }
             }
-            .unreelCard()
+            .themeCard()
         }
     }
+
+    // The Instagram rows use a one-color SF Symbol like the other rows (owner, 2026-11-10: a stand-in, not
+    // a recolored Instagram glyph; Meta's glyph stays only where onboarding shows the app).
+    private static let instagramSymbol = "camera"
 
     // Not working: the proof was skipped in onboarding, or the real Instagram was used with no run of
     // the action for 24 hours (build 86: on iOS 27.2 automations may not fire at all). The shield
@@ -585,13 +541,13 @@ struct UnreelView: View {
     @ViewBuilder
     private var automationRow: some View {
         if redirect.looksBroken {
-            notWorkingRow(symbol: "arrow.uturn.backward", color: .blue, Text("Automation"),
+            notWorkingRow(symbol: "arrow.uturn.backward", Text("Automation"),
                           text: "Instagram didn't send you back to Unreel. Screen Time still locks it after a minute.",
                           button: "Test again", log: "Test again") {
                 isTestingAutomation = true
             }
         } else {
-            statusRow(symbol: "arrow.uturn.backward", color: .blue, Text("Automation"),
+            statusRow(symbol: "arrow.uturn.backward", Text("Automation"),
                       okLabel: Text("The automation brings you back from Instagram."))
         }
     }
@@ -601,19 +557,14 @@ struct UnreelView: View {
     @ViewBuilder
     private var screenTimeLockRow: some View {
         if protection.isCheckingMonitor {
-            HStack(spacing: 12) {
-                IconTile(symbol: "lock.fill", color: .purple)
-                Text("Screen Time lock")
-                Spacer(minLength: 8)
+            ThemeRow(symbol: "lock.fill", title: Text("Screen Time lock")) {
                 ProgressView()
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 12)
         } else if protection.isMonitorWorking {
-            statusRow(symbol: "lock.fill", color: .purple, Text("Screen Time lock"),
+            statusRow(symbol: "lock.fill", Text("Screen Time lock"),
                       okLabel: Text("Screen Time locks the real Instagram after a minute."))
         } else {
-            notWorkingRow(symbol: "lock.fill", color: .purple, Text("Screen Time lock"),
+            notWorkingRow(symbol: "lock.fill", Text("Screen Time lock"),
                           text: "iOS isn't running Unreel's Screen Time check. Make sure Settings → Screen Time → App & Website Activity is on, then restart the iPhone.",
                           button: "Check again", log: "Check again (Screen Time lock)") {
                 protection.restartMonitoring()
@@ -621,76 +572,51 @@ struct UnreelView: View {
         }
     }
 
-    private func notWorkingRow(symbol: String, color: Color, _ title: Text, text: LocalizedStringKey,
+    private func notWorkingRow(symbol: String, _ title: Text, text: LocalizedStringKey,
                                button: LocalizedStringKey, log: String, action: @escaping () -> Void) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 12) {
-                IconTile(symbol: symbol, color: color)
-                VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Theme.Space.s) {
+            ThemeRow(symbol: symbol, isPadded: false) {
+                VStack(alignment: .leading, spacing: Theme.Space.xxs) {
                     title
                     Label("Not working", systemImage: "exclamationmark.triangle.fill")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.orange)
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(Theme.warning)
                 }
-                Spacer()
             }
             Text(text)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             Button {
                 tap(log, action)
             } label: {
                 Text(button)
-                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(PrimaryButtonStyle())
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
+        .padding(Theme.Space.m)
     }
 
-    // One check mark for both rows: same symbol, size and weight (build 78: they differed).
-    // A nil symbol is Instagram's own icon (Meta's glyph on its white tile, see InstagramAppIcon).
-    private func statusRow(symbol: String?, color: Color, _ title: Text, okLabel: Text, showsChevron: Bool = false) -> some View {
-        HStack(spacing: 12) {
-            if let symbol {
-                IconTile(symbol: symbol, color: color)
-            } else {
-                InstagramAppIcon(size: tileSize)
-            }
-            title
-                .foregroundStyle(.primary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-            Spacer(minLength: 8)
+    // One check mark for every row: same symbol, size and weight (build 78: they differed).
+    private func statusRow(symbol: String, _ title: Text, okLabel: Text, showsChevron: Bool = false) -> some View {
+        ThemeRow(symbol: symbol, title: title) {
             Image(systemName: "checkmark.circle.fill")
-                .font(.title3.weight(.regular))
-                .imageScale(.medium)
-                .symbolRenderingMode(.palette)
-                .foregroundStyle(.white, Color.green)
+                .font(.title3)
+                .foregroundStyle(Theme.mark)
                 .frame(width: checkSize, height: checkSize)
                 .accessibilityLabel(okLabel)
             if showsChevron {
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
-                    .accessibilityHidden(true)
+                chevron()
             }
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
         .contentShape(Rectangle())
     }
 
     private var selectionProblems: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 12) {
-                InstagramAppIcon(size: tileSize)
-                Text("Instagram app")
-                Spacer()
+        VStack(alignment: .leading, spacing: Theme.Space.s) {
+            ThemeRow(symbol: Self.instagramSymbol, title: Text("Instagram app"), isPadded: false) {
                 Image(systemName: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Theme.warning)
                     .accessibilityHidden(true)
             }
             ForEach(Array(protection.selection.applicationTokens), id: \.self) { token in
@@ -714,19 +640,17 @@ struct UnreelView: View {
                 }
             } label: {
                 Text("Choose Instagram")
-                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(PrimaryButtonStyle())
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
+        .padding(Theme.Space.m)
     }
 
     // MARK: Stop
 
-    // Quiet on purpose: plain red text at the bottom.
+    // Quiet on purpose: plain red text at the bottom (red: a real, destructive action).
     private var stopSection: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: Theme.Space.xs) {
             Button(role: .destructive) {
                 tap("Stop protection") {
                     askForLessStrict(.stopProtection)
@@ -734,12 +658,12 @@ struct UnreelView: View {
             } label: {
                 Text("Stop protection")
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(.red)
+                    .foregroundStyle(Theme.danger)
             }
             .buttonStyle(.plain)
             Text("With the PIN, protection stops at once. Without it, it stops 48 hours later.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.secondary)
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
@@ -749,19 +673,23 @@ struct UnreelView: View {
 
     private func section<Content: View>(_ title: LocalizedStringKey, footer: LocalizedStringKey,
                                         @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(title)
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(.secondary)
-                .textCase(.uppercase)
-                .padding(.horizontal, 4)
+        VStack(alignment: .leading, spacing: Theme.Space.xs) {
+            SectionLabel(title)
+                .padding(.horizontal, Theme.Space.xs)
             content()
             Text(footer)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.horizontal, 4)
+                .padding(.horizontal, Theme.Space.xs)
         }
+    }
+
+    private func chevron() -> some View {
+        Image(systemName: "chevron.right")
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(Theme.secondary)
+            .accessibilityHidden(true)
     }
 
     // A less strict change: the PIN, or without one set, 48 hours. With a PIN set, the PIN screen's
@@ -777,7 +705,7 @@ struct UnreelView: View {
     private func problem(_ text: LocalizedStringKey) -> some View {
         Label(text, systemImage: "exclamationmark.triangle.fill")
             .font(.footnote)
-            .foregroundStyle(.orange)
+            .foregroundStyle(Theme.warning)
     }
 
     // Debug tool (until Phase 7): every tap in Home's URL log with how long its action took (build 65:
@@ -800,14 +728,14 @@ private struct ProgressRing: View {
     var body: some View {
         ZStack {
             Circle()
-                .stroke(Color.unreelAccent.opacity(0.18), lineWidth: 5)
+                .stroke(Theme.separator, lineWidth: Theme.Space.xxs + 1)
             Circle()
                 .trim(from: 0, to: max(0.02, min(progress, 1)))
-                .stroke(Color.unreelAccent, style: StrokeStyle(lineWidth: 5, lineCap: .round))
+                .stroke(Theme.mark, style: StrokeStyle(lineWidth: Theme.Space.xxs + 1, lineCap: .round))
                 .rotationEffect(.degrees(-90))
             Image(systemName: "hourglass")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(Color.unreelAccent)
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Theme.mark)
         }
         .accessibilityHidden(true)
     }

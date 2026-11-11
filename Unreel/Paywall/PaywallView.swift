@@ -6,72 +6,69 @@ import UIKit
 // preselected. Prices, periods and the trial come from StoreKit; plan names and descriptions from our
 // String Catalog. The button and its terms are pinned at the bottom, except at accessibility text sizes
 // (they'd fill the screen), where they follow the plans.
+//
+// D3 (owner, 2026-11-10): in the design system (direction B2). The plans fade out above the button
+// instead of ending at a hard edge. On short heights (the iPhone SE, any screen where the regular order
+// wouldn't show Yearly and Monthly with their prices above the button; measured, not by model) the
+// shield gets smaller and the benefits and the 48-hour line move below the plans. Nothing is removed,
+// taller phones keep the regular order, and at accessibility sizes the page scrolls as before.
 struct PaywallView: View {
-    private struct Benefit {
-        let symbol: String
-        let color: Color
-        let text: LocalizedStringKey
-    }
-
-    // The What changes wording (IntroViews).
-    private static let benefits = [
-        Benefit(symbol: "eye.slash.fill", color: .red, text: "Reels, Explore and suggested posts are hidden."),
-        Benefit(symbol: "person.2.fill", color: .unreelAccent, text: "Your friends' posts and stories stay."),
-        Benefit(symbol: "paperplane.fill", color: .blue, text: "Messages stay, with their notifications."),
-    ]
-
     @State private var plan = Plan.yearly
+    @State private var isCompact = false
+    // Measured: the page's height, the footer's, where Monthly ends (from the top of the content), and the
+    // blocks that move.
+    @State private var pageHeight: CGFloat = 0
+    @State private var footerHeight: CGFloat = 0
+    @State private var monthlyBottom: CGFloat = 0
+    @State private var benefitsHeight: CGFloat = 0
+    @State private var pinLineHeight: CGFloat = 0
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .largeTitle) private var shieldHeight: CGFloat = 64
+    @ScaledMetric(relativeTo: .largeTitle) private var compactShieldHeight: CGFloat = 40
+
+    private static let contentSpace = "paywallContent"
 
     private var purchases: Purchases { Purchases.shared }
 
+    private var isCompactLayout: Bool {
+        isCompact && !dynamicTypeSize.isAccessibilitySize
+    }
+
     var body: some View {
         ScrollView {
-            VStack(spacing: 24) {
-                VStack(spacing: 16) {
-                    UnreelIcon(size: 76, cornerRadius: 22)
-                        .shadow(color: Color.unreelAccent.opacity(0.35), radius: 16, y: 8)
+            VStack(spacing: Theme.Space.l) {
+                VStack(spacing: Theme.Space.m) {
+                    ShieldMark(height: isCompactLayout ? compactShieldHeight : shieldHeight)
                     Text("Instagram, without Reels.")
-                        .font(.system(.title, design: .rounded, weight: .bold))
+                        .font(Theme.title)
+                        .foregroundStyle(Theme.primary)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
                 }
-                VStack(alignment: .leading, spacing: 12) {
-                    ForEach(Self.benefits.indices, id: \.self) { index in
-                        let benefit = Self.benefits[index]
-                        HStack(spacing: 12) {
-                            IconTile(symbol: benefit.symbol, color: benefit.color)
-                            Text(benefit.text)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
+                .padding(.top, Theme.Space.m)
+                if !isCompactLayout {
+                    benefits()
+                    pinLine()
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                // The 48-hour rule (copilot-instructions §2.5), said before buying.
-                Text("Turning protection off or making it less strict needs the PIN, or waits 48 hours.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .fixedSize(horizontal: false, vertical: true)
                 if purchases.productsFailed, purchases.products.isEmpty {
-                    VStack(spacing: 12) {
+                    VStack(spacing: Theme.Space.s) {
                         Label("Couldn't load the plans. Check your internet connection and try again.", systemImage: "wifi.exclamationmark")
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(Theme.warning)
                             .fixedSize(horizontal: false, vertical: true)
                         Button("Try again") {
                             HomeLog.write("paywall: Try again")
                             Task { await purchases.loadProducts() }
                         }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(SecondaryButtonStyle(isCompact: true))
                         .disabled(purchases.isLoadingProducts)
                     }
-                    .padding(16)
+                    .padding(Theme.Space.m)
                     .frame(maxWidth: .infinity)
-                    .unreelCard()
+                    .themeCard()
                 } else {
-                    VStack(spacing: 12) {
+                    VStack(spacing: Theme.Space.xs) {
                         ForEach(Plan.allCases, id: \.self) { item in
                             PlanCard(plan: item, product: purchases.products[item.productID], trialDays: purchases.trialDays(for: item),
                                      isSelected: item == plan) {
@@ -79,30 +76,58 @@ struct PaywallView: View {
                                     plan = item
                                 }
                             }
+                            .background {
+                                if item == .monthly {
+                                    measure({ $0.frame(in: .named(Self.contentSpace)).maxY }, into: $monthlyBottom)
+                                }
+                            }
                         }
                     }
+                }
+                if isCompactLayout {
+                    benefits()
+                    pinLine()
                 }
                 if dynamicTypeSize.isAccessibilitySize {
                     PaywallFooter(plan: plan)
                 }
             }
-            .padding(.horizontal, 24)
-            .padding(.vertical, 16)
+            .padding(.horizontal, Theme.Space.l)
+            .padding(.vertical, Theme.Space.m)
+            // Room to scroll the last plan clear of the fade.
+            .padding(.bottom, Theme.fadeHeight)
+            .coordinateSpace(.named(Self.contentSpace))
             .entranceEffect()
         }
         .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom) {
             if !dynamicTypeSize.isAccessibilitySize {
                 PaywallFooter(plan: plan)
-                    .padding(.horizontal, 24)
-                    .padding(.top, 12)
-                    .padding(.bottom, 8)
-                    .background(Color(uiColor: .systemGroupedBackground))
+                    .padding(.horizontal, Theme.Space.l)
+                    .padding(.top, Theme.Space.m)
+                    .padding(.bottom, Theme.Space.xs)
+                    .background(Theme.background)
+                    // The plans fade out above the button instead of ending at a hard edge, so a plan under
+                    // it reads as "scroll for more" (D2: on the iPhone SE only Yearly's top showed).
+                    .background(alignment: .top) {
+                        LinearGradient(colors: [Theme.background.opacity(0), Theme.background], startPoint: .top, endPoint: .bottom)
+                            .frame(height: Theme.fadeHeight)
+                            .offset(y: -Theme.fadeHeight)
+                            .allowsHitTesting(false)
+                    }
+                    .background(measure({ $0.size.height }, into: $footerHeight))
             }
         }
-        .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
-        .tint(.unreelAccent)
+        .background(measure({ $0.size.height }, into: $pageHeight))
+        .background(Theme.background.ignoresSafeArea())
+        .tint(Theme.accent)
         .sensoryFeedback(.selection, trigger: plan)
+        .onChange(of: [pageHeight, footerHeight, monthlyBottom, benefitsHeight, pinLineHeight]) {
+            updateCompact()
+        }
+        .onChange(of: dynamicTypeSize) {
+            updateCompact()
+        }
         .task {
             HomeLog.write("paywall: shown")
             await purchases.loadProducts()
@@ -124,6 +149,61 @@ struct PaywallView: View {
             }
         } message: {
             Text("Protection is off, so Screen Time won't lock the real Instagram anymore. To open it without landing here, delete the Unreel automation. In Shortcuts, tap Automation, swipe left on it and tap Delete.")
+        }
+    }
+
+    // Whether the regular order would show Monthly's bottom above the fade. In the compact order the
+    // regular position is worked out from the same measurements (the moved blocks and the shield's
+    // difference), so the choice doesn't flip back and forth; a little slack keeps it from flickering at
+    // the edge.
+    private func updateCompact() {
+        guard !dynamicTypeSize.isAccessibilitySize, pageHeight > 0, footerHeight > 0, monthlyBottom > 0 else {
+            if isCompact {
+                isCompact = false
+            }
+            return
+        }
+        let regularBottom = isCompact
+            ? monthlyBottom + (shieldHeight - compactShieldHeight) + benefitsHeight + pinLineHeight + Theme.Space.l * 2
+            : monthlyBottom
+        let room = pageHeight - footerHeight - Theme.fadeHeight
+        let compact = isCompact ? regularBottom > room - Theme.Space.xs : regularBottom > room
+        if compact != isCompact {
+            isCompact = compact
+        }
+    }
+
+    // The What changes wording (IntroViews).
+    private func benefits() -> some View {
+        VStack(alignment: .leading, spacing: Theme.Space.m) {
+            ThemeRow(symbol: "eye.slash.fill", title: Text("Reels, Explore and suggested posts are hidden."), isPadded: false)
+            ThemeRow(symbol: "person.2.fill", title: Text("Your friends' posts and stories stay."), isPadded: false)
+            ThemeRow(symbol: "paperplane.fill", title: Text("Messages stay, with their notifications."), isPadded: false)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(measure({ $0.size.height }, into: $benefitsHeight))
+    }
+
+    // The 48-hour rule (copilot-instructions §2.5), said before buying.
+    private func pinLine() -> some View {
+        Text("Turning protection off or making it less strict needs the PIN, or waits 48 hours.")
+            .font(.footnote)
+            .foregroundStyle(Theme.secondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .background(measure({ $0.size.height }, into: $pinLineHeight))
+    }
+
+    // A size or position, written into the binding when it appears and whenever it changes.
+    private func measure(_ value: @escaping (GeometryProxy) -> CGFloat, into binding: Binding<CGFloat>) -> some View {
+        GeometryReader { proxy in
+            Color.clear
+                .onAppear {
+                    binding.wrappedValue = value(proxy)
+                }
+                .onChange(of: value(proxy)) { _, newValue in
+                    binding.wrappedValue = newValue
+                }
         }
     }
 }

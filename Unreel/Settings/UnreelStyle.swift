@@ -1,18 +1,18 @@
 import SwiftUI
 import UIKit
 
-// Unreel's own look (owner, 2026-11-05), never Instagram's gradient or glyph (copilot-instructions
-// §6). Accent: indigo-violet #5B3FF5, lighter in dark mode (#8E7BFF) for contrast. Gradient: indigo
-// #4338CA → violet #8B5CF6. Used for the Unreel tab's icon, its hero card, buttons and selections.
+// The styles the screens not yet in the design system still use (onboarding, the PIN screen, the redirect
+// test, the tab bar); D4 moves them to Theme (Unreel/DesignSystem), which now holds Unreel's colors.
+// Never Instagram's gradient or glyph (copilot-instructions §6).
 extension Color {
-    static let unreelAccent = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0x8E / 255, green: 0x7B / 255, blue: 0xFF / 255, alpha: 1)
-            : UIColor(red: 0x5B / 255, green: 0x3F / 255, blue: 0xF5 / 255, alpha: 1)
-    })
+    // The accent as a symbol or text: Theme.mark (#5B3FF5, lighter #8E7BFF in dark mode), same values as
+    // before.
+    static let unreelAccent = Theme.mark
 }
 
 extension LinearGradient {
+    // Indigo #4338CA → violet #8B5CF6. Gone from the UI (owner, 2026-11-10: it stays only in the app icon);
+    // left only for onboarding's three uses until D4.
     static let unreel = LinearGradient(
         colors: [Color(red: 0x43 / 255, green: 0x38 / 255, blue: 0xCA / 255), Color(red: 0x8B / 255, green: 0x5C / 255, blue: 0xF6 / 255)],
         startPoint: .topLeading,
@@ -29,7 +29,7 @@ extension LinearGradient {
     )
 }
 
-// A Settings-style icon: an SF Symbol in a tinted rounded square, sized with Dynamic Type.
+// A Settings-style icon: an SF Symbol in a tinted rounded square, sized with Dynamic Type (onboarding until D4).
 struct IconTile: View {
     let symbol: String
     let color: Color
@@ -46,7 +46,7 @@ struct IconTile: View {
 }
 
 extension View {
-    // A rounded card on the grouped background.
+    // A rounded card on the grouped background (onboarding until D4; the design system's is themeCard()).
     func unreelCard() -> some View {
         background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
