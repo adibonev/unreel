@@ -226,6 +226,53 @@ final class FilterTests: XCTestCase {
         }
     }
 
+    // The "Measure performance" switch adds measuring code to the filter script (owner, 2026-11-11): with
+    // it on, every fixture is filtered the same, Hidden today records the same, and the measurements run
+    // without a script error. Reels in the captures have their link from the start, so CSS collapses them
+    // before their first layout: none counts as hidden after it was drawn.
+    func testMeasurePerformanceKeepsFilters() async throws {
+        let wasOn = DebugSwitches.measurePerformance
+        DebugSwitches.measurePerformance = true
+        defer { DebugSwitches.measurePerformance = wasOn }
+        let filters = await FilterEngine.load()
+
+        let fixtures = try XCTUnwrap(Bundle(for: FilterTests.self).url(forResource: "Fixtures", withExtension: nil))
+        let expectations = try JSONDecoder().decode(
+            [String: Expectation].self,
+            from: Data(contentsOf: fixtures.appendingPathComponent("expectations.json"))
+        )
+        for (name, expectation) in expectations.sorted(by: { $0.key < $1.key }) {
+            let (html, baseURL) = try fixture(name)
+            let errors = try await check(html: html, baseURL: baseURL, expectation: expectation, filters: filters)
+            XCTAssertEqual(errors, [], name)
+        }
+
+        let cases: [(name: String, hidden: [String])] = [
+            ("home-following-top.html", ["reel De7gM1FNB4E", "reel De7gOzAvjwh"]),
+            ("home-foryou-suggested.html", ["suggested DfUdOV3DGA0"]),
+        ]
+        for (name, hidden) in cases {
+            let (html, baseURL) = try fixture(name)
+            let page = await load(html: html, baseURL: baseURL, filters: filters)
+            let result = try await page.webView.callAsyncJavaScript(
+                """
+                await new Promise(r => setTimeout(r, 2100));
+                return { counts: window.__unreelPageCounts(), report: window.__unreelPerfReport() };
+                """,
+                contentWorld: .defaultClient
+            )
+            page.close()
+            XCTAssertEqual(page.recorder.feedHidden.sorted(), hidden, name)
+            let results = try XCTUnwrap(result as? [String: Any], name)
+            let counts = try XCTUnwrap(results["counts"] as? String, name)
+            let report = try XCTUnwrap(results["report"] as? String, name)
+            XCTAssertTrue(counts.contains("hidden after drawn"), counts)
+            XCTAssertTrue(counts.contains("reels 0,"), counts)
+            XCTAssertTrue(counts.contains("blank posts"), counts)
+            XCTAssertTrue(report.contains("other costs"), report)
+        }
+    }
+
     // The Messages tab badge: Instagram's unread DM count in its hidden nav, read structurally. The
     // capture masks the count as "x", so it reads as a dot; an unread count is reported to the app at
     // once, a page's first "none" only after 3 s on screen.

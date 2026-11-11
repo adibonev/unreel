@@ -8,12 +8,19 @@ const HIDDEN = "data-unreel-hidden";
 // `perf` is cumulative (performance report), `recent` covers the last 5 s (URL log).
 const perf = {
   mutationCallbacks: 0, mutationRecords: 0, batches: 0, observerMs: 0, maxBatchMs: 0, ruleMs: {},
-  frames: 0, slowFrames: 0, longFrames: 0, worstFrameMs: 0, feed: []
+  frames: 0, slowFrames: 0, longFrames: 0, worstFrameMs: 0, feed: [], costMs: {}
 };
 const newRecent = function () {
-  return { mutations: 0, batches: 0, observerMs: 0, maxBatchMs: 0, ruleMs: {}, stalls: [] };
+  return { mutations: 0, batches: 0, observerMs: 0, maxBatchMs: 0, ruleMs: {}, stalls: [], costMs: {} };
 };
 let recent = newRecent();
+// Our own main-thread time outside the observer pass (the feed's measuring code, Hidden today's
+// loops), by name; measured only with the switch on.
+const addCost = function (name, start) {
+  const ms = performance.now() - start;
+  perf.costMs[name] = (perf.costMs[name] || 0) + ms;
+  recent.costMs[name] = (recent.costMs[name] || 0) + ms;
+};
 
 // Items in Instagram's scrolling lists stay in the layout (2px, invisible) with every child
 // display:none: display:none on the item itself stops infinite scroll, which waits for those items
@@ -774,10 +781,12 @@ if (config.measure) {
       .sort(function (a, b) { return recent.ruleMs[b] - recent.ruleMs[a]; })
       .slice(0, 3)
       .map(function (id) { return id + " " + round(recent.ruleMs[id]); });
+    const costs = Object.keys(recent.costMs).map(function (name) { return name + " " + round(recent.costMs[name]); });
     postToApp({ type: "perf", text:
       location.pathname + " | observer " + recent.batches + " runs (" + round(recent.batches / 5) + "/s), " +
       round(recent.observerMs) + " ms, max " + round(recent.maxBatchMs) + " ms | top " + (topRules.join(", ") || "-") +
-      " | nav " + navBatches + " runs, " + round(navMs) + " ms | mutations " + recent.mutations +
+      " | nav " + navBatches + " runs, " + round(navMs) + " ms | other costs " + (costs.join(", ") || "-") + " ms" +
+      " | mutations " + recent.mutations +
       " | stalls " + recent.stalls.length + (recent.stalls.length ? ": " + recent.stalls.join(", ") : "")
     });
     recent = newRecent();
@@ -819,8 +828,13 @@ window.__unreelPageCounts = function () {
     return Math.round(pixels / 1e5) / 10;
   };
   const filteredImages = images.filter(filtered);
+  const drawn = feedStats.hiddenAfterDrawn;
+  const blank = feedStats.blank;
   return "seen posts " + seenPosts.size + feedSummary() +
     " | list changes " + feedStats.listChanges + ", content shifts " + feedStats.contentShifts + ", scroll jumps " + feedStats.scrollJumps +
+    " | hidden after drawn " + (drawn.above + drawn.onScreen + drawn.below) + " (on screen " + drawn.onScreen + ", above " + drawn.above +
+    ", below " + drawn.below + "; reels " + drawn.reel + ", suggested " + drawn.suggested + ", other " + drawn.other + ")" +
+    " | blank posts " + blank.count + " (over 0.5 s " + blank.slow + ", longest " + blank.maxMs + " ms)" +
     " | nodes " + document.getElementsByTagName("*").length +
     " | articles " + articles.length + " (in filtered " + articles.filter(filtered).length + ")" +
     " | img " + images.length + ", decoded " + images.filter(decoded).length + ", " + megapixels(images) + " MP" +
@@ -842,14 +856,35 @@ window.__unreelPageCounts = function () {
 // - scroll jumps: scrollY changing by more than half a screen between two scroll events (one
 //   frame) with no finger on the screen, with the page height before and after (a page that got
 //   shorter than the scroll position clamps it).
+// - posts hidden after they were drawn (a height over 3 px in at least one layout, then collapsed):
+//   which rule hid them, how long they were on show, where they were (above the screen, on it, below)
+//   and how far that moved what's on screen (scroll anchoring is off) (owner, 2026-11-11: the feed
+//   jumps now and then, build 109).
 // Detail lines are capped per page so the URL log keeps the rest, except list lines within 500 ms
 // of a logged scroll jump: those before it are held back and logged with the jump.
-const feedStats = { listChanges: 0, contentShifts: 0, scrollJumps: 0 };
+// Only with the "Measure performance" switch on (owner, 2026-11-11): it reads layout on every scroll
+// event and watches every post, which a normal session doesn't need.
+const feedStats = {
+  listChanges: 0, contentShifts: 0, scrollJumps: 0,
+  hiddenAfterDrawn: { above: 0, onScreen: 0, below: 0, reel: 0, suggested: 0, other: 0 },
+  blank: { count: 0, slow: 0, maxMs: 0 }
+};
+// Scroll API calls from Instagram's code, reported by WebTab's scroll probe in the page's world (at
+// most 30 per page), so every jump can be matched with its caller; a jump without one is WebKit.
+document.addEventListener("unreel-scroll-call", function (event) {
+  postToApp({ type: "log", text: "scroll call " + event.detail });
+});
+document.addEventListener("unreel-history", function (event) {
+  postToApp({ type: "log", text: event.detail });
+});
 const watchFeedArticles = (function () {
+  if (!config.measure) {
+    return function () {};
+  }
   const COLLAPSED = 3;
   const SHIFT = 50;
   const NEAR_JUMP = 500;
-  const lineBudget = { list: 15, shift: 30, jump: 30 };
+  const lineBudget = { list: 15, shift: 30, jump: 30, hidden: 30 };
   const logLine = function (kind, text) {
     if (lineBudget[kind] > 0) {
       lineBudget[kind] -= 1;
@@ -935,19 +970,51 @@ const watchFeedArticles = (function () {
     return shift;
   };
 
+  // A post that had a height and then collapsed: the rule that hid it, how long it was on show, where.
+  const reelRule = config.css.find(function (rule) { return rule.id === "feedReelPost"; });
+  const drawnAt = new WeakMap();
+  const hiddenAfterDrawn = function (article, before, height) {
+    const rect = article.getBoundingClientRect();
+    const where = rect.top < 0 ? "above" : (rect.top < window.innerHeight ? "onScreen" : "below");
+    let kind = "other";
+    try {
+      if (reelRule && article.matches(reelRule.selector)) {
+        kind = "reel";
+      } else if (article.hasAttribute(SUGGESTED)) {
+        kind = "suggested";
+      }
+    } catch (error) {}
+    feedStats.hiddenAfterDrawn[where] += 1;
+    feedStats.hiddenAfterDrawn[kind] += 1;
+    const shownMs = drawnAt.has(article) ? Math.round(performance.now() - drawnAt.get(article)) + " ms" : "?";
+    const place = where === "above" ? "above the screen" : (where === "onScreen" ? "on screen at " + px(rect.top) : "below the screen");
+    logLine("hidden", "hidden after drawn: " + kind + ", on show " + shownMs + ", " + place +
+      ", what's on screen moved " + px(where === "below" ? 0 : before - height) + " | at y " + px(window.scrollY) + ", post " + postId(article));
+  };
+
   // Every article's last laid-out height (a removed one can't be measured anymore).
   const heights = new WeakMap();
   const resizeObserver = new ResizeObserver(function (entries) {
+    const start = performance.now();
     for (const entry of entries) {
       if (!entry.target.isConnected) {
         resizeObserver.unobserve(entry.target);
         continue;
       }
-      heights.set(entry.target, entry.contentRect.height);
+      const before = heights.get(entry.target);
+      const height = entry.contentRect.height;
+      heights.set(entry.target, height);
+      if (height > COLLAPSED && !drawnAt.has(entry.target)) {
+        drawnAt.set(entry.target, start);
+      }
+      if (before > COLLAPSED && height <= COLLAPSED && onFeed()) {
+        hiddenAfterDrawn(entry.target, before, height);
+      }
     }
     if (onFeed()) {
       checkShift("after a resize");
     }
+    addCost("resize watcher", start);
   });
   const measuredHeight = function (node) {
     const articles = node.tagName === "ARTICLE" ? [node] : Array.from(node.getElementsByTagName("article"));
@@ -1061,18 +1128,11 @@ const watchFeedArticles = (function () {
   window.addEventListener("touchstart", function () { touching = true; }, { passive: true, capture: true });
   window.addEventListener("touchend", function () { touching = false; }, { passive: true, capture: true });
   window.addEventListener("touchcancel", function () { touching = false; }, { passive: true, capture: true });
-  // Scroll API calls from Instagram's code, reported by WebTab's scroll probe in the page's world (at
-  // most 30 per page), so every jump can be matched with its caller; a jump without one is WebKit.
-  document.addEventListener("unreel-scroll-call", function (event) {
-    postToApp({ type: "log", text: "scroll call " + event.detail });
-  });
-  document.addEventListener("unreel-history", function (event) {
-    postToApp({ type: "log", text: event.detail });
-  });
   window.addEventListener("scroll", function () {
     if (!onFeed()) {
       return;
     }
+    const start = performance.now();
     const y = window.scrollY;
     const above = articlesAbove();
     const pageHeight = document.documentElement.scrollHeight;
@@ -1088,24 +1148,135 @@ const watchFeedArticles = (function () {
     lastScrollY = y;
     lastAbove = above;
     lastFirst = anchor;
+    addCost("scroll watcher", start);
   }, { passive: true });
 
-  // Called with every node added to the page.
+  // Called with every node added to the page, from the filter's MutationObserver: a measuring error
+  // must never stop that callback (it schedules the filter pass).
   return function (node) {
-    if (node.nodeType !== 1) {
-      return;
-    }
-    const articles = node.tagName === "ARTICLE" ? [node] : (node.firstElementChild ? node.getElementsByTagName("article") : []);
-    for (const article of articles) {
-      resizeObserver.observe(article);
-      if (onFeed()) {
-        watchList(article);
+    try {
+      if (node.nodeType !== 1) {
+        return;
       }
-    }
+      const articles = node.tagName === "ARTICLE" ? [node] : (node.firstElementChild ? node.getElementsByTagName("article") : []);
+      for (const article of articles) {
+        resizeObserver.observe(article);
+        if (onFeed()) {
+          watchList(article);
+        }
+      }
+    } catch (error) {}
   };
 })();
 
 watchFeedArticles(document.documentElement);
+
+// Debug tool (until Phase 7), only with the "Measure performance" switch on (owner, 2026-11-11: posts
+// load a bit slowly, build 109). Checked every 100 ms while Home's feed is on screen:
+// - the load timeline: from the start of the navigation (performance.now()'s zero) to the first post
+//   in the page and to the first post whose image (or video frame) is loaded and on screen; after an
+//   in-page return to the feed (comments, a profile), the same from the return;
+// - blank posts: posts that came on screen (not collapsed) before their image was loaded, and how long
+//   until it was.
+// A post's media: an image at least 100 px wide that is loaded, or a video with a frame.
+const feedLoad = (function () {
+  if (!config.measure) {
+    return null;
+  }
+  const hasMedia = function (article) {
+    for (const image of article.getElementsByTagName("img")) {
+      if (image.complete && image.naturalWidth > 0 && image.getBoundingClientRect().width >= 100) {
+        return true;
+      }
+    }
+    for (const video of article.getElementsByTagName("video")) {
+      if (video.readyState >= 2) {
+        return true;
+      }
+    }
+    return false;
+  };
+  const isShown = function (rect) {
+    return rect.height > 3 && rect.top < window.innerHeight && rect.bottom > 0;
+  };
+  const ms = function (value) {
+    return Math.round(value) + " ms";
+  };
+
+  let timeline = location.pathname === "/" ? { label: "home load", start: 0, firstArticle: null } : null;
+  const observed = new Set();
+  const blankSince = new Map();
+  const intersections = new IntersectionObserver(function (entries) {
+    const start = performance.now();
+    for (const entry of entries) {
+      const article = entry.target;
+      if (entry.isIntersecting && entry.boundingClientRect.height > 3 && location.pathname === "/" &&
+          !blankSince.has(article) && !hasMedia(article)) {
+        blankSince.set(article, start);
+      }
+    }
+    addCost("feed load watcher", start);
+  });
+
+  setInterval(function () {
+    if (location.pathname !== "/" || document.visibilityState !== "visible") {
+      return;
+    }
+    const start = performance.now();
+    const articles = document.getElementsByTagName("article");
+    for (const article of observed) {
+      if (!article.isConnected) {
+        intersections.unobserve(article);
+        observed.delete(article);
+        blankSince.delete(article);
+      }
+    }
+    for (const article of articles) {
+      if (!observed.has(article)) {
+        observed.add(article);
+        intersections.observe(article);
+      }
+    }
+
+    if (timeline) {
+      if (timeline.firstArticle === null && articles.length) {
+        timeline.firstArticle = start;
+      }
+      const shown = Array.from(articles).some(function (article) {
+        return isShown(article.getBoundingClientRect()) && hasMedia(article);
+      });
+      if (shown || start - timeline.start > 30000) {
+        const navigation = timeline.start === 0 && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+        postToApp({ type: "log", text: timeline.label + ": first post in the page after " +
+          (timeline.firstArticle === null ? "-" : ms(timeline.firstArticle - timeline.start)) +
+          ", first post image on screen after " + (shown ? ms(start - timeline.start) : "more than 30 s") +
+          (navigation ? " (since the navigation started; DOMContentLoaded " + ms(navigation.domContentLoadedEventEnd) + ")" : "") });
+        timeline = null;
+      }
+    }
+
+    for (const [article, since] of blankSince) {
+      if (article.getBoundingClientRect().height <= 3) {
+        blankSince.delete(article);
+      } else if (hasMedia(article)) {
+        const wait = Math.round(start - since);
+        blankSince.delete(article);
+        feedStats.blank.count += 1;
+        feedStats.blank.maxMs = Math.max(feedStats.blank.maxMs, wait);
+        if (wait > 500) {
+          feedStats.blank.slow += 1;
+        }
+      }
+    }
+    addCost("feed load watcher", start);
+  }, 100);
+
+  return {
+    returned: function (from) {
+      timeline = { label: "home after returning from " + from, start: performance.now(), firstArticle: null };
+    }
+  };
+})();
 
 // Debug tool (until Phase 7): a "page" line 1 s after returning to the feed from another in-page
 // route (comments, a profile, a post), when Instagram remounts the feed.
@@ -1117,6 +1288,9 @@ const checkReturnToFeed = function () {
   }
   const from = feedPathname;
   feedPathname = pathname;
+  if (pathname === "/" && feedLoad) {
+    feedLoad.returned(from);
+  }
   if (pathname === "/") {
     setTimeout(function () {
       postToApp({ type: "log", text: "page 1 s after returning from " + from + ": " + window.__unreelPageCounts() });
@@ -1166,7 +1340,11 @@ const recordFeedPosts = (function () {
 // Every second while Home's feed is on screen (Friends first and Newest first are both "/").
 setInterval(function () {
   if (location.pathname === "/" && document.visibilityState === "visible") {
+    const start = config.measure ? performance.now() : 0;
     recordFeedPosts();
+    if (config.measure) {
+      addCost("recordFeedPosts", start);
+    }
   }
 }, 1000);
 const feedSummary = function () {
@@ -1221,6 +1399,9 @@ const feedSummary = function () {
     if (!stallLogged && now - lastScroll < 1000 && now - scrollingSince > 10000 && now - lastNewArticle > 10000) {
       stallLogged = true;
       postToApp({ type: "log", text: "feed stalled (no new articles 10 s while scrolling)" });
+    }
+    if (config.measure) {
+      addCost("seen posts", now);
     }
   }, 1000);
 })();
@@ -1369,6 +1550,7 @@ window.__unreelPerfReport = function () {
     "mutation callbacks " + perf.mutationCallbacks + ", records " + perf.mutationRecords,
     "filter observer: " + perf.batches + " batches, " + round(perf.observerMs) + " ms total, max batch " + round(perf.maxBatchMs) + " ms",
     "per rule: " + (rules.join(", ") || "-"),
+    "other costs: " + (Object.keys(perf.costMs).map(function (name) { return name + " " + round(perf.costMs[name]) + " ms"; }).join(", ") || "-"),
     "articles over time (ms since load, count): " + perf.feed.map(function (p) { return p[0] + ":" + p[1]; }).join(" ")
   ].join("\n");
 };
