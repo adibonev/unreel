@@ -177,7 +177,8 @@ struct UnreelView: View {
             Text(count, format: .number)
                 .font(Theme.stat)
                 .monospacedDigit()
-                .foregroundStyle(Theme.mark)
+                // The accent only while protection is on (owner, 2026-11-11); off, stopped or ended: calm.
+                .foregroundStyle(protection.status == .on ? Theme.mark : Theme.secondary)
                 .contentTransition(.numericText())
                 .animation(reduceMotion ? nil : .snappy, value: count)
             SectionLabel(label)
