@@ -2,20 +2,22 @@ import SwiftUI
 import UIKit
 
 // D3 (owner, 2026-11-10): Unreel's design system, direction B2 "Warm paper" from the D2 previews: a warm
-// off-white with white cards (a warm near-black in dark mode), one accent (#5B3FF5), SF Pro with SF Mono
-// for the section labels, the 8-point grid, two corner radii, no card outlines and no
+// off-white with white cards (a neutral graphite in dark mode, owner 2026-11-11), one accent (#5B3FF5),
+// SF Pro with SF Mono for the section labels, the 8-point grid, two corner radii, no card outlines and no
 // gradient (it stays only in the app icon). The Unreel tab and the paywall use it; the other screens move
 // over in D4. Screens and components use these tokens, never raw values.
 enum Theme {
     // MARK: Colors (light, dark)
+    // Dark mode is neutral graphite with no warm tint (owner, 2026-11-11: build 108's warm dark read as brown);
+    // light mode keeps the warm paper. Every text and toggle pair checked: text 4.5:1 or more, fills 3:1.
 
-    static let background = Theme.color(0xF7F4EF, 0x16130F)
-    static let card = Theme.color(0xFFFFFF, 0x221E19)
+    static let background = Theme.color(0xF7F4EF, 0x0E0E10)
+    static let card = Theme.color(0xFFFFFF, 0x1C1C1F)
     // Hairlines between rows, the beige secondary button and neutral badges.
-    static let separator = Theme.color(0xECE6DC, 0x322C25)
-    static let primary = Theme.color(0x1F1B16, 0xF4EFE7)
+    static let separator = Theme.color(0xECE6DC, 0x2C2C30)
+    static let primary = Theme.color(0x1F1B16, 0xF5F5F7)
     // Secondary text and every SF Symbol (one color).
-    static let secondary = Theme.color(0x6B6359, 0xADA497)
+    static let secondary = Theme.color(0x6B6359, 0xA1A1A6)
     // Fills: the primary button, toggles, progress. In dark mode the same hue a little lighter, so toggles
     // reach 3:1 on the dark cards and white button text stays at 5:1.
     static let accent = Theme.color(0x5B3FF5, 0x6A50FF)
@@ -53,6 +55,8 @@ enum Theme {
     static let sectionLabelTracking: CGFloat = 1.6
     // Scaled with Dynamic Type where it's used (@ScaledMetric).
     static let streakSize: CGFloat = 64
+    // Today's numbers under the streak (Hidden today): the title's size, so no new size on the screen.
+    static let stat = Font.title.bold()
 
     // SF Pro, not SF Mono (owner, 2026-11-11: no slashed zero); the screen adds .monospacedDigit().
     static func streak(size: CGFloat) -> Font {

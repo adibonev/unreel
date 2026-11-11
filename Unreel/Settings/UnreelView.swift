@@ -132,18 +132,8 @@ struct UnreelView: View {
                     .animation(reduceMotion ? nil : .snappy, value: protection.streakDays)
                     .sensoryFeedback(.increase, trigger: protection.streakDays) { old, new in new > old }
                 SectionLabel("Days protected")
-                if let hiddenTodayLine {
-                    hiddenTodayLine
-                        .font(.footnote)
-                        .foregroundStyle(Theme.secondary)
-                        .multilineTextAlignment(.center)
-                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
-                        .minimumScaleFactor(0.8)
-                        .contentTransition(.numericText())
-                        .animation(reduceMotion ? nil : .snappy, value: [hiddenToday.counts.reels, hiddenToday.counts.suggested])
-                        .padding(.top, Theme.Space.xs)
-                }
             }
+            hiddenTodayStats
             if let heroLine {
                 heroLine
                     .font(.footnote)
@@ -166,27 +156,47 @@ struct UnreelView: View {
             && Theme.Glow.milestones.contains(protection.streakDays)
     }
 
-    // What Unreel hid in Home's feed today (owner, 2026-11-09): only once something was, without a zero part.
-    private var hiddenTodayLine: Text? {
-        switch (hiddenToday.counts.reels, hiddenToday.counts.suggested) {
-        case (0, 0):
-            nil
-        case (let reels, 0):
-            Text("Hidden today: \(reels) Reels")
-        case (0, let suggested):
-            Text("Hidden today: \(suggested) suggested posts")
-        case (let reels, let suggested):
-            Text("Hidden today: \(reels) Reels and \(suggested) suggested posts")
+    // What Unreel hid in Home's feed today (owner, 2026-11-09), the daily reward (owner, 2026-11-11): two
+    // numbers in the accent, side by side (stacked at accessibility sizes), 0 shown as is.
+    private var hiddenTodayStats: some View {
+        VStack(spacing: Theme.Space.xs) {
+            SectionLabel("Hidden today")
+            let layout = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(spacing: Theme.Space.s))
+                : AnyLayout(HStackLayout(alignment: .top, spacing: Theme.Space.m))
+            layout {
+                stat(hiddenToday.counts.reels, label: "Reels")
+                stat(hiddenToday.counts.suggested, label: "Suggested")
+            }
         }
+        .padding(.top, Theme.Space.xs)
     }
 
+    private func stat(_ count: Int, label: LocalizedStringKey) -> some View {
+        VStack(spacing: Theme.Space.xxs) {
+            Text(count, format: .number)
+                .font(Theme.stat)
+                .monospacedDigit()
+                .foregroundStyle(Theme.mark)
+                .contentTransition(.numericText())
+                .animation(reduceMotion ? nil : .snappy, value: count)
+            SectionLabel(label)
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+    }
+
+    // Only where it explains something (owner, 2026-11-11): while protection is on, "Days protected" says
+    // it already, except on day 1 (a lone "1" can look like nothing happened yet); while a stop waits,
+    // what it costs.
     private var heroLine: Text? {
         switch protection.status {
         case .on:
-            if protection.streakDays <= 1 {
-                return Text("Today counts as your first day.")
+            let streak = protection.streakDays
+            if pending.isPending(.stopProtection), streak > 0 {
+                return Text("You'll lose your \(streak)-day streak.")
             }
-            return Text("Days in a row with protection on.")
+            return streak <= 1 ? Text("Today counts as your first day.") : nil
         case .off:
             return Text("Unreel lost its Screen Time access. Allow it again to turn protection back on.")
         case .stopped:

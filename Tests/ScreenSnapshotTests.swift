@@ -14,8 +14,9 @@ import XCTest
 // SNAPSHOT_LANG for the file names). Nothing is compared: the PNGs are the output, named
 // <screen>[-<state>][-p<page>]__<lang>-<variant>.png.
 //
-// States the simulator can't reach (no Screen Time; the 48 hours run on uptime) are set through two
-// DEBUG-only seams, Protection.setSnapshotState and PendingChanges.setForSnapshots; the PIN lock and the
+// States the simulator can't reach (no Screen Time; the 48 hours run on uptime; no Instagram feed) are set
+// through three DEBUG-only seams, Protection.setSnapshotState, PendingChanges.setForSnapshots and
+// HiddenToday.setForSnapshots; the PIN lock and the
 // ended trial go through the app's own rules (PINLock, a local StoreKit session). Each test puts back
 // what it changed.
 @MainActor
@@ -141,6 +142,22 @@ final class ScreenSnapshotTests: XCTestCase {
         Protection.shared.setSnapshotState(status: .on, protectedSince: Self.streakStart(days: 7))
         PendingChanges.shared.setForSnapshots([Self.pending(.stopProtection, elapsed: 3_600)])
         try await snapshot("unreel-tab-stopping", fullLength: true) { UnreelView(store: store) }
+    }
+
+    // Today's stats in the hero (owner, 2026-11-11): large numbers, and a small one next to a zero. Protection
+    // on for 12 days (no milestone glow), the counts only in memory (HiddenToday.setForSnapshots).
+    func testUnreelTabHiddenToday() async throws {
+        let store = try appStore
+        defer {
+            HiddenToday.shared.setForSnapshots(nil)
+            Protection.shared.setSnapshotState(status: nil, protectedSince: nil)
+        }
+        Protection.shared.setSnapshotState(status: .on, protectedSince: Self.streakStart(days: 12))
+        let today = HiddenDay.key(for: .now, calendar: .current)
+        for (name, reels, suggested) in [("unreel-tab-hidden-today", 101, 19), ("unreel-tab-hidden-today-1-0", 1, 0)] {
+            HiddenToday.shared.setForSnapshots(HiddenDay(day: today, reels: reels, suggested: suggested))
+            try await snapshot(name) { UnreelView(store: store) }
+        }
     }
 
     // "Protection is off" (Screen Time access lost) and the ended trial, on a milestone day: a red dot and

@@ -39,6 +39,25 @@ final class HiddenToday {
         HomeLog.write("hidden today: \(kind.rawValue) \(id) counted, now \(counts.reels) Reel(s) and \(counts.suggested) suggested")
     }
 
+    #if DEBUG
+    // Screenshot tests only (Tests/ScreenSnapshotTests.swift). Debug builds only: TestFlight archives
+    // Release, so testers never get it. Today's counts in memory (nothing is saved); nil puts the real
+    // counts back.
+    @ObservationIgnored private var beforeSnapshot: HiddenDay?
+
+    func setForSnapshots(_ snapshot: HiddenDay?) {
+        if let snapshot {
+            if beforeSnapshot == nil {
+                beforeSnapshot = counts
+            }
+            counts = snapshot
+        } else if let beforeSnapshot {
+            counts = beforeSnapshot
+            self.beforeSnapshot = nil
+        }
+    }
+    #endif
+
     private func startNewDayIfNeeded() {
         let today = Self.today
         guard counts.day != today else { return }
