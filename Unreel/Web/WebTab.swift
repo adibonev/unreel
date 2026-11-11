@@ -281,6 +281,11 @@ final class WebTab: NSObject {
     let tab: BrowserStore.Tab
     let webView: WKWebView
     private(set) var isPageVisible = false
+    // When the page first drew, and whether it has shown real content since (the filter script's
+    // "contentReady": a loaded image at least 100 px wide, outside hidden posts; on Home, the first post's
+    // image). The other tabs' preloads wait for Home's (owner, 2026-11-11).
+    @ObservationIgnored private(set) var firstDrawAt: Date?
+    @ObservationIgnored private(set) var hasShownContent = false
     // An Instagram sheet or menu ([role="dialog"]) is open; the tab bar hides so it doesn't cover it.
     private(set) var isDialogOpen = false
     // Instagram's cookie consent is on this page (see FilterScript.js reportDialog).
@@ -672,6 +677,7 @@ final class WebTab: NSObject {
     private func showPage() {
         guard !isPageVisible else { return }
         log("first draw", webView.url)
+        firstDrawAt = .now
         isPageVisible = true
         store.didShowFirstPage()
     }
@@ -719,6 +725,10 @@ final class WebTab: NSObject {
             }
         case "contentReady":
             hideRefreshCover()
+            if !hasShownContent {
+                hasShownContent = true
+                log("content shown (first post image)", webView.url)
+            }
         case "dialog":
             isCookieDialogOpen = body["cookies"] as? Bool ?? false
             if let open = body["open"] as? Bool, open != isDialogOpen {

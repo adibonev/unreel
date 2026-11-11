@@ -226,6 +226,62 @@ final class FilterTests: XCTestCase {
         }
     }
 
+    // Instagram's feed windowing re-mounts a post as a new node without our attribute (build 110: the same
+    // suggested post collapsed on screen 3 times). A re-mounted suggested post must be collapsed before
+    // the next frame (checked right after the MutationObserver's microtask, with no frame in between):
+    // whole, by its Follow button; with its header row not filled in yet, by its id (Home counted it as
+    // suggested). A post from someone you follow, re-mounted the same way, stays on show.
+    func testRemountedSuggestedPost() async throws {
+        let filters = await FilterEngine.load()
+        let (html, baseURL) = try fixture("home-foryou-suggested.html")
+        let page = await load(html: html, baseURL: baseURL, filters: filters)
+        defer { page.close() }
+
+        let result = try await page.webView.callAsyncJavaScript(
+            """
+            // Hidden today has recorded the posts (once a second).
+            await new Promise(r => setTimeout(r, 2100));
+            const attribute = "data-unreel-suggested";
+            const articles = [...document.querySelectorAll("article")];
+            const suggested = articles.find(a => a.hasAttribute(attribute));
+            const shown = articles.find(a => !a.hasAttribute(attribute) && !a.querySelector('a[href*="/reel/"]') && a.getBoundingClientRect().height > 3);
+            if (!suggested || !shown) return { error: "fixture changed: suggested " + !!suggested + ", shown " + !!shown };
+            const remount = (article, emptyHeader) => {
+              const clone = article.cloneNode(true);
+              clone.removeAttribute(attribute);
+              if (emptyHeader) {
+                const header = clone.querySelector(":scope > div:first-child > div:first-child > div:first-child");
+                if (header) header.replaceChildren();
+              }
+              article.replaceWith(clone);
+              return clone;
+            };
+            const state = el => ({ marked: el.hasAttribute(attribute), height: el.getBoundingClientRect().height });
+            const whole = remount(suggested, false);
+            await Promise.resolve();
+            const wholeState = state(whole);
+            const noHeader = remount(whole, true);
+            await Promise.resolve();
+            const noHeaderState = state(noHeader);
+            const followed = remount(shown, false);
+            await Promise.resolve();
+            const followedState = state(followed);
+            return { whole: wholeState, noHeader: noHeaderState, followed: followedState };
+            """,
+            contentWorld: .defaultClient
+        )
+        let results = try XCTUnwrap(result as? [String: Any])
+        XCTAssertNil(results["error"], "\(results)")
+        for name in ["whole", "noHeader"] {
+            let state = try XCTUnwrap(results[name] as? [String: Any], name)
+            XCTAssertEqual(state["marked"] as? Bool, true, "\(name): \(state)")
+            XCTAssertLessThanOrEqual(state["height"] as? Double ?? .infinity, 3, "\(name): \(state)")
+        }
+        let followed = try XCTUnwrap(results["followed"] as? [String: Any])
+        XCTAssertEqual(followed["marked"] as? Bool, false, "\(followed)")
+        XCTAssertGreaterThan(followed["height"] as? Double ?? 0, 3, "\(followed)")
+    }
+
     // The "Measure performance" switch adds measuring code to the filter script (owner, 2026-11-11): with
     // it on, every fixture is filtered the same, Hidden today records the same, and the measurements run
     // without a script error. Reels in the captures have their link from the start, so CSS collapses them

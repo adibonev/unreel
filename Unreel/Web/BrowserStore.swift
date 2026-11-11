@@ -34,6 +34,8 @@ final class BrowserStore {
     private static let ownStoryReadAtKey = "ownStoryReadAt"
     private static let appGroupDefaults = UserDefaults(suiteName: "group.com.adi.unreel")
     private static let preloadOrder: [Tab] = [.messages, .search, .profile]
+    // At most this long after Home's first draw, the preloads stop waiting for its first post image.
+    private static let preloadWaitForHomeContent: TimeInterval = 10
     private static let dmBadgeDelay: TimeInterval = 2
     private static let homeFeedKey = "homeFeed"
     // Build 73: Home re-tapped 1.1–2.9 s after a return (likely a second tap on Instagram's icon) sent
@@ -63,6 +65,7 @@ final class BrowserStore {
     // A preload came due in the background: it waits for the foreground (build 88: preloads started
     // after "app background" were all blocked by protection's web filter, error 105).
     @ObservationIgnored private var preloadWaitsForForeground = false
+    @ObservationIgnored private var loggedPreloadWaitsForHome = false
     // Your story is open in the Profile tab because you tapped Home's circle; back to Home when you
     // close it. Set only once it opened, so our own loads of Profile never count as closing it.
     @ObservationIgnored private var ownStoryFromCircle = false
@@ -459,7 +462,19 @@ final class BrowserStore {
     }
 
     private func preloadNextTab() {
-        guard let filters, !DebugSwitches.preloadOff, webTabs[.home]?.isPageVisible == true else { return }
+        guard let filters, !DebugSwitches.preloadOff, let home = webTabs[.home], home.isPageVisible else { return }
+        // Not while Home's first post image is still loading (owner, 2026-11-11: the preloads competed
+        // with it for network and CPU): checked again every second, at most 10 s after Home's first draw
+        // (an empty feed, a login page, or Home hidden before its first post).
+        let homeWaited = home.firstDrawAt.map { Date.now.timeIntervalSince($0) >= Self.preloadWaitForHomeContent } ?? false
+        guard home.hasShownContent || homeWaited else {
+            if !loggedPreloadWaitsForHome {
+                loggedPreloadWaitsForHome = true
+                selectedWebTab?.logEvent("preload waits: Home's first post image")
+            }
+            schedulePreload(after: 1)
+            return
+        }
         for tab in Self.preloadOrder {
             if let webTab = webTabs[tab] {
                 guard webTab.isPageVisible else { return }

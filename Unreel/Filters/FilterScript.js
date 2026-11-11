@@ -301,19 +301,82 @@ const hasFollowButton = function (article, headerSelector) {
     return button.childElementCount === 0 && button.textContent.trim() !== "";
   });
 };
+const markArticle = function (article, headerSelector) {
+  const follow = hasFollowButton(article, headerSelector);
+  if (follow === null) {
+    return;
+  }
+  if (follow !== article.hasAttribute(SUGGESTED)) {
+    if (follow) {
+      article.setAttribute(SUGGESTED, "");
+    } else {
+      article.removeAttribute(SUGGESTED);
+    }
+  }
+};
 const markSuggested = function (rule) {
   for (const article of document.getElementsByTagName("article")) {
-    const follow = hasFollowButton(article, rule.header);
-    if (follow === null) {
-      continue;
+    markArticle(article, rule.header);
+  }
+};
+
+// The same marking before the post is painted (owner, 2026-11-11; build 110: 6 suggested posts were
+// drawn and then collapsed on screen, moving it 560–740 px, the same post up to 3 times as Instagram's
+// feed windowing re-mounted it above the screen without our attribute). From the MutationObserver
+// callback, which runs after Instagram's DOM change and before the next paint, for the posts whose
+// header row changed (or that were just added). A post Home already counted as suggested (by its id,
+// in feedPosts) is marked at once, even before its header is complete. Reels need none of this: their
+// CSS rule matches the reel link as soon as it is in the page.
+const markSuggestedRule = observerRules.find(function (rule) { return rule.action === "markSuggested"; });
+const POST_LINK = 'a[href*="/p/"], a[href*="/reel/"]';
+const feedPostId = function (article) {
+  const link = article.querySelector(POST_LINK);
+  const match = link && /^\/(?:[^/]+\/)?(?:p|reel)\/([^/]+)\//.exec(link.getAttribute("href") || "");
+  return match ? match[1] : null;
+};
+const markSuggestedNow = function (records) {
+  const rule = markSuggestedRule;
+  if (!rule || (rule.pathPattern && !rule.pathPattern.test(location.pathname))) {
+    return;
+  }
+  const touched = new Set();
+  const changesHeaderOrId = function (article, target, addedNodes) {
+    const header = article.querySelector(rule.header);
+    if (header && (header.contains(target) || target.contains(header))) {
+      return true;
     }
-    if (follow !== article.hasAttribute(SUGGESTED)) {
-      if (follow) {
-        article.setAttribute(SUGGESTED, "");
-      } else {
-        article.removeAttribute(SUGGESTED);
+    for (const node of addedNodes) {
+      if (node.nodeType === 1 && (node.matches(POST_LINK) || (node.firstElementChild && node.querySelector(POST_LINK)))) {
+        return true;
       }
     }
+    return false;
+  };
+  for (const record of records) {
+    for (const node of record.addedNodes) {
+      if (node.nodeType !== 1) {
+        continue;
+      }
+      if (node.tagName === "ARTICLE") {
+        touched.add(node);
+      } else if (node.firstElementChild) {
+        for (const article of node.getElementsByTagName("article")) {
+          touched.add(article);
+        }
+      }
+    }
+    const target = record.target;
+    const article = target.nodeType === 1 && target.closest ? target.closest("article") : null;
+    if (article && !touched.has(article) && changesHeaderOrId(article, target, record.addedNodes)) {
+      touched.add(article);
+    }
+  }
+  for (const article of touched) {
+    if (!article.hasAttribute(SUGGESTED) && feedPosts.get(feedPostId(article)) === "suggested") {
+      article.setAttribute(SUGGESTED, "");
+      continue;
+    }
+    markArticle(article, rule.header);
   }
 };
 
@@ -731,6 +794,14 @@ new MutationObserver(function (records) {
       markFeedList(node);
       watchFeedArticles(node);
     }
+  }
+  // Never in the way of the pass below: an error here only skips the early marking.
+  const markStart = config.measure ? performance.now() : 0;
+  try {
+    markSuggestedNow(records);
+  } catch (error) {}
+  if (config.measure) {
+    addCost("mark in callback", markStart);
   }
   if (config.measure) {
     perf.mutationCallbacks += 1;
