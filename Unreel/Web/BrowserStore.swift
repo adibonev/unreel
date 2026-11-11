@@ -466,6 +466,10 @@ final class BrowserStore {
                 continue
             }
             guard let path = rootPath(of: tab) else { return }
+            // Debug tool (until Phase 7): in Home's log, next to its load timeline (owner, 2026-11-11).
+            if DebugSwitches.measurePerformance {
+                webTabs[.home]?.logEvent("preload starts: \(tab.rawValue)")
+            }
             webTabs[tab] = WebTab(tab: tab, path: path, store: self, filters: filters, reason: "preload")
             return
         }
