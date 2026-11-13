@@ -55,8 +55,9 @@ private extension String {
     }
 }
 
-// Hidden debug tool until Phase 7 (long-press the tab bar for 2 s, or shake the phone): shows how
-// many elements each filter rule matches (under the entitlement line), shares a structure-only copy of
+// Hidden debug tool until Phase 7 (long-press the tab bar for 2 s, or shake the phone): shows what makes
+// the page wider than the screen and how many elements each filter rule matches (under the entitlement
+// line), shares a structure-only copy of
 // the page and the URL log, times the reel route guard, shields or lifts the real Instagram, shows the
 // paywall, and turns filter layers off one by one.
 @MainActor

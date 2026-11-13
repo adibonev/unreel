@@ -282,6 +282,73 @@ final class FilterTests: XCTestCase {
         XCTAssertGreaterThan(followed["height"] as? Double ?? 0, 3, "\(followed)")
     }
 
+    // Build 111: Home moved sideways under a finger, so something in it was wider than the screen. The
+    // noSidewaysPan rule clips body's children sideways (overflow-x: clip, which unlike hidden makes no
+    // scroll container, so sticky bars keep working; on the root it would turn into hidden on the
+    // viewport, which iOS doesn't fully honor, WebKit bug 222777). With a 2000px box in the feed the page
+    // stays as wide as the window and can't be moved sideways; a scroller in the story tray still scrolls,
+    // the page still scrolls down, a sticky bar still sticks and the debug report names the box. Without
+    // the rule (an inline style beats our !important) the same box widens the page.
+    func testNoSidewaysPan() async throws {
+        let filters = await FilterEngine.load()
+        let (html, baseURL) = try fixture("home-foryou-suggested.html")
+        let page = await load(html: html, baseURL: baseURL, filters: filters)
+        defer { page.close() }
+
+        let result = try await page.webView.callAsyncJavaScript(
+            """
+            const tray = document.querySelector('[data-pagelet="story_tray"]');
+            const main = document.querySelector("main");
+            if (!tray || !main) return { error: "fixture changed: tray " + !!tray + ", main " + !!main };
+            const add = (parent, css, first) => {
+              const element = document.createElement("div");
+              element.style.cssText = css;
+              first ? parent.prepend(element) : parent.append(element);
+              return element;
+            };
+            const sticky = add(main, "position: sticky; top: 0; height: 10px;", true);
+            add(main, "width: 2000px; height: 50px;");
+            add(main, "height: 3000px;");
+            const scroller = add(tray, "overflow-x: auto; width: 100%;");
+            add(scroller, "width: 2000px; height: 20px;");
+            const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+            const sideways = () => { window.scrollTo(500, 0); const x = window.scrollX; window.scrollTo(0, 0); return x; };
+            await frame();
+
+            const pageWidth = document.documentElement.scrollWidth;
+            const scrollX = sideways();
+            scroller.scrollLeft = 300;
+            const trayScroll = scroller.scrollLeft;
+            window.scrollTo(0, 600);
+            const scrollY = window.scrollY;
+            const stickyTop = sticky.getBoundingClientRect().top;
+            window.scrollTo(0, 0);
+            const report = window.__unreelOverflowReport();
+
+            for (const child of document.body.children) child.style.setProperty("overflow-x", "visible", "important");
+            await frame();
+            return {
+              window: window.innerWidth, pageWidth: pageWidth, scrollX: scrollX, trayScroll: trayScroll, scrollY: scrollY,
+              stickyTop: stickyTop, report: report,
+              unclippedWidth: document.documentElement.scrollWidth, unclippedScrollX: sideways()
+            };
+            """,
+            contentWorld: .defaultClient
+        )
+        let results = try XCTUnwrap(result as? [String: Any])
+        XCTAssertNil(results["error"], "\(results)")
+        let window = try XCTUnwrap(results["window"] as? Double)
+        XCTAssertLessThanOrEqual(results["pageWidth"] as? Double ?? .infinity, window, "\(results)")
+        XCTAssertEqual(results["scrollX"] as? Double, 0, "\(results)")
+        XCTAssertEqual(results["trayScroll"] as? Double, 300, "\(results)")
+        XCTAssertEqual(results["scrollY"] as? Double, 600, "\(results)")
+        XCTAssertEqual(results["stickyTop"] as? Double ?? .infinity, 0, accuracy: 1, "\(results)")
+        let report = try XCTUnwrap(results["report"] as? String)
+        XCTAssertTrue(report.contains("div, 2000 wide at "), report)
+        XCTAssertGreaterThan(results["unclippedWidth"] as? Double ?? 0, window, "\(results)")
+        XCTAssertGreaterThan(results["unclippedScrollX"] as? Double ?? 0, 0, "\(results)")
+    }
+
     // The "Measure performance" switch adds measuring code to the filter script (owner, 2026-11-11): with
     // it on, every fixture is filtered the same, Hidden today records the same, and the measurements run
     // without a script error. Reels in the captures have their link from the start, so CSS collapses them

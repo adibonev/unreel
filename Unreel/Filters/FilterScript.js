@@ -1646,6 +1646,108 @@ window.__unreelFilterReport = function () {
   return lines.join("\n");
 };
 
+// Debug tool (until Phase 7): what makes the page wider than the screen (build 111: Home moved
+// sideways under a finger). The page's width against the window's, then up to 5 outermost boxes that
+// reach past an edge with no clipping or scrolling parent to stop them, each with the innermost box
+// inside it that still does. The noSidewaysPan clip on body's children doesn't count as a parent here,
+// so they still show with it on. Structure only: tag, role, data-pagelet and our own marks.
+window.__unreelOverflowReport = function () {
+  const width = document.documentElement.clientWidth;
+  const label = function (element) {
+    let text = element.tagName.toLowerCase();
+    const role = element.getAttribute("role");
+    if (role) {
+      text += " role=" + role;
+    }
+    for (const attribute of element.attributes) {
+      if (attribute.name === "data-pagelet" || attribute.name.startsWith("data-unreel")) {
+        text += " " + attribute.name + (attribute.value ? "=" + attribute.value : "");
+      }
+    }
+    return text;
+  };
+  // Page coordinates, so a page already moved sideways reads the same.
+  const edges = function (element) {
+    const rect = element.getBoundingClientRect();
+    return { left: rect.left + window.scrollX, right: rect.right + window.scrollX, width: rect.width, height: rect.height };
+  };
+  const reachesPast = function (element) {
+    const box = edges(element);
+    return (box.width > 0 || box.height > 0) && (box.right > width + 0.5 || box.left < -0.5);
+  };
+  const clips = function (element, style) {
+    return style.overflowX !== "visible" && element.parentElement !== document.body;
+  };
+  const found = [];
+  let visited = 0;
+  const walk = function (element) {
+    for (const child of element.children) {
+      if (++visited > 30000) {
+        return;
+      }
+      const style = getComputedStyle(child);
+      // Fixed boxes don't make the page wider.
+      if (style.display === "none" || style.position === "fixed") {
+        continue;
+      }
+      if (reachesPast(child)) {
+        found.push(child);
+      } else if (!clips(child, style)) {
+        walk(child);
+      }
+    }
+  };
+  walk(document.body);
+
+  const innermost = function (element) {
+    let node = element;
+    while (!clips(node, getComputedStyle(node))) {
+      let next = null;
+      for (const child of node.children) {
+        if (getComputedStyle(child).position !== "fixed" && reachesPast(child) && (!next || edges(child).right > edges(next).right)) {
+          next = child;
+        }
+      }
+      if (!next) {
+        break;
+      }
+      node = next;
+    }
+    return node;
+  };
+  const landmark = function (element) {
+    for (let node = element.parentElement; node && node !== document.body; node = node.parentElement) {
+      if (node.hasAttribute("role") || node.hasAttribute("data-pagelet") || /^(ARTICLE|MAIN|HEADER|NAV|SECTION)$/.test(node.tagName)) {
+        return label(node);
+      }
+    }
+    return "body";
+  };
+  const describe = function (element) {
+    const box = edges(element);
+    return label(element) + ", " + Math.round(box.width) + " wide at " + Math.round(box.left) + "…" + Math.round(box.right);
+  };
+
+  const root = document.documentElement;
+  const lines = [
+    "overflow: page " + root.scrollWidth + " wide, window " + width + ", x " + Math.round(window.scrollX)
+      + (visited > 30000 ? " (stopped after 30000 elements)" : "")
+  ];
+  found.sort(function (a, b) { return edges(b).right - edges(a).right; });
+  if (!found.length) {
+    lines.push("nothing reaches past the edges");
+  }
+  found.slice(0, 5).forEach(function (element, index) {
+    const inner = innermost(element);
+    lines.push((index + 1) + ". " + describe(element) + " in " + landmark(element)
+      + (inner !== element ? "; inside: " + describe(inner) + " in " + landmark(inner) : ""));
+  });
+  if (found.length > 5) {
+    lines.push("and " + (found.length - 5) + " more");
+  }
+  return lines.join("\n");
+};
+
 // Debug tool (until Phase 7): structure-only copy of the page for test fixtures.
 // Keeps tags, role, href, data-*, svg shapes (d, points) and input type/accept/multiple/capture;
 // text becomes "x"; no scripts, images or other attributes; usernames in links become "user"
