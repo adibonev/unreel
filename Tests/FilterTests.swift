@@ -338,7 +338,9 @@ final class FilterTests: XCTestCase {
             scroller.scrollLeft = 300;
             await settle();
             const trayScroll = scroller.scrollLeft;
-            window.scrollTo(0, 600);
+            // Past the sticky bar's own place (main starts low in an unstyled capture).
+            const scrollTarget = Math.round(sticky.getBoundingClientRect().top + window.scrollY) + 600;
+            window.scrollTo(0, scrollTarget);
             await settle();
             const scrollY = window.scrollY;
             const stickyTop = sticky.getBoundingClientRect().top;
@@ -355,7 +357,8 @@ final class FilterTests: XCTestCase {
             const unclippedWidth = document.documentElement.scrollWidth;
             const unclippedScrollX = await sideways();
             return {
-              window: window.innerWidth, pageWidth: pageWidth, scrollX: scrollX, trayScroll: trayScroll, scrollY: scrollY,
+              window: window.innerWidth, pageWidth: pageWidth, scrollX: scrollX, trayScroll: trayScroll,
+              scrollTarget: scrollTarget, scrollY: scrollY,
               stickyTop: stickyTop, hangerTop: hangerTop, hangerShows: hangerShows, report: report,
               unclippedWidth: unclippedWidth, unclippedScrollX: unclippedScrollX
             };
@@ -369,7 +372,8 @@ final class FilterTests: XCTestCase {
         XCTAssertLessThanOrEqual(results["pageWidth"] as? Double ?? .infinity, window, "\(results)")
         XCTAssertEqual(results["scrollX"] as? Double, 0, "\(results)")
         XCTAssertEqual(results["trayScroll"] as? Double, 300, "\(results)")
-        XCTAssertEqual(results["scrollY"] as? Double, 600, "\(results)")
+        let scrollTarget = try XCTUnwrap(results["scrollTarget"] as? Double)
+        XCTAssertEqual(results["scrollY"] as? Double, scrollTarget, "\(results)")
         XCTAssertEqual(results["stickyTop"] as? Double ?? .infinity, 0, accuracy: 1, "\(results)")
         XCTAssertEqual(results["hangerShows"] as? Bool, true, "\(results)")
         let report = try XCTUnwrap(results["report"] as? String)
