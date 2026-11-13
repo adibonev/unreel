@@ -488,10 +488,14 @@ final class WebTab: NSObject {
             + "view height \(Int(scrollView.bounds.height))"
     }
 
-    // Debug tool (until Phase 7).
+    // Debug tool (until Phase 7): the overflow lines first, then how many elements each rule matches.
     func filterReport() async -> String {
+        let overflow = try? await webView.callAsyncJavaScript("return window.__unreelOverflowReport()", contentWorld: .defaultClient)
         let result = try? await webView.callAsyncJavaScript("return window.__unreelFilterReport()", contentWorld: .defaultClient)
-        return result as? String ?? ""
+        let scrollView = webView.scrollView
+        let native = "scroll view: content \(Int(scrollView.contentSize.width)) wide, view \(Int(scrollView.bounds.width)), "
+            + "x \(Int(scrollView.contentOffset.x))"
+        return [overflow as? String ?? "overflow: no report", native, "", result as? String ?? ""].joined(separator: "\n")
     }
 
     // Debug tool (until Phase 7).

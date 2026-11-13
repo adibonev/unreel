@@ -44,4 +44,10 @@ jobs:
             -destination "platform=iOS Simulator,id=$DEVICE" \
             -only-testing:UnreelTests \
             CODE_SIGNING_ALLOWED=NO \
-            2>&1 | tail -n 200
+            2>&1 | tee "$RUNNER_TEMP/test.log" | tail -n 200
+
+      # The last 200 lines can miss an early test's failure; its lines from the whole log.
+      - name: Failures
+        if: failure()
+        run: |
+          grep -E ": error: |' failed \(" "$RUNNER_TEMP/test.log" || true
