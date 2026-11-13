@@ -283,15 +283,22 @@ final class FilterTests: XCTestCase {
     }
 
     // Build 111: Home moved sideways under a finger, so something in it was wider than the screen. The
-    // noSidewaysPan rule clips body's children sideways (overflow-x: clip, which unlike hidden makes no
-    // scroll container, so sticky bars keep working; on the root it would turn into hidden on the
-    // viewport, which iOS doesn't fully honor, WebKit bug 222777). With a 2000px box in the feed the page
-    // stays as wide as the window and can't be moved sideways; a scroller in the story tray still scrolls,
-    // the page still scrolls down, a sticky bar still sticks and the debug report names the box. Without
-    // the rule (an inline style beats our !important) the same box widens the page.
+    // noSidewaysPan rule clips Instagram's main sideways (overflow-x: clip, which unlike hidden makes no
+    // scroll container, so sticky bars keep working). Not on the root: there it turns into hidden on the
+    // viewport, which iOS doesn't fully honor (WebKit bug 222777). Not on body's children: they hold
+    // Instagram's dialogs, and Safari has been reported to clip the other axis too with overflow-x: clip.
+    // With a 2000px box in the feed the page stays as wide as the window and can't be moved sideways; a
+    // scroller in the story tray still scrolls, the page still scrolls down, a sticky bar still sticks, a
+    // box hanging below main still shows, and the debug report names the wide box. Without the rule (an
+    // inline style beats our !important) the same box widens the page. Captures have no meta tags, so
+    // Instagram's viewport (the device's width) is put back; without it the page is laid out 980px wide.
     func testNoSidewaysPan() async throws {
         let filters = await FilterEngine.load()
-        let (html, baseURL) = try fixture("home-foryou-suggested.html")
+        let (capture, baseURL) = try fixture("home-foryou-suggested.html")
+        let html = capture.replacingOccurrences(
+            of: "<head>",
+            with: #"<head><meta name="viewport" content="width=device-width, initial-scale=1">"#
+        )
         let page = await load(html: html, baseURL: baseURL, filters: filters)
         defer { page.close() }
 
@@ -309,6 +316,8 @@ final class FilterTests: XCTestCase {
             const sticky = add(main, "position: sticky; top: 0; height: 10px;", true);
             add(main, "width: 2000px; height: 50px;");
             add(main, "height: 3000px;");
+            // Hangs 100px below main, like a menu would.
+            const hanger = add(add(main, "position: relative; height: 0;"), "position: absolute; top: 0; left: 0; width: 100px; height: 100px;");
             const scroller = add(tray, "overflow-x: auto; width: 100%;");
             add(scroller, "width: 2000px; height: 20px;");
             const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -322,14 +331,17 @@ final class FilterTests: XCTestCase {
             window.scrollTo(0, 600);
             const scrollY = window.scrollY;
             const stickyTop = sticky.getBoundingClientRect().top;
+            window.scrollTo(0, window.scrollY + hanger.getBoundingClientRect().top - 200);
+            const hangerTop = hanger.getBoundingClientRect().top;
+            const hangerShows = document.elementFromPoint(50, hangerTop + 80) === hanger;
             window.scrollTo(0, 0);
             const report = window.__unreelOverflowReport();
 
-            for (const child of document.body.children) child.style.setProperty("overflow-x", "visible", "important");
+            main.style.setProperty("overflow-x", "visible", "important");
             await frame();
             return {
               window: window.innerWidth, pageWidth: pageWidth, scrollX: scrollX, trayScroll: trayScroll, scrollY: scrollY,
-              stickyTop: stickyTop, report: report,
+              stickyTop: stickyTop, hangerTop: hangerTop, hangerShows: hangerShows, report: report,
               unclippedWidth: document.documentElement.scrollWidth, unclippedScrollX: sideways()
             };
             """,
@@ -338,11 +350,13 @@ final class FilterTests: XCTestCase {
         let results = try XCTUnwrap(result as? [String: Any])
         XCTAssertNil(results["error"], "\(results)")
         let window = try XCTUnwrap(results["window"] as? Double)
+        XCTAssertEqual(window, 390, "\(results)")
         XCTAssertLessThanOrEqual(results["pageWidth"] as? Double ?? .infinity, window, "\(results)")
         XCTAssertEqual(results["scrollX"] as? Double, 0, "\(results)")
         XCTAssertEqual(results["trayScroll"] as? Double, 300, "\(results)")
         XCTAssertEqual(results["scrollY"] as? Double, 600, "\(results)")
         XCTAssertEqual(results["stickyTop"] as? Double ?? .infinity, 0, accuracy: 1, "\(results)")
+        XCTAssertEqual(results["hangerShows"] as? Bool, true, "\(results)")
         let report = try XCTUnwrap(results["report"] as? String)
         XCTAssertTrue(report.contains("div, 2000 wide at "), report)
         XCTAssertGreaterThan(results["unclippedWidth"] as? Double ?? 0, window, "\(results)")

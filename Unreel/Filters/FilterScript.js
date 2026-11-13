@@ -1649,10 +1649,11 @@ window.__unreelFilterReport = function () {
 // Debug tool (until Phase 7): what makes the page wider than the screen (build 111: Home moved
 // sideways under a finger). The page's width against the window's, then up to 5 outermost boxes that
 // reach past an edge with no clipping or scrolling parent to stop them, each with the innermost box
-// inside it that still does. The noSidewaysPan clip on body's children doesn't count as a parent here,
-// so they still show with it on. Structure only: tag, role, data-pagelet and our own marks.
+// inside it that still does. Our own noSidewaysPan clip doesn't count as a parent here, so they still
+// show with it on. Structure only: tag, role, data-pagelet and our own marks.
 window.__unreelOverflowReport = function () {
   const width = document.documentElement.clientWidth;
+  const ownClip = (config.css.find(function (rule) { return rule.id === "noSidewaysPan"; }) || {}).selector;
   const label = function (element) {
     let text = element.tagName.toLowerCase();
     const role = element.getAttribute("role");
@@ -1676,7 +1677,7 @@ window.__unreelOverflowReport = function () {
     return (box.width > 0 || box.height > 0) && (box.right > width + 0.5 || box.left < -0.5);
   };
   const clips = function (element, style) {
-    return style.overflowX !== "visible" && element.parentElement !== document.body;
+    return style.overflowX !== "visible" && !(ownClip && element.matches(ownClip));
   };
   const found = [];
   let visited = 0;
