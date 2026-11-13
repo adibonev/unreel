@@ -320,29 +320,44 @@ final class FilterTests: XCTestCase {
             const hanger = add(add(main, "position: relative; height: 0;"), "position: absolute; top: 0; left: 0; width: 100px; height: 100px;");
             const scroller = add(tray, "overflow-x: auto; width: 100%;");
             add(scroller, "width: 2000px; height: 20px;");
-            const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-            const sideways = () => { window.scrollTo(500, 0); const x = window.scrollX; window.scrollTo(0, 0); return x; };
-            await frame();
+            // The page's scrolling is the native scroll view's (WebKit on iOS): right after scrollTo the page
+            // reads the asked-for position, and the clamped one and sticky boxes only once the view reports back.
+            const settle = () => new Promise(r => setTimeout(r, 300));
+            const sideways = async () => {
+              window.scrollTo(500, 0);
+              await settle();
+              const x = window.scrollX;
+              window.scrollTo(0, 0);
+              await settle();
+              return x;
+            };
+            await settle();
 
             const pageWidth = document.documentElement.scrollWidth;
-            const scrollX = sideways();
+            const scrollX = await sideways();
             scroller.scrollLeft = 300;
+            await settle();
             const trayScroll = scroller.scrollLeft;
             window.scrollTo(0, 600);
+            await settle();
             const scrollY = window.scrollY;
             const stickyTop = sticky.getBoundingClientRect().top;
             window.scrollTo(0, window.scrollY + hanger.getBoundingClientRect().top - 200);
+            await settle();
             const hangerTop = hanger.getBoundingClientRect().top;
             const hangerShows = document.elementFromPoint(50, hangerTop + 80) === hanger;
             window.scrollTo(0, 0);
+            await settle();
             const report = window.__unreelOverflowReport();
 
             main.style.setProperty("overflow-x", "visible", "important");
-            await frame();
+            await settle();
+            const unclippedWidth = document.documentElement.scrollWidth;
+            const unclippedScrollX = await sideways();
             return {
               window: window.innerWidth, pageWidth: pageWidth, scrollX: scrollX, trayScroll: trayScroll, scrollY: scrollY,
               stickyTop: stickyTop, hangerTop: hangerTop, hangerShows: hangerShows, report: report,
-              unclippedWidth: document.documentElement.scrollWidth, unclippedScrollX: sideways()
+              unclippedWidth: unclippedWidth, unclippedScrollX: unclippedScrollX
             };
             """,
             contentWorld: .defaultClient
