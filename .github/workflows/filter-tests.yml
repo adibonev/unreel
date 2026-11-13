@@ -49,4 +49,5 @@ jobs:
       # The last 200 lines can miss an early test's failure; its lines from the whole log.
       - name: Failures
         if: failure()
-        run: grep -E ": error: |' failed \(" "$RUNNER_TEMP/test.log" || true
+        run: |
+          grep -E ": error: |' failed \(" "$RUNNER_TEMP/test.log" || true
