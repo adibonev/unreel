@@ -388,8 +388,10 @@ final class FilterTests: XCTestCase {
     // someone else's, ours stays first; once its picture is your avatar's file (other host, size and
     // signature), ours steps aside and Instagram's gets our "+", which adds a story (the story photo
     // picker: Instagram's upload input in the header) without Instagram seeing the tap; a tap on the
-    // picture is Instagram's. The debug sheet's line says which item it is. Captures have no picture sources, so
-    // the test sets them, as Instagram does late.
+    // picture is Instagram's. When another item has the same picture file (Instagram's default picture,
+    // the same for everyone without one), the first may be a friend's: ours comes back and the overlay
+    // goes. The debug sheet's line says which item it is. Captures have no picture sources, so the test
+    // sets them, as Instagram does late.
     func testYourStoryItem() async throws {
         let filters = await FilterEngine.load()
         let (html, baseURL) = try fixture("home-foryou-suggested.html")
@@ -442,7 +444,14 @@ final class FilterTests: XCTestCase {
             const plusTap = { opened: opened, seen: seen.join(",") };
             seen = [];
             tap(picture);
-            return { form: form, differs: differs, image: image, plusTap: plusTap, pictureSeen: seen.join(",") };
+            const pictureSeen = seen.join(",");
+
+            const second = tray.querySelectorAll('[role="button"]:not([data-unreel-your-story])')[1];
+            if (!second) return { error: "fixture changed: one item in the tray" };
+            second.querySelector("img").setAttribute("src", "https://cdn.example.invalid/v/t51.2885-19/111_n.jpg?stp=dst-jpg_s150x150&oh=d");
+            await settle();
+            const ambiguous = state();
+            return { form: form, differs: differs, image: image, plusTap: plusTap, pictureSeen: pictureSeen, ambiguous: ambiguous };
             """,
             contentWorld: .defaultClient
         )
@@ -465,6 +474,11 @@ final class FilterTests: XCTestCase {
         XCTAssertEqual(plusTap["opened"] as? String, "picker", "\(plusTap)")
         XCTAssertEqual(plusTap["seen"] as? String, "", "Instagram saw the + tap: \(plusTap)")
         XCTAssertEqual(results["pictureSeen"] as? String, "pointerdown,click", "\(results)")
+        let ambiguous = try XCTUnwrap(results["ambiguous"] as? [String: Any])
+        XCTAssertEqual(ambiguous["ours"] as? Int, 1, "\(ambiguous)")
+        XCTAssertEqual(ambiguous["oursFirst"] as? Bool, true, "\(ambiguous)")
+        XCTAssertEqual(ambiguous["overlays"] as? Int, 0, "\(ambiguous)")
+        XCTAssertEqual(ambiguous["line"] as? String, "your story: ours (ambiguous avatar)", "\(ambiguous)")
     }
 
     // The "Measure performance" switch adds measuring code to the filter script (owner, 2026-11-11): with
