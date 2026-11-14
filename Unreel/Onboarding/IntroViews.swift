@@ -20,6 +20,9 @@ struct IntroPage: View {
     let screen: IntroScreen
     @ScaledMetric(relativeTo: .body) private var stepSize: CGFloat = Theme.Space.xl
     @ScaledMetric(relativeTo: .footnote) private var markHeight: CGFloat = Theme.Space.m
+    // The story page's height and its text's, to fit the phone above the text (see phoneScale).
+    @State private var pageHeight: CGFloat = 0
+    @State private var storyTextHeight: CGFloat = 0
 
     var body: some View {
         ScrollView {
@@ -33,18 +36,30 @@ struct IntroPage: View {
             }
             .padding(.horizontal, Theme.Space.l)
             .padding(.top, Theme.Space.m)
-            // Room to scroll the last lines clear of the pager's fade (BottomFade).
+            // Room to scroll the last lines clear of the pager's fade (EdgeFade).
             .padding(.bottom, Theme.fadeHeight)
             .entranceEffect()
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollIndicatorsFlash(onAppear: true)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pageHeight = $0 }
+    }
+
+    // On short screens (the iPhone SE) the phone shrinks so the headline and its lines fit above the dots
+    // without scrolling (owner, 2026-11-14); never below half its size, so at the largest text sizes the
+    // page scrolls instead. Full size until both heights are measured.
+    private var phoneScale: CGFloat {
+        guard pageHeight > 0, storyTextHeight > 0 else { return 1 }
+        let room = pageHeight - Theme.Space.m - Theme.Space.xl - storyTextHeight - Theme.fadeHeight
+        return min(1, max(0.5, room / PhoneFeedMock.size.height))
     }
 
     // Why Unreel exists, over the feed mock where a Reel gets removed.
     private var story: some View {
         VStack(spacing: Theme.Space.xl) {
             PhoneFeedMock()
+                .scaleEffect(phoneScale)
+                .frame(width: PhoneFeedMock.size.width * phoneScale, height: PhoneFeedMock.size.height * phoneScale)
             VStack(spacing: Theme.Space.s) {
                 Text("Lost hours to Reels again?")
                     .font(Theme.title)
@@ -55,6 +70,7 @@ struct IntroPage: View {
             }
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { storyTextHeight = $0 }
         }
         .frame(maxWidth: .infinity)
     }
@@ -191,7 +207,7 @@ struct HowUnreelWorksView: View {
                     .frame(width: proxy.size.width, height: proxy.size.height)
                 }
                 .overlay(alignment: .bottom) {
-                    BottomFade()
+                    EdgeFade()
                 }
                 PageDots(count: Self.screens.count, current: Self.screens.firstIndex(of: screen) ?? 0)
                     .padding(.bottom, Theme.Space.xs)

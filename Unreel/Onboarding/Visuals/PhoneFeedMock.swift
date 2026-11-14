@@ -1,9 +1,10 @@
 import SwiftUI
 
 // The welcome picture: a phone showing an Instagram-like feed (invented accounts): stories with
-// rings, then a Reel that gets a red "removed" mark and collapses out of the feed, so the friends'
-// photo posts move up. With Reduce Motion the Reel is shown already marked removed. D4.1: in the design
-// system's colors (paper, the accent's rings, neutral photos, red only for "removed"), one soft shadow.
+// rings, then a Reel that gets a "removed" mark and collapses out of the feed, so the friends' photo
+// posts move up. With Reduce Motion the Reel is shown already marked removed. D4.1: in the design
+// system's colors (paper, the accent's rings and X, neutral photos; no red, owner 2026-11-14), one soft
+// shadow. The welcome page scales it down on short screens (its full size: `size`).
 struct PhoneFeedMock: View {
     private enum ReelState {
         case shown
@@ -32,9 +33,12 @@ struct PhoneFeedMock: View {
         static let reelWidth: CGFloat = 96
         static let reelHeight: CGFloat = 170
         static let reelRadius: CGFloat = 10
-        static let removedLine: CGFloat = 3
-        static let removedTint = 0.35
+        // How much of the Reel the "removed" veil hides.
+        static let removedVeil = 0.75
     }
+
+    // The whole picture with its frame, unscaled.
+    static let size = CGSize(width: Scale.width + Scale.bezel * 2, height: Theme.Size.picture + Scale.bezel * 2)
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var reelState = ReelState.shown
@@ -122,22 +126,22 @@ struct PhoneFeedMock: View {
             }
             .overlay {
                 if reelState != .shown {
+                    // A veil in the page's own color over the Reel, the accent's X and a neutral label: the
+                    // same picture in light and dark.
                     ZStack {
                         RoundedRectangle(cornerRadius: Scale.reelRadius, style: .continuous)
-                            .fill(Theme.danger.opacity(Scale.removedTint))
-                        RoundedRectangle(cornerRadius: Scale.reelRadius, style: .continuous)
-                            .strokeBorder(Theme.danger, lineWidth: Scale.removedLine)
+                            .fill(Theme.card.opacity(Scale.removedVeil))
                         VStack(spacing: Theme.Space.xxs) {
                             Image(systemName: "xmark.circle.fill")
                                 .font(.title)
                                 .symbolRenderingMode(.palette)
-                                .foregroundStyle(Theme.onAccent, Theme.danger)
+                                .foregroundStyle(Theme.onAccent, Theme.accent)
                             Text("Removed")
                                 .font(.system(size: Scale.name, weight: .bold))
-                                .foregroundStyle(Theme.onAccent)
+                                .foregroundStyle(Theme.primary)
                                 .padding(.horizontal, Theme.Space.xs)
                                 .padding(.vertical, Scale.ring)
-                                .background(Theme.danger, in: Capsule())
+                                .background(Theme.separator, in: Capsule())
                         }
                     }
                     .transition(.scale(scale: 0.6).combined(with: .opacity))

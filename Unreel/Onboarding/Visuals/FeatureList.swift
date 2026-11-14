@@ -38,8 +38,9 @@ struct FeatureList: View {
     private var trailing: some View {
         switch mark {
         case .hidden:
+            // At the check's size: smaller, its slash didn't show and it read as a plain eye (owner, 2026-11-14).
             Image(systemName: "eye.slash")
-                .font(.footnote.weight(.semibold))
+                .font(.body)
                 .foregroundStyle(Theme.secondary)
                 .accessibilityLabel(Text("Hidden"))
         case .kept:

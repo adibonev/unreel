@@ -82,7 +82,7 @@ struct OnboardingView: View {
             }
             // A long page fades out above the dots instead of ending at a hard edge.
             .overlay(alignment: .bottom) {
-                BottomFade()
+                EdgeFade()
             }
             PageDots(count: IntroScreen.allCases.count, current: introScreen.rawValue)
             Button {
@@ -172,7 +172,8 @@ struct OnboardingView: View {
     private var screenTime: some View {
         page(symbol: "hourglass", title: "Turn on protection",
              text: "Unreel only uses it to notice when you open the real Instagram. Apple keeps the details private, and we never see them.",
-             canContinue: protection.isSetUp) {
+             // One button at a time (owner, 2026-11-14): "Allow Screen Time access" until it's allowed, then Continue.
+             canContinue: protection.isSetUp, showsContinue: protection.authorization == .approved) {
             VStack(spacing: Theme.Space.m) {
                 if protection.authorization == .approved {
                     done("Screen Time access is allowed.")
@@ -343,11 +344,12 @@ struct OnboardingView: View {
     // bottom to scroll its last part clear of the fade.
     private func page<Content: View>(symbol: String, title: LocalizedStringKey, text: LocalizedStringKey? = nil, canContinue: Bool,
                                      continueTitle: LocalizedStringKey = "Continue", isContinuePrimary: Bool = true,
-                                     @ViewBuilder content: () -> Content) -> some View {
+                                     showsContinue: Bool = true, @ViewBuilder content: () -> Content) -> some View {
         VStack(spacing: 0) {
             progress
                 .padding(.horizontal, Theme.Space.l)
                 .padding(.vertical, Theme.Space.xs)
+                .background(Theme.background)
             // Centered when it fits, scrolling when it doesn't (iPhone SE, large text).
             CenteredScroll {
                 VStack(spacing: Theme.Space.l) {
@@ -374,17 +376,23 @@ struct OnboardingView: View {
                 .padding(.bottom, Theme.fadeHeight)
                 .entranceEffect()
             }
+            // What scrolls up fades out under the progress bar instead of meeting it at a hard edge.
+            .overlay(alignment: .top) {
+                EdgeFade(edge: .top, height: Theme.Space.m)
+            }
         }
         .safeAreaInset(edge: .bottom) {
-            continueButton(enabled: canContinue, title: continueTitle, isPrimary: isContinuePrimary)
-                .padding(.horizontal, Theme.Space.l)
-                .padding(.top, Theme.Space.m)
-                .padding(.bottom, Theme.Space.xs)
-                .background(Theme.background)
-                .background(alignment: .top) {
-                    BottomFade()
-                        .offset(y: -Theme.fadeHeight)
-                }
+            if showsContinue {
+                continueButton(enabled: canContinue, title: continueTitle, isPrimary: isContinuePrimary)
+                    .padding(.horizontal, Theme.Space.l)
+                    .padding(.top, Theme.Space.m)
+                    .padding(.bottom, Theme.Space.xs)
+                    .background(Theme.background)
+                    .background(alignment: .top) {
+                        EdgeFade()
+                            .offset(y: -Theme.fadeHeight)
+                    }
+            }
         }
         .background(Theme.background.ignoresSafeArea())
     }

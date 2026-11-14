@@ -1,26 +1,21 @@
 import SwiftUI
 
-// Instagram's app icon in our pictures and the Unreel tab: Meta's official glyph, unmodified, on a white
-// rounded tile at about 70% of it, with the same size and corner radius as the Unreel tile beside it.
-// Owner, 2026-11-07: the system-rendered icon from the Screen Time token, scaled up from the small size
-// it draws at, was blurry next to Unreel's tile; the token's Label now appears only at its own size (the
-// Unreel tab's selection list). Never bigger than the Unreel tile, and never in place of the word
-// "Instagram", which stays plain text. The white tile is Instagram's icon, not our UI, so it's white in
-// dark mode too (D4.1: Theme.onAccent, the design system's white).
+// Instagram in our pictures (the app tiles, the Shortcuts mock): a one-color camera symbol on a neutral
+// tile, like the Unreel tab's row symbols, with the same size and corner radius as the Unreel tile beside
+// it (owner, 2026-11-14: no real Instagram icon in the mocks; Unreel's own icon stays). Never in place of
+// the word "Instagram", which stays plain text. The share of `size` is the drawing's proportion.
 struct InstagramAppIcon: View {
     let size: CGFloat
 
     var body: some View {
-        Theme.onAccent
+        RoundedRectangle(cornerRadius: size * Theme.Size.appIconRadius, style: .continuous)
+            .fill(Theme.background)
             .overlay {
-                Image("InstagramGlyph")
-                    .resizable()
-                    .interpolation(.high)
-                    .scaledToFit()
-                    .padding(size * 0.15)
+                Image(systemName: "camera")
+                    .font(.system(size: size * 0.45))
+                    .foregroundStyle(Theme.secondary)
             }
             .frame(width: size, height: size)
-            .clipShape(RoundedRectangle(cornerRadius: size * Theme.Size.appIconRadius, style: .continuous))
             .accessibilityHidden(true)
     }
 }
