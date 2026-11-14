@@ -23,6 +23,9 @@ struct OnboardingView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .largeTitle) private var pageIconSize: CGFloat = Theme.Size.pageIcon
+    @ScaledMetric(relativeTo: .largeTitle) private var compactPageIconSize: CGFloat = Theme.Size.compactPageIcon
+    // The page's scroll area, to tell a short screen (see page's isCompactWhenShort).
+    @State private var pageHeight: CGFloat = 0
 
     private var onboarding: Onboarding { Onboarding.shared }
     private var protection: Protection { Protection.shared }
@@ -113,7 +116,9 @@ struct OnboardingView: View {
     // D4.2: the one question (CLAUDE.md, owner 2026-11-10), one answer per row, Continue once one is
     // chosen. The average under it is the sourced one, for all social media.
     private var time: some View {
-        page(symbol: "clock", title: "How much time do you spend on Instagram a day?", canContinue: onboarding.dailyTime != nil) {
+        // All six answers above the fold on the iPhone SE at the default text size (owner, 2026-11-14).
+        page(symbol: "clock", title: "How much time do you spend on Instagram a day?", canContinue: onboarding.dailyTime != nil,
+             isCompactWhenShort: true) {
             VStack(alignment: .leading, spacing: Theme.Space.xs) {
                 VStack(spacing: 0) {
                     ForEach(DailyTime.allCases) { option in
@@ -140,12 +145,15 @@ struct OnboardingView: View {
         return Button {
             onboarding.answer(option)
         } label: {
-            ThemeRow(symbol: nil, title: option.label) {
+            // A little tighter than the Unreel tab's rows (still at least 44 pt), so six fit the iPhone SE.
+            ThemeRow(symbol: nil, title: option.label, isPadded: false) {
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
                     .foregroundStyle(isSelected ? Theme.mark : Theme.secondary)
                     .accessibilityHidden(true)
             }
+            .padding(.horizontal, Theme.Space.m)
+            .padding(.vertical, Theme.Space.s)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -389,22 +397,26 @@ struct OnboardingView: View {
         .accessibilityHidden(true)
     }
 
-    // A step's symbol on an accent tile (where the gradient was), scaled with Dynamic Type.
-    private func pageIcon(_ symbol: String) -> some View {
+    // A step's symbol on an accent tile (where the gradient was), scaled with Dynamic Type; smaller on a
+    // short page where the step asks for it.
+    private func pageIcon(_ symbol: String, isCompact: Bool = false) -> some View {
         Image(systemName: symbol)
-            .font(.title.weight(.semibold))
+            .font(isCompact ? .title3.weight(.semibold) : .title.weight(.semibold))
             .foregroundStyle(Theme.onAccent)
-            .frame(width: pageIconSize, height: pageIconSize)
+            .frame(width: isCompact ? compactPageIconSize : pageIconSize, height: isCompact ? compactPageIconSize : pageIconSize)
             .background(Theme.accent, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
             .accessibilityHidden(true)
     }
 
     // Like the paywall: the content scrolls under a soft fade into the button's bar, with room at the
-    // bottom to scroll its last part clear of the fade.
+    // bottom to scroll its last part clear of the fade. With isCompactWhenShort, a short page (the iPhone
+    // SE) gets a smaller symbol and tighter spacing around the title.
     private func page<Content: View>(symbol: String?, title: LocalizedStringKey?, text: LocalizedStringKey? = nil, canContinue: Bool,
                                      continueTitle: LocalizedStringKey = "Continue", isContinuePrimary: Bool = true,
-                                     showsContinue: Bool = true, @ViewBuilder content: () -> Content) -> some View {
-        VStack(spacing: 0) {
+                                     showsContinue: Bool = true, isCompactWhenShort: Bool = false,
+                                     @ViewBuilder content: () -> Content) -> some View {
+        let isCompact = isCompactWhenShort && pageHeight > 0 && pageHeight < Theme.Size.shortPage
+        return VStack(spacing: 0) {
             HStack(spacing: Theme.Space.xs) {
                 if onboarding.canGoBack {
                     backButton
@@ -413,14 +425,15 @@ struct OnboardingView: View {
             }
             .padding(.leading, onboarding.canGoBack ? Theme.Space.xs : Theme.Space.l)
             .padding(.trailing, Theme.Space.l)
-            .padding(.vertical, Theme.Space.xs)
+            // The back button's tap area already gives the row its height.
+            .padding(.vertical, onboarding.canGoBack ? 0 : Theme.Space.xs)
             .background(Theme.background)
             // Centered when it fits, scrolling when it doesn't (iPhone SE, large text).
             CenteredScroll {
-                VStack(spacing: Theme.Space.l) {
-                    VStack(spacing: Theme.Space.m) {
+                VStack(spacing: isCompact ? Theme.Space.m : Theme.Space.l) {
+                    VStack(spacing: isCompact ? Theme.Space.xs : Theme.Space.m) {
                         if let symbol {
-                            pageIcon(symbol)
+                            pageIcon(symbol, isCompact: isCompact)
                         }
                         if let title {
                             Text(title)
@@ -445,6 +458,7 @@ struct OnboardingView: View {
                 .padding(.bottom, Theme.fadeHeight)
                 .entranceEffect()
             }
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pageHeight = $0 }
             // What scrolls up fades out under the progress bar instead of meeting it at a hard edge.
             .overlay(alignment: .top) {
                 EdgeFade(edge: .top, height: Theme.Space.m)

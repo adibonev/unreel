@@ -5,7 +5,8 @@ name: Screenshots
 # or when the app's UI or the tests change on a design branch (macOS minutes cost money, so never on main
 # and never for the TestFlight build). Pushes and a plain run are cheap (owner, 2026-11-10): the iPhone SE,
 # English, light and dark at the default text size. "full" adds the Pro Max, Bulgarian and the largest
-# text size; "only" draws just the screens whose names contain it (or any comma-separated part), e.g.
+# text size; "bg" adds Bulgarian to a cheap run; "only" draws just the screens whose names contain it (or
+# any comma-separated part), e.g.
 #   gh workflow run screenshots.yml --ref design/<branch> -f full=true -f only=unreel-tab,paywall
 on:
   workflow_dispatch:
@@ -18,6 +19,10 @@ on:
         description: "Only the screens whose names contain this, or any of its comma-separated parts (e.g. unreel-tab,paywall); empty for all"
         type: string
         default: ""
+      bg:
+        description: "Add Bulgarian to the cheap run (the full run always has it)"
+        type: boolean
+        default: false
   push:
     branches: ["design/**"]
     paths:
@@ -79,10 +84,11 @@ jobs:
       - name: Screenshots
         env:
           FULL: ${{ inputs.full && 'true' || 'false' }}
+          BG: ${{ inputs.bg && 'true' || 'false' }}
           ONLY: ${{ inputs.only }}
         run: |
           set -o pipefail
-          if [ "$FULL" = "true" ]; then PAIRS="en:US bg:BG"; else PAIRS="en:US"; fi
+          if [ "$FULL" = "true" ] || [ "$BG" = "true" ]; then PAIRS="en:US bg:BG"; else PAIRS="en:US"; fi
           echo "full: $FULL, only: '${ONLY}', languages: $PAIRS"
           for PAIR in $PAIRS; do
             LANG_CODE=${PAIR%%:*}
