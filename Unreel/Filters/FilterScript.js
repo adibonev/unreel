@@ -398,16 +398,22 @@ window.__unreelSetOwnStory = function (active) {
   for (const item of document.querySelectorAll("[" + YOUR_STORY + "]")) {
     applyStoryRing(item);
   }
+  // The tray's item may follow from it while your avatar has no source yet (see ownTrayItem).
+  storyTrayChanged = true;
+  schedule();
 };
 
 // Asked as the page starts (Home answers), so the circle has its ring from the first draw; handed
 // over only when the load finished, it came up to 0.5 s after the first draw.
 postToApp({ type: "getOwnStory" });
 
+// The ring only around a picture: until your avatar has a source our circle stays a plain neutral
+// one, like Instagram's placeholders (build 113 showed an empty ring for a moment on launch).
 const applyStoryRing = function (item) {
   const circle = item.firstElementChild;
+  const picture = item.querySelector("img");
   if (circle) {
-    circle.style.background = ownStoryActive === true ? STORY_RING : "transparent";
+    circle.style.background = ownStoryActive === true && picture && picture.getAttribute("src") ? STORY_RING : "transparent";
   }
 };
 
@@ -530,9 +536,12 @@ const makeYourStoryItem = function (rule) {
 // it's a plain first item like a friend's (owner's capture, 2026-11-14: canvas ring and picture, no
 // form, no link), told apart by its picture: the same file as your avatar in Instagram's hidden nav
 // (the path's last part; the host, size and signature in the query differ), and on no other item.
-// Returns { native, by } for Instagram's item ("form" or "image"), or { native: null, waiting,
-// ambiguous } for ours: waiting while a picture has no source yet (the answer may still change),
-// ambiguous when your avatar's file is on more than one item.
+// While a picture has no source yet (your avatar comes a moment after the tray on launch, build 113),
+// the app's last known story state decides: active means Instagram shows its own item first, without
+// the form. The picture check confirms it, or brings ours back, as soon as both pictures have one.
+// Returns { native, by } for Instagram's item ("form", "image" or "cached"), or { native: null,
+// ambiguous } for ours (ambiguous when your avatar's file is on more than one item); waiting while a
+// picture has no source yet (the answer may still change).
 const fileName = function (source) {
   try {
     const url = new URL(source, location.href);
@@ -563,7 +572,13 @@ const ownTrayItem = function (rule, tray) {
     }
     return same > 1 ? { native: null, waiting: false, ambiguous: true } : { native: first, by: "image" };
   }
-  return { native: null, waiting: !theirs || !mine };
+  if (theirs && mine) {
+    return { native: null, waiting: false };
+  }
+  if (first && ownStoryActive === true) {
+    return { native: first, by: "cached", waiting: true };
+  }
+  return { native: null, waiting: true };
 };
 
 // Our "+" on Instagram's own item when it has none (an active story): in the circle with the ring and
@@ -615,6 +630,10 @@ const yourStory = function (rule) {
   }
   storyTrayChanged = false;
   const own = ownTrayItem(rule, storyTray);
+  if (own.waiting) {
+    // A picture hasn't loaded yet: look again on the next pass.
+    storyTrayChanged = true;
+  }
   if (own.native) {
     for (const ours of document.querySelectorAll("[" + YOUR_STORY + "]")) {
       ours.remove();
@@ -624,10 +643,6 @@ const yourStory = function (rule) {
   }
   for (const stale of storyTray.querySelectorAll(OVERLAY_PLUS)) {
     stale.remove();
-  }
-  if (own.waiting) {
-    // A picture hasn't loaded yet: look again on the next pass.
-    storyTrayChanged = true;
   }
   const first = storyTray.querySelector(rule.selector + ":not([" + YOUR_STORY + "])");
   if (!first) {
@@ -642,6 +657,7 @@ const yourStory = function (rule) {
       const source = ownAvatarSource();
       if (source) {
         picture.src = source;
+        applyStoryRing(current);
       } else {
         // Instagram hasn't loaded your avatar yet: look again on the next pass.
         storyTrayChanged = true;
