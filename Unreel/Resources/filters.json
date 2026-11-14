@@ -10,7 +10,31 @@
       },
       "action": {
         "type": "css-display-none",
-        "selector": "a[href^=\"/reels/\"], a[href$=\"/reels/\"], a[href*=\"/reel/\"], a[href^=\"instagram://\"], a[href*=\"apps.apple.com\"], a[href*=\"itunes.apple.com\"], a[href*=\"play.google.com\"]"
+        "selector": "a[href^=\"/reels/\"], a[href$=\"/reels/\"], a[href*=\"/reel/\"], a[href^=\"instagram://\"], a[href*=\"apps.apple.com\"], a[href*=\"itunes.apple.com\"], a[href*=\"play.google.com\"], a[href*=\"applink.instagram.com\"]"
+      }
+    },
+    {
+      "trigger": {
+        "url-filter": "^https?://([a-z0-9-]+\\.)?instagram\\.com/accounts/"
+      },
+      "action": {
+        "type": "ignore-previous-rules"
+      }
+    },
+    {
+      "trigger": {
+        "url-filter": "^https?://([a-z0-9-]+\\.)?instagram\\.com/auth_platform/"
+      },
+      "action": {
+        "type": "ignore-previous-rules"
+      }
+    },
+    {
+      "trigger": {
+        "url-filter": "^https?://([a-z0-9-]+\\.)?instagram\\.com/challenge/"
+      },
+      "action": {
+        "type": "ignore-previous-rules"
       }
     }
   ],
@@ -132,13 +156,15 @@
     },
     "blockedSchemes": [
       "instagram",
+      "instagram-stories",
       "itms",
       "itms-apps",
       "itms-appss"
     ],
     "blockedHosts": [
       "apps.apple.com",
-      "itunes.apple.com"
+      "itunes.apple.com",
+      "applink.instagram.com"
     ]
   }
 }

@@ -323,6 +323,8 @@ final class WebTab: NSObject {
     // once Unreel has turned the filter off; and the loads since then.
     @ObservationIgnored private var filterBlockedURL: URL?
     @ObservationIgnored private var filterReloads = 0
+    // A captcha's window opened from a login page (see presentLoginWindow).
+    @ObservationIgnored private var loginWindow: UIViewController?
 
     init(tab: BrowserStore.Tab, path: String, store: BrowserStore, filters: FilterEngine, reason: String) {
         self.tab = tab
@@ -396,6 +398,14 @@ final class WebTab: NSObject {
                 }
                 let previousPath = self.path
                 self.path = url.path(percentEncoded: true)
+                // Our scripts stop at their first line on a login page, so a move into or out of one without
+                // a load (Instagram's own in-page navigation) loads the page again: a login page without
+                // anything of ours left from the page before, the page after it with our scripts.
+                if FilterEngine.isAuthPath(previousPath) != FilterEngine.isAuthPath(self.path), self.isInstagram(url: url),
+                   !webView.isLoading {
+                    self.reload(reason: FilterEngine.isAuthPath(self.path) ? "entered a login page without a load" : "left a login page without a load")
+                    return
+                }
                 if previousPath.hasPrefix("/create/"), !self.path.hasPrefix("/create/") {
                     self.store.setOwnStoryUnknown()
                 }
@@ -547,8 +557,9 @@ final class WebTab: NSObject {
         log(event, nil, at: date)
     }
 
-    // Debug tool (until Phase 7): what Instagram's own code sees of us.
+    // Debug tool (until Phase 7): what Instagram's own code sees of us. Page world, so gated.
     private func logPageEnvironment() {
+        guard canRunInPageWorld else { return }
         Task {
             let result = try? await webView.callAsyncJavaScript(
                 "return navigator.userAgent + ' | window.webkit visible to page: ' + (typeof window.webkit !== 'undefined')",
@@ -858,25 +869,45 @@ final class WebTab: NSObject {
         // Our scripts run in the isolated content world (like the filter script): Instagram's code
         // never sees window.webkit.messageHandlers, a common in-app-browser signal.
         contentController.addUserScript(WKUserScript(
-            source: navScript(tab: tab, username: username),
+            source: onInstagramPagesOnly(navScript(tab: tab, username: username)),
             injectionTime: .atDocumentStart,
             forMainFrameOnly: true,
             in: .defaultClient
         ))
         contentController.addUserScript(WKUserScript(
-            source: pageDidDrawScript,
+            source: onInstagramPagesOnly(pageDidDrawScript),
             injectionTime: .atDocumentEnd,
             forMainFrameOnly: true,
             in: .defaultClient
         ))
-        // Debug tool (until Phase 7): the only script in the page's world; it reaches the app only
-        // through the filter script.
-        contentController.addUserScript(WKUserScript(
-            source: scrollProbeScript,
-            injectionTime: .atDocumentStart,
-            forMainFrameOnly: true,
-            in: .page
-        ))
+        // Debug tool (until Phase 7); it reaches the app only through the filter script.
+        if let probe = pageWorldScript(scrollProbeScript) {
+            contentController.addUserScript(probe)
+        }
+    }
+
+    // Our scripts stop at their first line on Instagram's login pages and on any other site
+    // (FilterEngine.authPaths): nothing of ours runs there.
+    private static func onInstagramPagesOnly(_ source: String) -> String {
+        "if (/(^|\\.)instagram\\.com$/.test(location.hostname) && !new RegExp(\"" + FilterEngine.authPathPattern
+            + "\").test(location.pathname)) {\n" + source + "\n}"
+    }
+
+    // The page's own world is where Instagram's code can see what a script changes (patched browser
+    // functions are a bot signal: build 116's scroll probe made the login's reCAPTCHA fail). So every
+    // script or evaluation there is a debug tool: only with "Measure performance" on (read when the tab
+    // is made, like the other switches), and never on a login page or another site. Add any new one here:
+    //   1. scrollProbeScript, installed by pageWorldScript;
+    //   2. logPageEnvironment (what the page sees of us), after a load (canRunInPageWorld);
+    //   3. the debug menu's "Test reel link" (canRunInPageWorld).
+    private static func pageWorldScript(_ source: String) -> WKUserScript? {
+        guard DebugSwitches.measurePerformance else { return nil }
+        return WKUserScript(source: onInstagramPagesOnly(source), injectionTime: .atDocumentStart, forMainFrameOnly: true, in: .page)
+    }
+
+    private var canRunInPageWorld: Bool {
+        guard DebugSwitches.measurePerformance, let url = webView.url else { return false }
+        return isInstagram(url: url) && !FilterEngine.isAuthPath(url.path(percentEncoded: true))
     }
 
     // A hidden tab whose web content process iOS killed reloads only when it is shown again.
@@ -967,6 +998,10 @@ final class WebTab: NSObject {
     ]
 
     func testReelLinks() async {
+        guard canRunInPageWorld else {
+            log("reel link test: needs Measure performance (page world), and not a login page", webView.url)
+            return
+        }
         for (method, script) in Self.testReelScripts {
             await testReelLink(method, script: script)
             try? await Task.sleep(for: .milliseconds(500))
@@ -1078,6 +1113,11 @@ extension WebTab: WKNavigationDelegate {
         finishRefreshing()
     }
 
+    // Every navigation we cancel (owner, 2026-11-14), with its host and frame, for the URL log.
+    private func logCancelled(_ reason: String, _ url: URL, isMainFrame: Bool) {
+        log("\(reason): cancelled (\(isMainFrame ? "main frame" : "subframe"), host \(url.host ?? url.scheme ?? "?"))", url)
+    }
+
     // Debug tool (until Phase 7): e.g. a Screen Time block of instagram.com (Phase 4's browser-hole
     // experiment). Our own cancelled navigations show up too (WebKitErrorDomain 102).
     private func logNavigationError(_ error: Error) {
@@ -1111,19 +1151,33 @@ extension WebTab: WKNavigationDelegate {
             return
         }
 
-        // Checked in every frame: the page must never launch the real Instagram app or the App Store.
+        let isMainFrame = navigationAction.targetFrame?.isMainFrame ?? true
+
+        // Checked in every frame and in every tab, always: the page must never launch the real
+        // Instagram app (applink.instagram.com, instagram://) or the App Store.
         if filters.blocksAppLink(url) {
+            logCancelled("blocked app link", url, isMainFrame: isMainFrame)
             decisionHandler(.cancel)
             return
         }
 
         guard isWebURL(url) else {
             let scheme = url.scheme?.lowercased()
-            decisionHandler(scheme == "about" || scheme == "blob" || scheme == "data" ? .allow : .cancel)
+            if scheme == "about" || scheme == "blob" || scheme == "data" {
+                decisionHandler(.allow)
+            } else {
+                logCancelled("not a web link", url, isMainFrame: isMainFrame)
+                decisionHandler(.cancel)
+            }
             return
         }
 
-        guard navigationAction.targetFrame?.isMainFrame ?? true else {
+        guard isMainFrame else {
+            // Frames inside a page load (the login's captcha: google.com, gstatic.com, fbsbx.com); on a
+            // login page their hosts go in the URL log.
+            if let page = webView.url, isInstagram(url: page), FilterEngine.isAuthPath(page.path(percentEncoded: true)) {
+                log("login page frame: \(url.host ?? "?")", url)
+            }
             decisionHandler(.allow)
             return
         }
@@ -1131,6 +1185,7 @@ extension WebTab: WKNavigationDelegate {
         log("navigate (\(navigationReason(navigationAction)))", url)
 
         guard isInstagram(url: url) else {
+            logCancelled("opened in Safari", url, isMainFrame: true)
             UIApplication.shared.open(url)
             decisionHandler(.cancel)
             return
@@ -1145,6 +1200,7 @@ extension WebTab: WKNavigationDelegate {
         }
 
         if routeToOwner(url) || filters.blocksRoute(url.path(percentEncoded: true)) {
+            logCancelled("route", url, isMainFrame: true)
             decisionHandler(.cancel)
             // Debug tool (until Phase 7): a cancelled full load never left the page.
             if reelLinkTest != nil, url.path(percentEncoded: true) == Self.testReelPath {
@@ -1168,16 +1224,73 @@ extension WebTab: WKUIDelegate {
             return nil
         }
 
-        guard !filters.blocksAppLink(url), isWebURL(url) else {
+        guard !filters.blocksAppLink(url) else {
+            logCancelled("blocked app link (new window)", url, isMainFrame: true)
+            return nil
+        }
+        guard isWebURL(url) else {
+            logCancelled("not a web link (new window)", url, isMainFrame: true)
             return nil
         }
 
+        // A captcha's window from a login page stays in Unreel, in a sheet that shares the page's session,
+        // so the login can finish (owner, 2026-11-14). Any other site still opens in Safari.
+        if let page = webView.url, isInstagram(url: page), FilterEngine.isAuthPath(page.path(percentEncoded: true)),
+           Self.isCaptchaHost(url) {
+            log("login page window: opened in a sheet (host \(url.host ?? "?"))", url)
+            return presentLoginWindow(configuration: configuration)
+        }
+
         if !isInstagram(url: url) {
+            log("new window: opened in Safari (host \(url.host ?? "?"))", url)
             UIApplication.shared.open(url)
         } else if !routeToOwner(url), !filters.blocksRoute(url.path(percentEncoded: true)) {
+            log("new window: loaded here", url)
             webView.load(navigationAction.request)
+        } else {
+            logCancelled("route (new window)", url, isMainFrame: true)
         }
 
         return nil
+    }
+
+    // The page closed its window (window.close()): the sheet goes.
+    func webViewDidClose(_ webView: WKWebView) {
+        guard webView === loginWindow?.view else { return }
+        log("login page window: closed by the page", webView.url)
+        loginWindow?.dismiss(animated: true)
+        loginWindow = nil
+    }
+
+    // The hosts a login's captcha uses (Google's reCAPTCHA, Meta's frame for it).
+    private static let captchaHosts = ["google.com", "gstatic.com", "recaptcha.net", "fbsbx.com"]
+
+    private static func isCaptchaHost(_ url: URL) -> Bool {
+        guard let host = url.host?.lowercased() else { return false }
+        return captchaHosts.contains { host == $0 || host.hasSuffix(".\($0)") }
+    }
+
+    // A web view made from the configuration WebKit hands us (so the page keeps a handle on it), shown in
+    // a sheet over whatever is on screen; a swipe down closes it too.
+    private func presentLoginWindow(configuration: WKWebViewConfiguration) -> WKWebView? {
+        guard let presenter = Self.topViewController() else { return nil }
+        let window = WKWebView(frame: .zero, configuration: configuration)
+        window.uiDelegate = self
+        let controller = UIViewController()
+        controller.view = window
+        presenter.present(controller, animated: true)
+        loginWindow = controller
+        return window
+    }
+
+    private static func topViewController() -> UIViewController? {
+        let window = UIApplication.shared.connectedScenes
+            .compactMap { ($0 as? UIWindowScene)?.keyWindow }
+            .first
+        var top = window?.rootViewController
+        while let presented = top?.presentedViewController {
+            top = presented
+        }
+        return top
     }
 }
