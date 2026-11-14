@@ -386,9 +386,9 @@ final class FilterTests: XCTestCase {
     // Instagram's own item with the upload form (no active story): ours steps aside. With an active story
     // Instagram's first item is a plain one like a friend's (owner's capture): while its picture is
     // someone else's, ours stays first; once its picture is your avatar's file (other host, size and
-    // signature), ours steps aside and Instagram's gets our "+", which adds a story (Instagram's "+" menu
-    // here: the capture has no upload input) without Instagram seeing the tap; a tap on the picture is
-    // Instagram's. The debug sheet's line says which item it is. Captures have no picture sources, so
+    // signature), ours steps aside and Instagram's gets our "+", which adds a story (the story photo
+    // picker: Instagram's upload input in the header) without Instagram seeing the tap; a tap on the
+    // picture is Instagram's. The debug sheet's line says which item it is. Captures have no picture sources, so
     // the test sets them, as Instagram does late.
     func testYourStoryItem() async throws {
         let filters = await FilterEngine.load()
@@ -401,9 +401,9 @@ final class FilterTests: XCTestCase {
             const settle = () => new Promise(r => setTimeout(r, 500));
             const tray = document.querySelector('[data-pagelet="story_tray"]');
             const avatar = document.querySelector('[data-unreel-nav] a[href="/me/"] img');
-            const menu = document.querySelector('header a:has(svg path[d^="M21 11h-8"])');
+            const upload = document.querySelector('header input[type="file"][accept="image/jpeg"]');
             const withForm = tray && tray.querySelector('[role="button"]:has(> form[role="presentation"])');
-            if (!withForm || !avatar || !menu) return { error: "fixture changed: form " + !!withForm + ", avatar " + !!avatar + ", menu " + !!menu };
+            if (!withForm || !avatar || !upload) return { error: "fixture changed: form " + !!withForm + ", avatar " + !!avatar + ", upload " + !!upload };
             const overlay = '[data-unreel-your-story-plus="overlay"]';
             const state = () => ({
               ours: tray.querySelectorAll("[data-unreel-your-story]").length,
@@ -429,7 +429,7 @@ final class FilterTests: XCTestCase {
             if (!plus) return { form: form, differs: differs, image: image, error: "no overlay on Instagram's item" };
 
             let opened = null;
-            menu.addEventListener("click", e => { opened = "menu"; e.preventDefault(); });
+            upload.addEventListener("click", e => { opened = "picker"; e.preventDefault(); });
             let seen = [];
             for (const type of ["pointerdown", "click"]) {
               document.addEventListener(type, e => { if (first.contains(e.target)) seen.push(type); }, true);
@@ -462,7 +462,7 @@ final class FilterTests: XCTestCase {
         XCTAssertEqual(image["overlays"] as? Int, 1, "\(image)")
         XCTAssertEqual(image["line"] as? String, "your story: Instagram's (image)", "\(image)")
         let plusTap = try XCTUnwrap(results["plusTap"] as? [String: Any])
-        XCTAssertEqual(plusTap["opened"] as? String, "menu", "\(plusTap)")
+        XCTAssertEqual(plusTap["opened"] as? String, "picker", "\(plusTap)")
         XCTAssertEqual(plusTap["seen"] as? String, "", "Instagram saw the + tap: \(plusTap)")
         XCTAssertEqual(results["pictureSeen"] as? String, "pointerdown,click", "\(results)")
     }
