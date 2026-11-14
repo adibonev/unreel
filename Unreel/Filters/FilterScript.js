@@ -2,6 +2,13 @@
 // Runs at documentStart in an isolated content world. Matches by href, data-*, role and
 // structure only, never by visible text or aria-label (they are localized).
 
+// Nothing of ours on Instagram's login pages or on any other site (owner, 2026-11-14: our code on
+// /auth_platform/recaptcha/ made Instagram's reCAPTCHA fail and the login looped): no <style>, no
+// data-unreel-* marks, no observer. The app loads the next page fresh when one of them is left in-page.
+if (!/(^|\.)instagram\.com$/.test(location.hostname) || new RegExp(config.authPathPattern).test(location.pathname)) {
+  return;
+}
+
 const HIDDEN = "data-unreel-hidden";
 
 // Debug measurements (until Phase 7), only with the "Measure performance" switch on.

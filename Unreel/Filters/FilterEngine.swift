@@ -68,6 +68,8 @@ final class FilterEngine {
         let contentRuleSelectors: [Rule]
         let measure: Bool
         let yourStoryLabel: String
+        // Instagram's login pages, where the script stops at its first line (see FilterEngine.authPaths).
+        let authPathPattern: String
     }
 
     let ruleList: WKContentRuleList?
@@ -79,6 +81,20 @@ final class FilterEngine {
     private let blockedRoutes: [NSRegularExpression]
     private let blockedSchemes: Set<String>
     private let blockedHosts: [String]
+
+    // Instagram's login pages: the login form, Meta's account check and its captcha
+    // (/auth_platform/recaptcha/), and the challenges. None of our code runs on them (owner, 2026-11-14):
+    // our scroll probe's patched browser functions made Instagram's reCAPTCHA fail there, and the login
+    // looped. The filter script and the app's own scripts stop at their first line, and the content rules
+    // end with an ignore-previous-rules rule for each (filters.json; keep the two lists the same).
+    static let authPaths = ["accounts", "auth_platform", "challenge"]
+
+    // The same as a JavaScript regular expression on location.pathname.
+    static let authPathPattern = "^/(" + authPaths.joined(separator: "|") + ")/"
+
+    static func isAuthPath(_ path: String) -> Bool {
+        authPaths.contains { path.hasPrefix("/\($0)/") }
+    }
 
     private init(ruleList: WKContentRuleList?, userScript: WKUserScript, ruleIDs: [String], routes: FilterFile.Routes, blockedRoutes: [String]) {
         self.ruleList = ruleList
@@ -122,7 +138,8 @@ final class FilterEngine {
             observer: allOff ? [] : file.observer.filter { applies($0.id, $0.pinToggle) },
             contentRuleSelectors: contentRuleSelectors,
             measure: DebugSwitches.measurePerformance,
-            yourStoryLabel: String(localized: "Your story", comment: "Story tray: our own first circle to add or view your story.")
+            yourStoryLabel: String(localized: "Your story", comment: "Story tray: our own first circle to add or view your story."),
+            authPathPattern: authPathPattern
         )
         let configJSON = String(decoding: try! JSONEncoder().encode(config), as: UTF8.self)
         let userScript = WKUserScript(
@@ -172,8 +189,9 @@ final class FilterEngine {
     }
 
     // instagram:// would open the real Instagram app (a redirect loop with the Shortcuts automation).
+    // Every Instagram app scheme counts (instagram://, instagram-stories://, …), not only the listed ones.
     func blocksAppLink(_ url: URL) -> Bool {
-        if let scheme = url.scheme?.lowercased(), blockedSchemes.contains(scheme) {
+        if let scheme = url.scheme?.lowercased(), blockedSchemes.contains(scheme) || scheme.hasPrefix("instagram") {
             return true
         }
         guard let host = url.host?.lowercased() else { return false }

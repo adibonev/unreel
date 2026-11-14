@@ -65,13 +65,82 @@ final class FilterTests: XCTestCase {
         }
     }
 
+    // Owner, 2026-11-14 (build 116): "Open Instagram" on the login page went to applink.instagram.com,
+    // which iOS handed to the real Instagram app. Every link that opens the app or the App Store is refused,
+    // in every tab, always; Instagram's own pages, its link shim and other sites aren't.
     func testAppLinks() async {
         let filters = await FilterEngine.load()
-        for link in ["instagram://user?username=x", "itms-apps://apps.apple.com/app/id389801252", "https://apps.apple.com/app/id389801252"] {
+        for link in ["instagram://user?username=x", "instagram-stories://share", "itms-apps://apps.apple.com/app/id389801252",
+                     "itms://itunes.apple.com/app/id389801252", "https://apps.apple.com/app/id389801252",
+                     "https://applink.instagram.com/?pending_link=https%3A%2F%2Fwww.instagram.com%2F&fall_back_to_web=false"] {
             XCTAssertTrue(filters.blocksAppLink(URL(string: link)!), link)
         }
-        for link in ["https://www.instagram.com/", "https://example.com/"] {
+        for link in ["https://www.instagram.com/", "https://www.instagram.com/accounts/login/", "https://l.instagram.com/?u=https%3A%2F%2Fexample.com",
+                     "https://example.com/"] {
             XCTAssertFalse(filters.blocksAppLink(URL(string: link)!), link)
+        }
+    }
+
+    // The "open in app" link itself is hidden by its href (never by its text) on Instagram's pages.
+    func testAppLinkHidden() async throws {
+        let filters = await FilterEngine.load()
+        let (html, baseURL) = try fixture("home-following-top.html")
+        let page = await load(html: html, baseURL: baseURL, filters: filters)
+        defer { page.close() }
+        let result = try await page.webView.callAsyncJavaScript(
+            """
+            const link = document.createElement("a");
+            link.href = "https://applink.instagram.com/?pending_link=https%3A%2F%2Fwww.instagram.com%2F&fall_back_to_web=false";
+            link.textContent = "x";
+            document.body.appendChild(link);
+            await new Promise(r => setTimeout(r, 300));
+            return link.getClientRects().length;
+            """,
+            contentWorld: .page
+        )
+        XCTAssertEqual(result as? Int, 0, "the applink.instagram.com link is still on the page")
+    }
+
+    // Owner, 2026-11-14 (build 116): on /auth_platform/recaptcha/ our code made Instagram's reCAPTCHA fail and
+    // the login looped. On the login pages nothing of ours runs: the filter script stops at its first line
+    // (no <style>, no data-unreel-* marks, none of its functions), and the content rules end with an
+    // ignore-previous-rules rule for each, so their links stay as Instagram drew them. The same page at "/"
+    // shows the filters do run there.
+    func testLoginPagesUntouched() async throws {
+        let filters = await FilterEngine.load()
+        let html = """
+            <!doctype html><html><head><title>x</title></head><body><main>\
+            <a id="store" href="https://apps.apple.com/app/id389801252">x</a>\
+            <article><a id="reel" href="/reel/abc/">x</a></article>\
+            </main></body></html>
+            """
+        let pages = ["/accounts/login/", "/auth_platform/recaptcha/?apc=x", "/challenge/x/", "/"]
+        for path in pages {
+            let baseURL = try XCTUnwrap(URL(string: "https://www.instagram.com" + path))
+            let page = await load(html: html, baseURL: baseURL, filters: filters)
+            let result = try await page.webView.callAsyncJavaScript(
+                """
+                const marked = [...document.querySelectorAll("*")].some(el => [...el.attributes].some(a => a.name.startsWith("data-unreel")));
+                return {
+                  styles: document.querySelectorAll("style").length,
+                  marked: marked,
+                  script: typeof window.__unreelFilterReport === "function",
+                  storeShown: document.getElementById("store").getClientRects().length > 0,
+                  reelShown: document.getElementById("reel").getClientRects().length > 0
+                };
+                """,
+                contentWorld: .defaultClient
+            )
+            page.close()
+            let state = try XCTUnwrap(result as? [String: Any], path)
+            let isLogin = path != "/"
+            XCTAssertEqual(state["script"] as? Bool, !isLogin, "\(path): \(state)")
+            XCTAssertEqual((state["styles"] as? Int ?? 0) > 0, !isLogin, "\(path): \(state)")
+            XCTAssertEqual(state["storeShown"] as? Bool, isLogin, "\(path): \(state)")
+            XCTAssertEqual(state["reelShown"] as? Bool, isLogin, "\(path): \(state)")
+            if isLogin {
+                XCTAssertEqual(state["marked"] as? Bool, false, "\(path): \(state)")
+            }
         }
     }
 
