@@ -104,8 +104,9 @@ final class FilterTests: XCTestCase {
     // Owner, 2026-11-14 (build 116): on /auth_platform/recaptcha/ our code made Instagram's reCAPTCHA fail and
     // the login looped. On the login pages nothing of ours runs: the filter script stops at its first line
     // (no <style>, no data-unreel-* marks, none of its functions), and the content rules end with an
-    // ignore-previous-rules rule for each, so their links stay as Instagram drew them. The same page at "/"
-    // shows the filters do run there.
+    // ignore-previous-rules rule for each, so their links stay as Instagram drew them; only the login form's
+    // page (/accounts/login/) has one rule of its own after those, for "get the app" links (see
+    // testLoginPageAppLinksHidden). The same page at "/" shows the filters do run there.
     func testLoginPagesUntouched() async throws {
         let filters = await FilterEngine.load()
         let html = """
@@ -136,7 +137,7 @@ final class FilterTests: XCTestCase {
             let isLogin = path != "/"
             XCTAssertEqual(state["script"] as? Bool, !isLogin, "\(path): \(state)")
             XCTAssertEqual((state["styles"] as? Int ?? 0) > 0, !isLogin, "\(path): \(state)")
-            XCTAssertEqual(state["storeShown"] as? Bool, isLogin, "\(path): \(state)")
+            XCTAssertEqual(state["storeShown"] as? Bool, isLogin && !path.hasPrefix("/accounts/login/"), "\(path): \(state)")
             XCTAssertEqual(state["reelShown"] as? Bool, isLogin, "\(path): \(state)")
             if isLogin {
                 XCTAssertEqual(state["marked"] as? Bool, false, "\(path): \(state)")
@@ -623,6 +624,39 @@ final class FilterTests: XCTestCase {
         XCTAssertEqual(differs["ring"] as? Bool, true, "\(differs)")
         XCTAssertEqual(differs["picture"] as? String, "https://cdn.example.invalid/v/t51.2885-19/999_n.jpg?stp=dst-jpg_s150x150&oh=a", "\(differs)")
         XCTAssertEqual(differs["line"] as? String, "your story: ours", "\(differs)")
+    }
+
+    // Owner, 2026-11-14: the login page shows only what logging in needs. Its "get the app" section, the store
+    // badges and an "Open Instagram" link go, by href and structure (the block with store links and no
+    // field or /accounts/ link), never by text; the form, Log in, Forgot password, Sign up and Instagram's own
+    // error message stay. Still none of our script there.
+    func testLoginPageAppLinksHidden() async throws {
+        let filters = await FilterEngine.load()
+        let html = """
+            <!doctype html><html><head><title>x</title></head><body><main>            <div id="open"><a href="https://applink.instagram.com/?pending_link=x&amp;fall_back_to_web=false">x</a></div>            <div id="form"><form><input name="username"><input name="password" type="password">            <button id="login" type="submit">x</button></form><div id="error" role="alert">x</div>            <a id="forgot" href="/accounts/password/reset/">x</a></div>            <div id="signup"><span>x</span><a href="/accounts/emailsignup/">x</a></div>            <div id="getApp"><span>x</span><div><a href="https://apps.apple.com/app/instagram/id389801252?vt=lo"><img></a>            <a href="https://play.google.com/store/apps/details?id=com.instagram.android"><img></a></div></div>            </main></body></html>
+            """
+        let baseURL = try XCTUnwrap(URL(string: "https://www.instagram.com/accounts/login/?next=%2F"))
+        let page = await load(html: html, baseURL: baseURL, filters: filters)
+        defer { page.close() }
+        let result = try await page.webView.callAsyncJavaScript(
+            """
+            const shown = id => document.getElementById(id).getClientRects().length > 0;
+            const appLink = document.querySelector('#open a');
+            return {
+              getApp: shown("getApp"), openLink: appLink.getClientRects().length > 0,
+              form: shown("form"), login: shown("login"), error: shown("error"), forgot: shown("forgot"), signup: shown("signup"),
+              styles: document.querySelectorAll("style").length
+            };
+            """,
+            contentWorld: .defaultClient
+        )
+        let state = try XCTUnwrap(result as? [String: Any])
+        XCTAssertEqual(state["getApp"] as? Bool, false, "\(state)")
+        XCTAssertEqual(state["openLink"] as? Bool, false, "\(state)")
+        for id in ["form", "login", "error", "forgot", "signup"] {
+            XCTAssertEqual(state[id] as? Bool, true, "\(id): \(state)")
+        }
+        XCTAssertEqual(state["styles"] as? Int, 0, "\(state)")
     }
 
     // The "Measure performance" switch adds measuring code to the filter script (owner, 2026-11-11): with
