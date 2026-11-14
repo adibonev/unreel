@@ -529,9 +529,10 @@ const makeYourStoryItem = function (rule) {
 // Without an active story it holds the upload form (nativeItem in filters.json, as before). With one
 // it's a plain first item like a friend's (owner's capture, 2026-11-14: canvas ring and picture, no
 // form, no link), told apart by its picture: the same file as your avatar in Instagram's hidden nav
-// (the path's last part; the host, size and signature in the query differ). Returns { native, by }
-// for Instagram's item ("form" or "image"), or { native: null, waiting } for ours, waiting while a
-// picture has no source yet (the answer may still change).
+// (the path's last part; the host, size and signature in the query differ), and on no other item.
+// Returns { native, by } for Instagram's item ("form" or "image"), or { native: null, waiting,
+// ambiguous } for ours: waiting while a picture has no source yet (the answer may still change),
+// ambiguous when your avatar's file is on more than one item.
 const fileName = function (source) {
   try {
     const url = new URL(source, location.href);
@@ -551,7 +552,16 @@ const ownTrayItem = function (rule, tray) {
   // Your avatar is looked up across the page, so only once there's a picture to compare.
   const mine = theirs ? fileName(ownAvatarSource()) : "";
   if (theirs && mine && theirs === mine) {
-    return { native: first, by: "image" };
+    // Instagram's default picture (no profile picture) is the same file for everyone: on two or more
+    // items, the first may be a friend's, so ours stays (owner, 2026-11-14).
+    let same = 0;
+    for (const item of tray.querySelectorAll(rule.selector + ":not([" + YOUR_STORY + "])")) {
+      const other = item.querySelector("img");
+      if (other && fileName(other.getAttribute("src") || other.currentSrc || "") === mine) {
+        same += 1;
+      }
+    }
+    return same > 1 ? { native: null, waiting: false, ambiguous: true } : { native: first, by: "image" };
   }
   return { native: null, waiting: !theirs || !mine };
 };
@@ -677,7 +687,7 @@ const yourStoryReport = function () {
     return "no tray";
   }
   const own = ownTrayItem(yourStoryRule, tray);
-  return own.native ? "Instagram's (" + own.by + ")" : "ours";
+  return own.native ? "Instagram's (" + own.by + ")" : own.ambiguous ? "ours (ambiguous avatar)" : "ours";
 };
 
 // Instagram's cookie consent (Fixtures/home-cookie-consent-dialog.html), by structure only (its labels
