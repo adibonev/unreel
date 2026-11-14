@@ -21,6 +21,7 @@ struct OnboardingView: View {
     @State private var isChoosingPIN = false
     @State private var introScreen = IntroScreen.story
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .largeTitle) private var pageIconSize: CGFloat = Theme.Size.pageIcon
 
     private var onboarding: Onboarding { Onboarding.shared }
@@ -32,6 +33,8 @@ struct OnboardingView: View {
         Group {
             switch onboarding.step {
             case .welcome: welcome
+            case .time: time
+            case .number: number
             case .login: login
             case .screenTime: screenTime
             case .whenYouOpen: whenYouOpen
@@ -105,6 +108,58 @@ struct OnboardingView: View {
             .padding(.bottom, Theme.Space.xs)
         }
         .background(Theme.background.ignoresSafeArea())
+    }
+
+    // D4.2: the one question (CLAUDE.md, owner 2026-11-10), one answer per row, Continue once one is
+    // chosen. The average under it is the sourced one, for all social media.
+    private var time: some View {
+        page(symbol: "clock", title: "How much time do you spend on Instagram a day?", canContinue: onboarding.dailyTime != nil) {
+            VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                VStack(spacing: 0) {
+                    ForEach(DailyTime.allCases) { option in
+                        if option != DailyTime.allCases.first {
+                            RowDivider(leading: Theme.Space.m)
+                        }
+                        timeRow(option)
+                    }
+                }
+                .themeCard()
+                Text("On average, people spend 2 h 21 min a day across all social media (DataReportal / GWI, 2026).")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, Theme.Space.xs)
+            }
+            .sensoryFeedback(.selection, trigger: onboarding.dailyTime)
+        }
+    }
+
+    // A row like the Unreel tab's, with the choice's mark at its end (the Home feed cards' marks).
+    private func timeRow(_ option: DailyTime) -> some View {
+        let isSelected = onboarding.dailyTime == option
+        return Button {
+            onboarding.answer(option)
+        } label: {
+            ThemeRow(symbol: nil, title: option.label) {
+                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    .font(.title3)
+                    .foregroundStyle(isSelected ? Theme.mark : Theme.secondary)
+                    .accessibilityHidden(true)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    // D4.2: the personal number from the answer alone (only with an answer; "Not sure" skips this step).
+    private var number: some View {
+        page(symbol: nil, title: nil, canContinue: true) {
+            if let answer = onboarding.dailyTime, let days = answer.daysPerYear {
+                // "4 hours or more" is a floor, so its days are "at least".
+                YearNumber(days: days, isAtLeast: answer == .fourHoursOrMore)
+            }
+        }
     }
 
     // Instagram's login above, this card below; the feed shows once logged in. The web view ends above
@@ -238,7 +293,11 @@ struct OnboardingView: View {
                 AutomationVideoSlot()
                 VStack(alignment: .leading, spacing: Theme.Space.s) {
                     ForEach(RedirectView.steps.indices, id: \.self) { index in
-                        HStack(alignment: .firstTextBaseline, spacing: Theme.Space.s) {
+                        // At accessibility sizes the number goes above, so the text gets the width.
+                        let layout = dynamicTypeSize.isAccessibilitySize
+                            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Space.xxs))
+                            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Theme.Space.s))
+                        layout {
                             Text((index + 1).formatted())
                                 .font(.body.weight(.semibold).monospacedDigit())
                                 .foregroundStyle(Theme.mark)
@@ -342,25 +401,35 @@ struct OnboardingView: View {
 
     // Like the paywall: the content scrolls under a soft fade into the button's bar, with room at the
     // bottom to scroll its last part clear of the fade.
-    private func page<Content: View>(symbol: String, title: LocalizedStringKey, text: LocalizedStringKey? = nil, canContinue: Bool,
+    private func page<Content: View>(symbol: String?, title: LocalizedStringKey?, text: LocalizedStringKey? = nil, canContinue: Bool,
                                      continueTitle: LocalizedStringKey = "Continue", isContinuePrimary: Bool = true,
                                      showsContinue: Bool = true, @ViewBuilder content: () -> Content) -> some View {
         VStack(spacing: 0) {
-            progress
-                .padding(.horizontal, Theme.Space.l)
-                .padding(.vertical, Theme.Space.xs)
-                .background(Theme.background)
+            HStack(spacing: Theme.Space.xs) {
+                if onboarding.canGoBack {
+                    backButton
+                }
+                progress
+            }
+            .padding(.leading, onboarding.canGoBack ? Theme.Space.xs : Theme.Space.l)
+            .padding(.trailing, Theme.Space.l)
+            .padding(.vertical, Theme.Space.xs)
+            .background(Theme.background)
             // Centered when it fits, scrolling when it doesn't (iPhone SE, large text).
             CenteredScroll {
                 VStack(spacing: Theme.Space.l) {
                     VStack(spacing: Theme.Space.m) {
-                        pageIcon(symbol)
-                        Text(title)
-                            .font(Theme.title)
-                            .foregroundStyle(Theme.primary)
-                            .multilineTextAlignment(.center)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityAddTraits(.isHeader)
+                        if let symbol {
+                            pageIcon(symbol)
+                        }
+                        if let title {
+                            Text(title)
+                                .font(Theme.title)
+                                .foregroundStyle(Theme.primary)
+                                .multilineTextAlignment(.center)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityAddTraits(.isHeader)
+                        }
                         if let text {
                             Text(text)
                                 .foregroundStyle(Theme.secondary)
@@ -395,6 +464,21 @@ struct OnboardingView: View {
             }
         }
         .background(Theme.background.ignoresSafeArea())
+    }
+
+    // Left of the progress bar (the references' place for it), with a full-size tap area.
+    private var backButton: some View {
+        Button {
+            onboarding.back()
+        } label: {
+            Image(systemName: "chevron.left")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(Theme.secondary)
+                .frame(width: Theme.Space.xxl, height: Theme.Space.xxl)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("Back"))
     }
 
     // The design system's primary button, dimmed until the step is done; the secondary one for a skip.

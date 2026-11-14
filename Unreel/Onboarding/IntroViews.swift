@@ -19,6 +19,7 @@ enum IntroScreen: Int, CaseIterable, Identifiable {
 struct IntroPage: View {
     let screen: IntroScreen
     @ScaledMetric(relativeTo: .body) private var stepSize: CGFloat = Theme.Space.xl
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .footnote) private var markHeight: CGFloat = Theme.Space.m
     // The story page's height and its text's, to fit the phone above the text (see phoneScale).
     @State private var pageHeight: CGFloat = 0
@@ -162,9 +163,13 @@ struct IntroPage: View {
             .accessibilityAddTraits(.isHeader)
     }
 
-    // A numbered step: the number on an accent circle (where the gradient was).
+    // A numbered step: the number on an accent circle (where the gradient was); at accessibility sizes the
+    // circle goes above, so the text gets the width (D4.2).
     private func step(_ number: Int, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
-        HStack(alignment: .top, spacing: Theme.Space.s) {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Space.xs))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: Theme.Space.s))
+        return layout {
             Text(number.formatted())
                 .font(.body.weight(.semibold).monospacedDigit())
                 .foregroundStyle(Theme.onAccent)

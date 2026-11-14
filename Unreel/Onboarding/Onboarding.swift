@@ -1,15 +1,17 @@
 import Foundation
 import Observation
 
-// Phase 6b: onboarding for a fresh install, in order: welcome, Instagram login (the feed without Reels),
-// Screen Time, what happens when you open Instagram (2026-11-07), the automation, proof that it works,
-// an optional PIN, the paywall (6c). Done is kept in
-// the App Group, which goes with the app: a reinstall starts over.
+// Phase 6b: onboarding for a fresh install, in order: welcome, the time question and its number (D4.2;
+// the number only with an answer), Instagram login (the feed without Reels), Screen Time, what happens
+// when you open Instagram (2026-11-07), the automation, proof that it works, an optional PIN, the paywall
+// (6c). Done is kept in the App Group, which goes with the app: a reinstall starts over.
 @MainActor
 @Observable
 final class Onboarding {
     enum Step: Int, CaseIterable {
         case welcome
+        case time
+        case number
         case login
         case screenTime
         case whenYouOpen
@@ -22,9 +24,14 @@ final class Onboarding {
     static let shared = Onboarding()
 
     private static let doneKey = "onboardingDone"
+    private static let dailyTimeKey = "onboardingDailyTime"
 
     private(set) var isDone: Bool
     private(set) var step = Step.welcome
+    // The question's answer (D4.2): kept on this iPhone only, in the app's own defaults (not the App Group),
+    // and never sent anywhere ("Data Not Collected"). The end screen shows it (D4.4); nothing else reads it.
+    // A reinstall deletes it, so a new onboarding asks again.
+    private(set) var dailyTime = UserDefaults.standard.string(forKey: Onboarding.dailyTimeKey).flatMap(DailyTime.init(rawValue:))
 
     private init() {
         if let done = Penalty.defaults?.object(forKey: Self.doneKey) as? Bool {
@@ -36,12 +43,33 @@ final class Onboarding {
         }
     }
 
+    func answer(_ time: DailyTime?) {
+        dailyTime = time
+        UserDefaults.standard.set(time?.rawValue, forKey: Self.dailyTimeKey)
+    }
+
+    // Only the question's two steps have a way back: the number to the question, the question to the
+    // intro's last page.
+    var canGoBack: Bool {
+        step == .time || step == .number
+    }
+
+    func back() {
+        guard canGoBack else { return }
+        step = step == .number ? .time : .welcome
+        HomeLog.write("onboarding: back to \(step)")
+    }
+
     func next() {
-        guard let next = Step(rawValue: step.rawValue + 1) else {
+        guard var next = Step(rawValue: step.rawValue + 1) else {
             isDone = true
             Penalty.defaults?.set(true, forKey: Self.doneKey)
             HomeLog.write("onboarding: done")
             return
+        }
+        // "Not sure" has no number.
+        if next == .number, dailyTime?.daysPerYear == nil {
+            next = .login
         }
         if step == .proof {
             Redirect.shared.stopWatching()
@@ -80,6 +108,7 @@ final class Onboarding {
         }
         PendingChanges.shared.cancelAll()
         Redirect.shared.setProofSkipped(false)
+        answer(nil)
         step = .welcome
         isDone = false
         Penalty.defaults?.set(false, forKey: Self.doneKey)

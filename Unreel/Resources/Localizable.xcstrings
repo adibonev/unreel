@@ -31,6 +31,28 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%lld dias grátis" } }
       }
     },
+    "%lld hours" : {
+      "comment" : "Onboarding, the question step: an answer, the hours a day in Instagram (1, 2 or 3).",
+      "localizations" : {
+        "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%lld час"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%lld часа"}}}}},
+        "de" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%lld Stunde"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%lld Stunden"}}}}},
+        "en" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%lld hour"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%lld hours"}}}}},
+        "es" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%lld hora"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%lld horas"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "%lld horas"}}}}},
+        "fr" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%lld heure"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%lld heures"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "%lld heures"}}}}},
+        "pt-BR" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%lld hora"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%lld horas"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "%lld horas"}}}}}
+      }
+    },
+    "%lld hours or more" : {
+      "comment" : "Onboarding, the question step: the last time answer, the hours a day in Instagram (4).",
+      "localizations" : {
+        "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%lld час или повече"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%lld часа или повече"}}}}},
+        "de" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%lld Stunde oder mehr"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%lld Stunden oder mehr"}}}}},
+        "en" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%lld hour or more"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%lld hours or more"}}}}},
+        "es" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%lld hora o más"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%lld horas o más"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "%lld horas o más"}}}}},
+        "fr" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%lld heure ou plus"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%lld heures ou plus"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "%lld heures ou plus"}}}}},
+        "pt-BR" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "%lld hora ou mais"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "%lld horas ou mais"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "%lld horas ou mais"}}}}}
+      }
+    },
     "%lld left today" : {
       "comment" : "Unreel tab, card \"Post in Instagram\": how many times the real Instagram app can still be opened today (1 or 2).",
       "localizations" : {
@@ -80,6 +102,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Solo se reproduce el reel que alguien te envía, sin los siguientes." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Seul le reel qu’on vous envoie est lu, sans les suivants." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Só o reel que alguém envia para você é reproduzido, sem os próximos." } }
+      }
+    },
+    "About 30 minutes" : {
+      "comment" : "Onboarding, the question step: an answer (half an hour a day in Instagram).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Около 30 минути" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Etwa 30 Minuten" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unos 30 minutos" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Environ 30 minutes" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Uns 30 minutos" } }
       }
     },
     "Accounts you follow, newest first, with no ads." : {
@@ -144,6 +176,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Automatización" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Automatisation" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Automação" } }
+      }
+    },
+    "Back" : {
+      "comment" : "Onboarding: VoiceOver label of the back chevron left of the progress bar (the question and the number steps).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Назад" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zurück" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Atrás" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Retour" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Voltar" } }
       }
     },
     "Back in %@ s." : {
@@ -592,6 +634,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Como funciona" } }
       }
     },
+    "How much time do you spend on Instagram a day?" : {
+      "comment" : "Onboarding, the question step's title (D4.2): the time spent in Instagram a day. One answer from a list.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Колко време на ден прекарваш в Instagram?" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wie viel Zeit verbringst du am Tag auf Instagram?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Cuánto tiempo pasas en Instagram al día?" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Combien de temps passez-vous sur Instagram par jour ?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Quanto tempo você passa no Instagram por dia?" } }
+      }
+    },
     "I don't have the PIN" : {
       "comment" : "PIN screen: button; without the PIN the change takes 48 hours.",
       "localizations" : {
@@ -969,6 +1021,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Agora não" } }
       }
     },
+    "Not sure" : {
+      "comment" : "Onboarding, the question step: the answer for someone who doesn't know their time in Instagram (no number follows).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Не знам" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Weiß ich nicht" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No lo sé" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Je ne sais pas" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não sei" } }
+      }
+    },
     "Not working" : {
       "comment" : "Unreel tab, Setup card: status under \"Automation\" when the automation doesn't seem to run. Keep it short.",
       "localizations" : {
@@ -997,6 +1059,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "OK" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "OK" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "OK" } }
+      }
+    },
+    "On average, people spend 2 h 21 min a day across all social media (DataReportal / GWI, 2026)." : {
+      "comment" : "Onboarding, the question step: small note under the answers. The figure is for all social media together (keep it that way, not Instagram), with its source (CLAUDE.md, owner 2026-11-10).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Средно хората прекарват 2 ч 21 мин на ден във всички социални мрежи общо (DataReportal / GWI, 2026)." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Im Durchschnitt verbringen Menschen 2 Std. 21 Min. am Tag in allen sozialen Netzwerken zusammen (DataReportal / GWI, 2026)." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "De media, la gente pasa 2 h 21 min al día en todas las redes sociales juntas (DataReportal / GWI, 2026)." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En moyenne, les gens passent 2 h 21 min par jour sur l’ensemble des réseaux sociaux (DataReportal / GWI, 2026)." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Em média, as pessoas passam 2 h 21 min por dia somando todas as redes sociais (DataReportal / GWI, 2026)." } }
       }
     },
     "On your Home Screen, as always." : {
@@ -1803,6 +1875,28 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Testando…" } }
       }
     },
+    "That's about %lld days a year on Instagram." : {
+      "comment" : "Onboarding, the number step (D4.2): the answer's hours a day × 365 / 24, in whole days (8 to 46). Only this; no lifetime, no comparison.",
+      "localizations" : {
+        "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Това са около %lld ден на година в Instagram."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Това са около %lld дни на година в Instagram."}}}}},
+        "de" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Das ist etwa %lld Tag im Jahr auf Instagram."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Das sind etwa %lld Tage im Jahr auf Instagram."}}}}},
+        "en" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "That's about %lld day a year on Instagram."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "That's about %lld days a year on Instagram."}}}}},
+        "es" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Es alrededor de %lld día al año en Instagram."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Son unos %lld días al año en Instagram."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Son unos %lld días al año en Instagram."}}}}},
+        "fr" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Cela fait environ %lld jour par an sur Instagram."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Cela fait environ %lld jours par an sur Instagram."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Cela fait environ %lld jours par an sur Instagram."}}}}},
+        "pt-BR" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Isso dá cerca de %lld dia por ano no Instagram."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Isso dá cerca de %lld dias por ano no Instagram."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Isso dá cerca de %lld dias por ano no Instagram."}}}}}
+      }
+    },
+    "That's at least %lld days a year on Instagram." : {
+      "comment" : "Onboarding, the number step (D4.2), only for the answer \"4 hours or more\": 4 × 365 / 24 in whole days (61), a floor.",
+      "localizations" : {
+        "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Това са поне %lld ден на година в Instagram."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Това са поне %lld дни на година в Instagram."}}}}},
+        "de" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Das ist mindestens %lld Tag im Jahr auf Instagram."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Das sind mindestens %lld Tage im Jahr auf Instagram."}}}}},
+        "en" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "That's at least %lld day a year on Instagram."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "That's at least %lld days a year on Instagram."}}}}},
+        "es" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Es al menos %lld día al año en Instagram."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Son al menos %lld días al año en Instagram."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Son al menos %lld días al año en Instagram."}}}}},
+        "fr" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Cela fait au moins %lld jour par an sur Instagram."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Cela fait au moins %lld jours par an sur Instagram."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Cela fait au moins %lld jours par an sur Instagram."}}}}},
+        "pt-BR" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Isso dá pelo menos %lld dia por ano no Instagram."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Isso dá pelo menos %lld dias por ano no Instagram."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Isso dá pelo menos %lld dias por ano no Instagram."}}}}}
+      }
+    },
     "That's fine. If you open the real Instagram, Screen Time locks it after a minute and sends you here." : {
       "comment" : "Onboarding, proof step: one line under \"Continue without it\". Screen Time is Apple's feature name; use its name in this language.",
       "localizations" : {
@@ -2054,6 +2148,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel no está afiliada con Instagram ni con Meta." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel n’est pas affilié à Instagram ni à Meta." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel não é afiliado ao Instagram nem à Meta." } }
+      }
+    },
+    "Unreel keeps your friends and your messages and hides the Reels." : {
+      "comment" : "Onboarding, the number step: the calm line under the number.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel пази приятелите и съобщенията ти, а Reels ги скрива." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel behält deine Freunde und Nachrichten und blendet die Reels aus." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel conserva a tus amigos y tus mensajes, y oculta los Reels." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel garde vos amis et vos messages, et masque les Reels." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel mantém seus amigos e suas mensagens e esconde os Reels." } }
       }
     },
     "Unreel lost its Screen Time access. Allow it again to turn protection back on." : {
