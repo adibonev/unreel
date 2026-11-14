@@ -2,7 +2,8 @@ import SwiftUI
 
 // Phase 6b, reworked 2026-11-07 (owner): what the customer gets, before setup starts (four swipeable
 // screens: the story, what Unreel hides, what you keep, how it works), and again from the Unreel tab
-// ("How Unreel works": the last three). Same look as the Unreel tab.
+// ("How Unreel works": the last three). D4.1 (owner, 2026-11-14): in the design system (Theme), like the
+// Unreel tab: the title style, cards of rows with neutral symbols, section labels, no gradient.
 enum IntroScreen: Int, CaseIterable, Identifiable {
     case story
     case hidden
@@ -17,10 +18,15 @@ enum IntroScreen: Int, CaseIterable, Identifiable {
 // looked cut).
 struct IntroPage: View {
     let screen: IntroScreen
+    @ScaledMetric(relativeTo: .body) private var stepSize: CGFloat = Theme.Space.xl
+    @ScaledMetric(relativeTo: .footnote) private var markHeight: CGFloat = Theme.Space.m
+    // The story page's height and its text's, to fit the phone above the text (see phoneScale).
+    @State private var pageHeight: CGFloat = 0
+    @State private var storyTextHeight: CGFloat = 0
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
+            VStack(alignment: .leading, spacing: Theme.Space.l) {
                 switch screen {
                 case .story: story
                 case .hidden: hidden
@@ -28,144 +34,150 @@ struct IntroPage: View {
                 case .howItWorks: howItWorks
                 }
             }
-            .padding(.horizontal, 24)
-            .padding(.top, 16)
-            .padding(.bottom, 32)
+            .padding(.horizontal, Theme.Space.l)
+            .padding(.top, Theme.Space.m)
+            // Room to scroll the last lines clear of the pager's fade (EdgeFade).
+            .padding(.bottom, Theme.fadeHeight)
             .entranceEffect()
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollIndicatorsFlash(onAppear: true)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pageHeight = $0 }
+    }
+
+    // On short screens (the iPhone SE) the phone shrinks so the headline and its lines fit above the dots
+    // without scrolling (owner, 2026-11-14); never below half its size, so at the largest text sizes the
+    // page scrolls instead. Full size until both heights are measured.
+    private var phoneScale: CGFloat {
+        guard pageHeight > 0, storyTextHeight > 0 else { return 1 }
+        let room = pageHeight - Theme.Space.m - Theme.Space.xl - storyTextHeight - Theme.fadeHeight
+        return min(1, max(0.5, room / PhoneFeedMock.size.height))
     }
 
     // Why Unreel exists, over the feed mock where a Reel gets removed.
     private var story: some View {
-        VStack(spacing: 28) {
+        VStack(spacing: Theme.Space.xl) {
             PhoneFeedMock()
-            VStack(spacing: 12) {
+                .scaleEffect(phoneScale)
+                .frame(width: PhoneFeedMock.size.width * phoneScale, height: PhoneFeedMock.size.height * phoneScale)
+            VStack(spacing: Theme.Space.s) {
                 Text("Lost hours to Reels again?")
-                    .font(.system(.title, design: .rounded, weight: .bold))
+                    .font(Theme.title)
+                    .foregroundStyle(Theme.primary)
+                    .accessibilityAddTraits(.isHeader)
                 Text("You open Instagram to see your friends, and twenty minutes later you're watching strangers' videos. Reels are made to keep you there. We made Unreel so you get your friends and your messages without them.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.secondary)
             }
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { storyTextHeight = $0 }
         }
         .frame(maxWidth: .infinity)
     }
 
     private var hidden: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Theme.Space.m) {
             title("What Unreel hides")
             FeatureList(mark: .hidden, items: [
-                .init(symbol: "play.rectangle.fill", color: .red, title: "Reels",
+                .init(symbol: "play.rectangle.fill", title: "Reels",
                       detail: "The Reels tab and the Reels in your feed, on profiles and in search."),
-                .init(symbol: "square.grid.3x3.fill", color: .orange, title: "Explore",
+                .init(symbol: "square.grid.3x3.fill", title: "Explore",
                       detail: "The grid that keeps loading videos from accounts you don't know."),
-                .init(symbol: "person.crop.circle.badge.plus", color: .pink, title: "Suggested posts",
+                .init(symbol: "person.crop.circle.badge.plus", title: "Suggested posts",
                       detail: "Posts from accounts you don't follow."),
-                .init(symbol: "bubble.left.fill", color: .purple, title: "Reels in messages",
+                .init(symbol: "bubble.left.fill", title: "Reels in messages",
                       detail: "Reels friends send you stay closed until you allow them in the Unreel tab."),
             ])
-            .padding(.horizontal, 16)
-            .padding(.vertical, 4)
-            .unreelCard()
+            .themeCard()
         }
     }
 
     private var kept: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Theme.Space.m) {
             title("What you keep")
             FeatureList(mark: .kept, items: [
-                .init(symbol: "house.fill", color: .unreelAccent, title: "Your feed",
+                .init(symbol: "house.fill", title: "Your feed",
                       detail: "People you follow, friends first or newest first."),
-                .init(symbol: "circle.dashed", color: .pink, title: "Stories",
+                .init(symbol: "circle.dashed", title: "Stories",
                       detail: "Your friends' stories and your own."),
-                .init(symbol: "paperplane.fill", color: .blue, title: "Messages",
+                .init(symbol: "paperplane.fill", title: "Messages",
                       detail: "Your chats, with the unread badge."),
-                .init(symbol: "plus.app.fill", color: .teal, title: "Posting",
+                .init(symbol: "plus.app.fill", title: "Posting",
                       detail: "Share photos and stories."),
-                .init(symbol: "magnifyingglass", color: .gray, title: "Search and profiles",
+                .init(symbol: "magnifyingglass", title: "Search and profiles",
                       detail: "Look people up and open their profiles."),
-                .init(symbol: "bell.fill", color: .orange, title: "Notifications",
+                .init(symbol: "bell.fill", title: "Notifications",
                       detail: "Instagram keeps sending them."),
             ])
-            .padding(.horizontal, 16)
-            .padding(.vertical, 4)
-            .unreelCard()
+            .themeCard()
             Text("Calls, Live, Repost and music on posts aren't on Instagram's website, so Unreel doesn't have them either.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.secondary)
                 .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, Theme.Space.xs)
         }
     }
 
     private var howItWorks: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: Theme.Space.l) {
             title("How it works")
             AppHopVisual()
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: Theme.Space.m) {
                 step(1, "Tap Instagram", "On your Home Screen, as always.")
                 step(2, "Unreel opens instead", "It takes about a second. A Shortcuts automation does it.")
                 step(3, "Instagram without the Reels", "You scroll your feed and chat with friends inside Unreel.")
             }
-            // How Unreel keeps you from slipping back, in a card tinted with its accent.
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 8) {
-                    UnreelMarkShape()
-                        .fill(LinearGradient.unreelIcon)
-                        .frame(width: 18 * UnreelMarkShape.aspectRatio, height: 18)
-                        .accessibilityHidden(true)
-                    Text("So you don't slip back")
-                        .font(.headline)
+            // How Unreel keeps you from slipping back: a section like the Unreel tab's, with Unreel's mark.
+            VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                HStack(spacing: Theme.Space.xs) {
+                    ShieldMark(height: markHeight)
+                    SectionLabel("So you don't slip back")
                         .accessibilityAddTraits(.isHeader)
                 }
-                .padding(.top, 12)
+                .padding(.horizontal, Theme.Space.xs)
                 FeatureList(mark: .none, items: [
-                    .init(symbol: "lock.fill", color: .unreelAccent, title: "The Instagram app locks",
+                    .init(symbol: "lock.fill", title: "The Instagram app locks",
                           detail: "After a minute of use, Screen Time locks it until the automation is back."),
-                    .init(symbol: "safari.fill", color: .blue, title: "instagram.com is blocked",
+                    .init(symbol: "safari.fill", title: "instagram.com is blocked",
                           detail: "Safari and other browsers can't open it while you're out of Unreel."),
-                    .init(symbol: "clock.fill", color: .orange, title: "Changes wait 48 hours",
+                    .init(symbol: "clock.fill", title: "Changes wait 48 hours",
                           detail: "This covers turning anything back on and stopping protection."),
-                    .init(symbol: "key.fill", color: .indigo, title: "A PIN skips the wait",
+                    .init(symbol: "key.fill", title: "A PIN skips the wait",
                           detail: "It's optional. Someone you trust keeps it."),
                 ])
-            }
-            .padding(.horizontal, 16)
-            .padding(.bottom, 4)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.unreelAccent.opacity(0.08), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .strokeBorder(Color.unreelAccent.opacity(0.25), lineWidth: 1)
+                .themeCard()
             }
             Text("Unreel is not affiliated with Instagram or Meta.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.secondary)
+                .padding(.horizontal, Theme.Space.xs)
         }
     }
 
     private func title(_ text: LocalizedStringKey) -> some View {
         Text(text)
-            .font(.system(.largeTitle, design: .rounded, weight: .bold))
+            .font(Theme.title)
+            .foregroundStyle(Theme.primary)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityAddTraits(.isHeader)
     }
 
+    // A numbered step: the number on an accent circle (where the gradient was).
     private func step(_ number: Int, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
-        HStack(alignment: .top, spacing: 14) {
+        HStack(alignment: .top, spacing: Theme.Space.s) {
             Text(number.formatted())
-                .font(.headline.monospacedDigit())
-                .foregroundStyle(.white)
-                .frame(width: 30, height: 30)
-                .background(LinearGradient.unreel, in: Circle())
+                .font(.body.weight(.semibold).monospacedDigit())
+                .foregroundStyle(Theme.onAccent)
+                .frame(width: stepSize, height: stepSize)
+                .background(Theme.accent, in: Circle())
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Theme.Space.xxs) {
                 Text(title)
-                    .font(.headline)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Theme.primary)
                 Text(detail)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .font(.footnote)
+                    .foregroundStyle(Theme.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -182,7 +194,7 @@ struct HowUnreelWorksView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 10) {
+            VStack(spacing: Theme.Space.s) {
                 // The width it's offered (see OnboardingView's welcome).
                 GeometryReader { proxy in
                     TabView(selection: $screen) {
@@ -194,10 +206,13 @@ struct HowUnreelWorksView: View {
                     .tabViewStyle(.page(indexDisplayMode: .never))
                     .frame(width: proxy.size.width, height: proxy.size.height)
                 }
+                .overlay(alignment: .bottom) {
+                    EdgeFade()
+                }
                 PageDots(count: Self.screens.count, current: Self.screens.firstIndex(of: screen) ?? 0)
-                    .padding(.bottom, 8)
+                    .padding(.bottom, Theme.Space.xs)
             }
-            .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
+            .background(Theme.background.ignoresSafeArea())
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") {
@@ -206,6 +221,6 @@ struct HowUnreelWorksView: View {
                 }
             }
         }
-        .tint(.unreelAccent)
+        .tint(Theme.accent)
     }
 }

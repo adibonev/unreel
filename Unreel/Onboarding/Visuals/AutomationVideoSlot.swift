@@ -9,8 +9,8 @@ struct AutomationVideoSlot: View {
         if let url = Self.videoURL {
             LoopingVideo(url: url)
                 .aspectRatio(9 / 16, contentMode: .fit)
-                .frame(maxHeight: 440)
-                .clipShape(RoundedRectangle(cornerRadius: 22))
+                .frame(maxHeight: Theme.Size.picture)
+                .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
                 .frame(maxWidth: .infinity)
                 .accessibilityHidden(true)
         } else {

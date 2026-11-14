@@ -1,37 +1,44 @@
 import SwiftUI
 
-// What iOS will ask after "Allow Screen Time access": a system prompt where the user taps Continue.
+// What iOS will ask after "Allow Screen Time access": a system prompt where the user taps Continue. Drawn
+// as a card in the design system (D4.1): the hourglass in the accent, its buttons in the accent's text
+// color, placeholder lines for the system's text. A picture of an iOS screen, so it doesn't reflow with
+// Dynamic Type (owner, 2026-11-14): at most the default size.
 struct ScreenTimePromptMock: View {
     var body: some View {
-        VStack(spacing: 12) {
-            IconTile(symbol: "hourglass", color: .indigo)
+        VStack(spacing: Theme.Space.s) {
+            Image(systemName: "hourglass")
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(Theme.mark)
+                .accessibilityHidden(true)
             Text("Allow Screen Time access")
-                .font(.subheadline.bold())
+                .font(.body.weight(.semibold))
+                .foregroundStyle(Theme.primary)
                 .multilineTextAlignment(.center)
-            VStack(spacing: 6) {
-                Capsule().fill(.secondary.opacity(0.3)).frame(height: 6)
-                Capsule().fill(.secondary.opacity(0.3)).frame(height: 6).padding(.horizontal, 24)
+            VStack(spacing: Theme.Space.xs) {
+                Capsule().fill(Theme.separator).frame(height: Theme.Space.xs)
+                Capsule().fill(Theme.separator).frame(height: Theme.Space.xs).padding(.horizontal, Theme.Space.l)
             }
             .accessibilityHidden(true)
-            Divider()
+            RowDivider(leading: 0)
             HStack {
                 Text("Continue")
-                    .bold()
-                    .foregroundStyle(Color.blue)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(Theme.mark)
                 Image(systemName: "hand.tap.fill")
-                    .foregroundStyle(Color.unreelAccent)
+                    .foregroundStyle(Theme.mark)
                     .accessibilityHidden(true)
             }
-            Divider()
+            RowDivider(leading: 0)
             Text("Don't Allow")
-                .foregroundStyle(Color.blue)
+                .foregroundStyle(Theme.mark)
         }
-        .font(.subheadline)
-        .padding(16)
-        .frame(maxWidth: 260)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
-        .shadow(color: .black.opacity(0.12), radius: 16, y: 8)
+        .padding(Theme.Space.m)
+        .themeCard()
+        // Narrower than the page, like the system's alert.
+        .padding(.horizontal, Theme.Space.xl)
         .frame(maxWidth: .infinity)
+        .dynamicTypeSize(...DynamicTypeSize.large)
         .accessibilityElement(children: .combine)
     }
 }

@@ -4,8 +4,8 @@ import UIKit
 // D3 (owner, 2026-11-10): Unreel's design system, direction B2 "Warm paper" from the D2 previews: a warm
 // off-white with white cards (a neutral graphite in dark mode, owner 2026-11-11), one accent (#5B3FF5),
 // SF Pro with SF Mono for the section labels, the 8-point grid, two corner radii, no card outlines and no
-// gradient (it stays only in the app icon). The Unreel tab and the paywall use it; the other screens move
-// over in D4. Screens and components use these tokens, never raw values.
+// gradient (it stays only in the app icon). The Unreel tab, the paywall and onboarding (D4.1) use it; the
+// other screens move over in D4. Screens and components use these tokens, never raw values.
 enum Theme {
     // MARK: Colors (light, dark)
     // Dark mode is neutral graphite with no warm tint (owner, 2026-11-11: build 108's warm dark read as brown);
@@ -76,8 +76,29 @@ enum Theme {
         static let blur: CGFloat = 0.5
     }
 
-    // The paywall's soft fade above its button, so the plans visibly scroll under it.
+    // The paywall's soft fade above its button, so the plans visibly scroll under it (onboarding's too).
     static let fadeHeight: CGFloat = 40
+
+    // MARK: Sizes (D4.1, onboarding)
+
+    enum Size {
+        // A page's symbol in its accent tile, at the top of each onboarding step.
+        static let pageIcon: CGFloat = 64
+        // Home Screen icons in the pictures (Instagram's, Unreel's, the feed), with their names under them.
+        static let appIcon: CGFloat = 56
+        // A Home Screen icon's corner radius, as a share of its size (the system's icon shape).
+        static let appIconRadius: CGFloat = 0.24
+        // The tallest picture on a page (the welcome's phone, the automation video).
+        static let picture: CGFloat = 440
+    }
+
+    // The one shadow, for something that floats over another surface: the login card over Instagram's page,
+    // and the icons and the phone in the pictures.
+    static let shadow = Theme.color(0x1F1B16, 0x000000)
+    static let shadowOpacity = 0.15
+    // A phone's frame in the pictures: near-black in both modes, like a real phone (a light frame was the
+    // brightest thing on the dark welcome page).
+    static let deviceFrame = Theme.color(0x1F1B16, 0x000000)
 
     private static func color(_ light: UInt32, _ dark: UInt32) -> Color {
         Color(uiColor: UIColor { traits in

@@ -1,17 +1,17 @@
 import SwiftUI
 
 // The intro's page indicator, drawn under the pager instead of over it: the system's dots covered
-// the last footnote (build 83).
+// the last footnote (build 83). The current page is a longer accent capsule, the others neutral dots.
 struct PageDots: View {
     let count: Int
     let current: Int
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Theme.Space.xs) {
             ForEach(0..<count, id: \.self) { index in
                 Capsule()
-                    .fill(index == current ? Color.unreelAccent : Color.secondary.opacity(0.35))
-                    .frame(width: index == current ? 20 : 7, height: 7)
+                    .fill(index == current ? Theme.accent : Theme.separator)
+                    .frame(width: index == current ? Theme.Space.l : Theme.Space.xs, height: Theme.Space.xs)
             }
         }
         .animation(.smooth, value: current)

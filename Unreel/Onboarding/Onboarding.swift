@@ -62,6 +62,15 @@ final class Onboarding {
         next()
     }
 
+    #if DEBUG
+    // Screenshot tests only (Tests/ScreenSnapshotTests.swift). Debug builds only: TestFlight archives
+    // Release, so testers never get it. Shows the given step as it is, without next()'s side effects (the
+    // proof's watching, the log) and without saving anything; the tests put the step back afterwards.
+    func setStepForSnapshots(_ step: Step) {
+        self.step = step
+    }
+    #endif
+
     // Debug tool (until Phase 7): run it again on a set-up phone, like a fresh install: the PIN (a
     // reinstall deletes it) and the changes waiting 48 hours go too.
     func reset() {

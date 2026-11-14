@@ -15,10 +15,10 @@ import XCTest
 // <screen>[-<state>][-p<page>]__<lang>-<variant>.png.
 //
 // States the simulator can't reach (no Screen Time; the 48 hours run on uptime; no Instagram feed) are set
-// through three DEBUG-only seams, Protection.setSnapshotState, PendingChanges.setForSnapshots and
-// HiddenToday.setForSnapshots; the PIN lock and the
-// ended trial go through the app's own rules (PINLock, a local StoreKit session). Each test puts back
-// what it changed.
+// through DEBUG-only seams, Protection.setSnapshotState, PendingChanges.setForSnapshots,
+// HiddenToday.setForSnapshots, and for onboarding Onboarding.setStepForSnapshots and
+// OnboardingView(store:introScreen:); the PIN lock, the ended trial and the active plan go through the
+// app's own rules (PINLock, a local StoreKit session). Each test puts back what it changed.
 @MainActor
 final class ScreenSnapshotTests: XCTestCase {
     private struct Variant {
@@ -79,10 +79,48 @@ final class ScreenSnapshotTests: XCTestCase {
         }
     }
 
-    func testIntroScreens() async throws {
+    // D4.1: onboarding as it's seen, through two DEBUG-only seams: OnboardingView(store:introScreen:) opens
+    // the welcome's pager on a page (with its dots and button), and Onboarding.setStepForSnapshots shows a
+    // step without next()'s side effects. The simulator has no Screen Time and no Instagram, so the Screen
+    // Time step asks for access and the proof step says Instagram isn't installed. The step is put back.
+    func testOnboarding() async throws {
+        let store = try appStore
+        let onboarding = Onboarding.shared
+        let before = onboarding.step
+        defer { onboarding.setStepForSnapshots(before) }
+        onboarding.setStepForSnapshots(.welcome)
         for screen in IntroScreen.allCases {
-            try await snapshot("intro-\(screen)") { IntroPage(screen: screen) }
+            try await snapshot("onboarding-welcome-\(screen)", fullLength: true) { OnboardingView(store: store, introScreen: screen) }
         }
+        for step in Onboarding.Step.allCases where step != .welcome && step != .paywall {
+            onboarding.setStepForSnapshots(step)
+            try await snapshot("onboarding-\(step)", fullLength: true) { OnboardingView(store: store, loginCardHeight: .constant(0)) }
+        }
+    }
+
+    // The paywall step once a plan is active ("Your plan is active", Finish setup): a lifetime purchase in
+    // the run's local StoreKit session, made before the step is shown and cleared after it's left, so
+    // onboarding's own "a plan became active" never fires (it would finish setup in the simulator).
+    func testOnboardingDone() async throws {
+        try skipUnlessWanted("onboarding-done")
+        let store = try appStore
+        let session = try XCTUnwrap(Self.storeKitSession)
+        let onboarding = Onboarding.shared
+        let before = onboarding.step
+        session.clearTransactions()
+        try await session.buyProduct(identifier: ProductID.lifetime)
+        try await waitForEntitlement(true)
+        onboarding.setStepForSnapshots(.paywall)
+        do {
+            try await snapshot("onboarding-done") { OnboardingView(store: store, loginCardHeight: .constant(0)) }
+        } catch {
+            onboarding.setStepForSnapshots(before)
+            throw error
+        }
+        onboarding.setStepForSnapshots(before)
+        session.clearTransactions()
+        try await waitForEntitlement(false)
+        Purchases.shared.dismissEndedNotice()
     }
 
     func testPaywall() async throws {
@@ -323,7 +361,8 @@ final class ScreenSnapshotTests: XCTestCase {
         }
     }
 
-    // SwiftUI's ScrollView is a UIScrollView underneath; the page's own one is the tallest.
+    // SwiftUI's ScrollView is a UIScrollView underneath; the page's own one is the tallest of those on
+    // screen (a pager keeps its neighbor pages off to the side, D4.1's welcome).
     private static func mainScrollView(in view: UIView) -> UIScrollView? {
         var scrollViews: [UIScrollView] = []
         var queue = [view]
@@ -333,7 +372,12 @@ final class ScreenSnapshotTests: XCTestCase {
             }
             queue.append(contentsOf: next.subviews)
         }
-        return scrollViews.max { $0.contentSize.height < $1.contentSize.height }
+        let onScreen = scrollViews.filter { scrollView in
+            guard let window = scrollView.window else { return false }
+            let frame = scrollView.convert(scrollView.bounds, to: window)
+            return window.bounds.contains(CGPoint(x: frame.midX, y: frame.midY))
+        }
+        return onScreen.max { $0.contentSize.height < $1.contentSize.height }
     }
 
     private func save(_ window: UIWindow, _ name: String, _ variant: Variant) throws {

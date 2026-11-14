@@ -6,18 +6,18 @@ struct AppHopVisual: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        HStack(spacing: 18) {
+        HStack(spacing: Theme.Space.l) {
             AppIconTile(app: .instagram)
             Image(systemName: "arrow.right")
-                .font(.title2.bold())
-                .foregroundStyle(Color.unreelAccent)
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(Theme.mark)
                 .symbolEffect(.pulse, options: .repeating, isActive: !reduceMotion)
             AppIconTile(app: .unreel)
         }
-        .padding(.vertical, 20)
-        .padding(.horizontal, 16)
+        .padding(.vertical, Theme.Space.l)
+        .padding(.horizontal, Theme.Space.m)
         .frame(maxWidth: .infinity)
-        .unreelCard()
+        .themeCard()
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("You tap Instagram, and Unreel opens by itself."))
     }

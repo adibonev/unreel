@@ -8,7 +8,7 @@ struct EntranceEffect: ViewModifier {
     func body(content: Content) -> some View {
         content
             .opacity(isShown ? 1 : 0)
-            .offset(y: isShown || reduceMotion ? 0 : 20)
+            .offset(y: isShown || reduceMotion ? 0 : Theme.Space.l)
             .onAppear {
                 withAnimation(reduceMotion ? .easeOut(duration: 0.2) : .smooth(duration: 0.5)) {
                     isShown = true
