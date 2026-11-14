@@ -1191,6 +1191,49 @@ extension WebTab: WKNavigationDelegate {
             return
         }
 
+        // "/" while logged out (owner, 2026-11-14): never Instagram's logged-out landing page, the login
+        // page instead. "/?e=<code>" is how Instagram ends a failed login (build 117: a wrong password,
+        // after the captcha) with no message there, so ours shows over the login page; the code is told
+        // only by the URL, never by the page's text. Checked against the cookies as they are now, so the
+        // load right after a login (its session cookie just set) goes through.
+        if url.path(percentEncoded: true) == "/" {
+            let errorCode = Self.loginErrorCode(url)
+            if let errorCode {
+                log("login error e=\(errorCode)", nil)
+            }
+            if store.isLoggedIn != true {
+                Task {
+                    if await store.checkLoggedIn() {
+                        decideInstagramLoad(url, decisionHandler: decisionHandler)
+                    } else {
+                        log("logged out: the login page instead of \(errorCode == nil ? "/" : "/?e=…")", nil)
+                        decisionHandler(.cancel)
+                        if errorCode != nil {
+                            store.showLoginError()
+                        }
+                        load(path: Self.loginPath, reason: "logged out")
+                    }
+                }
+                return
+            }
+        }
+
+        decideInstagramLoad(url, decisionHandler: decisionHandler)
+    }
+
+    private static let loginPath = "/accounts/login/"
+
+    // The "e" parameter Instagram puts on "/" after a failed login: the code alone (letters and digits,
+    // at most 20), for the URL log.
+    private static func loginErrorCode(_ url: URL) -> String? {
+        guard let value = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "e" })?.value
+        else { return nil }
+        let code = String(value.filter { $0.isLetter || $0.isNumber }.prefix(20))
+        return code.isEmpty ? nil : code
+    }
+
+    // The rest of the policy for a main-frame load of an Instagram page.
+    private func decideInstagramLoad(_ url: URL, decisionHandler: (WKNavigationActionPolicy) -> Void) {
         // Full loads of "For you" (e.g. Instagram's redirect after login) become Following.
         if isForYouFeed(url) {
             log("for you load stopped", url)

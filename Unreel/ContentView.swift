@@ -6,6 +6,7 @@ struct ContentView: View {
     // (build 90: its cookie dialog, fixed to the viewport's bottom, had its buttons under the card).
     // Always applied (0 without the card), so the long-lived web view keeps its place in the hierarchy.
     @State private var loginCardHeight: CGFloat = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         // The browser runs from the start: onboarding's login step is Instagram's own login.
@@ -19,6 +20,18 @@ struct ContentView: View {
                 PaywallView()
             }
         }
+        // Our message after a failed login, over the login page (and over onboarding's login card).
+        .overlay(alignment: .top) {
+            if store.showsLoginError {
+                LoginErrorBanner {
+                    store.dismissLoginError()
+                }
+                .padding(.horizontal, Theme.Space.m)
+                .padding(.top, Theme.Space.xs)
+                .transition(.move(edge: .top).combined(with: .opacity))
+            }
+        }
+        .animation(reduceMotion ? nil : .smooth, value: store.showsLoginError)
         // Around the login card, instead of the web page that used to run under it.
         .background(Color(uiColor: .instagramBackground).ignoresSafeArea())
     }

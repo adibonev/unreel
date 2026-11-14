@@ -36,6 +36,15 @@
       "action": {
         "type": "ignore-previous-rules"
       }
+    },
+    {
+      "trigger": {
+        "url-filter": "^https?://([a-z0-9-]+\\.)?instagram\\.com/accounts/login/"
+      },
+      "action": {
+        "type": "css-display-none",
+        "selector": "a[href*=\"apps.apple.com\"], a[href*=\"itunes.apple.com\"], a[href*=\"play.google.com\"], a[href*=\"applink.instagram.com\"], a[href^=\"instagram://\"], a[href*=\"get.microsoft.com\"], a[href*=\"ms-windows-store\"], div:has(a[href*=\"apps.apple.com\"]):not(:has(input)):not(:has(a[href^=\"/accounts/\"]))"
+      }
     }
   ],
   "css": [

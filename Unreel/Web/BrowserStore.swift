@@ -78,6 +78,24 @@ final class BrowserStore {
 
     @ObservationIgnored private(set) var filters: FilterEngine?
 
+    // MARK: Login (owner, 2026-11-14)
+
+    // Whether Instagram's session cookie (sessionid) is in the shared cookie store; nil until it's read.
+    // While logged out only one web view loads Instagram, the one on the login page: no preloads, no
+    // reloads of other tabs, no other tab started, until the login succeeds. Several web views on login
+    // pages at once share the cookies and could change each other's csrftoken or session mid-login.
+    @ObservationIgnored private(set) var isLoggedIn: Bool?
+    // Our own message over the login page after Instagram's "/?e=<code>": a failed login (a wrong
+    // password, build 117) that Instagram ends there with no message.
+    private(set) var showsLoginError = false
+    @ObservationIgnored private var cookieWatch: CookieWatch?
+    // The watched cookies' values, compared to see which changed; in memory only, never logged.
+    @ObservationIgnored private var cookieSnapshot: [String: String]?
+    @ObservationIgnored private var isReadingCookies = false
+    @ObservationIgnored private var cookiesChangedAgain = false
+    // The cookies whose changes go in the URL log (names only, with the time and the open web views).
+    private static let watchedCookieNames: Set<String> = ["csrftoken", "mid", "sessionid", "ig_did"]
+
     // Nil only until the filters are ready, so no page ever loads unfiltered.
     var selectedWebTab: WebTab? {
         webTabs[selectedTab]
@@ -118,6 +136,12 @@ final class BrowserStore {
                 self.selectedWebTab?.logPageCounts()
             }
         }
+        let watch = CookieWatch { [weak self] in
+            self?.cookiesDidChange()
+        }
+        WKWebsiteDataStore.default().httpCookieStore.add(watch)
+        cookieWatch = watch
+        cookiesDidChange()
         let lastRead = Self.lastOwnStoryRead()
         ownStoryActive = lastRead?.active
         PINToggles.shared.onChange = { [weak self] in
@@ -187,8 +211,13 @@ final class BrowserStore {
         profileOpened = true
     }
 
-    // Selects `tab`, creating it if needed; a `path` is loaded unless the tab already shows it.
+    // Selects `tab`, creating it if needed; a `path` is loaded unless the tab already shows it. While
+    // logged out the tab on the login page is the only one (see isLoggedIn).
     func open(_ tab: Tab, path: String?) {
+        if isLoggedIn == false, tab != selectedTab {
+            selectedWebTab?.logEvent("logged out: \(tab.rawValue) waits for the login")
+            return
+        }
         if let webTab = webTabs[tab] {
             if let path, path != webTab.path {
                 webTab.load(path: path, reason: "opened from another tab")
@@ -441,11 +470,100 @@ final class BrowserStore {
     // Profile). Answered in one, the other tabs still showing it load again; tabs that never showed
     // it, and the one where it was answered, stay as they are.
     func cookieDialogWasAnswered(in answered: WebTab) {
+        guard isLoggedIn == true else {
+            answered.logEvent("cookies: answered in \(answered.tab.rawValue), no other tab reloaded (logged out)")
+            return
+        }
         let others = createdWebTabs.filter { $0 !== answered && $0.isCookieDialogOpen }
         let names = others.map(\.tab.rawValue).joined(separator: ", ")
         answered.logEvent("cookies: answered in \(answered.tab.rawValue), reloading " + (names.isEmpty ? "none" : names))
         for webTab in others {
             webTab.reloadAfterCookieAnswer()
+        }
+    }
+
+    // The login page's own message after a failed login (WebTab, "/?e=<code>"), and its dismissal.
+    func showLoginError() {
+        showsLoginError = true
+    }
+
+    func dismissLoginError() {
+        showsLoginError = false
+    }
+
+    // Reads the cookies as they are now (a load of "/" checks this before it's allowed while logged out).
+    func checkLoggedIn() async -> Bool {
+        await readCookies()
+        return isLoggedIn == true
+    }
+
+    // Every change in the shared cookie store, read once more after the read in progress if needed.
+    private func cookiesDidChange() {
+        guard !isReadingCookies else {
+            cookiesChangedAgain = true
+            return
+        }
+        isReadingCookies = true
+        Task {
+            repeat {
+                cookiesChangedAgain = false
+                await readCookies()
+            } while cookiesChangedAgain
+            isReadingCookies = false
+        }
+    }
+
+    private func readCookies() async {
+        let cookies = await WKWebsiteDataStore.default().httpCookieStore.allCookies()
+            .filter { $0.domain.hasSuffix("instagram.com") }
+        var snapshot: [String: String] = [:]
+        for cookie in cookies where Self.watchedCookieNames.contains(cookie.name) {
+            snapshot[cookie.name] = cookie.value
+        }
+        if let old = cookieSnapshot {
+            logCookieChanges(from: old, to: snapshot)
+        } else {
+            let names = snapshot.keys.sorted().joined(separator: ", ")
+            HomeLog.write("cookies at start: " + (names.isEmpty ? "none" : names))
+        }
+        cookieSnapshot = snapshot
+        let loggedIn = cookies.contains { $0.name == "sessionid" && !$0.value.isEmpty }
+        if loggedIn != isLoggedIn {
+            loginStateChanged(from: isLoggedIn, to: loggedIn)
+        }
+    }
+
+    // Names only (added, changed, gone), with the web views open then and their pages, so a change from
+    // another web view during a login shows in the log (Home's, through HomeLog: the first read comes
+    // before Home exists).
+    private func logCookieChanges(from old: [String: String], to new: [String: String]) {
+        var changes: [String] = []
+        for name in Self.watchedCookieNames.sorted() {
+            switch (old[name], new[name]) {
+            case (nil, .some): changes.append("\(name) added")
+            case (.some, nil): changes.append("\(name) removed")
+            case let (before?, after?) where before != after: changes.append("\(name) changed")
+            default: break
+            }
+        }
+        guard !changes.isEmpty else { return }
+        let webViews = createdWebTabs.map { "\($0.tab.rawValue) \($0.path)" + ($0.webView.isLoading ? " (loading)" : "") }
+        HomeLog.write("cookies: " + changes.joined(separator: ", ") + " | web views: " + (webViews.isEmpty ? "none" : webViews.joined(separator: "; ")))
+    }
+
+    // Logged in: the other tabs start (one at a time, as after launch) and our message goes. Logged out
+    // (a logout, an expired session): only the tab on screen keeps its page.
+    private func loginStateChanged(from old: Bool?, to new: Bool) {
+        isLoggedIn = new
+        HomeLog.write((new ? "logged in" : "logged out") + (old == nil ? " (at start)" : ""))
+        if new {
+            showsLoginError = false
+            if old == false {
+                schedulePreload()
+            }
+        } else if old == true {
+            let unloaded = Tab.allCases.filter { $0 != selectedTab && webTabs[$0]?.unload() == true }
+            HomeLog.write("logged out: unloaded " + (unloaded.isEmpty ? "none" : unloaded.map(\.rawValue).joined(separator: ", ")))
         }
     }
 
@@ -463,6 +581,16 @@ final class BrowserStore {
 
     private func preloadNextTab() {
         guard let filters, !DebugSwitches.preloadOff, let home = webTabs[.home], home.isPageVisible else { return }
+        // Logged out: the other tabs start once the login succeeds (loginStateChanged). Not read yet:
+        // again in a second.
+        guard isLoggedIn == true else {
+            if isLoggedIn == nil {
+                schedulePreload(after: 1)
+            } else {
+                selectedWebTab?.logEvent("preload waits: logged out")
+            }
+            return
+        }
         // Not while Home's first post image is still loading (owner, 2026-11-11: the preloads competed
         // with it for network and CPU): checked again every second, at most 10 s after Home's first draw
         // (an empty feed, a login page, or Home hidden before its first post).

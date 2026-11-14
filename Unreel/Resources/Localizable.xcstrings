@@ -396,6 +396,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não funcionou" } }
       }
     },
+    "Dismiss" : {
+      "comment" : "VoiceOver label of the close button (an X) on the message over Instagram's login page after a failed login.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Затвори" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Schließen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cerrar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Fermer" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fechar" } }
+      }
+    },
     "Don't Allow" : {
       "comment" : "Mock of iOS's Screen Time permission prompt: the system's second button. Use iOS's own wording in this language.",
       "localizations" : {
@@ -1873,6 +1883,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Probando…" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Test en cours…" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Testando…" } }
+      }
+    },
+    "That didn't work. Check your username and password, or try again in a few minutes." : {
+      "comment" : "Over Instagram's login page after a failed login (a wrong password, too many tries or an extra check), with a button to dismiss it.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Не стана. Провери потребителското си име и паролата или опитай пак след няколко минути." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Das hat nicht geklappt. Prüf deinen Benutzernamen und dein Passwort oder versuch es in ein paar Minuten noch mal." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No ha funcionado. Revisa tu nombre de usuario y tu contraseña, o vuelve a intentarlo en unos minutos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ça n’a pas marché. Vérifiez votre nom d’utilisateur et votre mot de passe, ou réessayez dans quelques minutes." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não deu certo. Confira seu nome de usuário e sua senha ou tente de novo em alguns minutos." } }
       }
     },
     "That's about %lld days a year on Instagram." : {
