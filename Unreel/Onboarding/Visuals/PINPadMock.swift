@@ -1,10 +1,11 @@
 import SwiftUI
 
 // The PIN step's picture: the PIN screen's own dots (filled once a PIN is set) over a number pad, the
-// screen the trusted person will type on. A picture, not a keypad: nothing in it can be tapped.
+// screen the trusted person will type on. A picture, not a keypad: nothing in it can be tapped. A picture
+// of an iOS screen, so it doesn't grow with Dynamic Type (owner, 2026-11-14): at most the default size.
 struct PINPadMock: View {
     let isSet: Bool
-    @ScaledMetric(relativeTo: .body) private var keySize: CGFloat = Theme.Space.xxl
+    private let keySize = Theme.Space.xxl
 
     private let rows = [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], ["", "0", ""]]
 
@@ -29,6 +30,7 @@ struct PINPadMock: View {
         .padding(Theme.Space.m)
         .frame(maxWidth: .infinity)
         .themeCard()
+        .dynamicTypeSize(...DynamicTypeSize.large)
         .accessibilityHidden(true)
     }
 }

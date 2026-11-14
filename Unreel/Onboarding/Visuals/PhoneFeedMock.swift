@@ -4,7 +4,9 @@ import SwiftUI
 // rings, then a Reel that gets a "removed" mark and collapses out of the feed, so the friends' photo
 // posts move up. With Reduce Motion the Reel is shown already marked removed. D4.1: in the design
 // system's colors (paper, the accent's rings and X, neutral photos; no red, owner 2026-11-14), one soft
-// shadow. The welcome page scales it down on short screens (its full size: `size`).
+// shadow. The welcome page scales it down on short screens (its full size: `size`). Its text has the
+// drawing's own sizes; its symbols are held at the default size too, so nothing in it grows with Dynamic
+// Type (owner, 2026-11-14).
 struct PhoneFeedMock: View {
     private enum ReelState {
         case shown
@@ -90,6 +92,7 @@ struct PhoneFeedMock: View {
         .padding(Scale.bezel)
         .background(Theme.deviceFrame, in: RoundedRectangle(cornerRadius: Scale.screenRadius + Scale.bezel, style: .continuous))
         .shadow(color: Theme.shadow.opacity(Theme.shadowOpacity), radius: Theme.Space.l, y: Theme.Space.s)
+        .dynamicTypeSize(...DynamicTypeSize.large)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Your feed, with friends' posts and stories and no Reels."))
         .task {

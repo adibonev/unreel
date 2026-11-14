@@ -2,7 +2,8 @@ import SwiftUI
 
 // What iOS will ask after "Allow Screen Time access": a system prompt where the user taps Continue. Drawn
 // as a card in the design system (D4.1): the hourglass in the accent, its buttons in the accent's text
-// color, placeholder lines for the system's text.
+// color, placeholder lines for the system's text. A picture of an iOS screen, so it doesn't reflow with
+// Dynamic Type (owner, 2026-11-14): at most the default size.
 struct ScreenTimePromptMock: View {
     var body: some View {
         VStack(spacing: Theme.Space.s) {
@@ -37,6 +38,7 @@ struct ScreenTimePromptMock: View {
         // Narrower than the page, like the system's alert.
         .padding(.horizontal, Theme.Space.xl)
         .frame(maxWidth: .infinity)
+        .dynamicTypeSize(...DynamicTypeSize.large)
         .accessibilityElement(children: .combine)
     }
 }
