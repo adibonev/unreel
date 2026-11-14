@@ -1,8 +1,9 @@
 import SwiftUI
 
 // The welcome picture: a phone showing an Instagram-like feed (invented accounts): stories with
-// gradient rings, then a Reel that gets a red "removed" mark and collapses out of the feed, so the
-// friends' photo posts move up. With Reduce Motion the Reel is shown already marked removed.
+// rings, then a Reel that gets a red "removed" mark and collapses out of the feed, so the friends'
+// photo posts move up. With Reduce Motion the Reel is shown already marked removed. D4.1: in the design
+// system's colors (paper, the accent's rings, neutral photos, red only for "removed"), one soft shadow.
 struct PhoneFeedMock: View {
     private enum ReelState {
         case shown
@@ -13,69 +14,78 @@ struct PhoneFeedMock: View {
     private struct Story {
         let name: String
         let photo: String
-        let colors: [Color]
         let symbol: String
+    }
+
+    // The drawing's own scale, not the screen's: a phone two thirds of the screen wide, with its text and
+    // icons shrunk to match (a picture, so not Dynamic Type).
+    private enum Scale {
+        static let width: CGFloat = 220
+        static let bezel: CGFloat = 6
+        static let screenRadius: CGFloat = 30
+        static let small: CGFloat = 8
+        static let name: CGFloat = 9
+        static let icon: CGFloat = 12
+        static let storyAvatar: CGFloat = 34
+        static let postAvatar: CGFloat = 20
+        static let ring: CGFloat = 2
+        static let reelWidth: CGFloat = 96
+        static let reelHeight: CGFloat = 170
+        static let reelRadius: CGFloat = 10
+        static let removedLine: CGFloat = 3
+        static let removedTint = 0.35
     }
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var reelState = ReelState.shown
 
-    private static let width: CGFloat = 220
-    // Instagram-style story ring: yellow → orange → pink → purple.
-    private static let storyRing = LinearGradient(colors: [.yellow, .orange, .pink, .purple], startPoint: .bottomLeading, endPoint: .topTrailing)
-
     private let stories = [
-        Story(name: "maya.k", photo: "MockAvatar1", colors: [.orange, .pink], symbol: "person.fill"),
-        Story(name: "tom_r", photo: "MockAvatar2", colors: [.teal, .blue], symbol: "person.fill"),
-        Story(name: "lena.v", photo: "MockAvatar3", colors: [.purple, .indigo], symbol: "person.fill"),
-        Story(name: "biscuit", photo: "MockPost3", colors: [.brown, .orange], symbol: "pawprint.fill"),
+        Story(name: "maya.k", photo: "MockAvatar1", symbol: "person.fill"),
+        Story(name: "tom_r", photo: "MockAvatar2", symbol: "person.fill"),
+        Story(name: "lena.v", photo: "MockAvatar3", symbol: "person.fill"),
+        Story(name: "biscuit", photo: "MockPost3", symbol: "pawprint.fill"),
     ]
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 12) {
+            HStack(spacing: Theme.Space.s) {
                 Spacer()
                 Image(systemName: "heart")
                 Image(systemName: "paperplane")
             }
-            .font(.system(size: 12))
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-            HStack(spacing: 10) {
+            .font(.system(size: Scale.icon))
+            .padding(.horizontal, Theme.Space.s)
+            .padding(.vertical, Theme.Space.xs)
+            HStack(spacing: Theme.Space.xs) {
                 ForEach(stories, id: \.name) { story in
-                    VStack(spacing: 3) {
-                        MockPhoto(name: story.photo, fallback: story.colors, symbol: story.symbol)
-                            .frame(width: 34, height: 34)
+                    VStack(spacing: Theme.Space.xxs) {
+                        MockPhoto(name: story.photo, symbol: story.symbol)
+                            .frame(width: Scale.storyAvatar, height: Scale.storyAvatar)
                             .clipShape(Circle())
-                            .padding(2)
-                            .background(Color(uiColor: .systemBackground), in: Circle())
-                            .padding(2)
-                            .background(Self.storyRing, in: Circle())
+                            .padding(Scale.ring)
+                            .background(Theme.card, in: Circle())
+                            .padding(Scale.ring)
+                            .background(Theme.mark, in: Circle())
                         Text(verbatim: story.name)
-                            .font(.system(size: 7))
+                            .font(.system(size: Scale.small))
                             .lineLimit(1)
                     }
                 }
             }
-            .padding(.bottom, 8)
-            Divider()
+            .padding(.bottom, Theme.Space.xs)
+            RowDivider(leading: 0)
             reel
-            post(user: "maya.k", avatar: "MockAvatar1", avatarColors: [.orange, .pink], photo: "MockPost1",
-                 photoColors: [.teal, .blue], symbol: "mountain.2.fill", likedBy: "tom_r", likes: 128)
-            post(user: "tom_r", avatar: "MockAvatar2", avatarColors: [.teal, .blue], photo: "MockPost2",
-                 photoColors: [.orange, .yellow], symbol: "fork.knife", likedBy: "lena.v", likes: 54)
+            post(user: "maya.k", avatar: "MockAvatar1", photo: "MockPost1", symbol: "mountain.2.fill", likedBy: "tom_r", likes: 128)
+            post(user: "tom_r", avatar: "MockAvatar2", photo: "MockPost2", symbol: "fork.knife", likedBy: "lena.v", likes: 54)
         }
-        .frame(width: Self.width, height: 440, alignment: .top)
+        .foregroundStyle(Theme.primary)
+        .frame(width: Scale.width, height: Theme.Size.picture, alignment: .top)
         .clipped()
-        .background(Color(uiColor: .systemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 30))
-        .padding(6)
-        .background(Color(white: 0.12), in: RoundedRectangle(cornerRadius: 36))
-        .overlay {
-            RoundedRectangle(cornerRadius: 36)
-                .strokeBorder(Color.primary.opacity(0.12))
-        }
-        .shadow(color: Color.unreelAccent.opacity(0.3), radius: 24, y: 12)
+        .background(Theme.card)
+        .clipShape(RoundedRectangle(cornerRadius: Scale.screenRadius, style: .continuous))
+        .padding(Scale.bezel)
+        .background(Theme.primary, in: RoundedRectangle(cornerRadius: Scale.screenRadius + Scale.bezel, style: .continuous))
+        .shadow(color: Theme.shadow.opacity(Theme.shadowOpacity), radius: Theme.Space.l, y: Theme.Space.s)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Your feed, with friends' posts and stories and no Reels."))
         .task {
@@ -96,44 +106,44 @@ struct PhoneFeedMock: View {
 
     // A Reel: a vertical 9:16 video frame with the play glyph; marked removed in red, then collapsed.
     private var reel: some View {
-        RoundedRectangle(cornerRadius: 10)
-            .fill(LinearGradient(colors: [Color(white: 0.25), Color(white: 0.08)], startPoint: .top, endPoint: .bottom))
-            .frame(width: 96, height: 170)
+        RoundedRectangle(cornerRadius: Scale.reelRadius, style: .continuous)
+            .fill(Theme.secondary)
+            .frame(width: Scale.reelWidth, height: Scale.reelHeight)
             .overlay {
                 Image(systemName: "play.fill")
                     .font(.title2)
-                    .foregroundStyle(.white.opacity(0.9))
+                    .foregroundStyle(Theme.card)
             }
             .overlay(alignment: .topTrailing) {
                 Image(systemName: "play.rectangle.on.rectangle")
-                    .font(.system(size: 10))
-                    .foregroundStyle(.white)
-                    .padding(6)
+                    .font(.system(size: Scale.small))
+                    .foregroundStyle(Theme.card)
+                    .padding(Theme.Space.xs)
             }
             .overlay {
                 if reelState != .shown {
                     ZStack {
-                        RoundedRectangle(cornerRadius: 10)
-                            .fill(Color.red.opacity(0.35))
-                        RoundedRectangle(cornerRadius: 10)
-                            .strokeBorder(Color.red, lineWidth: 3)
-                        VStack(spacing: 4) {
+                        RoundedRectangle(cornerRadius: Scale.reelRadius, style: .continuous)
+                            .fill(Theme.danger.opacity(Scale.removedTint))
+                        RoundedRectangle(cornerRadius: Scale.reelRadius, style: .continuous)
+                            .strokeBorder(Theme.danger, lineWidth: Scale.removedLine)
+                        VStack(spacing: Theme.Space.xxs) {
                             Image(systemName: "xmark.circle.fill")
                                 .font(.title)
                                 .symbolRenderingMode(.palette)
-                                .foregroundStyle(.white, Color.red)
+                                .foregroundStyle(Theme.onAccent, Theme.danger)
                             Text("Removed")
-                                .font(.system(size: 10, weight: .bold))
-                                .foregroundStyle(.white)
-                                .padding(.horizontal, 6)
-                                .padding(.vertical, 2)
-                                .background(Color.red, in: Capsule())
+                                .font(.system(size: Scale.name, weight: .bold))
+                                .foregroundStyle(Theme.onAccent)
+                                .padding(.horizontal, Theme.Space.xs)
+                                .padding(.vertical, Scale.ring)
+                                .background(Theme.danger, in: Capsule())
                         }
                     }
                     .transition(.scale(scale: 0.6).combined(with: .opacity))
                 }
             }
-            .padding(.vertical, 10)
+            .padding(.vertical, Theme.Space.s)
             .frame(maxWidth: .infinity)
             .frame(height: reelState == .collapsed ? 0 : nil)
             .opacity(reelState == .collapsed ? 0 : 1)
@@ -142,38 +152,37 @@ struct PhoneFeedMock: View {
 
     // A friend's square photo post: avatar, name and •••, the photo, heart / comment / share and save,
     // and a "liked by" line.
-    private func post(user: String, avatar: String, avatarColors: [Color], photo: String, photoColors: [Color], symbol: String,
-                      likedBy: String, likes: Int) -> some View {
+    private func post(user: String, avatar: String, photo: String, symbol: String, likedBy: String, likes: Int) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 6) {
-                MockPhoto(name: avatar, fallback: avatarColors, symbol: "person.fill")
-                    .frame(width: 20, height: 20)
+            HStack(spacing: Theme.Space.xs) {
+                MockPhoto(name: avatar, symbol: "person.fill")
+                    .frame(width: Scale.postAvatar, height: Scale.postAvatar)
                     .clipShape(Circle())
                 Text(verbatim: user)
-                    .font(.system(size: 9, weight: .semibold))
+                    .font(.system(size: Scale.name, weight: .semibold))
                 Spacer()
                 Image(systemName: "ellipsis")
-                    .font(.system(size: 9))
+                    .font(.system(size: Scale.name))
             }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 6)
-            MockPhoto(name: photo, fallback: photoColors, symbol: symbol)
-                .frame(width: Self.width, height: Self.width)
+            .padding(.horizontal, Theme.Space.xs)
+            .padding(.vertical, Theme.Space.xs)
+            MockPhoto(name: photo, symbol: symbol)
+                .frame(width: Scale.width, height: Scale.width)
                 .clipped()
-            HStack(spacing: 10) {
+            HStack(spacing: Theme.Space.s) {
                 Image(systemName: "heart")
                 Image(systemName: "bubble.right")
                 Image(systemName: "paperplane")
                 Spacer()
                 Image(systemName: "bookmark")
             }
-            .font(.system(size: 12))
-            .padding(.horizontal, 8)
-            .padding(.top, 7)
+            .font(.system(size: Scale.icon))
+            .padding(.horizontal, Theme.Space.xs)
+            .padding(.top, Theme.Space.xs)
             Text("Liked by \(likedBy) and \(likes) others")
-                .font(.system(size: 8))
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
+                .font(.system(size: Scale.small))
+                .padding(.horizontal, Theme.Space.xs)
+                .padding(.vertical, Theme.Space.xxs)
         }
     }
 }

@@ -11,23 +11,24 @@ struct AppIconTile: View {
     let app: App
     @ScaledMetric private var size: CGFloat
 
-    init(app: App, size: CGFloat = 60) {
+    init(app: App, size: CGFloat = Theme.Size.appIcon) {
         self.app = app
         _size = ScaledMetric(wrappedValue: size, relativeTo: .body)
     }
 
     var body: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: Theme.Space.xs) {
             Group {
                 if app == .instagram {
                     InstagramAppIcon(size: size)
                 } else {
-                    UnreelIcon(size: size, cornerRadius: size * 0.24)
+                    UnreelIcon(size: size, cornerRadius: size * Theme.Size.appIconRadius)
                 }
             }
-            .shadow(color: .black.opacity(0.15), radius: 6, y: 3)
+            .shadow(color: Theme.shadow.opacity(Theme.shadowOpacity), radius: Theme.Space.xs, y: Theme.Space.xxs)
             Text(verbatim: app == .instagram ? "Instagram" : "Unreel")
-                .font(.caption.weight(.medium))
+                .font(.footnote)
+                .foregroundStyle(Theme.primary)
                 .lineLimit(1)
                 .fixedSize()
         }

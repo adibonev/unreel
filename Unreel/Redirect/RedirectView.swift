@@ -113,7 +113,8 @@ struct RedirectTestResult: View {
     }
 }
 
-// Back in Unreel without the automation (a test, or onboarding's proof): what to check.
+// Back in Unreel without the automation (a test, or onboarding's proof): what to check. D4.1: in the
+// design system with onboarding (red for the failure, the checks in the secondary color).
 struct AutomationHelp: View {
     private let checks: [LocalizedStringKey] = [
         "The automation is for **Instagram** with **Is Opened**.",
@@ -122,18 +123,21 @@ struct AutomationHelp: View {
     ]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Theme.Space.xs) {
             Label("Didn't work", systemImage: "xmark.octagon.fill")
-                .font(.headline)
-                .foregroundStyle(.red)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(Theme.danger)
             Text("The automation didn't open Unreel.")
+                .foregroundStyle(Theme.primary)
             Text("Things to check")
-                .padding(.top, 4)
+                .foregroundStyle(Theme.primary)
+                .padding(.top, Theme.Space.xxs)
             ForEach(checks.indices, id: \.self) { index in
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                HStack(alignment: .firstTextBaseline, spacing: Theme.Space.xs) {
                     Text(verbatim: "•")
                     Text(checks[index])
                 }
+                .foregroundStyle(Theme.secondary)
             }
         }
     }

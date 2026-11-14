@@ -5,6 +5,8 @@ import SwiftUI
 // Instagram's own login (and then the feed without Reels) stays usable above it; every other step is
 // a full page. Continue is enabled once the step is done: logged in, Screen Time set up, the automation
 // proven by opening Instagram, a PIN set or skipped; the paywall finishes setup once a plan is active.
+// D4.1 (owner, 2026-11-14): in the design system (Theme, direction B2 "Warm paper"), like the Unreel tab
+// and the paywall: the accent tile where the gradient was, one primary button at the bottom over a fade.
 struct OnboardingView: View {
     var store: BrowserStore
     // The login card's height from the bottom of the safe area (0 on other steps): ContentView ends the
@@ -19,6 +21,7 @@ struct OnboardingView: View {
     @State private var isChoosingPIN = false
     @State private var introScreen = IntroScreen.story
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .largeTitle) private var pageIconSize: CGFloat = Theme.Size.pageIcon
 
     private var onboarding: Onboarding { Onboarding.shared }
     private var protection: Protection { Protection.shared }
@@ -38,7 +41,7 @@ struct OnboardingView: View {
             case .paywall: paywall
             }
         }
-        .tint(.unreelAccent)
+        .tint(Theme.accent)
         .animation(reduceMotion ? nil : .smooth, value: onboarding.step)
         .familyActivityPicker(isPresented: $isPickerPresented, selection: $selection)
         .onChange(of: selection) { _, newSelection in
@@ -66,7 +69,7 @@ struct OnboardingView: View {
     // the width it's offered: a page-style TabView sizes itself from its pages' ideal widths, and
     // unwrapped titles made the first screen wider than the phone (build 81).
     private var welcome: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Theme.Space.s) {
             GeometryReader { proxy in
                 TabView(selection: $introScreen) {
                     ForEach(IntroScreen.allCases) { screen in
@@ -87,22 +90,17 @@ struct OnboardingView: View {
                     onboarding.next()
                 }
             } label: {
-                Group {
-                    if introScreen == .howItWorks {
-                        Text("Get started")
-                    } else {
-                        Text("Continue")
-                    }
+                if introScreen == .howItWorks {
+                    Text("Get started")
+                } else {
+                    Text("Continue")
                 }
-                .font(.headline)
-                .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .padding(.horizontal, 24)
-            .padding(.bottom, 8)
+            .buttonStyle(PrimaryButtonStyle())
+            .padding(.horizontal, Theme.Space.l)
+            .padding(.bottom, Theme.Space.xs)
         }
-        .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
+        .background(Theme.background.ignoresSafeArea())
     }
 
     // Instagram's login above, this card below; the feed shows once logged in. The web view ends above
@@ -120,11 +118,12 @@ struct OnboardingView: View {
                     }
                     .scrollBounceBehavior(.basedOnSize)
                     .frame(height: min(loginCardContentHeight, proxy.size.height / 2))
-                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-                    .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-                    .shadow(color: .black.opacity(0.15), radius: 20, y: 6)
-                    .padding(.horizontal, 12)
-                    .padding(.bottom, 8)
+                    .background(Theme.card, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+                    // The one shadow: the card floats over Instagram's page.
+                    .shadow(color: Theme.shadow.opacity(Theme.shadowOpacity), radius: Theme.Space.l, y: Theme.Space.xs)
+                    .padding(.horizontal, Theme.Space.s)
+                    .padding(.bottom, Theme.Space.xs)
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { loginCardHeight = $0 }
                     .onDisappear {
                         loginCardHeight = 0
@@ -146,26 +145,23 @@ struct OnboardingView: View {
     }
 
     private var loginCardContent: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Theme.Space.m) {
             progress
-            Image(systemName: "person.crop.circle.badge.checkmark")
-                .font(.title2)
-                .foregroundStyle(.white)
-                .frame(width: 48, height: 48)
-                .background(LinearGradient.unreel, in: RoundedRectangle(cornerRadius: 14))
-                .accessibilityHidden(true)
+            pageIcon("person.crop.circle.badge.checkmark")
             Text("Log in to Instagram")
-                .font(.system(.title3, design: .rounded, weight: .bold))
+                .font(Theme.title)
+                .foregroundStyle(Theme.primary)
+                .accessibilityAddTraits(.isHeader)
             if store.username == nil {
                 Text("Instagram runs inside Unreel. You log in once and stay logged in on this iPhone.")
+                    .foregroundStyle(Theme.secondary)
             } else {
-                Label("You're in. This is your feed, without Reels.", systemImage: "checkmark.circle.fill")
-                    .foregroundStyle(.green)
+                done("You're in. This is your feed, without Reels.")
             }
             continueButton(enabled: store.username != nil, title: "Continue")
         }
         .multilineTextAlignment(.center)
-        .padding(20)
+        .padding(Theme.Space.l)
         .frame(maxWidth: .infinity)
     }
 
@@ -173,13 +169,13 @@ struct OnboardingView: View {
         page(symbol: "hourglass", title: "Turn on protection",
              text: "Unreel only uses it to notice when you open the real Instagram. Apple keeps the details private, and we never see them.",
              canContinue: protection.isSetUp) {
-            VStack(spacing: 14) {
+            VStack(spacing: Theme.Space.m) {
                 if protection.authorization == .approved {
                     done("Screen Time access is allowed.")
                 } else {
                     // What iOS will show next.
                     ScreenTimePromptMock()
-                        .padding(.bottom, 4)
+                        .padding(.bottom, Theme.Space.xxs)
                     wideButton("Allow Screen Time access", prominent: true) {
                         Task { await protection.requestAuthorization() }
                     }
@@ -190,8 +186,8 @@ struct OnboardingView: View {
                         done("The Instagram app is selected.")
                     } else {
                         Text("In the list, select the Instagram app.")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .font(.footnote)
+                            .foregroundStyle(Theme.secondary)
                         if !protection.selection.applicationTokens.isEmpty || !protection.selection.webDomainTokens.isEmpty {
                             if !protection.hasOneApp {
                                 problem("Select only one app, Instagram.")
@@ -215,17 +211,15 @@ struct OnboardingView: View {
         page(symbol: "hand.tap.fill", title: "When you open Instagram",
              text: "From now on, Unreel opens instead of Instagram. It takes about a second.",
              canContinue: true) {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: Theme.Space.m) {
                 OpenSequenceVisual()
                 FeatureList(mark: .none, items: [
-                    .init(symbol: "bell.fill", color: .orange, title: "Notifications",
+                    .init(symbol: "bell.fill", title: "Notifications",
                           detail: "They still come from Instagram. Tap one and it opens in Unreel."),
-                    .init(symbol: "lock.fill", color: .unreelAccent, title: "Without the automation",
+                    .init(symbol: "lock.fill", title: "Without the automation",
                           detail: "Screen Time locks the real Instagram after a minute and sends you here."),
                 ])
-                .padding(.horizontal, 16)
-                .padding(.vertical, 4)
-                .unreelCard()
+                .themeCard()
             }
         }
     }
@@ -234,24 +228,25 @@ struct OnboardingView: View {
         page(symbol: "arrow.triangle.branch", title: "Open Unreel instead of Instagram",
              text: "The automation sends you here when you tap Instagram.",
              canContinue: true) {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: Theme.Space.m) {
                 // The finished automation (the owner's video once it's bundled).
                 AutomationVideoSlot()
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: Theme.Space.s) {
                     ForEach(RedirectView.steps.indices, id: \.self) { index in
-                        HStack(alignment: .firstTextBaseline, spacing: 12) {
+                        HStack(alignment: .firstTextBaseline, spacing: Theme.Space.s) {
                             Text((index + 1).formatted())
-                                .font(.subheadline.bold().monospacedDigit())
-                                .foregroundStyle(Color.unreelAccent)
-                                .frame(minWidth: 18)
+                                .font(.body.weight(.semibold).monospacedDigit())
+                                .foregroundStyle(Theme.mark)
+                                .frame(minWidth: Theme.Space.m)
                             Text(RedirectView.steps[index])
+                                .foregroundStyle(Theme.primary)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
                 }
-                .padding(16)
+                .padding(Theme.Space.m)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .unreelCard()
+                .themeCard()
             }
         }
     }
@@ -263,20 +258,20 @@ struct OnboardingView: View {
         page(symbol: "checkmark.seal.fill", title: "Check that it works",
              text: "Go to your Home Screen and open Instagram. Unreel should open by itself.",
              canContinue: redirect.hasPassedProof) {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: Theme.Space.m) {
                 AutomationProofView()
                 if redirect.isInstagramInstalled, !redirect.hasPassedProof, redirect.needsProofHelp {
-                    VStack(spacing: 8) {
+                    VStack(spacing: Theme.Space.xs) {
                         wideButton("Continue without it", prominent: false) {
                             onboarding.skipProof()
                         }
                         Text("That's fine. If you open the real Instagram, Screen Time locks it after a minute and sends you here.")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.secondary)
                             .multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    .padding(.top, 4)
+                    .padding(.top, Theme.Space.xxs)
                 }
             }
         }
@@ -287,7 +282,7 @@ struct OnboardingView: View {
              text: "You can skip this. Give your phone to someone you trust and let them pick a 4-digit PIN they keep. Then turning something back on or stopping protection needs that PIN, or waits 48 hours.",
              canContinue: true, continueTitle: PINLock.shared.isSet ? "Continue" : "Not now") {
             // Centered like the rest of the page.
-            VStack(spacing: 18) {
+            VStack(spacing: Theme.Space.m) {
                 PINPadMock(isSet: PINLock.shared.isSet)
                 if PINLock.shared.isSet {
                     done("PIN set")
@@ -318,104 +313,122 @@ struct OnboardingView: View {
 
     // One step per capsule, the current and earlier ones in the accent.
     private var progress: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: Theme.Space.xxs) {
             ForEach(Onboarding.Step.allCases, id: \.self) { step in
                 Capsule()
-                    .fill(step.rawValue <= onboarding.step.rawValue ? Color.unreelAccent : Color.secondary.opacity(0.25))
-                    .frame(height: 4)
+                    .fill(step.rawValue <= onboarding.step.rawValue ? Theme.accent : Theme.separator)
+                    .frame(height: Theme.Space.xxs)
             }
         }
         .accessibilityHidden(true)
     }
 
+    // A step's symbol on an accent tile (where the gradient was), scaled with Dynamic Type.
+    private func pageIcon(_ symbol: String) -> some View {
+        Image(systemName: symbol)
+            .font(.title.weight(.semibold))
+            .foregroundStyle(Theme.onAccent)
+            .frame(width: pageIconSize, height: pageIconSize)
+            .background(Theme.accent, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+            .accessibilityHidden(true)
+    }
+
+    // Like the paywall: the content scrolls under a soft fade into the button's bar.
     private func page<Content: View>(symbol: String, title: LocalizedStringKey, text: LocalizedStringKey? = nil, canContinue: Bool,
                                      continueTitle: LocalizedStringKey = "Continue", @ViewBuilder content: () -> Content) -> some View {
         VStack(spacing: 0) {
             progress
-                .padding(.horizontal, 24)
-                .padding(.vertical, 8)
+                .padding(.horizontal, Theme.Space.l)
+                .padding(.vertical, Theme.Space.xs)
             // Centered when it fits, scrolling when it doesn't (iPhone SE, large text).
             CenteredScroll {
-                VStack(spacing: 20) {
-                    Image(systemName: symbol)
-                        .font(.system(size: 34, weight: .semibold))
-                        .foregroundStyle(.white)
-                        .frame(width: 76, height: 76)
-                        .background(LinearGradient.unreel, in: RoundedRectangle(cornerRadius: 22))
-                        .shadow(color: Color.unreelAccent.opacity(0.35), radius: 16, y: 8)
-                        .accessibilityHidden(true)
-                    Text(title)
-                        .font(.system(.title, design: .rounded, weight: .bold))
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if let text {
-                        Text(text)
-                            .foregroundStyle(.secondary)
+                VStack(spacing: Theme.Space.l) {
+                    VStack(spacing: Theme.Space.m) {
+                        pageIcon(symbol)
+                        Text(title)
+                            .font(Theme.title)
+                            .foregroundStyle(Theme.primary)
                             .multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityAddTraits(.isHeader)
+                        if let text {
+                            Text(text)
+                                .foregroundStyle(Theme.secondary)
+                                .multilineTextAlignment(.center)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                     content()
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding(.horizontal, 24)
-                .padding(.vertical, 16)
+                .padding(.horizontal, Theme.Space.l)
+                .padding(.vertical, Theme.Space.m)
                 .entranceEffect()
             }
         }
         .safeAreaInset(edge: .bottom) {
             continueButton(enabled: canContinue, title: continueTitle)
-                .padding(.horizontal, 24)
-                .padding(.bottom, 8)
-                .background(Color(uiColor: .systemGroupedBackground))
+                .padding(.horizontal, Theme.Space.l)
+                .padding(.top, Theme.Space.m)
+                .padding(.bottom, Theme.Space.xs)
+                .background(Theme.background)
+                .background(alignment: .top) {
+                    LinearGradient(colors: [Theme.background.opacity(0), Theme.background], startPoint: .top, endPoint: .bottom)
+                        .frame(height: Theme.fadeHeight)
+                        .offset(y: -Theme.fadeHeight)
+                        .allowsHitTesting(false)
+                }
         }
-        .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
+        .background(Theme.background.ignoresSafeArea())
     }
 
-    // Disabled, a tinted grey pill (build 91: the system's disabled prominent fill was a black pill).
-    @ViewBuilder
+    // The design system's primary button, dimmed until the step is done.
     private func continueButton(enabled: Bool, title: LocalizedStringKey) -> some View {
-        let button = Button {
+        Button {
             onboarding.next()
         } label: {
             Text(title)
-                .font(.headline)
-                .frame(maxWidth: .infinity)
         }
-        if enabled {
-            button
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-        } else {
-            button
-                .buttonStyle(DisabledButtonStyle())
-                .disabled(true)
-        }
+        .buttonStyle(PrimaryButtonStyle())
+        .disabled(!enabled)
     }
 
     @ViewBuilder
     private func wideButton(_ title: LocalizedStringKey, prominent: Bool, action: @escaping () -> Void) -> some View {
-        let button = Button(action: action) {
-            Text(title)
-                .font(.body.weight(.semibold))
-                .frame(maxWidth: .infinity)
-        }
         if prominent {
-            button.buttonStyle(.borderedProminent).controlSize(.large)
+            Button(title, action: action)
+                .buttonStyle(PrimaryButtonStyle())
         } else {
-            button.buttonStyle(.bordered).controlSize(.large)
+            Button(title, action: action)
+                .buttonStyle(SecondaryButtonStyle())
         }
     }
 
     private func done(_ text: LocalizedStringKey) -> some View {
-        Label(text, systemImage: "checkmark.circle.fill")
-            .font(.body.weight(.semibold))
-            .foregroundStyle(.green)
+        Label {
+            Text(text)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(Theme.primary)
+        } icon: {
+            Image(systemName: "checkmark.circle.fill")
+                .foregroundStyle(Theme.mark)
+        }
     }
 
     private func problem(_ text: LocalizedStringKey) -> some View {
         Label(text, systemImage: "exclamationmark.triangle.fill")
             .font(.footnote)
-            .foregroundStyle(.orange)
+            .foregroundStyle(Theme.warning)
     }
 }
 
+#if DEBUG
+extension OnboardingView {
+    // Screenshot tests only (Tests/ScreenSnapshotTests.swift); Debug builds only, so never in TestFlight.
+    // The welcome step's pager opens on the given page instead of the first.
+    init(store: BrowserStore, introScreen: IntroScreen) {
+        self.init(store: store, loginCardHeight: .constant(0))
+        _introScreen = State(initialValue: introScreen)
+    }
+}
+#endif

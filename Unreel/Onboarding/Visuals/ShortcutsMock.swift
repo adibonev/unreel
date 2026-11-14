@@ -1,56 +1,51 @@
 import SwiftUI
 
 // What the finished automation looks like in the Shortcuts app: When Instagram Is Opened, Run
-// Immediately, Open Unreel. Shown until the owner's setup video is bundled (AutomationVideoSlot).
+// Immediately, Open Unreel. Shown until the owner's setup video is bundled (AutomationVideoSlot). D4.1:
+// its rows are paper-colored blocks on a card, the app's choices in the accent's text color.
 struct ShortcutsMock: View {
+    @ScaledMetric(relativeTo: .body) private var iconSize: CGFloat = Theme.Space.l
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: Theme.Space.xs) {
             row {
                 Text("When")
-                    .font(.headline)
-                InstagramAppIcon(size: 24)
+                    .fontWeight(.semibold)
+                InstagramAppIcon(size: iconSize)
                 Text(verbatim: "Instagram")
-                    .foregroundStyle(Color.blue)
+                    .foregroundStyle(Theme.mark)
                 Text("Is Opened")
-                    .foregroundStyle(Color.blue)
+                    .foregroundStyle(Theme.mark)
             }
             row {
                 Image(systemName: "bolt.fill")
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Theme.secondary)
                 Text("Run Immediately")
-                Spacer(minLength: 4)
+                Spacer(minLength: Theme.Space.xxs)
                 Image(systemName: "checkmark")
-                    .font(.headline)
-                    .foregroundStyle(Color.blue)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(Theme.mark)
             }
             row {
-                unreelTile
+                UnreelIcon(size: iconSize, cornerRadius: iconSize * Theme.Size.appIconRadius)
                 Text("Open Unreel")
-                    .font(.headline)
+                    .fontWeight(.semibold)
             }
         }
-        .padding(14)
-        .background(Color(uiColor: .secondarySystemBackground).opacity(0.6), in: RoundedRectangle(cornerRadius: 22))
-        .overlay {
-            RoundedRectangle(cornerRadius: 22)
-                .strokeBorder(Color.primary.opacity(0.08))
-        }
+        .padding(Theme.Space.s)
+        .themeCard()
         .accessibilityElement(children: .combine)
     }
 
     private func row<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Theme.Space.xs) {
             content()
         }
-        .font(.subheadline)
+        .foregroundStyle(Theme.primary)
         .lineLimit(2)
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
+        .padding(.horizontal, Theme.Space.m)
+        .padding(.vertical, Theme.Space.s)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(uiColor: .systemBackground), in: RoundedRectangle(cornerRadius: 14))
-    }
-
-    private var unreelTile: some View {
-        UnreelIcon(size: 24, cornerRadius: 6)
+        .background(Theme.background, in: RoundedRectangle(cornerRadius: Theme.Radius.control, style: .continuous))
     }
 }

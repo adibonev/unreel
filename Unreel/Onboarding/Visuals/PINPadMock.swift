@@ -1,40 +1,34 @@
 import SwiftUI
 
-// The PIN step's picture: four PIN dots (filled once a PIN is set) over a number pad, the screen the
-// trusted person will type on.
+// The PIN step's picture: the PIN screen's own dots (filled once a PIN is set) over a number pad, the
+// screen the trusted person will type on. A picture, not a keypad: nothing in it can be tapped.
 struct PINPadMock: View {
     let isSet: Bool
+    @ScaledMetric(relativeTo: .body) private var keySize: CGFloat = Theme.Space.xxl
 
     private let rows = [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], ["", "0", ""]]
 
     var body: some View {
-        VStack(spacing: 16) {
-            HStack(spacing: 14) {
-                ForEach(0..<4, id: \.self) { _ in
-                    Circle()
-                        .fill(isSet ? Color.unreelAccent : Color.clear)
-                        .overlay {
-                            Circle().strokeBorder(Color.unreelAccent, lineWidth: 2)
-                        }
-                        .frame(width: 14, height: 14)
-                }
-            }
-            Grid(horizontalSpacing: 12, verticalSpacing: 10) {
+        VStack(spacing: Theme.Space.l) {
+            PINDots(count: 4, filled: isSet ? 4 : 0)
+            Grid(horizontalSpacing: Theme.Space.m, verticalSpacing: Theme.Space.s) {
                 ForEach(rows.indices, id: \.self) { row in
                     GridRow {
                         ForEach(rows[row].indices, id: \.self) { column in
                             let digit = rows[row][column]
                             Text(verbatim: digit)
-                                .font(.title3.monospacedDigit())
-                                .frame(width: 44, height: 44)
-                                .background(digit.isEmpty ? Color.clear : Color.secondary.opacity(0.15), in: Circle())
+                                .font(.body.monospacedDigit())
+                                .foregroundStyle(Theme.primary)
+                                .frame(width: keySize, height: keySize)
+                                .background(digit.isEmpty ? Color.clear : Theme.background, in: Circle())
                         }
                     }
                 }
             }
         }
-        .padding(20)
-        .unreelCard()
+        .padding(Theme.Space.l)
+        .frame(maxWidth: .infinity)
+        .themeCard()
         .accessibilityHidden(true)
     }
 }
