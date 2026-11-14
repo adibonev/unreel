@@ -481,6 +481,81 @@ final class FilterTests: XCTestCase {
         XCTAssertEqual(ambiguous["line"] as? String, "your story: ours (ambiguous avatar)", "\(ambiguous)")
     }
 
+    // Home on launch with an active story (build 113): Instagram's tray comes before your avatar has its
+    // picture, so for a moment ours showed next to Instagram's own item. Until the app's story state
+    // arrives ours stays, as a plain circle (no ring around an empty picture). Once the app says
+    // "active" (its cached state), Instagram's first item is taken at once: ours goes and Instagram's gets
+    // our "+", and the debug line says "(cached)". When your avatar's picture arrives and it isn't that
+    // item's, ours comes back with its picture and ring. Any change on the page runs the next check
+    // (Home's feed always has some; here an empty div).
+    func testYourStoryCachedActive() async throws {
+        let filters = await FilterEngine.load()
+        let (html, baseURL) = try fixture("home-foryou-suggested.html")
+        let page = await load(html: html, baseURL: baseURL, filters: filters)
+        defer { page.close() }
+
+        let result = try await page.webView.callAsyncJavaScript(
+            """
+            const settle = () => new Promise(r => setTimeout(r, 500));
+            const tray = document.querySelector('[data-pagelet="story_tray"]');
+            const avatar = document.querySelector('[data-unreel-nav] a[href="/me/"] img');
+            const withForm = tray && tray.querySelector('[role="button"]:has(> form[role="presentation"])');
+            if (!withForm || !avatar) return { error: "fixture changed: form " + !!withForm + ", avatar " + !!avatar };
+            if (avatar.getAttribute("src")) return { error: "fixture changed: the avatar has a source" };
+            const overlay = '[data-unreel-your-story-plus="overlay"]';
+            const state = () => {
+              const ours = tray.querySelector("[data-unreel-your-story]");
+              const picture = ours && ours.querySelector("img");
+              return {
+                ours: tray.querySelectorAll("[data-unreel-your-story]").length,
+                overlays: tray.querySelectorAll(overlay).length,
+                ring: ours ? ours.firstElementChild.style.background.includes("gradient") : null,
+                picture: picture ? picture.getAttribute("src") || "" : null,
+                line: window.__unreelFilterReport().split("\\n")[1]
+              };
+            };
+
+            withForm.remove();
+            const first = tray.querySelector('[role="button"]:not([data-unreel-your-story])');
+            first.querySelector("img").setAttribute("src", "https://cdn.example.invalid/v/t51.2885-19/111_n.jpg?stp=dst-jpg_s320x320&oh=b");
+            await settle();
+            const unknown = state();
+
+            window.__unreelSetOwnStory(true);
+            const ringBeforePicture = state().ring;
+            await settle();
+            const cached = state();
+            const overlayOnFirst = first.querySelector(overlay) !== null;
+
+            avatar.setAttribute("src", "https://cdn.example.invalid/v/t51.2885-19/999_n.jpg?stp=dst-jpg_s150x150&oh=a");
+            document.body.appendChild(document.createElement("div"));
+            await settle();
+            const differs = state();
+            return { unknown: unknown, ringBeforePicture: ringBeforePicture, cached: cached, overlayOnFirst: overlayOnFirst, differs: differs };
+            """,
+            contentWorld: .defaultClient
+        )
+        let results = try XCTUnwrap(result as? [String: Any])
+        XCTAssertNil(results["error"], "\(results)")
+        let unknown = try XCTUnwrap(results["unknown"] as? [String: Any])
+        XCTAssertEqual(unknown["ours"] as? Int, 1, "\(unknown)")
+        XCTAssertEqual(unknown["picture"] as? String, "", "\(unknown)")
+        XCTAssertEqual(unknown["ring"] as? Bool, false, "\(unknown)")
+        XCTAssertEqual(unknown["line"] as? String, "your story: ours", "\(unknown)")
+        XCTAssertEqual(results["ringBeforePicture"] as? Bool, false, "no ring around an empty picture: \(results)")
+        let cached = try XCTUnwrap(results["cached"] as? [String: Any])
+        XCTAssertEqual(cached["ours"] as? Int, 0, "\(cached)")
+        XCTAssertEqual(cached["overlays"] as? Int, 1, "\(cached)")
+        XCTAssertEqual(cached["line"] as? String, "your story: Instagram's (cached)", "\(cached)")
+        XCTAssertEqual(results["overlayOnFirst"] as? Bool, true, "\(results)")
+        let differs = try XCTUnwrap(results["differs"] as? [String: Any])
+        XCTAssertEqual(differs["ours"] as? Int, 1, "\(differs)")
+        XCTAssertEqual(differs["overlays"] as? Int, 0, "\(differs)")
+        XCTAssertEqual(differs["ring"] as? Bool, true, "\(differs)")
+        XCTAssertEqual(differs["picture"] as? String, "https://cdn.example.invalid/v/t51.2885-19/999_n.jpg?stp=dst-jpg_s150x150&oh=a", "\(differs)")
+        XCTAssertEqual(differs["line"] as? String, "your story: ours", "\(differs)")
+    }
+
     // The "Measure performance" switch adds measuring code to the filter script (owner, 2026-11-11): with
     // it on, every fixture is filtered the same, Hidden today records the same, and the measurements run
     // without a script error. Reels in the captures have their link from the start, so CSS collapses them
