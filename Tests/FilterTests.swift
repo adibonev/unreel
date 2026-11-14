@@ -382,6 +382,91 @@ final class FilterTests: XCTestCase {
         XCTAssertGreaterThan(results["unclippedScrollX"] as? Double ?? 0, 0, "\(results)")
     }
 
+    // Exactly one "Your story" item in Home's tray (owner, 2026-11-14: both showed with an active story).
+    // Instagram's own item with the upload form (no active story): ours steps aside. With an active story
+    // Instagram's first item is a plain one like a friend's (owner's capture): while its picture is
+    // someone else's, ours stays first; once its picture is your avatar's file (other host, size and
+    // signature), ours steps aside and Instagram's gets our "+", which adds a story (Instagram's "+" menu
+    // here: the capture has no upload input) without Instagram seeing the tap; a tap on the picture is
+    // Instagram's. The debug sheet's line says which item it is. Captures have no picture sources, so
+    // the test sets them, as Instagram does late.
+    func testYourStoryItem() async throws {
+        let filters = await FilterEngine.load()
+        let (html, baseURL) = try fixture("home-foryou-suggested.html")
+        let page = await load(html: html, baseURL: baseURL, filters: filters)
+        defer { page.close() }
+
+        let result = try await page.webView.callAsyncJavaScript(
+            """
+            const settle = () => new Promise(r => setTimeout(r, 500));
+            const tray = document.querySelector('[data-pagelet="story_tray"]');
+            const avatar = document.querySelector('[data-unreel-nav] a[href="/me/"] img');
+            const menu = document.querySelector('header a:has(svg path[d^="M21 11h-8"])');
+            const withForm = tray && tray.querySelector('[role="button"]:has(> form[role="presentation"])');
+            if (!withForm || !avatar || !menu) return { error: "fixture changed: form " + !!withForm + ", avatar " + !!avatar + ", menu " + !!menu };
+            const overlay = '[data-unreel-your-story-plus="overlay"]';
+            const state = () => ({
+              ours: tray.querySelectorAll("[data-unreel-your-story]").length,
+              oursFirst: tray.querySelector("[data-unreel-your-story]:first-child") !== null,
+              overlays: tray.querySelectorAll(overlay).length,
+              line: window.__unreelFilterReport().split("\\n")[1]
+            });
+
+            const form = state();
+
+            avatar.setAttribute("src", "https://cdn.example.invalid/v/t51.2885-19/111_n.jpg?stp=dst-jpg_s150x150&oh=a");
+            withForm.remove();
+            const first = tray.querySelector('[role="button"]:not([data-unreel-your-story])');
+            const picture = first.querySelector("img");
+            picture.setAttribute("src", "https://cdn.example.invalid/v/t51.2885-19/222_n.jpg?stp=dst-jpg_s320x320&oh=b");
+            await settle();
+            const differs = state();
+
+            picture.setAttribute("src", "https://scontent.example.invalid/v/t51.2885-19/111_n.jpg?stp=dst-jpg_s320x320&oh=c");
+            await settle();
+            const image = state();
+            const plus = first.querySelector(overlay);
+            if (!plus) return { form: form, differs: differs, image: image, error: "no overlay on Instagram's item" };
+
+            let opened = null;
+            menu.addEventListener("click", e => { opened = "menu"; e.preventDefault(); });
+            let seen = [];
+            for (const type of ["pointerdown", "click"]) {
+              document.addEventListener(type, e => { if (first.contains(e.target)) seen.push(type); }, true);
+            }
+            const tap = target => {
+              target.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+              target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+            };
+            tap(plus);
+            const plusTap = { opened: opened, seen: seen.join(",") };
+            seen = [];
+            tap(picture);
+            return { form: form, differs: differs, image: image, plusTap: plusTap, pictureSeen: seen.join(",") };
+            """,
+            contentWorld: .defaultClient
+        )
+        let results = try XCTUnwrap(result as? [String: Any])
+        XCTAssertNil(results["error"], "\(results)")
+        let form = try XCTUnwrap(results["form"] as? [String: Any])
+        XCTAssertEqual(form["ours"] as? Int, 0, "\(form)")
+        XCTAssertEqual(form["overlays"] as? Int, 0, "\(form)")
+        XCTAssertEqual(form["line"] as? String, "your story: Instagram's (form)", "\(form)")
+        let differs = try XCTUnwrap(results["differs"] as? [String: Any])
+        XCTAssertEqual(differs["ours"] as? Int, 1, "\(differs)")
+        XCTAssertEqual(differs["oursFirst"] as? Bool, true, "\(differs)")
+        XCTAssertEqual(differs["overlays"] as? Int, 0, "\(differs)")
+        XCTAssertEqual(differs["line"] as? String, "your story: ours", "\(differs)")
+        let image = try XCTUnwrap(results["image"] as? [String: Any])
+        XCTAssertEqual(image["ours"] as? Int, 0, "\(image)")
+        XCTAssertEqual(image["overlays"] as? Int, 1, "\(image)")
+        XCTAssertEqual(image["line"] as? String, "your story: Instagram's (image)", "\(image)")
+        let plusTap = try XCTUnwrap(results["plusTap"] as? [String: Any])
+        XCTAssertEqual(plusTap["opened"] as? String, "menu", "\(plusTap)")
+        XCTAssertEqual(plusTap["seen"] as? String, "", "Instagram saw the + tap: \(plusTap)")
+        XCTAssertEqual(results["pictureSeen"] as? String, "pointerdown,click", "\(results)")
+    }
+
     // The "Measure performance" switch adds measuring code to the filter script (owner, 2026-11-11): with
     // it on, every fixture is filtered the same, Hidden today records the same, and the measurements run
     // without a script error. Reels in the captures have their link from the start, so CSS collapses them
