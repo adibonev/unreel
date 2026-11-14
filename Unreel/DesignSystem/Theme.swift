@@ -84,6 +84,10 @@ enum Theme {
     enum Size {
         // A page's symbol in its accent tile, at the top of each onboarding step.
         static let pageIcon: CGFloat = 64
+        // The same on a short page (D4.2: the question's six answers fit the iPhone SE without scrolling).
+        static let compactPageIcon: CGFloat = 40
+        // A page's scroll area shorter than this is short (the iPhone SE's is about 505 pt).
+        static let shortPage: CGFloat = 600
         // Home Screen icons in the pictures (Instagram's, Unreel's, the feed), with their names under them.
         static let appIcon: CGFloat = 56
         // A Home Screen icon's corner radius, as a share of its size (the system's icon shape).

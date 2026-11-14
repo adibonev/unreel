@@ -92,9 +92,33 @@ final class ScreenSnapshotTests: XCTestCase {
         for screen in IntroScreen.allCases {
             try await snapshot("onboarding-welcome-\(screen)", fullLength: true) { OnboardingView(store: store, introScreen: screen) }
         }
-        for step in Onboarding.Step.allCases where step != .welcome && step != .paywall {
+        // The question's steps have their own test (testOnboardingQuestion).
+        for step in Onboarding.Step.allCases where ![.welcome, .time, .number, .paywall].contains(step) {
             onboarding.setStepForSnapshots(step)
             try await snapshot("onboarding-\(step)", fullLength: true) { OnboardingView(store: store, loginCardHeight: .constant(0)) }
+        }
+    }
+
+    // D4.2: the question with nothing chosen and with 2 hours, and the number for 1 hour, 2 hours and 4 hours
+    // or more (after its count-up). The answer goes through Onboarding's own answer(_:), which keeps it in
+    // the app's defaults, so the one there before is put back, with the step.
+    func testOnboardingQuestion() async throws {
+        let store = try appStore
+        let onboarding = Onboarding.shared
+        let before = (step: onboarding.step, answer: onboarding.dailyTime)
+        defer {
+            onboarding.setStepForSnapshots(before.step)
+            onboarding.answer(before.answer)
+        }
+        onboarding.setStepForSnapshots(.time)
+        for (name, answer) in [("onb-time", nil), ("onb-time-2h", DailyTime.twoHours)] as [(String, DailyTime?)] {
+            onboarding.answer(answer)
+            try await snapshot(name, fullLength: true) { OnboardingView(store: store, loginCardHeight: .constant(0)) }
+        }
+        onboarding.setStepForSnapshots(.number)
+        for (name, answer) in [("onb-number-1h", DailyTime.oneHour), ("onb-number-2h", .twoHours), ("onb-number-4h", .fourHoursOrMore)] {
+            onboarding.answer(answer)
+            try await snapshot(name, fullLength: true) { OnboardingView(store: store, loginCardHeight: .constant(0)) }
         }
     }
 

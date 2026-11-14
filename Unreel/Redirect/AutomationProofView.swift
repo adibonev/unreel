@@ -6,6 +6,7 @@ import SwiftUI
 // D4.1: in the design system with onboarding.
 struct AutomationProofView: View {
     private var redirect: Redirect { Redirect.shared }
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Space.m) {
@@ -47,8 +48,12 @@ struct AutomationProofView: View {
         }
     }
 
+    // At accessibility sizes the number goes above, so the text gets the width (D4.2).
     private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: Theme.Space.s) {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Space.xxs))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Theme.Space.s))
+        return layout {
             Text(number.formatted())
                 .font(.body.weight(.semibold).monospacedDigit())
                 .foregroundStyle(Theme.mark)
