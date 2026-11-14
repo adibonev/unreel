@@ -380,13 +380,15 @@ const markSuggestedNow = function (records) {
   }
 };
 
-// "yourStory": Instagram's tray has no "Your story" item, so ours is the first circle: your avatar
-// (from your profile link in Instagram's hidden bottom nav) with a "+" badge, sized like the native
-// items. The "+" badge opens Instagram's own "+" menu (Post / Story). The avatar: without an active
-// story it opens the story photo picker directly from the tap; with one (the circle then has the
-// story ring) or while unknown, the app opens it in the Profile tab with Instagram's own avatar
-// story button (Instagram's router ignores in-page navigation started by us, and a document load
-// plays as a standalone page), then comes back to Home when it closes.
+// "yourStory": exactly one "Your story" circle first in the tray. Instagram's own when it has one
+// (see ownTrayItem), else ours: your avatar (from your profile link in Instagram's hidden bottom nav)
+// with a "+" badge, sized like the native items. Our "+" badge opens Instagram's own "+" menu
+// (Post / Story). Our avatar: without an active story it opens the story photo picker directly from
+// the tap; with one (the circle then has the story ring) or while unknown, the app opens it in the
+// Profile tab with Instagram's own avatar story button (Instagram's router ignores in-page navigation
+// started by us, and a document load plays as a standalone page), then comes back to Home when it
+// closes. Instagram's own item keeps its own tap (its story); when it has no "+" of its own (an
+// active story), it gets ours as an overlay that adds a story like our avatar's tap does.
 const YOUR_STORY = "data-unreel-your-story";
 const STORY_RING = "linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5)";
 let ownStoryActive = null;
@@ -469,6 +471,18 @@ const ownAvatarSource = function () {
   return avatar ? (avatar.currentSrc || avatar.getAttribute("src") || "") : "";
 };
 
+// Our "+" badge: on our item (kind "") and as the overlay on Instagram's own item (kind "overlay").
+const PLUS = YOUR_STORY + "-plus";
+const OVERLAY_PLUS = "[" + PLUS + "=\"overlay\"]";
+const makePlusBadge = function (background, kind) {
+  const plus = document.createElement("div");
+  plus.setAttribute(PLUS, kind);
+  plus.textContent = "+";
+  plus.style.cssText = "position:absolute;right:2px;bottom:2px;z-index:1;width:26px;height:26px;border-radius:50%;background:#0095f6;color:#fff;" +
+    "font:600 21px/22px -apple-system,system-ui,sans-serif;text-align:center;box-sizing:border-box;border:2px solid " + background + ";";
+  return plus;
+};
+
 const makeYourStoryItem = function (rule) {
   const background = getComputedStyle(document.body).backgroundColor;
 
@@ -488,13 +502,7 @@ const makeYourStoryItem = function (rule) {
     picture.src = source;
   }
   circle.appendChild(picture);
-
-  const plus = document.createElement("div");
-  plus.setAttribute(YOUR_STORY + "-plus", "");
-  plus.textContent = "+";
-  plus.style.cssText = "position:absolute;right:2px;bottom:2px;width:26px;height:26px;border-radius:50%;background:#0095f6;color:#fff;" +
-    "font:600 21px/22px -apple-system,system-ui,sans-serif;text-align:center;box-sizing:border-box;border:2px solid " + background + ";";
-  circle.appendChild(plus);
+  circle.appendChild(makePlusBadge(background, ""));
   item.appendChild(circle);
 
   const label = document.createElement("span");
@@ -505,7 +513,7 @@ const makeYourStoryItem = function (rule) {
   item.addEventListener("click", function (event) {
     event.preventDefault();
     event.stopPropagation();
-    if (event.target.closest("[" + YOUR_STORY + "-plus]")) {
+    if (event.target.closest("[" + PLUS + "]")) {
       openPlusMenu(rule);
     } else if (ownStoryActive === false) {
       openStoryPicker(rule);
@@ -517,14 +525,70 @@ const makeYourStoryItem = function (rule) {
   return item;
 };
 
-// Keeps our item first in the tray (re-added if Instagram re-renders it) and fills in the avatar
-// once Instagram has loaded it. Only the tray is searched (whole-document queries cost 46–60 ms per
-// 5 s on a 13k-node feed, build 48), and only after it changed: a mutation observer on the tray
-// marks it; until then, with our item in place and its avatar set, there's nothing to do.
+// Instagram's own "Your story" item, by structure and picture only (never its label: localized).
+// Without an active story it holds the upload form (nativeItem in filters.json, as before). With one
+// it's a plain first item like a friend's (owner's capture, 2026-11-14: canvas ring and picture, no
+// form, no link), told apart by its picture: the same file as your avatar in Instagram's hidden nav
+// (the path's last part; the host, size and signature in the query differ). Returns { native, by }
+// for Instagram's item ("form" or "image"), or { native: null, waiting } for ours, waiting while a
+// picture has no source yet (the answer may still change).
+const fileName = function (source) {
+  try {
+    const url = new URL(source, location.href);
+    return url.protocol === "http:" || url.protocol === "https:" ? url.pathname.split("/").pop() : "";
+  } catch (error) {
+    return "";
+  }
+};
+const ownTrayItem = function (rule, tray) {
+  const withForm = rule.nativeItem ? tray.querySelector(rule.nativeItem) : null;
+  if (withForm) {
+    return { native: withForm, by: "form" };
+  }
+  const first = tray.querySelector(rule.selector + ":not([" + YOUR_STORY + "])");
+  const picture = first ? first.querySelector("img") : null;
+  const theirs = picture ? fileName(picture.getAttribute("src") || picture.currentSrc || "") : "";
+  // Your avatar is looked up across the page, so only once there's a picture to compare.
+  const mine = theirs ? fileName(ownAvatarSource()) : "";
+  if (theirs && mine && theirs === mine) {
+    return { native: first, by: "image" };
+  }
+  return { native: null, waiting: !theirs || !mine };
+};
+
+// Our "+" on Instagram's own item when it has none (an active story): in the circle with the ring and
+// the picture, at the same place as on our item. Any other overlay (an item that stopped matching)
+// goes.
+const placePlusOverlay = function (item) {
+  for (const stale of storyTray.querySelectorAll(OVERLAY_PLUS)) {
+    if (!item.contains(stale)) {
+      stale.remove();
+    }
+  }
+  if (item.querySelector(OVERLAY_PLUS) || item.querySelector('form[role="presentation"], svg line')) {
+    return;
+  }
+  const picture = item.querySelector("img");
+  const circle = picture ? (picture.closest('span[role="link"]') || picture).parentElement : null;
+  if (!circle) {
+    return;
+  }
+  if (getComputedStyle(circle).position === "static") {
+    circle.style.position = "relative";
+  }
+  circle.appendChild(makePlusBadge(getComputedStyle(document.body).backgroundColor, "overlay"));
+};
+
+// Keeps exactly one "Your story" item first in the tray: Instagram's when it has one, else ours
+// (re-added if Instagram re-renders the tray), and fills in our avatar once Instagram has loaded it.
+// Only the tray is searched (whole-document queries cost 46–60 ms per 5 s on a 13k-node feed, build
+// 48), and only after it changed: a mutation observer on the tray marks it, also when a picture gets
+// its source (pictures load late), and asks for a pass; until then there's nothing to do.
 let storyTray = null;
 let storyTrayChanged = true;
 const storyTrayObserver = new MutationObserver(function () {
   storyTrayChanged = true;
+  schedule();
 });
 const yourStory = function (rule) {
   if (!storyTray || !storyTray.isConnected) {
@@ -533,18 +597,27 @@ const yourStory = function (rule) {
     if (!storyTray) {
       return;
     }
-    storyTrayObserver.observe(storyTray, { childList: true, subtree: true });
+    storyTrayObserver.observe(storyTray, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
     storyTrayChanged = true;
   }
   if (!storyTrayChanged) {
     return;
   }
   storyTrayChanged = false;
-  if (rule.nativeItem && storyTray.querySelector(rule.nativeItem)) {
+  const own = ownTrayItem(rule, storyTray);
+  if (own.native) {
     for (const ours of document.querySelectorAll("[" + YOUR_STORY + "]")) {
       ours.remove();
     }
+    placePlusOverlay(own.native);
     return;
+  }
+  for (const stale of storyTray.querySelectorAll(OVERLAY_PLUS)) {
+    stale.remove();
+  }
+  if (own.waiting) {
+    // A picture hasn't loaded yet: look again on the next pass.
+    storyTrayChanged = true;
   }
   const first = storyTray.querySelector(rule.selector + ":not([" + YOUR_STORY + "])");
   if (!first) {
@@ -570,6 +643,41 @@ const yourStory = function (rule) {
     stale.remove();
   }
   list.insertBefore(makeYourStoryItem(rule), list.firstChild);
+};
+
+// A tap on the overlay "+" adds a story (as our avatar's tap does without one) and never reaches
+// Instagram: our listeners are on window in the capture phase, ahead of Instagram's on its root, and
+// hold back the press events too. A tap anywhere else on Instagram's item is Instagram's (its story).
+const yourStoryRule = observerRules.find(function (rule) { return rule.action === "yourStory"; });
+if (yourStoryRule) {
+  const onOverlayPlus = function (event) {
+    return event.target instanceof Element && event.target.closest(OVERLAY_PLUS) !== null;
+  };
+  for (const type of ["pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend"]) {
+    window.addEventListener(type, function (event) {
+      if (onOverlayPlus(event)) {
+        event.stopPropagation();
+      }
+    }, true);
+  }
+  window.addEventListener("click", function (event) {
+    if (!onOverlayPlus(event)) {
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    openStoryPicker(yourStoryRule);
+  }, true);
+}
+
+// Debug tool (until Phase 7): which "Your story" item the tray shows.
+const yourStoryReport = function () {
+  const tray = yourStoryRule ? document.querySelector(yourStoryRule.tray) : null;
+  if (!tray) {
+    return "no tray";
+  }
+  const own = ownTrayItem(yourStoryRule, tray);
+  return own.native ? "Instagram's (" + own.by + ")" : "ours";
 };
 
 // Instagram's cookie consent (Fixtures/home-cookie-consent-dialog.html), by structure only (its labels
@@ -1635,7 +1743,7 @@ window.__unreelFilterReport = function () {
       return "invalid";
     }
   };
-  const lines = [location.pathname];
+  const lines = [location.pathname, "your story: " + yourStoryReport()];
   for (const rule of config.contentRuleSelectors.concat(config.css)) {
     lines.push(rule.id + ": " + count(rule.selector));
   }
