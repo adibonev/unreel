@@ -104,7 +104,10 @@ struct PhoneFeedMock: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            // Over the feed, which scrolls under it in the story.
             topBar
+                .background(Theme.card)
+                .zIndex(1)
             // The feed at its own height (longer than the screen), cut off at the screen's bottom.
             Group {
                 switch mode {
@@ -331,6 +334,7 @@ struct PhoneFeedMock: View {
     // A post from an account you don't follow: "Suggested for you" under the name, and Follow.
     private var suggestedPost: some View {
         VStack(alignment: .leading, spacing: 0) {
+            // The name and "Suggested for you" take the width Follow leaves (Bulgarian's "Последване" is long).
             HStack(spacing: Theme.Space.xs) {
                 avatar(nil, size: Scale.postAvatar)
                 VStack(alignment: .leading, spacing: 0) {
@@ -341,13 +345,15 @@ struct PhoneFeedMock: View {
                         .foregroundStyle(Theme.secondary)
                 }
                 .lineLimit(1)
-                Spacer(minLength: Theme.Space.xxs)
-                Text("Follow")
-                    .font(.system(size: Scale.name, weight: .semibold))
-                    .foregroundStyle(Theme.mark)
-                    .lineLimit(1)
-                Image(systemName: "ellipsis")
-                    .font(.system(size: Scale.name))
+                .frame(maxWidth: .infinity, alignment: .leading)
+                HStack(spacing: Theme.Space.xxs) {
+                    Text("Follow")
+                        .font(.system(size: Scale.name, weight: .semibold))
+                        .foregroundStyle(Theme.mark)
+                    Image(systemName: "ellipsis")
+                        .font(.system(size: Scale.name))
+                }
+                .fixedSize()
             }
             .padding(Theme.Space.xs)
             MockPhoto(name: "FeedCity", symbol: "photo")
