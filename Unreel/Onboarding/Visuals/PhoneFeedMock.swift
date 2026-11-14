@@ -113,15 +113,16 @@ struct PhoneFeedMock: View {
                 }
             }
             .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            .clipped()
+        }
+        .frame(width: Scale.width, height: Theme.Size.picture, alignment: .top)
+        .clipped()
+        .overlay(alignment: .bottom) {
             switch mode {
             case .story: EmptyView()
             case .demo(let isFiltered): tabBar(isFiltered: isFiltered)
             }
         }
         .foregroundStyle(Theme.primary)
-        .frame(width: Scale.width, height: Theme.Size.picture)
         .background(Theme.card)
         .clipShape(RoundedRectangle(cornerRadius: Scale.screenRadius, style: .continuous))
         .padding(Scale.bezel)
