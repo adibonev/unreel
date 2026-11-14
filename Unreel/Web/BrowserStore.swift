@@ -84,7 +84,8 @@ final class BrowserStore {
     // While logged out only one web view loads Instagram, the one on the login page: no preloads, no
     // reloads of other tabs, no other tab started, until the login succeeds. Several web views on login
     // pages at once share the cookies and could change each other's csrftoken or session mid-login.
-    @ObservationIgnored private(set) var isLoggedIn: Bool?
+    // Observed: onboarding's login step goes on once it's true (D4 flow).
+    private(set) var isLoggedIn: Bool?
     // Our own message over the login page after Instagram's "/?e=<code>": a failed login (a wrong
     // password, build 117) that Instagram ends there with no message.
     private(set) var showsLoginError = false

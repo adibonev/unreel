@@ -2,25 +2,20 @@ import SwiftUI
 
 struct ContentView: View {
     var store: BrowserStore
-    // Onboarding's login card: the web view ends above it, so Instagram's viewport is only what's visible
-    // (build 90: its cookie dialog, fixed to the viewport's bottom, had its buttons under the card).
-    // Always applied (0 without the card), so the long-lived web view keeps its place in the hierarchy.
-    @State private var loginCardHeight: CGFloat = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         // The browser runs from the start: onboarding's login step is Instagram's own login.
         ZStack {
             InstagramBrowserView(store: store)
-                .padding(.bottom, loginCardHeight)
             if !Onboarding.shared.isDone {
-                OnboardingView(store: store, loginCardHeight: $loginCardHeight)
+                OnboardingView(store: store)
             } else if Purchases.shared.isEntitled == false {
                 // 6c's hard paywall: only the paywall without an entitlement (protection is off then).
                 PaywallView()
             }
         }
-        // Our message after a failed login, over the login page (and over onboarding's login card).
+        // Our message after a failed login, over the login page (also during onboarding's login step).
         .overlay(alignment: .top) {
             if store.showsLoginError {
                 LoginErrorBanner {
@@ -32,7 +27,7 @@ struct ContentView: View {
             }
         }
         .animation(reduceMotion ? nil : .smooth, value: store.showsLoginError)
-        // Around the login card, instead of the web page that used to run under it.
+        // Behind everything, in Instagram's page color.
         .background(Color(uiColor: .instagramBackground).ignoresSafeArea())
     }
 }

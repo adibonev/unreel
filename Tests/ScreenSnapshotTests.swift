@@ -16,9 +16,12 @@ import XCTest
 //
 // States the simulator can't reach (no Screen Time; the 48 hours run on uptime; no Instagram feed) are set
 // through DEBUG-only seams, Protection.setSnapshotState, PendingChanges.setForSnapshots,
-// HiddenToday.setForSnapshots, and for onboarding Onboarding.setStepForSnapshots and
-// OnboardingView(store:introScreen:); the PIN lock, the ended trial and the active plan go through the
-// app's own rules (PINLock, a local StoreKit session). Each test puts back what it changed.
+// HiddenToday.setForSnapshots, and for onboarding Onboarding.setStepForSnapshots,
+// PhoneFeedMock.storyFrameForSnapshots (the story's loop held at one moment), FeedDemo.startsFilteredForSnapshots,
+// OnboardingView.isLoggedInForSnapshots, HowUnreelWorksView(screen:) and ClipView.isStillForSnapshots (the
+// feed clips as one still frame, so every picture shows the same frame); the PIN lock, the ended trial and
+// the active plan go through the app's own rules (PINLock, a local StoreKit session). Each test puts back
+// what it changed.
 @MainActor
 final class ScreenSnapshotTests: XCTestCase {
     private struct Variant {
@@ -58,6 +61,7 @@ final class ScreenSnapshotTests: XCTestCase {
         isFull = ProcessInfo.processInfo.environment["SNAPSHOT_FULL"] == "true"
         only = ProcessInfo.processInfo.environment["SNAPSHOT_ONLY"] ?? ""
         try FileManager.default.createDirectory(at: outputDirectory, withIntermediateDirectories: true)
+        ClipView.isStillForSnapshots = true
         // Before any paywall loads its plans, so every paywall gets plans, prices and trial eligibility
         // from the same place. Run 42864494825's trial-ended paywall said "Start 7-day free trial", most
         // likely because the plain paywall had loaded the plans from Apple's sandbox before the session
@@ -71,6 +75,10 @@ final class ScreenSnapshotTests: XCTestCase {
         }
     }
 
+    override func tearDownWithError() throws {
+        ClipView.isStillForSnapshots = false
+    }
+
     // The app's own store (the test runs inside the app), so no second BrowserStore with its side effects.
     private var appStore: BrowserStore {
         get throws {
@@ -79,23 +87,44 @@ final class ScreenSnapshotTests: XCTestCase {
         }
     }
 
-    // D4.1: onboarding as it's seen, through two DEBUG-only seams: OnboardingView(store:introScreen:) opens
-    // the welcome's pager on a page (with its dots and button), and Onboarding.setStepForSnapshots shows a
-    // step without next()'s side effects. The simulator has no Screen Time and no Instagram, so the Screen
-    // Time step asks for access and the proof step says Instagram isn't installed. The step is put back.
+    // Onboarding as it's seen, through DEBUG-only seams: Onboarding.setStepForSnapshots shows a step
+    // without next()'s side effects, and the D4 flow's steps are shot in their states. The story at two
+    // moments of its loop (the Reel playing, and under its chip, which is also Reduce Motion's still), the
+    // demo on Instagram and on With Unreel, how it works, and the login step logged out and logged in. The
+    // simulator has no Screen Time and no Instagram, so the Screen Time step asks for access and the proof
+    // step says Instagram isn't installed. Everything is put back.
     func testOnboarding() async throws {
         let store = try appStore
         let onboarding = Onboarding.shared
         let before = onboarding.step
-        defer { onboarding.setStepForSnapshots(before) }
+        defer {
+            onboarding.setStepForSnapshots(before)
+            PhoneFeedMock.storyFrameForSnapshots = nil
+            FeedDemo.startsFilteredForSnapshots = false
+            OnboardingView.isLoggedInForSnapshots = nil
+        }
         onboarding.setStepForSnapshots(.welcome)
-        for screen in IntroScreen.allCases {
-            try await snapshot("onboarding-welcome-\(screen)", fullLength: true) { OnboardingView(store: store, introScreen: screen) }
+        for (name, frame) in [("onb-story-reel", .reel), ("onb-story", .hidden)] as [(String, PhoneFeedMock.StoryFrame)] {
+            PhoneFeedMock.storyFrameForSnapshots = frame
+            try await snapshot(name, fullLength: true) { OnboardingView(store: store) }
+        }
+        onboarding.setStepForSnapshots(.demo)
+        for (name, isFiltered) in [("onb-demo", false), ("onb-demo-unreel", true)] {
+            FeedDemo.startsFilteredForSnapshots = isFiltered
+            try await snapshot(name, fullLength: true) { OnboardingView(store: store) }
+        }
+        onboarding.setStepForSnapshots(.howItWorks)
+        try await snapshot("onb-how-it-works", fullLength: true) { OnboardingView(store: store) }
+        onboarding.setStepForSnapshots(.login)
+        for (name, isLoggedIn) in [("onb-login", false), ("onb-login-done", true)] {
+            OnboardingView.isLoggedInForSnapshots = isLoggedIn
+            try await snapshot(name, fullLength: true) { OnboardingView(store: store) }
         }
         // The question's steps have their own test (testOnboardingQuestion).
-        for step in Onboarding.Step.allCases where ![.welcome, .time, .number, .paywall].contains(step) {
+        let shotAbove: [Onboarding.Step] = [.welcome, .time, .number, .demo, .howItWorks, .login, .paywall]
+        for step in Onboarding.Step.allCases where !shotAbove.contains(step) {
             onboarding.setStepForSnapshots(step)
-            try await snapshot("onboarding-\(step)", fullLength: true) { OnboardingView(store: store, loginCardHeight: .constant(0)) }
+            try await snapshot("onboarding-\(step)", fullLength: true) { OnboardingView(store: store) }
         }
     }
 
@@ -113,12 +142,12 @@ final class ScreenSnapshotTests: XCTestCase {
         onboarding.setStepForSnapshots(.time)
         for (name, answer) in [("onb-time", nil), ("onb-time-2h", DailyTime.twoHours)] as [(String, DailyTime?)] {
             onboarding.answer(answer)
-            try await snapshot(name, fullLength: true) { OnboardingView(store: store, loginCardHeight: .constant(0)) }
+            try await snapshot(name, fullLength: true) { OnboardingView(store: store) }
         }
         onboarding.setStepForSnapshots(.number)
         for (name, answer) in [("onb-number-1h", DailyTime.oneHour), ("onb-number-2h", .twoHours), ("onb-number-4h", .fourHoursOrMore)] {
             onboarding.answer(answer)
-            try await snapshot(name, fullLength: true) { OnboardingView(store: store, loginCardHeight: .constant(0)) }
+            try await snapshot(name, fullLength: true) { OnboardingView(store: store) }
         }
     }
 
@@ -136,7 +165,7 @@ final class ScreenSnapshotTests: XCTestCase {
         try await waitForEntitlement(true)
         onboarding.setStepForSnapshots(.paywall)
         do {
-            try await snapshot("onboarding-done") { OnboardingView(store: store, loginCardHeight: .constant(0)) }
+            try await snapshot("onboarding-done") { OnboardingView(store: store) }
         } catch {
             onboarding.setStepForSnapshots(before)
             throw error
@@ -161,8 +190,15 @@ final class ScreenSnapshotTests: XCTestCase {
         try await snapshot("unreel-tab") { UnreelView(store: store) }
     }
 
+    // The Unreel tab's sheet: the demo on Instagram and on With Unreel, and how it works.
     func testHowUnreelWorks() async throws {
-        try await snapshot("how-unreel-works") { HowUnreelWorksView() }
+        defer { FeedDemo.startsFilteredForSnapshots = false }
+        for (name, isFiltered) in [("how-unreel-works", false), ("how-unreel-works-unreel", true)] {
+            FeedDemo.startsFilteredForSnapshots = isFiltered
+            try await snapshot(name, fullLength: true) { HowUnreelWorksView() }
+        }
+        FeedDemo.startsFilteredForSnapshots = false
+        try await snapshot("how-unreel-works-how", fullLength: true) { HowUnreelWorksView(screen: .howItWorks) }
     }
 
     // MARK: - States

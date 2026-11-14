@@ -1,10 +1,11 @@
 import Foundation
 import Observation
 
-// Phase 6b: onboarding for a fresh install, in order: welcome, the time question and its number (D4.2;
-// the number only with an answer), Instagram login (the feed without Reels), Screen Time, what happens
-// when you open Instagram (2026-11-07), the automation, proof that it works, an optional PIN, the paywall
-// (6c). Done is kept in the App Group, which goes with the app: a reinstall starts over.
+// Phase 6b: onboarding for a fresh install, in order: welcome (the story), the time question and its
+// number (D4.2; the number only with an answer), the before/after demo and how it works (D4 flow, owner
+// 2026-11-14), Instagram login (the feed without Reels), Screen Time, what happens when you open
+// Instagram (2026-11-07), the automation, proof that it works, an optional PIN, the paywall (6c). Done is
+// kept in the App Group, which goes with the app: a reinstall starts over.
 @MainActor
 @Observable
 final class Onboarding {
@@ -12,6 +13,8 @@ final class Onboarding {
         case welcome
         case time
         case number
+        case demo
+        case howItWorks
         case login
         case screenTime
         case whenYouOpen
@@ -48,15 +51,19 @@ final class Onboarding {
         UserDefaults.standard.set(time?.rawValue, forKey: Self.dailyTimeKey)
     }
 
-    // Only the question's two steps have a way back: the number to the question, the question to the
-    // intro's last page.
+    // The question, its number and the demo have a way back: the demo to the number (or to the question
+    // after "Not sure", which has no number), the number to the question, the question to the welcome.
     var canGoBack: Bool {
-        step == .time || step == .number
+        step == .time || step == .number || step == .demo
     }
 
     func back() {
         guard canGoBack else { return }
-        step = step == .number ? .time : .welcome
+        switch step {
+        case .demo: step = dailyTime?.daysPerYear == nil ? .time : .number
+        case .number: step = .time
+        default: step = .welcome
+        }
         HomeLog.write("onboarding: back to \(step)")
     }
 
@@ -69,7 +76,7 @@ final class Onboarding {
         }
         // "Not sure" has no number.
         if next == .number, dailyTime?.daysPerYear == nil {
-            next = .login
+            next = .demo
         }
         if step == .proof {
             Redirect.shared.stopWatching()
