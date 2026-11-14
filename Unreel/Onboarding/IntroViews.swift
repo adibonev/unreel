@@ -33,7 +33,8 @@ struct IntroPage: View {
             }
             .padding(.horizontal, Theme.Space.l)
             .padding(.top, Theme.Space.m)
-            .padding(.bottom, Theme.Space.xl)
+            // Room to scroll the last lines clear of the pager's fade (BottomFade).
+            .padding(.bottom, Theme.fadeHeight)
             .entranceEffect()
         }
         .scrollBounceBehavior(.basedOnSize)
@@ -188,6 +189,9 @@ struct HowUnreelWorksView: View {
                     }
                     .tabViewStyle(.page(indexDisplayMode: .never))
                     .frame(width: proxy.size.width, height: proxy.size.height)
+                }
+                .overlay(alignment: .bottom) {
+                    BottomFade()
                 }
                 PageDots(count: Self.screens.count, current: Self.screens.firstIndex(of: screen) ?? 0)
                     .padding(.bottom, Theme.Space.xs)

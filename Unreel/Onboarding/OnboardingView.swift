@@ -80,6 +80,10 @@ struct OnboardingView: View {
                 .tabViewStyle(.page(indexDisplayMode: .never))
                 .frame(width: proxy.size.width, height: proxy.size.height)
             }
+            // A long page fades out above the dots instead of ending at a hard edge.
+            .overlay(alignment: .bottom) {
+                BottomFade()
+            }
             PageDots(count: IntroScreen.allCases.count, current: introScreen.rawValue)
             Button {
                 if let next = IntroScreen(rawValue: introScreen.rawValue + 1) {
@@ -280,7 +284,9 @@ struct OnboardingView: View {
     private var pin: some View {
         page(symbol: "lock.fill", title: "Want it stricter?",
              text: "You can skip this. Give your phone to someone you trust and let them pick a 4-digit PIN they keep. Then turning something back on or stopping protection needs that PIN, or waits 48 hours.",
-             canContinue: true, continueTitle: PINLock.shared.isSet ? "Continue" : "Not now") {
+             canContinue: true, continueTitle: PINLock.shared.isSet ? "Continue" : "Not now",
+             // One accent button: while "Set a PIN" is the main action, skipping it is the secondary one.
+             isContinuePrimary: PINLock.shared.isSet) {
             // Centered like the rest of the page.
             VStack(spacing: Theme.Space.m) {
                 PINPadMock(isSet: PINLock.shared.isSet)
@@ -333,9 +339,11 @@ struct OnboardingView: View {
             .accessibilityHidden(true)
     }
 
-    // Like the paywall: the content scrolls under a soft fade into the button's bar.
+    // Like the paywall: the content scrolls under a soft fade into the button's bar, with room at the
+    // bottom to scroll its last part clear of the fade.
     private func page<Content: View>(symbol: String, title: LocalizedStringKey, text: LocalizedStringKey? = nil, canContinue: Bool,
-                                     continueTitle: LocalizedStringKey = "Continue", @ViewBuilder content: () -> Content) -> some View {
+                                     continueTitle: LocalizedStringKey = "Continue", isContinuePrimary: Bool = true,
+                                     @ViewBuilder content: () -> Content) -> some View {
         VStack(spacing: 0) {
             progress
                 .padding(.horizontal, Theme.Space.l)
@@ -363,34 +371,40 @@ struct OnboardingView: View {
                 }
                 .padding(.horizontal, Theme.Space.l)
                 .padding(.vertical, Theme.Space.m)
+                .padding(.bottom, Theme.fadeHeight)
                 .entranceEffect()
             }
         }
         .safeAreaInset(edge: .bottom) {
-            continueButton(enabled: canContinue, title: continueTitle)
+            continueButton(enabled: canContinue, title: continueTitle, isPrimary: isContinuePrimary)
                 .padding(.horizontal, Theme.Space.l)
                 .padding(.top, Theme.Space.m)
                 .padding(.bottom, Theme.Space.xs)
                 .background(Theme.background)
                 .background(alignment: .top) {
-                    LinearGradient(colors: [Theme.background.opacity(0), Theme.background], startPoint: .top, endPoint: .bottom)
-                        .frame(height: Theme.fadeHeight)
+                    BottomFade()
                         .offset(y: -Theme.fadeHeight)
-                        .allowsHitTesting(false)
                 }
         }
         .background(Theme.background.ignoresSafeArea())
     }
 
-    // The design system's primary button, dimmed until the step is done.
-    private func continueButton(enabled: Bool, title: LocalizedStringKey) -> some View {
-        Button {
-            onboarding.next()
-        } label: {
-            Text(title)
+    // The design system's primary button, dimmed until the step is done; the secondary one for a skip.
+    @ViewBuilder
+    private func continueButton(enabled: Bool, title: LocalizedStringKey, isPrimary: Bool = true) -> some View {
+        if isPrimary {
+            Button(title) {
+                onboarding.next()
+            }
+            .buttonStyle(PrimaryButtonStyle())
+            .disabled(!enabled)
+        } else {
+            Button(title) {
+                onboarding.next()
+            }
+            .buttonStyle(SecondaryButtonStyle())
+            .disabled(!enabled)
         }
-        .buttonStyle(PrimaryButtonStyle())
-        .disabled(!enabled)
     }
 
     @ViewBuilder

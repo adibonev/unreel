@@ -84,7 +84,7 @@ struct PhoneFeedMock: View {
         .background(Theme.card)
         .clipShape(RoundedRectangle(cornerRadius: Scale.screenRadius, style: .continuous))
         .padding(Scale.bezel)
-        .background(Theme.primary, in: RoundedRectangle(cornerRadius: Scale.screenRadius + Scale.bezel, style: .continuous))
+        .background(Theme.deviceFrame, in: RoundedRectangle(cornerRadius: Scale.screenRadius + Scale.bezel, style: .continuous))
         .shadow(color: Theme.shadow.opacity(Theme.shadowOpacity), radius: Theme.Space.l, y: Theme.Space.s)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Your feed, with friends' posts and stories and no Reels."))

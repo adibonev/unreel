@@ -9,9 +9,9 @@ struct PINPadMock: View {
     private let rows = [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], ["", "0", ""]]
 
     var body: some View {
-        VStack(spacing: Theme.Space.l) {
+        VStack(spacing: Theme.Space.m) {
             PINDots(count: 4, filled: isSet ? 4 : 0)
-            Grid(horizontalSpacing: Theme.Space.m, verticalSpacing: Theme.Space.s) {
+            Grid(horizontalSpacing: Theme.Space.s, verticalSpacing: Theme.Space.xs) {
                 ForEach(rows.indices, id: \.self) { row in
                     GridRow {
                         ForEach(rows[row].indices, id: \.self) { column in
@@ -26,7 +26,7 @@ struct PINPadMock: View {
                 }
             }
         }
-        .padding(Theme.Space.l)
+        .padding(Theme.Space.m)
         .frame(maxWidth: .infinity)
         .themeCard()
         .accessibilityHidden(true)
