@@ -275,6 +275,72 @@ Unreel no está afiliada con Instagram ni con Meta. Instagram es una marca de Me
 
 ---
 
+## Spanish (Mexico)
+
+
+**Name** (27/30) ✓: `Unreel: Bloqueador de Reels`
+
+**Subtitle** (29/30) ✓: `Deja el scroll, usa tu tiempo`
+
+**Promotional text** (164/170) ✓:
+> Las publicaciones e historias de tus amigos y tus mensajes se quedan. Los reels, Explorar y lo sugerido se ocultan, y detener la protección lleva 48 horas o el PIN.
+
+**Keywords** (100/100) ✓: `bloquear,pantalla,concentración,redes,sociales,detox,digital,adicción,hábitos,límite,celular,enfoque`
+
+**Description** (3940/4000) ✓:
+```
+Unreel es Instagram sin reels. Las publicaciones e historias de tus amigos y tus mensajes se quedan. Los reels, Explorar y las publicaciones de cuentas que no sigues se ocultan.
+
+Abres Instagram para ver a tus amigos y, veinte minutos después, estás viendo videos de desconocidos. Hicimos Unreel para que tengas a tus amigos y tus mensajes sin todo eso.
+
+LO QUE SE QUEDA
+• Tu feed. "Primero los amigos" es el orden de Instagram, con las publicaciones e historias de tus amigos arriba, y seguirás viendo anuncios. "Primero lo más reciente" muestra las cuentas que sigues, lo más reciente primero y sin anuncios. Puedes cambiar cuando quieras.
+• Las historias de tus amigos y las tuyas. Puedes desactivar las historias.
+• Tus mensajes, con el aviso de no leídos.
+• Publicar, buscar y ver perfiles.
+• Las notificaciones de Instagram. Siguen llegando como siempre.
+
+LO QUE UNREEL OCULTA
+• La pestaña de reels y cada reel del feed, de los perfiles y de la búsqueda.
+• Explorar.
+• Las publicaciones sugeridas de cuentas que no sigues.
+• Los reels que tus amigos te mandan por mensaje. Puedes permitirlos, y entonces ves solo el reel enviado, sin pasar al siguiente.
+
+CÓMO FUNCIONA
+La configuración empieza con una breve demo de lo que cambia en tu feed. Después inicias sesión en Instagram dentro de Unreel. Una automatización de Atajos, que configuras una vez, abre Unreel cada vez que tocas Instagram en la pantalla de inicio, así que tu costumbre no cambia.
+
+PARA QUE NO VUELVAS A CAER
+• Si usas la app real de Instagram un minuto, Tiempo en pantalla la bloquea y te manda a Unreel.
+• Safari y otros navegadores no pueden abrir instagram.com mientras no estás en Unreel.
+• Todo lo que hace Unreel menos estricto espera 48 horas: volver a activar las historias o los reels por mensaje, cambiar o quitar el PIN y detener la protección. Puedes cancelar un cambio en espera, y lo más estricto se aplica al instante.
+• Un PIN de 4 cifras es opcional. Lo elige y lo guarda alguien de confianza, y con él el cambio se aplica al momento.
+
+DÍAS PROTEGIDOS
+La pestaña Unreel cuenta los días que llevas con la protección activada y cuántos reels y publicaciones sugeridas ha ocultado hoy. A los 7, 30 y 100 días tienes un pequeño momento para celebrarlo.
+
+PUBLICAR EN INSTAGRAM
+Algunas cosas solo existen en la app de Instagram, como la música en publicaciones o Mejores amigos. En iOS 26 o posterior, "Publicar en Instagram" abre la app real durante 15 minutos, dos veces al día.
+
+LO QUE UNREEL NO PUEDE HACER
+Unreel muestra la web de Instagram, así que no tiene llamadas, Live, Repost ni música en las publicaciones. Solo funciona con Instagram y no puede impedir que lo borres. Si detienes la protección, termina 48 horas después (al instante con el PIN) y Unreel te explica cómo quitar la automatización.
+
+PRIVACIDAD
+Unreel no recopila ningún dato. No hay cuenta, ni servidor nuestro, ni analíticas, ni anuncios. Tu contraseña de Instagram va directamente a Instagram, y tu configuración y el PIN se quedan en tu iPhone. Más información: https://unreelapp.vercel.app/es/privacy
+
+PLANES
+Unreel necesita un plan: mensual o anual, cada uno con 7 días de prueba gratis, o una compra única de por vida. El pago se carga a tu cuenta de Apple al confirmar la compra o al terminar la prueba gratuita. La suscripción se renueva automáticamente salvo que la canceles al menos 24 horas antes de que acabe el periodo actual, y la renovación se cobra en las 24 horas previas al final de ese periodo. Puedes gestionar o cancelar las suscripciones en la configuración de tu cuenta de Apple. La parte no usada de la prueba gratuita se pierde al comprar una suscripción.
+
+Condiciones de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Política de privacidad: https://unreelapp.vercel.app/es/privacy
+Ayuda: https://unreelapp.vercel.app/es/support
+
+Unreel no está afiliada con Instagram ni con Meta. Instagram es una marca de Meta Platforms, Inc.
+```
+
+**What's New** (16/4000) ✓: `Primera versión.`
+
+---
+
 ## French (France)
 
 

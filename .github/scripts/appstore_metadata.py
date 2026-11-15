@@ -3,7 +3,7 @@
 
 docs/APPSTORE.md is the single source of truth for the App Store texts (owner, 2026-11-15); this only
 copies them into the files deliver reads, and checks Apple's limits again. Bulgarian is skipped (not an
-App Store language). Spain's Spanish goes to es-ES, the Latin American version (its own section) to
+App Store language). English goes to en-US, en-GB, en-AU and en-CA. Spain's Spanish goes to es-ES, the Latin American version (its own section) to
 es-MX; both use Design/store/es. What's New is left out: App Store Connect takes none for a first version.
 
 Usage: appstore_metadata.py <repo root> <output dir>
@@ -16,15 +16,19 @@ import sys
 from pathlib import Path
 
 SITE = "https://unreelapp.vercel.app"
-# docs/APPSTORE.md's section heading -> (App Store locale, the site's language folder, Design/store folder)
-LOCALES = {
-    "English (U.S.)": ("en-US", "", "en"),
-    "German": ("de-DE", "/de", "de"),
-    "Spanish (Spain)": ("es-ES", "/es", "es"),
-    "Spanish (Mexico)": ("es-MX", "/es", "es"),
-    "French (France)": ("fr-FR", "/fr", "fr"),
-    "Portuguese (Brazil)": ("pt-BR", "/pt-BR", "pt-BR"),
-}
+# (docs/APPSTORE.md's section heading, App Store locale, the site's language folder, Design/store folder).
+# English goes to every English storefront App Store Connect has for the app (owner, 2026-11-15).
+LOCALES = [
+    ("English (U.S.)", "en-US", "", "en"),
+    ("English (U.S.)", "en-GB", "", "en"),
+    ("English (U.S.)", "en-AU", "", "en"),
+    ("English (U.S.)", "en-CA", "", "en"),
+    ("German", "de-DE", "/de", "de"),
+    ("Spanish (Spain)", "es-ES", "/es", "es"),
+    ("Spanish (Mexico)", "es-MX", "/es", "es"),
+    ("French (France)", "fr-FR", "/fr", "fr"),
+    ("Portuguese (Brazil)", "pt-BR", "/pt-BR", "pt-BR"),
+]
 LIMITS = {"name": 30, "subtitle": 30, "promotional_text": 170, "keywords": 100, "description": 4000}
 FIELDS = {"Name": "name", "Subtitle": "subtitle", "Promotional text": "promotional_text",
           "Keywords": "keywords", "Description": "description"}
@@ -68,7 +72,7 @@ def main():
     metadata, screenshots = out / "metadata", out / "screenshots"
     shutil.rmtree(out, ignore_errors=True)
 
-    for heading, (locale, site_lang, store_lang) in LOCALES.items():
+    for heading, locale, site_lang, store_lang in LOCALES:
         body = next((b for h, b in doc.items() if h.startswith(heading)), None)
         if body is None:
             print(f"{locale}: no '{heading}' section in docs/APPSTORE.md, skipped")
