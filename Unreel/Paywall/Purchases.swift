@@ -38,6 +38,12 @@ final class Purchases {
     // StoreKit answered this launch; until then the entitlement is the App Group's cache, which never
     // resets the streak.
     @ObservationIgnored private(set) var hasStoreKitAnswer = false
+    // Counts the moments an entitlement became, or was confirmed, active by a purchase, a restore, a
+    // StoreKit update or any refresh that turned it on (owner, 2026-11-15): an open paywall closes on each,
+    // also one opened from the debug menu over an entitlement that was already active.
+    private(set) var activations = 0
+    // Paywalls on screen, so the log says whether a StoreKit update arrived while one was open.
+    @ObservationIgnored private var openPaywalls = 0
 
     @ObservationIgnored private var updates: Task<Void, Never>?
     @ObservationIgnored private var expiryCheck: Task<Void, Never>?
@@ -59,14 +65,18 @@ final class Purchases {
         HomeLog.write("entitlement: \(entitlement?.logDescription ?? "unknown") (cached)")
         updates = Task {
             for await result in StoreKit.Transaction.updates {
+                let paywall = openPaywalls > 0 ? ", paywall open" : ""
                 switch result {
                 case .verified(let transaction):
-                    HomeLog.write("purchase: update for \(transaction.productID)" + (transaction.revocationDate == nil ? "" : ", revoked"))
+                    HomeLog.write("purchase: update, verified, " + Self.describe(transaction) + paywall)
                     await transaction.finish()
                 case .unverified(let transaction, let error):
-                    HomeLog.write("purchase: update for \(transaction.productID) failed verification (\(error))")
+                    HomeLog.write("purchase: update, unverified (\(error)), " + Self.describe(transaction) + paywall)
                 }
                 await refresh("update")
+                if entitlement?.isActive == true {
+                    activations += 1
+                }
             }
         }
         Task {
@@ -135,30 +145,41 @@ final class Purchases {
         guard let product = products[plan.productID], !isPurchasing, !isRestoring else { return }
         isPurchasing = true
         notice = nil
-        HomeLog.write("purchase: \(plan) started" + (plan.isSubscription ? (trialDays(for: plan) == nil ? ", no trial" : ", free trial") : ""))
+        HomeLog.write("purchase: \(plan) started" + (plan.isSubscription ? (trialDays(for: plan) == nil ? ", no trial" : ", free trial") : "")
+            + ", entitlement \(entitlement?.logDescription ?? "unknown")")
+        // StoreKit's exact answer is logged (owner, 2026-11-15); "cancelled" is only PurchaseResult.userCancelled.
         do {
-            switch try await purchase(product) {
+            let result = try await purchase(product)
+            switch result {
             case .success(.verified(let transaction)):
+                HomeLog.write("purchase: \(plan) success, verified, " + Self.describe(transaction))
                 await transaction.finish()
-                HomeLog.write("purchase: \(plan) verified (\(transaction.environment.rawValue))")
                 await refresh("purchase")
-            case .success(.unverified(_, let error)):
-                HomeLog.write("purchase: \(plan) failed verification (\(error))")
+                if entitlement?.isActive == true {
+                    activations += 1
+                }
+            case .success(.unverified(let transaction, let error)):
+                HomeLog.write("purchase: \(plan) success, unverified (\(error)), " + Self.describe(transaction))
                 notice = .failed
             case .userCancelled:
-                HomeLog.write("purchase: \(plan) cancelled")
+                HomeLog.write("purchase: \(plan) cancelled (userCancelled)")
             case .pending:
-                HomeLog.write("purchase: \(plan) pending (Ask to Buy)")
+                HomeLog.write("purchase: \(plan) pending (Ask to Buy or a payment problem)")
                 notice = .pending
             @unknown default:
-                HomeLog.write("purchase: \(plan) unknown result")
+                HomeLog.write("purchase: \(plan) unknown result: \(result)")
                 notice = .failed
             }
-        } catch StoreKitError.userCancelled {
-            HomeLog.write("purchase: \(plan) cancelled")
         } catch {
-            HomeLog.write("purchase: \(plan) failed: \(error)")
-            notice = .failed
+            // A thrown error, never "cancelled", also StoreKitError.userCancelled (it isn't the result's
+            // userCancelled). That one gets no notice, as before: the user closed the sheet.
+            let nsError = error as NSError
+            HomeLog.write("purchase: \(plan) error: \(error) (\(nsError.domain) \(nsError.code))")
+            if case .userCancelled? = error as? StoreKitError {
+                // No notice.
+            } else {
+                notice = .failed
+            }
         }
         isPurchasing = false
     }
@@ -172,7 +193,9 @@ final class Purchases {
             try await AppStore.sync()
             await refresh("restore")
             HomeLog.write("restore: done, entitlement \(entitlement?.logDescription ?? "unknown")")
-            if entitlement?.isActive != true {
+            if entitlement?.isActive == true {
+                activations += 1
+            } else {
                 notice = .nothingToRestore
             }
         } catch StoreKitError.userCancelled {
@@ -182,6 +205,23 @@ final class Purchases {
             notice = .failed
         }
         isRestoring = false
+    }
+
+    func paywallDidAppear() {
+        openPaywalls += 1
+    }
+
+    func paywallDidDisappear() {
+        openPaywalls = max(0, openPaywalls - 1)
+    }
+
+    // The plan the user already has: lifetime, or the subscription that's running (the paywall marks it).
+    func isOwned(_ plan: Plan) -> Bool {
+        switch entitlement {
+        case .lifetime?: plan == .lifetime
+        case let .subscription(productID, _, _)?: plan.productID == productID
+        default: false
+        }
     }
 
     func dismissEndedNotice() {
@@ -213,6 +253,9 @@ final class Purchases {
         } else if newEntitlement.isActive, isEndedNoticeShown {
             dismissEndedNotice()
         }
+        if newEntitlement.isActive {
+            activations += 1
+        }
         Protection.shared.entitlementDidChange()
     }
 
@@ -225,6 +268,19 @@ final class Purchases {
             guard !Task.isCancelled else { return }
             await refresh("expiry")
         }
+    }
+
+    // For the log: the product, the transaction's id, who owns it, why it came and where; no personal data.
+    private static func describe(_ transaction: StoreKit.Transaction) -> String {
+        var parts = ["product \(transaction.productID)", "transaction \(transaction.id)",
+                     "ownership \(transaction.ownershipType.rawValue)", transaction.environment.rawValue]
+        if #available(iOS 17.0, *) {
+            parts.append("reason \(transaction.reason.rawValue)")
+        }
+        if transaction.revocationDate != nil {
+            parts.append("revoked")
+        }
+        return parts.joined(separator: ", ")
     }
 
     private static func owned(_ transaction: StoreKit.Transaction) async -> Entitlement.Owned {

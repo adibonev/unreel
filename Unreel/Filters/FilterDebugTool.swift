@@ -156,7 +156,10 @@ enum FilterDebugTool {
                 title: String(localized: "Paywall: show now", comment: "Debug tool action; removed before App Store submission."),
                 style: .default
             ) { _ in
-                topViewController()?.present(UIHostingController(rootView: PaywallView()), animated: true)
+                // It closes once a purchase, a restore or a StoreKit update makes an entitlement active.
+                let host = UIHostingController(rootView: PaywallView())
+                host.rootView = PaywallView(close: { [weak host] in host?.dismiss(animated: true) })
+                topViewController()?.present(host, animated: true)
             })
             alert.addAction(UIAlertAction(
                 title: String(localized: "Reset onboarding", comment: "Debug tool action; removed before App Store submission."),

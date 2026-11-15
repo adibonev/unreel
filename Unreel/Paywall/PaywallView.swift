@@ -13,6 +13,9 @@ import UIKit
 // shield gets smaller and the benefits and the 48-hour line move below the plans. Nothing is removed,
 // taller phones keep the regular order, and at accessibility sizes the page scrolls as before.
 struct PaywallView: View {
+    // Closes the paywall when it's shown on its own (the debug menu's sheet). Elsewhere it goes away by
+    // itself once the entitlement is active (ContentView, onboarding's end).
+    private let close: (() -> Void)?
     @State private var plan = Plan.yearly
     @State private var isCompact = false
     // Measured: the page's height, the footer's, where Monthly ends (from the top of the content), and the
@@ -30,6 +33,10 @@ struct PaywallView: View {
     private static let contentSpace = "paywallContent"
 
     private var purchases: Purchases { Purchases.shared }
+
+    init(close: (() -> Void)? = nil) {
+        self.close = close
+    }
 
     private var isCompactLayout: Bool {
         isCompact && !dynamicTypeSize.isAccessibilitySize
@@ -71,7 +78,7 @@ struct PaywallView: View {
                     VStack(spacing: Theme.Space.xs) {
                         ForEach(Plan.allCases, id: \.self) { item in
                             PlanCard(plan: item, product: purchases.products[item.productID], trialDays: purchases.trialDays(for: item),
-                                     isSelected: item == plan) {
+                                     isSelected: item == plan, isOwned: purchases.isOwned(item)) {
                                 withAnimation(reduceMotion ? nil : .snappy) {
                                     plan = item
                                 }
@@ -129,8 +136,19 @@ struct PaywallView: View {
             updateCompact()
         }
         .task {
-            HomeLog.write("paywall: shown")
+            HomeLog.write("paywall: shown, entitlement \(purchases.entitlement?.logDescription ?? "unknown")")
             await purchases.loadProducts()
+        }
+        .onAppear {
+            purchases.paywallDidAppear()
+        }
+        .onDisappear {
+            purchases.paywallDidDisappear()
+        }
+        // An entitlement became active (a purchase, a restore, a StoreKit update): the paywall closes.
+        .onChange(of: purchases.activations) {
+            HomeLog.write("paywall: closing, entitlement \(purchases.entitlement?.logDescription ?? "unknown")")
+            close?()
         }
         // Once, when a trial, subscription or lifetime purchase ended (expired, refunded).
         .alert(Text("Your plan has ended"), isPresented: Binding(

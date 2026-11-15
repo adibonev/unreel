@@ -234,6 +234,21 @@ final class ScreenSnapshotTests: XCTestCase {
         try await saveStoreKitState("paywall")
     }
 
+    // The paywall when lifetime is already owned (owner, 2026-11-15): "You already own this" on Lifetime,
+    // its button off, Restore Purchases still there. A lifetime purchase in the run's local StoreKit session,
+    // cleared after.
+    func testPaywallOwned() async throws {
+        try skipUnlessWanted("paywall-owned")
+        let session = try XCTUnwrap(Self.storeKitSession)
+        session.clearTransactions()
+        try await session.buyProduct(identifier: ProductID.lifetime)
+        try await waitForEntitlement(true)
+        defer { Purchases.shared.dismissEndedNotice() }
+        try await snapshot("paywall-owned", fullLength: true) { PaywallView() }
+        session.clearTransactions()
+        try await waitForEntitlement(false)
+    }
+
     func testPINChoose() async throws {
         try await snapshot("pin-choose") { PINEntryView(purpose: .choose) }
     }
