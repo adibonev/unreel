@@ -52,7 +52,7 @@ struct MilestoneSheet: View {
         .frame(maxWidth: .infinity)
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
         .presentationDetents(height > 0 ? [.height(height)] : [.medium])
-        .presentationBackground(Theme.background)
+        .presentationBackground(Theme.sheet)
         .sensoryFeedback(.success, trigger: hasAppeared)
         .task {
             appeared()
