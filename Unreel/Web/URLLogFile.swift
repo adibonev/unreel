@@ -3,9 +3,19 @@ import Foundation
 // Debug tool (until Phase 7): every URL log line also goes to a file in Caches, so the run before
 // a restart can still be shared (build 65: Unreel restarted and the run we needed was gone). The
 // first line of a run moves the last run's file to "previous". Capped: past 2 MB the oldest half
-// goes.
+// goes. Written only in Debug and TestFlight builds: an App Store build never writes it (owner, 2026-11-15;
+// the Privacy Policy says nothing of a log).
 @MainActor
 enum URLLogFile {
+    // TestFlight's receipt is the sandbox one; the App Store's isn't.
+    static let isWritten: Bool = {
+        #if DEBUG
+        return true
+        #else
+        return Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+        #endif
+    }()
+
     private static let directory = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
     private static let currentURL = directory.appendingPathComponent("url-log-current.txt")
     private static let previousURL = directory.appendingPathComponent("url-log-previous.txt")
@@ -14,6 +24,7 @@ enum URLLogFile {
     private static var bytes = 0
 
     static func append(tab: String, line: String) {
+        guard isWritten else { return }
         let data = Data((tab + "\t" + line + "\n").utf8)
         guard let handle, (try? handle.write(contentsOf: data)) != nil else { return }
         bytes += data.count

@@ -76,8 +76,8 @@ instagram.com can't post with music, share a Story to Close Friends, Repost, go 
 - The paywall shows StoreKit's `displayPrice` only, so no code depends on these numbers; the `.storekit` config (6c) uses them.
 
 ## App Store URLs (owner, 2026-11-07)
-- Support URL: https://unreel-site-pied.vercel.app/
-- Privacy Policy URL: https://unreel-site-pied.vercel.app/privacy.html (also `PaywallLinks.privacyPolicyURL`)
+- Support URL: https://unreelapp.vercel.app/support
+- Privacy Policy URL: https://unreelapp.vercel.app/privacy (also `SiteLinks.privacyPolicy`, in the app's language)
 - Source: `site/` in this repo, deployed by Vercel (project root `site`) on every push. Privacy label in App Store Connect: Data Not Collected.
 
 ## Device-log findings

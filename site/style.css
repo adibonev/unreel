@@ -1,9 +1,104 @@
-:root{--bg:#fff;--fg:#1c1b2e;--muted:#5f5d72;--accent:#5B3FF5;--card:#f5f3ff}
-@media (prefers-color-scheme:dark){:root{--bg:#0e0c1d;--fg:#eceaf7;--muted:#a9a6c0;--accent:#8E7BFF;--card:#1a1730}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:720px;margin:0 auto;padding:40px 20px 80px}
-header{display:flex;align-items:center;gap:14px;margin-bottom:28px}header img{width:56px;height:56px;border-radius:13px}
-h1{font-size:30px;line-height:1.2;margin:0}h2{font-size:20px;margin:34px 0 8px}
-p,li{color:var(--fg)}.muted{color:var(--muted);font-size:15px}a{color:var(--accent)}
-.card{background:var(--card);border-radius:16px;padding:16px 20px;margin:18px 0}
-nav{margin-top:40px;font-size:15px}nav a{margin-right:18px}
+/* Unreel's website: the app's tokens (Theme.swift). Warm paper in light, graphite in dark, one accent. */
+:root {
+  --bg: #F7F4EF;
+  --card: #FFFFFF;
+  --separator: #ECE6DC;
+  --primary: #1F1B16;
+  --secondary: #6B6359;
+  --accent: #5B3FF5;
+  --mark: #5B3FF5;
+  --on-accent: #FFFFFF;
+  --store: #1F1B16;
+  --on-store: #FFFFFF;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0E0E10;
+    --card: #1C1C1F;
+    --separator: #2C2C30;
+    --primary: #F5F5F7;
+    --secondary: #A1A1A6;
+    --accent: #8E7BFF;
+    --mark: #8E7BFF;
+    --on-accent: #FFFFFF;
+    --store: #F5F5F7;
+    --on-store: #0E0E10;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--primary);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.top, main, footer { max-width: 760px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+.top { padding-top: 16px; padding-bottom: 8px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--primary); font-weight: 600; font-size: 19px; text-decoration: none; min-height: 44px; }
+.brand img { border-radius: 9px; }
+main { padding-bottom: 48px; }
+
+h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.01em; margin: 24px 0 12px; }
+h2 { font-size: 22px; line-height: 1.25; margin: 48px 0 12px; }
+h3 { font-size: 17px; margin: 0; }
+p { margin: 0 0 12px; }
+.muted, .note { color: var(--secondary); font-size: 15px; }
+article h2 { font-size: 20px; margin-top: 32px; }
+article ul { padding-left: 22px; margin: 0 0 12px; }
+article li { margin-bottom: 8px; }
+
+.card { background: var(--card); border-radius: 16px; padding: 16px 24px; }
+
+.hero { padding: 24px 0 8px; }
+.hero h1 { font-size: 44px; margin-top: 32px; }
+.lead { font-size: 20px; color: var(--secondary); max-width: 34em; }
+.store {
+  display: inline-block; margin-top: 12px; padding: 12px 20px; border-radius: 12px;
+  background: var(--store); color: var(--on-store); font-weight: 600; font-size: 16px;
+}
+
+.shots { display: flex; gap: 16px; margin: 32px 0 0; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 24px; }
+.shots img {
+  flex: 0 0 auto; width: calc((100% - 32px) / 3); min-width: 200px; height: auto;
+  border-radius: 24px; scroll-snap-align: start; box-shadow: 0 8px 24px rgba(31, 27, 22, 0.12);
+}
+
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.steps li { display: flex; gap: 12px; align-items: flex-start; }
+.steps .n {
+  flex: 0 0 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--on-accent);
+  display: flex; align-items: center; justify-content: center; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.steps p, .features p { color: var(--secondary); font-size: 15px; margin: 2px 0 0; }
+
+.label {
+  display: flex; align-items: center; gap: 8px; font: 600 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--secondary); margin-bottom: 8px; padding: 0 8px;
+}
+.mark { width: 14px; height: 16px; color: var(--mark); flex: 0 0 auto; }
+.features { list-style: none; margin: 0 0 16px; }
+.features li { padding: 12px 0; }
+.features li + li { border-top: 1px solid var(--separator); }
+
+.contact { margin: 16px 0 8px; }
+.contact a { font-weight: 600; font-size: 19px; }
+
+footer { border-top: 1px solid var(--separator); padding-top: 24px; padding-bottom: 48px; color: var(--secondary); font-size: 14px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 12px; }
+footer nav a { display: inline-block; padding: 6px 0; }
+.languages a { color: var(--secondary); }
+.languages a[aria-current] { color: var(--primary); font-weight: 600; text-decoration: none; }
+footer p { margin: 4px 0; }
+
+@media (max-width: 520px) {
+  .hero h1 { font-size: 36px; margin-top: 16px; }
+  .lead { font-size: 18px; }
+  .card { padding: 12px 16px; }
+  .shots img { width: 62%; }
+}

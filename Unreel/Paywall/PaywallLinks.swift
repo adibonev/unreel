@@ -1,12 +1,9 @@
 import SwiftUI
 
 // The paywall's last row (a column when it doesn't fit): Restore Purchases, Terms of Use, Privacy Policy.
+// Terms of Use is Apple's standard EULA; the Privacy Policy is our website's, in the app's language
+// (SiteLinks).
 struct PaywallLinks: View {
-    // Apple's standard EULA.
-    static let termsOfUseURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
-    // Placeholder until Phase 7 publishes ours.
-    static let privacyPolicyURL = URL(string: "https://unreel-site-pied.vercel.app/privacy.html")!
-
     private var purchases: Purchases { Purchases.shared }
 
     var body: some View {
@@ -16,7 +13,7 @@ struct PaywallLinks: View {
             }
         }
         .disabled(purchases.isPurchasing || purchases.isRestoring)
-        Link("Terms of Use", destination: Self.termsOfUseURL)
-        Link("Privacy Policy", destination: Self.privacyPolicyURL)
+        Link("Terms of Use", destination: SiteLinks.termsOfUse)
+        Link("Privacy Policy", destination: SiteLinks.privacyPolicy)
     }
 }

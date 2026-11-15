@@ -3,7 +3,7 @@
 Copy each field as it is. Limits are Apple's; the counts are checked.
 Rule: "Instagram" never goes in the name, subtitle or keywords (Apple 2.3.7 / 5.2.1 and Meta's brand rules). It may appear in the description and promo text, used plainly, with the "not affiliated" line.
 
-URLs: Support https://unreel-site-pied.vercel.app/ · Privacy https://unreel-site-pied.vercel.app/privacy.html
+URLs: Support https://unreelapp.vercel.app/support · Privacy https://unreelapp.vercel.app/privacy
 Category: Primary **Productivity**, Secondary **Social Networking**.
 Privacy ("App Privacy"): **Data Not Collected**.
 Copyright: `2026 Adalbert Bonev`
@@ -61,7 +61,7 @@ PLANS
 Monthly or yearly with a 7-day free trial, or a one-time lifetime purchase. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Manage them in Settings under your Apple Account.
 
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privacy Policy: https://unreel-site-pied.vercel.app/privacy.html
+Privacy Policy: https://unreelapp.vercel.app/privacy
 
 Unreel is not affiliated with, endorsed by or sponsored by Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc.
 ```
@@ -121,7 +121,7 @@ Unreel ползва сайта на Instagram, затова разговори, 
 Месечен или годишен със 7 дни безплатно, или еднократна доживотна покупка. Абонаментът се подновява автоматично, освен ако не го откажеш поне 24 часа преди края на текущия период. Управляваш го от Настройки, в Apple акаунта си.
 
 Условия за ползване: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Поверителност: https://unreel-site-pied.vercel.app/privacy.html
+Поверителност: https://unreelapp.vercel.app/privacy
 
 Unreel не е свързан с Instagram или Meta и не е одобрен от тях. Instagram е търговска марка на Meta Platforms, Inc.
 ```
