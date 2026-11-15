@@ -325,7 +325,7 @@ struct PhoneFeedMock: View {
         }
     }
 
-    // Instagram's row of Reels in the feed: two clips side by side.
+    // Instagram's row of Reels in the feed: two different clips side by side (owner, 2026-11-15).
     private var reelsRow: some View {
         VStack(alignment: .leading, spacing: Theme.Space.xs) {
             Label {
@@ -335,7 +335,7 @@ struct PhoneFeedMock: View {
             }
             .font(.system(size: Scale.name, weight: .semibold))
             HStack(spacing: Theme.Space.xxs) {
-                ForEach(["reel-dance", "reel-dance-2"], id: \.self) { clip in
+                ForEach(["reel-drummer", "reel-dance"], id: \.self) { clip in
                     ClipView(name: clip)
                         .frame(width: Scale.reelTileWidth, height: Scale.reelTileHeight)
                         .clipShape(RoundedRectangle(cornerRadius: Scale.reelTileRadius, style: .continuous))
