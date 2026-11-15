@@ -66,8 +66,22 @@ struct PhoneFeedMock: View {
         static let switchDuration = 0.35
     }
 
-    // The whole picture with its frame, unscaled.
-    static let size = CGSize(width: Scale.width + Scale.bezel * 2, height: Theme.Size.picture + Scale.bezel * 2)
+    // The whole picture with its frame, unscaled: with the full screen, or with a screen of another height
+    // (the demo's is shorter on short phones, see FeedDemo).
+    static let size = frameSize(screenHeight: Theme.Size.picture)
+
+    static func frameSize(screenHeight: CGFloat) -> CGSize {
+        CGSize(width: Scale.width + Scale.bezel * 2, height: screenHeight + Scale.bezel * 2)
+    }
+
+    // The screen height that makes the whole picture this tall.
+    static func screenHeight(frameHeight: CGFloat) -> CGFloat {
+        frameHeight - Scale.bezel * 2
+    }
+
+    // The demo's shortest screen: the stories, the Reels row and the suggested post's name still show above
+    // the tab bar.
+    static let shortestDemoScreen: CGFloat = 330
 
     private static let stories = [
         Story(user: "maya.k", avatar: "FeedBeach"),
@@ -96,6 +110,7 @@ struct PhoneFeedMock: View {
     #endif
 
     let mode: Mode
+    var screenHeight = Theme.Size.picture
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var storyFrame = StoryFrame.top
     @State private var isStoryFeedShown = true
@@ -117,7 +132,7 @@ struct PhoneFeedMock: View {
             }
             .fixedSize(horizontal: false, vertical: true)
         }
-        .frame(width: Scale.width, height: Theme.Size.picture, alignment: .top)
+        .frame(width: Scale.width, height: screenHeight, alignment: .top)
         .clipped()
         .overlay(alignment: .bottom) {
             switch mode {

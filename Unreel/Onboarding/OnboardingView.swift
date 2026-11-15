@@ -181,7 +181,7 @@ struct OnboardingView: View {
                     AppHopVisual()
                         .accessibilityHidden(true)
                     VStack(spacing: Theme.Space.m) {
-                        Text("Log in to Instagram")
+                        Text("Log in to see your Feed")
                             .font(Theme.title)
                             .foregroundStyle(Theme.primary)
                             .accessibilityAddTraits(.isHeader)
@@ -435,23 +435,26 @@ struct OnboardingView: View {
             // Centered when it fits, scrolling when it doesn't (iPhone SE, large text).
             CenteredScroll {
                 VStack(spacing: isCompact ? Theme.Space.m : Theme.Space.l) {
-                    VStack(spacing: isCompact ? Theme.Space.xs : Theme.Space.m) {
-                        if let symbol {
-                            pageIcon(symbol, isCompact: isCompact)
-                        }
-                        if let title {
-                            Text(title)
-                                .font(Theme.title)
-                                .foregroundStyle(Theme.primary)
-                                .multilineTextAlignment(.center)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .accessibilityAddTraits(.isHeader)
-                        }
-                        if let text {
-                            Text(text)
-                                .foregroundStyle(Theme.secondary)
-                                .multilineTextAlignment(.center)
-                                .fixedSize(horizontal: false, vertical: true)
+                    // None of the three (the number, the demo): no empty header, so no gap above the content.
+                    if symbol != nil || title != nil || text != nil {
+                        VStack(spacing: isCompact ? Theme.Space.xs : Theme.Space.m) {
+                            if let symbol {
+                                pageIcon(symbol, isCompact: isCompact)
+                            }
+                            if let title {
+                                Text(title)
+                                    .font(Theme.title)
+                                    .foregroundStyle(Theme.primary)
+                                    .multilineTextAlignment(.center)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .accessibilityAddTraits(.isHeader)
+                            }
+                            if let text {
+                                Text(text)
+                                    .foregroundStyle(Theme.secondary)
+                                    .multilineTextAlignment(.center)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
                         }
                     }
                     content()

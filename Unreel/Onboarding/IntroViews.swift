@@ -74,9 +74,9 @@ struct IntroPage: View {
     }
 }
 
-// How it works: Instagram → Unreel, three numbered steps, how Unreel keeps you from slipping back, and the
-// line that Unreel isn't Instagram's. Onboarding's step after the demo, and the second page of "How Unreel
-// works".
+// How it works: Instagram → Unreel, three numbered steps, how Unreel keeps you from slipping back, what
+// Instagram's website doesn't have (moved from the demo, owner 2026-11-15) and the line that Unreel isn't
+// Instagram's. Onboarding's step after the demo, and the second page of "How Unreel works".
 struct HowItWorks: View {
     @ScaledMetric(relativeTo: .body) private var stepSize: CGFloat = Theme.Space.xl
     @ScaledMetric(relativeTo: .footnote) private var markHeight: CGFloat = Theme.Space.m
@@ -115,10 +115,14 @@ struct HowItWorks: View {
                 ])
                 .themeCard()
             }
-            Text("Unreel is not affiliated with Instagram or Meta.")
-                .font(.footnote)
-                .foregroundStyle(Theme.secondary)
-                .padding(.horizontal, Theme.Space.xs)
+            VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                Text("Calls, Live, Repost and music on posts aren't on Instagram's website, so Unreel doesn't have them either.")
+                Text("Unreel is not affiliated with Instagram or Meta.")
+            }
+            .font(.footnote)
+            .foregroundStyle(Theme.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, Theme.Space.xs)
         }
     }
 

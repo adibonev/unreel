@@ -249,7 +249,7 @@
       }
     },
     "Calls, Live, Repost and music on posts aren't on Instagram's website, so Unreel doesn't have them either." : {
-      "comment" : "Onboarding demo: footnote under the two lines. Live and Repost are Instagram feature names: use Instagram's names in this language.",
+      "comment" : "How it works (onboarding and How Unreel works): footnote above the disclaimer. Live and Repost are Instagram feature names: use Instagram's names in this language.",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Обажданията, Live, Repost и музиката към публикации ги няма в сайта на Instagram, затова ги няма и в Unreel." } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Anrufe, Live, Repost und Musik in Beiträgen gibt es auf der Instagram-Website nicht, also auch nicht in Unreel." } },
@@ -899,13 +899,23 @@
       }
     },
     "Log in to Instagram" : {
-      "comment" : "Onboarding, login step: the title, and the button that opens Instagram's login page.",
+      "comment" : "Onboarding, login step: the button that opens Instagram's login page.",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Влез в Instagram" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Bei Instagram anmelden" } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Inicia sesión en Instagram" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Connectez-vous à Instagram" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entre no Instagram" } }
+      }
+    },
+    "Log in to see your Feed" : {
+      "comment" : "Onboarding, login step: the title, over the button \"Log in to Instagram\". Feed is Instagram's name for it: use Instagram's name in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Влез, за да видиш своя Feed" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Melde dich an, um deinen Feed zu sehen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Inicia sesión para ver tu feed" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Connectez-vous pour voir votre fil" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entre para ver seu feed" } }
       }
     },
     "Lost hours to Reels again?" : {
