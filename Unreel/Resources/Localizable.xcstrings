@@ -406,6 +406,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível carregar os planos. Confira sua conexão com a internet e tente de novo." } }
       }
     },
+    "Current plan" : {
+      "comment" : "Paywall: under the subscription plan (Yearly or Monthly) that's running now.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Текущ план" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Aktueller Plan" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Plan actual" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Formule actuelle" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Plano atual" } }
+      }
+    },
     "Day %lld" : {
       "comment" : "End of onboarding, the protection row: the day of the streak (the day protection turns on is day 1).",
       "localizations" : {
@@ -2530,6 +2540,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Anual" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Annuel" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Anual" } }
+      }
+    },
+    "You already own this" : {
+      "comment" : "Paywall: under the Lifetime plan when the user already owns it (its button is off).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Вече го имаш" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Gehört dir bereits" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ya lo tienes" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous l’avez déjà" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você já tem este plano" } }
       }
     },
     "You can change it any time in the Unreel tab." : {
