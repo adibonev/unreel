@@ -105,7 +105,7 @@ jobs:
           VARIANTS=""
           if [ "$STORE" = "true" ]; then
             # The six screens of the App Store frames ("onb-end" lets its test run; it draws onb-end-pin-answered).
-            ONLY="onb-demo-unreel,onb-story,onboarding-pin,unreel-tab-on-7d,unreel-tab-home-feed,onb-end"
+            ONLY="onb-demo,onboarding-pin,store-,onb-end"
             LANGUAGES="bg,de,es,fr,pt-BR"
             VARIANTS="light"
             FULL="false"

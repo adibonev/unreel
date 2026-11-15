@@ -324,17 +324,26 @@ final class ScreenSnapshotTests: XCTestCase {
         }
     }
 
-    // The App Store's Home feed frame: the tab with protection on for 7 days, scrolled to the Home feed cards
-    // (UnreelView.scrollsToHomeFeedForSnapshots, put back after).
-    func testUnreelTabHomeFeed() async throws {
+    // The App Store's Unreel tab frames (owner, 2026-11-15): protection on for 7 days with that milestone's
+    // glow and modest counts hidden today (37 Reels, 12 suggested), and the tab starting at the Home feed
+    // label (UnreelView.startsAtHomeFeedForSnapshots). Everything is put back after.
+    func testStoreUnreelTab() async throws {
         let store = try appStore
+        let milestonesBefore = Milestones.shared.record
         defer {
-            UnreelView.scrollsToHomeFeedForSnapshots = false
+            UnreelView.startsAtHomeFeedForSnapshots = false
+            HiddenToday.shared.setForSnapshots(nil)
+            Milestones.shared.setForSnapshots(milestonesBefore)
             Protection.shared.setSnapshotState(status: nil, protectedSince: nil)
         }
-        Protection.shared.setSnapshotState(status: .on, protectedSince: Self.streakStart(days: 7))
-        UnreelView.scrollsToHomeFeedForSnapshots = true
-        try await snapshot("unreel-tab-home-feed") { UnreelView(store: store) }
+        let start = Self.streakStart(days: 7)
+        let today = LocalDay(.now, calendar: .current)
+        Protection.shared.setSnapshotState(status: .on, protectedSince: start)
+        Milestones.shared.setForSnapshots(MilestoneRule.recording(7, on: today, streakStart: start, record: nil))
+        HiddenToday.shared.setForSnapshots(HiddenDay(day: HiddenDay.key(for: .now, calendar: .current), reels: 37, suggested: 12))
+        try await snapshot("store-unreel-tab") { UnreelView(store: store) }
+        UnreelView.startsAtHomeFeedForSnapshots = true
+        try await snapshot("store-home-feed") { UnreelView(store: store) }
     }
 
     // A less strict change waiting its 48 hours without the PIN: about 47 hours left, and about 5 minutes.

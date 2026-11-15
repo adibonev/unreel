@@ -27,7 +27,7 @@ FRAMES = [
         "fr": "Vos amis, sans Reels",
         "pt-BR": "Seus amigos, sem Reels",
     }),
-    ("onb-story", {
+    (("onb-demo", "onb-demo-unreel"), {
         "en": "Reels vanish from your Feed",
         "bg": "Reels изчезват от твоя Feed",
         "de": "Reels verschwinden aus deinem Feed",
@@ -43,7 +43,7 @@ FRAMES = [
         "fr": "Un proche garde le code PIN",
         "pt-BR": "Um amigo guarda o PIN",
     }),
-    ("unreel-tab-on-7d", {
+    ("store-unreel-tab", {
         "en": "Count your days protected",
         "bg": "Дните ти със защита растат",
         "de": "Zähl deine geschützten Tage",
@@ -51,7 +51,7 @@ FRAMES = [
         "fr": "Comptez vos jours protégés",
         "pt-BR": "Conte seus dias protegidos",
     }),
-    ("unreel-tab-home-feed", {
+    ("store-home-feed", {
         "en": "Friends first, or newest first",
         "bg": "Първо приятелите или най-новото",
         "de": "Freunde zuerst oder Neueste zuerst",
@@ -78,11 +78,13 @@ PHONE_GAP = 88              # headline to phone
 BOTTOM = 96
 BEZEL = 10                  # the thin device outline
 SCREEN_RADIUS = 55 * 3      # the Pro Max display's corner radius at 3x
+PAIR_MARGIN = 40            # two phones: side margins
+PAIR_GAP = 40               # two phones: the gap between them
 
 
 def headline_font():
     # The system font (SF Pro) on the macOS runner, bold like Theme.title; Helvetica if it's missing.
-    for path in ["/System/Library/Fonts/SFNS.ttf", "/System/Library/Fonts/Helvetica.ttc", "C:/Windows/Fonts/segoeuib.ttf"]:
+    for path in ["/System/Library/Fonts/SFNS.ttf", "/System/Library/Fonts/Helvetica.ttc"]:
         try:
             font = ImageFont.truetype(path, HEADLINE_SIZE)
         except OSError:
@@ -107,20 +109,18 @@ def headline_font():
 
 
 def wrap(draw, text, font, width):
-    """One line if it fits, else two balanced lines (no word left alone on the second)."""
+    """One line if it fits, else two lines: after a comma when both fit, else the most balanced split."""
     if draw.textlength(text, font=font) <= width:
         return [text]
     words = text.split()
-    best = None
-    for i in range(1, len(words)):
-        a, b = " ".join(words[:i]), " ".join(words[i:])
-        widest = max(draw.textlength(a, font=font), draw.textlength(b, font=font))
-        if best is None or widest < best[0]:
-            best = (widest, [a, b])
-    return best[1]
+    splits = [(" ".join(words[:i]), " ".join(words[i:])) for i in range(1, len(words))]
+    for a, b in splits:
+        if a.endswith(",") and max(draw.textlength(a, font=font), draw.textlength(b, font=font)) <= width:
+            return [a, b]
+    return list(min(splits, key=lambda ab: max(draw.textlength(ab[0], font=font), draw.textlength(ab[1], font=font))))
 
 
-def compose(screen_path: Path, headline: str, font) -> Image.Image:
+def compose(screen_paths, headline: str, font) -> Image.Image:
     canvas = Image.new("RGB", (WIDTH, HEIGHT), PAPER)
     draw = ImageDraw.Draw(canvas)
     lines = wrap(draw, headline, font, WIDTH - 2 * MARGIN)
@@ -135,14 +135,31 @@ def compose(screen_path: Path, headline: str, font) -> Image.Image:
         y += HEADLINE_SIZE + LINE_GAP
     top = HEADLINE_TOP + block + PHONE_GAP
 
-    screen = Image.open(screen_path).convert("RGB")
-    # The phone takes the rest of the height; the outline sits around the screen.
     phone_h = HEIGHT - top - BOTTOM
-    scale = (phone_h - 2 * BEZEL) / screen.height
+    if len(screen_paths) == 1:
+        # One phone takes the rest of the height.
+        phone(canvas, draw, screen_paths[0], phone_h, WIDTH // 2, top)
+    else:
+        # Two phones side by side, each as wide as fits with the side margins and a gap, centered vertically
+        # in the same space.
+        width = (WIDTH - 2 * PAIR_MARGIN - PAIR_GAP) // 2
+        sample = Image.open(screen_paths[0])
+        height = round(width * sample.height / sample.width)
+        y = top + (phone_h - height) // 2
+        for i, path in enumerate(screen_paths):
+            centre = PAIR_MARGIN + width // 2 + i * (width + PAIR_GAP)
+            phone(canvas, draw, path, height, centre, y)
+    return canvas
+
+
+def phone(canvas, draw, screen_path: Path, height, centre_x, top):
+    """The screen, scaled to `height` with its outline, centered on centre_x."""
+    screen = Image.open(screen_path).convert("RGB")
+    scale = (height - 2 * BEZEL) / screen.height
     sw, sh = round(screen.width * scale), round(screen.height * scale)
     screen = screen.resize((sw, sh), Image.LANCZOS)
     radius = round(SCREEN_RADIUS * scale)
-    x = (WIDTH - sw) // 2
+    x = centre_x - sw // 2
 
     # The outline: a rounded rectangle BEZEL wider than the screen, then the screen clipped to its corners.
     draw.rounded_rectangle([x - BEZEL, top, x + sw + BEZEL - 1, top + sh + 2 * BEZEL - 1],
@@ -150,7 +167,6 @@ def compose(screen_path: Path, headline: str, font) -> Image.Image:
     mask = Image.new("L", (sw, sh), 0)
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, sw - 1, sh - 1], radius=radius, fill=255)
     canvas.paste(screen, (x, top + BEZEL), mask)
-    return canvas
 
 
 def main():
@@ -159,12 +175,14 @@ def main():
     missing = []
     for lang in LANGS:
         (out / lang).mkdir(parents=True, exist_ok=True)
-        for number, (name, headlines) in enumerate(FRAMES, 1):
-            source = raw / f"{name}__{lang}-light.png"
-            if not source.exists():
-                missing.append(source.name)
+        for number, (names, headlines) in enumerate(FRAMES, 1):
+            names = names if isinstance(names, tuple) else (names,)
+            sources = [raw / f"{name}__{lang}-light.png" for name in names]
+            absent = [s.name for s in sources if not s.exists()]
+            if absent:
+                missing += absent
                 continue
-            image = compose(source, headlines[lang], font)
+            image = compose(sources, headlines[lang], font)
             assert image.size == (WIDTH, HEIGHT)
             image.save(out / lang / f"{number:02d}.png", optimize=True)
     print(f"store screenshots: {len(LANGS) * len(FRAMES) - len(missing)} written")
