@@ -8,6 +8,9 @@ name: Screenshots
 # text size; "bg" adds Bulgarian to a cheap run; "only" draws just the screens whose names contain it (or
 # any comma-separated part), e.g.
 #   gh workflow run screenshots.yml --ref design/<branch> -f full=true -f only=unreel-tab,paywall
+# "store" makes the App Store screenshots (owner, 2026-11-15): the Pro Max only, light only, all six
+# languages, just the six screens they use, composed by .github/scripts/store_screenshots.py into
+# store/<lang>/01.png ... 06.png (1320 x 2868) on the screenshots branch.
 on:
   workflow_dispatch:
     inputs:
@@ -27,6 +30,10 @@ on:
         description: "Also these languages, comma-separated (de,es,fr,pt-BR), e.g. for a text pass (D6)"
         type: string
         default: ""
+      store:
+        description: "App Store screenshots: Pro Max, light, six languages, composed into store/<lang>/01..06.png"
+        type: boolean
+        default: false
   push:
     branches: ["design/**"]
     paths:
@@ -39,12 +46,12 @@ jobs:
   shots:
     runs-on: macos-15
     # Six languages at three text sizes take far longer than English and Bulgarian.
-    timeout-minutes: ${{ inputs.languages != '' && 150 || 40 }}
+    timeout-minutes: ${{ (inputs.languages != '' || inputs.store) && 150 || 40 }}
     strategy:
       fail-fast: false
       matrix:
         # Pushes have no inputs, so they get the cheap run too.
-        phone: ${{ fromJSON(inputs.full && '["iPhone SE", "Pro Max"]' || '["iPhone SE"]') }}
+        phone: ${{ fromJSON(inputs.store && '["Pro Max"]' || (inputs.full && '["iPhone SE", "Pro Max"]' || '["iPhone SE"]')) }}
     steps:
       - uses: actions/checkout@v4
 
@@ -92,8 +99,17 @@ jobs:
           BG: ${{ inputs.bg && 'true' || 'false' }}
           ONLY: ${{ inputs.only }}
           LANGUAGES: ${{ inputs.languages }}
+          STORE: ${{ inputs.store && 'true' || 'false' }}
         run: |
           set -o pipefail
+          VARIANTS=""
+          if [ "$STORE" = "true" ]; then
+            # The six screens of the App Store frames ("onb-end" lets its test run; it draws onb-end-pin-answered).
+            ONLY="onb-demo-unreel,onb-story,onboarding-pin,unreel-tab-on-7d,unreel-tab-home-feed,onb-end"
+            LANGUAGES="bg,de,es,fr,pt-BR"
+            VARIANTS="light"
+            FULL="false"
+          fi
           if [ "$FULL" = "true" ] || [ "$BG" = "true" ]; then PAIRS="en:US bg:BG"; else PAIRS="en:US"; fi
           for L in $(echo "$LANGUAGES" | tr ',' ' '); do
             case "$L" in
@@ -110,7 +126,7 @@ jobs:
             LANG_CODE=${PAIR%%:*}
             REGION=${PAIR##*:}
             TEST_RUNNER_SNAPSHOT_DIR="$PWD/shots/raw" TEST_RUNNER_SNAPSHOT_LANG="$LANG_CODE" \
-            TEST_RUNNER_SNAPSHOT_FULL="$FULL" TEST_RUNNER_SNAPSHOT_ONLY="$ONLY" \
+            TEST_RUNNER_SNAPSHOT_FULL="$FULL" TEST_RUNNER_SNAPSHOT_ONLY="$ONLY" TEST_RUNNER_SNAPSHOT_VARIANTS="$VARIANTS" \
             xcodebuild test-without-building \
               -project Unreel.xcodeproj -scheme Unreel \
               -destination "platform=iOS Simulator,id=$DEVICE" \
@@ -125,6 +141,18 @@ jobs:
         run: |
           python3 -m pip install --quiet --break-system-packages pillow
           python3 .github/scripts/contact_sheets.py shots/raw shots/sheets
+
+      - name: App Store screenshots
+        if: ${{ inputs.store }}
+        run: python3 .github/scripts/store_screenshots.py shots/raw store
+
+      - name: Upload App Store screenshots
+        if: ${{ inputs.store }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: store
+          path: store
+          retention-days: 14
 
       - name: Upload
         uses: actions/upload-artifact@v4

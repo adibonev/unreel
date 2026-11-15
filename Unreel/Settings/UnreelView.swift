@@ -36,6 +36,12 @@ struct UnreelView: View {
     private var redirect: Redirect { Redirect.shared }
     private var hiddenToday: HiddenToday { HiddenToday.shared }
 
+    #if DEBUG
+    // Screenshot tests only (the App Store's Home feed frame): the tab opens scrolled to the Home feed
+    // cards. Debug builds only, so TestFlight and the App Store never get it.
+    static var scrollsToHomeFeedForSnapshots = false
+    #endif
+
     // After "Stop protection": also over Instagram when the 48 hours end while Unreel is closed. Set up
     // without the Instagram app, there's no automation to delete.
     @MainActor static var stoppedText: Text {
@@ -61,6 +67,7 @@ struct UnreelView: View {
 
     private var content: some View {
         ScrollView {
+            ScrollViewReader { proxy in
             VStack(alignment: .leading, spacing: Theme.Space.l) {
                 hero
                 if protection.status == .stopped {
@@ -72,6 +79,7 @@ struct UnreelView: View {
                     PostWindowCard()
                 }
                 homeFeedSection
+                    .id(Self.homeFeedID)
                 if !pending.all.isEmpty {
                     waitingSection
                 }
@@ -88,6 +96,14 @@ struct UnreelView: View {
             .padding(.top, Theme.Space.xs)
             // Room for the floating tab bar.
             .padding(.bottom, Theme.Space.xxl * 2)
+            .onAppear {
+                #if DEBUG
+                if Self.scrollsToHomeFeedForSnapshots {
+                    proxy.scrollTo(Self.homeFeedID, anchor: .top)
+                }
+                #endif
+            }
+            }
         }
         .background(Theme.background.ignoresSafeArea())
         .tint(Theme.accent)
@@ -123,6 +139,8 @@ struct UnreelView: View {
             }
         }
     }
+
+    private static let homeFeedID = "homeFeed"
 
     // MARK: Hero
 

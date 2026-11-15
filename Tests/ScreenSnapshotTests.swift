@@ -23,7 +23,7 @@ import XCTest
 // OnboardingView.isLoggedInForSnapshots, HowUnreelWorksView(screen:) and ClipView.isStillForSnapshots (the
 // feed clips as one still frame, so every picture shows the same frame); the PIN lock, the ended trial and
 // the active plan go through the app's own rules (PINLock, a local StoreKit session). Each test puts back
-// what it changed.
+// what it changed. SNAPSHOT_VARIANTS (e.g. "light") keeps only those variants: the App Store run is light only.
 @MainActor
 final class ScreenSnapshotTests: XCTestCase {
     private struct Variant {
@@ -48,10 +48,13 @@ final class ScreenSnapshotTests: XCTestCase {
     private var language = "en"
     private var isFull = false
     private var only = ""
+    private var variantNames = ""
 
     // The cheap default: light and dark; the full run adds the largest text size.
     private var variants: [Variant] {
-        isFull ? Self.allVariants : Array(Self.allVariants.prefix(2))
+        let all = isFull ? Self.allVariants : Array(Self.allVariants.prefix(2))
+        let wanted = variantNames.split(separator: ",").map(String.init)
+        return wanted.isEmpty ? all : all.filter { wanted.contains($0.name) }
     }
 
     override func setUpWithError() throws {
@@ -62,6 +65,7 @@ final class ScreenSnapshotTests: XCTestCase {
         language = ProcessInfo.processInfo.environment["SNAPSHOT_LANG"] ?? "en"
         isFull = ProcessInfo.processInfo.environment["SNAPSHOT_FULL"] == "true"
         only = ProcessInfo.processInfo.environment["SNAPSHOT_ONLY"] ?? ""
+        variantNames = ProcessInfo.processInfo.environment["SNAPSHOT_VARIANTS"] ?? ""
         try FileManager.default.createDirectory(at: outputDirectory, withIntermediateDirectories: true)
         ClipView.isStillForSnapshots = true
         Redirect.isInstagramInstalledForSnapshots = true
@@ -318,6 +322,19 @@ final class ScreenSnapshotTests: XCTestCase {
                     }
             }
         }
+    }
+
+    // The App Store's Home feed frame: the tab with protection on for 7 days, scrolled to the Home feed cards
+    // (UnreelView.scrollsToHomeFeedForSnapshots, put back after).
+    func testUnreelTabHomeFeed() async throws {
+        let store = try appStore
+        defer {
+            UnreelView.scrollsToHomeFeedForSnapshots = false
+            Protection.shared.setSnapshotState(status: nil, protectedSince: nil)
+        }
+        Protection.shared.setSnapshotState(status: .on, protectedSince: Self.streakStart(days: 7))
+        UnreelView.scrollsToHomeFeedForSnapshots = true
+        try await snapshot("unreel-tab-home-feed") { UnreelView(store: store) }
     }
 
     // A less strict change waiting its 48 hours without the PIN: about 47 hours left, and about 5 minutes.
