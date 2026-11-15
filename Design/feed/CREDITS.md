@@ -25,3 +25,4 @@ The photos and clips in onboarding's feed mocks: the story page, the demo, and "
 |---|---|
 | reel-drummer.mp4 | owner-supplied, used with the people's consent (consent on file with the owner) |
 | reel-dance.mp4 | owner-supplied, used with the people's consent (consent on file with the owner) |
+| reel-dance-2.mp4 | owner-supplied, used with the people's consent (consent on file with the owner); another moment of the same dance |
