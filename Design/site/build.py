@@ -59,7 +59,7 @@ def text(key, lang):
 def path(lang, page):
     prefix = '' if lang == 'en' else f'/{lang}'
     if page == 'index':
-        return prefix + '/' if prefix else '/'
+        return prefix or '/'  # /bg, not /bg/: trailingSlash is false in vercel.json
     return f'{prefix}/{page}'
 
 

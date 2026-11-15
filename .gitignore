@@ -16,3 +16,4 @@ DerivedData/
 
 # Vercel CLI link (site/)
 .vercel
+.env.local
