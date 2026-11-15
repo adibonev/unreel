@@ -1,0 +1,92 @@
+name: App Store metadata
+
+# Uploads version 1.0's App Store texts and screenshots with fastlane deliver through the App Store
+# Connect API (owner, 2026-11-15). Never uploads a binary and never submits for review. By hand only:
+#   gh workflow run appstore.yml                 # dry run: checks the key, shows what would change
+#   gh workflow run appstore.yml -f upload=true  # checks, then uploads (only after the owner's OK)
+# The texts come from docs/APPSTORE.md and the screenshots from Design/store/ (.github/scripts/
+# appstore_metadata.py); Bulgarian is skipped. The review contact's phone and the demo Instagram account
+# come from the optional secrets ASC_REVIEW_PHONE, ASC_REVIEW_DEMO_USER, ASC_REVIEW_DEMO_PASSWORD.
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: "Upload the metadata and screenshots (otherwise a dry run: what would change)"
+        type: boolean
+        default: false
+concurrency:
+  group: appstore-metadata
+  cancel-in-progress: false
+
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_PATH: ${{ github.workspace }}/../AuthKey.p8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write App Store Connect API key
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        # As in testflight.yml: phone copy/paste often turns the PEM newlines into spaces.
+        run: |
+          BODY=$(printf '%s' "$ASC_KEY_P8" \
+            | sed -e 's/-----BEGIN PRIVATE KEY-----//' -e 's/-----END PRIVATE KEY-----//' \
+            | tr -d ' \t\r\n')
+          {
+            echo "-----BEGIN PRIVATE KEY-----"
+            printf '%s\n' "$BODY" | fold -w 64
+            echo "-----END PRIVATE KEY-----"
+          } > "$ASC_KEY_PATH"
+          openssl pkey -in "$ASC_KEY_PATH" -noout && echo "Key parses OK"
+
+      - name: Check the key can edit App Store metadata
+        run: |
+          python3 -m pip install --quiet pyjwt cryptography
+          python3 .github/scripts/appstore_access_check.py
+
+      - name: Metadata and screenshots from docs/APPSTORE.md and Design/store
+        env:
+          REVIEW_PHONE: ${{ secrets.ASC_REVIEW_PHONE }}
+          DEMO_USER: ${{ secrets.ASC_REVIEW_DEMO_USER }}
+          DEMO_PASSWORD: ${{ secrets.ASC_REVIEW_DEMO_PASSWORD }}
+        run: |
+          python3 .github/scripts/appstore_metadata.py . "$RUNNER_TEMP/deliver"
+          R="$RUNNER_TEMP/deliver/metadata/review_information"
+          [ -n "$REVIEW_PHONE" ] && printf '%s' "$REVIEW_PHONE" > "$R/phone_number.txt"
+          [ -n "$DEMO_USER" ] && printf '%s' "$DEMO_USER" > "$R/demo_user.txt"
+          [ -n "$DEMO_PASSWORD" ] && printf '%s' "$DEMO_PASSWORD" > "$R/demo_password.txt"
+          ls "$R"
+
+      - name: Dry run (what the upload would change; nothing is written)
+        if: ${{ !inputs.upload }}
+        run: python3 .github/scripts/appstore_dry_run.py "$RUNNER_TEMP/deliver"
+
+      - uses: ruby/setup-ruby@v1
+        if: ${{ inputs.upload }}
+        with:
+          ruby-version: "3.3"
+
+      - name: Upload with fastlane deliver (no binary, no review submission)
+        if: ${{ inputs.upload }}
+        run: |
+          gem install fastlane --no-document --quiet
+          python3 -c 'import json, os, pathlib; print(json.dumps({"key_id": os.environ["ASC_KEY_ID"], "issuer_id": os.environ["ASC_ISSUER_ID"], "key": pathlib.Path(os.environ["ASC_KEY_PATH"]).read_text(), "in_house": False}))' > "$RUNNER_TEMP/asc_key.json"
+          fastlane deliver \
+            --api_key_path "$RUNNER_TEMP/asc_key.json" \
+            --app_identifier com.adi.unreel \
+            --platform ios \
+            --app_version 1.0 \
+            --metadata_path "$RUNNER_TEMP/deliver/metadata" \
+            --screenshots_path "$RUNNER_TEMP/deliver/screenshots" \
+            --overwrite_screenshots true \
+            --skip_binary_upload true \
+            --submit_for_review false \
+            --automatic_release false \
+            --run_precheck_before_submit false \
+            --force true
+          rm -f "$RUNNER_TEMP/asc_key.json"
