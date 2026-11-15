@@ -1,25 +1,19 @@
 import FamilyControls
 import SwiftUI
 
-// Phase 6b: over the browser until onboarding is done. The login step is a card at the bottom, so
-// Instagram's own login (and then the feed without Reels) stays usable above it; every other step is
-// a full page. Continue is enabled once the step is done: logged in, Screen Time set up, the automation
-// proven by opening Instagram, a PIN set or skipped; the paywall finishes setup once a plan is active.
+// Phase 6b: over the browser until onboarding is done. Every step is a full page; the login step shows
+// the browser's own login page full screen when asked (D4 flow, owner 2026-11-14). Continue is enabled
+// once the step is done: logged in, Screen Time set up, the automation proven by opening Instagram, a PIN
+// set or skipped; the paywall finishes setup once a plan is active.
 // D4.1 (owner, 2026-11-14): in the design system (Theme, direction B2 "Warm paper"), like the Unreel tab
 // and the paywall: the accent tile where the gradient was, one primary button at the bottom over a fade.
 struct OnboardingView: View {
     var store: BrowserStore
-    // The login card's height from the bottom of the safe area (0 on other steps): ContentView ends the
-    // web view above it.
-    @Binding var loginCardHeight: CGFloat
-    @State private var loginCardContentHeight: CGFloat = 0
-    // While Instagram's login form has the keyboard up, the card steps aside (build 91: it rode up with
-    // the keyboard and the web view above it had no room left for the fields).
-    @State private var isKeyboardShown = false
+    // The login step's "Log in to Instagram" shows the web view under this view (see login).
+    @State private var isLoginPageShown = false
     @State private var selection = Protection.shared.selection
     @State private var isPickerPresented = false
     @State private var isChoosingPIN = false
-    @State private var introScreen = IntroScreen.story
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .largeTitle) private var pageIconSize: CGFloat = Theme.Size.pageIcon
@@ -38,6 +32,8 @@ struct OnboardingView: View {
             case .welcome: welcome
             case .time: time
             case .number: number
+            case .demo: demo
+            case .howItWorks: howItWorks
             case .login: login
             case .screenTime: screenTime
             case .whenYouOpen: whenYouOpen
@@ -49,6 +45,7 @@ struct OnboardingView: View {
         }
         .tint(Theme.accent)
         .animation(reduceMotion ? nil : .smooth, value: onboarding.step)
+        .animation(reduceMotion ? nil : .smooth, value: isLoginPageShown)
         .familyActivityPicker(isPresented: $isPickerPresented, selection: $selection)
         .onChange(of: selection) { _, newSelection in
             if newSelection != protection.selection {
@@ -64,47 +61,28 @@ struct OnboardingView: View {
                 onboarding.next()
             }
         }
-        // A light tap on Continue (a new step or intro screen).
+        // A light tap on Continue (a new step).
         .sensoryFeedback(.impact(weight: .light), trigger: onboarding.step)
-        .sensoryFeedback(.impact(weight: .light), trigger: introScreen)
+        // Logged in on Instagram's page: back to the login step's page, which says so.
+        .onChange(of: isLoggedIn) { _, isLoggedIn in
+            if isLoggedIn {
+                isLoginPageShown = false
+            }
+        }
     }
 
     // MARK: Steps
 
-    // What the customer gets, in four swipeable screens; "Get started" on the last. The pager gets
-    // the width it's offered: a page-style TabView sizes itself from its pages' ideal widths, and
-    // unwrapped titles made the first screen wider than the phone (build 81).
+    // The story, then "Get started" (D4 flow: the demo and how it works are steps of their own).
     private var welcome: some View {
         VStack(spacing: Theme.Space.s) {
-            GeometryReader { proxy in
-                TabView(selection: $introScreen) {
-                    ForEach(IntroScreen.allCases) { screen in
-                        IntroPage(screen: screen)
-                            .tag(screen)
-                    }
+            IntroPage(screen: .story)
+                // A long page fades out above the button instead of ending at a hard edge.
+                .overlay(alignment: .bottom) {
+                    EdgeFade()
                 }
-                .tabViewStyle(.page(indexDisplayMode: .never))
-                .frame(width: proxy.size.width, height: proxy.size.height)
-            }
-            // A long page fades out above the dots instead of ending at a hard edge.
-            .overlay(alignment: .bottom) {
-                EdgeFade()
-            }
-            PageDots(count: IntroScreen.allCases.count, current: introScreen.rawValue)
-            Button {
-                if let next = IntroScreen(rawValue: introScreen.rawValue + 1) {
-                    withAnimation(reduceMotion ? nil : .smooth) {
-                        introScreen = next
-                    }
-                } else {
-                    onboarding.next()
-                }
-            } label: {
-                if introScreen == .howItWorks {
-                    Text("Get started")
-                } else {
-                    Text("Continue")
-                }
+            Button("Get started") {
+                onboarding.next()
             }
             .buttonStyle(PrimaryButtonStyle())
             .padding(.horizontal, Theme.Space.l)
@@ -170,66 +148,92 @@ struct OnboardingView: View {
         }
     }
 
-    // Instagram's login above, this card below; the feed shows once logged in. The web view ends above
-    // the card (never under it: build 90 covered Instagram's cookie dialog), and the card scrolls when
-    // it would take more than half the screen (small phones, large text). While the keyboard is up the
-    // card is hidden and the web view gets the whole screen, handling the keyboard itself.
-    private var login: some View {
-        GeometryReader { proxy in
-            VStack {
-                Spacer()
-                if !isKeyboardShown {
-                    ScrollView {
-                        loginCardContent
-                            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { loginCardContentHeight = $0 }
-                    }
-                    .scrollBounceBehavior(.basedOnSize)
-                    .frame(height: min(loginCardContentHeight, proxy.size.height / 2))
-                    .background(Theme.card, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
-                    .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
-                    // The one shadow: the card floats over Instagram's page.
-                    .shadow(color: Theme.shadow.opacity(Theme.shadowOpacity), radius: Theme.Space.l, y: Theme.Space.xs)
-                    .padding(.horizontal, Theme.Space.s)
-                    .padding(.bottom, Theme.Space.xs)
-                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { loginCardHeight = $0 }
-                    .onDisappear {
-                        loginCardHeight = 0
-                    }
-                }
-            }
-        }
-        .ignoresSafeArea(.keyboard)
-        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
-            isKeyboardShown = true
-        }
-        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
-            isKeyboardShown = false
-        }
-        .onDisappear {
-            loginCardHeight = 0
-            isKeyboardShown = false
+    // D4 flow: Instagram's feed and the feed with Unreel, one switch apart (FeedDemo).
+    private var demo: some View {
+        page(symbol: nil, title: nil, canContinue: true) {
+            // What's left of the scroll area under its padding and above the fade.
+            FeedDemo(availableHeight: pageHeight - Theme.Space.m * 2 - Theme.fadeHeight)
         }
     }
 
-    private var loginCardContent: some View {
-        VStack(spacing: Theme.Space.m) {
-            progress
-            pageIcon("person.crop.circle.badge.checkmark")
-            Text("Log in to Instagram")
-                .font(Theme.title)
-                .foregroundStyle(Theme.primary)
-                .accessibilityAddTraits(.isHeader)
-            if store.username == nil {
-                Text("Instagram runs inside Unreel. You log in once and stay logged in on this iPhone.")
-                    .foregroundStyle(Theme.secondary)
-            } else {
-                done("You're in. This is your feed, without Reels.")
-            }
-            continueButton(enabled: store.username != nil, title: "Continue")
+    private var howItWorks: some View {
+        page(symbol: nil, title: nil, canContinue: true) {
+            HowItWorks()
         }
-        .multilineTextAlignment(.center)
-        .padding(Theme.Space.l)
-        .frame(maxWidth: .infinity)
+    }
+
+    // D4 flow (owner, 2026-11-14): a page first, Instagram → Unreel, with "Log in to Instagram". The button
+    // shows Instagram's login page full screen: the browser's one web view under this view, with only a
+    // close button of ours over it (nothing else of ours on Instagram's login pages). Once Instagram's
+    // session cookie is there (BrowserStore.isLoggedIn) the page comes back with "You're in" and Continue;
+    // closed without logging in, it comes back as it was. Our message after a failed login shows over
+    // Instagram's page (ContentView).
+    @ViewBuilder
+    private var login: some View {
+        if isLoginPageShown, !isLoggedIn {
+            closeLoginPageButton
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        } else {
+            // One button at a time, like Screen Time: "Log in to Instagram" until logged in, then Continue.
+            page(symbol: nil, title: nil, canContinue: isLoggedIn, showsContinue: isLoggedIn) {
+                VStack(spacing: Theme.Space.l) {
+                    // The text under it says what it shows.
+                    AppHopVisual()
+                        .accessibilityHidden(true)
+                    VStack(spacing: Theme.Space.m) {
+                        Text("Log in to see your Feed")
+                            .font(Theme.title)
+                            .foregroundStyle(Theme.primary)
+                            .accessibilityAddTraits(.isHeader)
+                        if isLoggedIn {
+                            done("You're in. This is your feed, without Reels.")
+                        } else {
+                            Text("Instagram runs inside Unreel. You log in once and stay logged in on this iPhone.")
+                                .foregroundStyle(Theme.secondary)
+                        }
+                    }
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    if !isLoggedIn {
+                        wideButton("Log in to Instagram", prominent: true) {
+                            isLoginPageShown = true
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity)
+            }
+        }
+    }
+
+    // Top left over Instagram's login page, with a full-size tap area; our message after a failed login
+    // goes with it.
+    private var closeLoginPageButton: some View {
+        Button {
+            isLoginPageShown = false
+            store.dismissLoginError()
+        } label: {
+            Image(systemName: "xmark")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(Theme.primary)
+                .frame(width: Theme.Space.xl, height: Theme.Space.xl)
+                .background(Theme.card, in: Circle())
+                .shadow(color: Theme.shadow.opacity(Theme.shadowOpacity), radius: Theme.Space.xs, y: Theme.Space.xxs)
+                .frame(width: Theme.Space.xxl, height: Theme.Space.xxl)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("Dismiss"))
+        .padding(.leading, Theme.Space.xs)
+    }
+
+    // Instagram's session cookie is in the store (sessionid).
+    private var isLoggedIn: Bool {
+        #if DEBUG
+        if let isLoggedIn = Self.isLoggedInForSnapshots {
+            return isLoggedIn
+        }
+        #endif
+        return store.isLoggedIn == true
     }
 
     private var screenTime: some View {
@@ -281,7 +285,7 @@ struct OnboardingView: View {
              canContinue: true) {
             VStack(alignment: .leading, spacing: Theme.Space.m) {
                 OpenSequenceVisual()
-                FeatureList(mark: .none, items: [
+                FeatureList(items: [
                     .init(symbol: "bell.fill", title: "Notifications",
                           detail: "They still come from Instagram. Tap one and it opens in Unreel."),
                     .init(symbol: "lock.fill", title: "Without the automation",
@@ -431,23 +435,26 @@ struct OnboardingView: View {
             // Centered when it fits, scrolling when it doesn't (iPhone SE, large text).
             CenteredScroll {
                 VStack(spacing: isCompact ? Theme.Space.m : Theme.Space.l) {
-                    VStack(spacing: isCompact ? Theme.Space.xs : Theme.Space.m) {
-                        if let symbol {
-                            pageIcon(symbol, isCompact: isCompact)
-                        }
-                        if let title {
-                            Text(title)
-                                .font(Theme.title)
-                                .foregroundStyle(Theme.primary)
-                                .multilineTextAlignment(.center)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .accessibilityAddTraits(.isHeader)
-                        }
-                        if let text {
-                            Text(text)
-                                .foregroundStyle(Theme.secondary)
-                                .multilineTextAlignment(.center)
-                                .fixedSize(horizontal: false, vertical: true)
+                    // None of the three (the number, the demo): no empty header, so no gap above the content.
+                    if symbol != nil || title != nil || text != nil {
+                        VStack(spacing: isCompact ? Theme.Space.xs : Theme.Space.m) {
+                            if let symbol {
+                                pageIcon(symbol, isCompact: isCompact)
+                            }
+                            if let title {
+                                Text(title)
+                                    .font(Theme.title)
+                                    .foregroundStyle(Theme.primary)
+                                    .multilineTextAlignment(.center)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .accessibilityAddTraits(.isHeader)
+                            }
+                            if let text {
+                                Text(text)
+                                    .foregroundStyle(Theme.secondary)
+                                    .multilineTextAlignment(.center)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
                         }
                     }
                     content()
@@ -544,11 +551,8 @@ struct OnboardingView: View {
 
 #if DEBUG
 extension OnboardingView {
-    // Screenshot tests only (Tests/ScreenSnapshotTests.swift); Debug builds only, so never in TestFlight.
-    // The welcome step's pager opens on the given page instead of the first.
-    init(store: BrowserStore, introScreen: IntroScreen) {
-        self.init(store: store, loginCardHeight: .constant(0))
-        _introScreen = State(initialValue: introScreen)
-    }
+    // Screenshot tests only (Tests/ScreenSnapshotTests.swift); Debug builds only, so never in TestFlight:
+    // the login step as logged in or not, whatever the simulator's cookies say (nil goes by the store).
+    static var isLoggedInForSnapshots: Bool?
 }
 #endif

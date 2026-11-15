@@ -1,13 +1,13 @@
 import SwiftUI
 
-// Phase 6b, reworked 2026-11-07 (owner): what the customer gets, before setup starts (four swipeable
-// screens: the story, what Unreel hides, what you keep, how it works), and again from the Unreel tab
-// ("How Unreel works": the last three). D4.1 (owner, 2026-11-14): in the design system (Theme), like the
-// Unreel tab: the title style, cards of rows with neutral symbols, section labels, no gradient.
+// Phase 6b, reworked 2026-11-07 (owner): what the customer gets. D4 flow (owner, 2026-11-14): the story
+// is the welcome step, the demo and how it works are onboarding steps after the question, and "How Unreel
+// works" in the Unreel tab shows the demo and how it works (the "What Unreel hides" and "What you keep"
+// pages are gone, the demo shows it). D4.1: in the design system (Theme), like the Unreel tab: the title
+// style, cards of rows with neutral symbols, section labels, no gradient.
 enum IntroScreen: Int, CaseIterable, Identifiable {
     case story
-    case hidden
-    case kept
+    case demo
     case howItWorks
 
     var id: Self { self }
@@ -18,10 +18,7 @@ enum IntroScreen: Int, CaseIterable, Identifiable {
 // looked cut).
 struct IntroPage: View {
     let screen: IntroScreen
-    @ScaledMetric(relativeTo: .body) private var stepSize: CGFloat = Theme.Space.xl
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @ScaledMetric(relativeTo: .footnote) private var markHeight: CGFloat = Theme.Space.m
-    // The story page's height and its text's, to fit the phone above the text (see phoneScale).
+    // The page's height and the story text's, to fit the phone above the text (see phoneScale).
     @State private var pageHeight: CGFloat = 0
     @State private var storyTextHeight: CGFloat = 0
 
@@ -30,14 +27,14 @@ struct IntroPage: View {
             VStack(alignment: .leading, spacing: Theme.Space.l) {
                 switch screen {
                 case .story: story
-                case .hidden: hidden
-                case .kept: kept
-                case .howItWorks: howItWorks
+                // What's left of the page under its top padding and above the fade.
+                case .demo: FeedDemo(availableHeight: pageHeight - Theme.Space.m - Theme.fadeHeight)
+                case .howItWorks: HowItWorks()
                 }
             }
             .padding(.horizontal, Theme.Space.l)
             .padding(.top, Theme.Space.m)
-            // Room to scroll the last lines clear of the pager's fade (EdgeFade).
+            // Room to scroll the last lines clear of the fade above the button or the dots (EdgeFade).
             .padding(.bottom, Theme.fadeHeight)
             .entranceEffect()
         }
@@ -46,7 +43,7 @@ struct IntroPage: View {
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pageHeight = $0 }
     }
 
-    // On short screens (the iPhone SE) the phone shrinks so the headline and its lines fit above the dots
+    // On short screens (the iPhone SE) the phone shrinks so the headline and its lines fit above the button
     // without scrolling (owner, 2026-11-14); never below half its size, so at the largest text sizes the
     // page scrolls instead. Full size until both heights are measured.
     private var phoneScale: CGFloat {
@@ -55,10 +52,10 @@ struct IntroPage: View {
         return min(1, max(0.5, room / PhoneFeedMock.size.height))
     }
 
-    // Why Unreel exists, over the feed mock where a Reel gets removed.
+    // Why Unreel exists, over the feed mock where a Reel gets hidden.
     private var story: some View {
         VStack(spacing: Theme.Space.xl) {
-            PhoneFeedMock()
+            PhoneFeedMock(mode: .story)
                 .scaleEffect(phoneScale)
                 .frame(width: PhoneFeedMock.size.width * phoneScale, height: PhoneFeedMock.size.height * phoneScale)
             VStack(spacing: Theme.Space.s) {
@@ -75,53 +72,23 @@ struct IntroPage: View {
         }
         .frame(maxWidth: .infinity)
     }
+}
 
-    private var hidden: some View {
-        VStack(alignment: .leading, spacing: Theme.Space.m) {
-            title("What Unreel hides")
-            FeatureList(mark: .hidden, items: [
-                .init(symbol: "play.rectangle.fill", title: "Reels",
-                      detail: "The Reels tab and the Reels in your feed, on profiles and in search."),
-                .init(symbol: "square.grid.3x3.fill", title: "Explore",
-                      detail: "The grid that keeps loading videos from accounts you don't know."),
-                .init(symbol: "person.crop.circle.badge.plus", title: "Suggested posts",
-                      detail: "Posts from accounts you don't follow."),
-                .init(symbol: "bubble.left.fill", title: "Reels in messages",
-                      detail: "Reels friends send you stay closed until you allow them in the Unreel tab."),
-            ])
-            .themeCard()
-        }
-    }
+// How it works: Instagram → Unreel, three numbered steps, how Unreel keeps you from slipping back, what
+// Instagram's website doesn't have (moved from the demo, owner 2026-11-15) and the line that Unreel isn't
+// Instagram's. Onboarding's step after the demo, and the second page of "How Unreel works".
+struct HowItWorks: View {
+    @ScaledMetric(relativeTo: .body) private var stepSize: CGFloat = Theme.Space.xl
+    @ScaledMetric(relativeTo: .footnote) private var markHeight: CGFloat = Theme.Space.m
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    private var kept: some View {
-        VStack(alignment: .leading, spacing: Theme.Space.m) {
-            title("What you keep")
-            FeatureList(mark: .kept, items: [
-                .init(symbol: "house.fill", title: "Your feed",
-                      detail: "People you follow, friends first or newest first."),
-                .init(symbol: "circle.dashed", title: "Stories",
-                      detail: "Your friends' stories and your own."),
-                .init(symbol: "paperplane.fill", title: "Messages",
-                      detail: "Your chats, with the unread badge."),
-                .init(symbol: "plus.app.fill", title: "Posting",
-                      detail: "Share photos and stories."),
-                .init(symbol: "magnifyingglass", title: "Search and profiles",
-                      detail: "Look people up and open their profiles."),
-                .init(symbol: "bell.fill", title: "Notifications",
-                      detail: "Instagram keeps sending them."),
-            ])
-            .themeCard()
-            Text("Calls, Live, Repost and music on posts aren't on Instagram's website, so Unreel doesn't have them either.")
-                .font(.footnote)
-                .foregroundStyle(Theme.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.horizontal, Theme.Space.xs)
-        }
-    }
-
-    private var howItWorks: some View {
+    var body: some View {
         VStack(alignment: .leading, spacing: Theme.Space.l) {
-            title("How it works")
+            Text("How it works")
+                .font(Theme.title)
+                .foregroundStyle(Theme.primary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
             AppHopVisual()
             VStack(alignment: .leading, spacing: Theme.Space.m) {
                 step(1, "Tap Instagram", "On your Home Screen, as always.")
@@ -136,7 +103,7 @@ struct IntroPage: View {
                         .accessibilityAddTraits(.isHeader)
                 }
                 .padding(.horizontal, Theme.Space.xs)
-                FeatureList(mark: .none, items: [
+                FeatureList(items: [
                     .init(symbol: "lock.fill", title: "The Instagram app locks",
                           detail: "After a minute of use, Screen Time locks it until the automation is back."),
                     .init(symbol: "safari.fill", title: "instagram.com is blocked",
@@ -148,19 +115,15 @@ struct IntroPage: View {
                 ])
                 .themeCard()
             }
-            Text("Unreel is not affiliated with Instagram or Meta.")
-                .font(.footnote)
-                .foregroundStyle(Theme.secondary)
-                .padding(.horizontal, Theme.Space.xs)
-        }
-    }
-
-    private func title(_ text: LocalizedStringKey) -> some View {
-        Text(text)
-            .font(Theme.title)
-            .foregroundStyle(Theme.primary)
+            VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                Text("Calls, Live, Repost and music on posts aren't on Instagram's website, so Unreel doesn't have them either.")
+                Text("Unreel is not affiliated with Instagram or Meta.")
+            }
+            .font(.footnote)
+            .foregroundStyle(Theme.secondary)
             .fixedSize(horizontal: false, vertical: true)
-            .accessibilityAddTraits(.isHeader)
+            .padding(.horizontal, Theme.Space.xs)
+        }
     }
 
     // A numbered step: the number on an accent circle (where the gradient was); at accessibility sizes the
@@ -190,12 +153,12 @@ struct IntroPage: View {
     }
 }
 
-// The Unreel tab's "How Unreel works": the intro's pages 2–4 again.
+// The Unreel tab's "How Unreel works": the demo and how it works, as in onboarding.
 struct HowUnreelWorksView: View {
-    private static let screens: [IntroScreen] = [.hidden, .kept, .howItWorks]
+    private static let screens: [IntroScreen] = [.demo, .howItWorks]
 
     @Environment(\.dismiss) private var dismiss
-    @State private var screen = IntroScreen.hidden
+    @State private var screen = IntroScreen.demo
 
     var body: some View {
         NavigationStack {
@@ -229,3 +192,13 @@ struct HowUnreelWorksView: View {
         .tint(Theme.accent)
     }
 }
+
+#if DEBUG
+extension HowUnreelWorksView {
+    // Screenshot tests only (Tests/ScreenSnapshotTests.swift); Debug builds only, so never in TestFlight:
+    // the pager opens on the given page instead of the first.
+    init(screen: IntroScreen) {
+        _screen = State(initialValue: screen)
+    }
+}
+#endif

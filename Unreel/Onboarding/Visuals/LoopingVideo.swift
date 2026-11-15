@@ -2,9 +2,11 @@ import AVFoundation
 import SwiftUI
 import UIKit
 
-// A muted video playing in a loop, without controls (the automation setup video).
+// A muted video playing in a loop, without controls (the automation setup video, the feed mocks' clips,
+// which fill their frame).
 struct LoopingVideo: UIViewRepresentable {
     let url: URL
+    var gravity = AVLayerVideoGravity.resizeAspect
 
     final class PlayerView: UIView {
         override class var layerClass: AnyClass { AVPlayerLayer.self }
@@ -12,12 +14,12 @@ struct LoopingVideo: UIViewRepresentable {
         private let player = AVQueuePlayer()
         private var looper: AVPlayerLooper?
 
-        init(url: URL) {
+        init(url: URL, gravity: AVLayerVideoGravity) {
             super.init(frame: .zero)
             looper = AVPlayerLooper(player: player, templateItem: AVPlayerItem(url: url))
             player.isMuted = true
             (layer as? AVPlayerLayer)?.player = player
-            (layer as? AVPlayerLayer)?.videoGravity = .resizeAspect
+            (layer as? AVPlayerLayer)?.videoGravity = gravity
             player.play()
         }
 
@@ -28,7 +30,7 @@ struct LoopingVideo: UIViewRepresentable {
     }
 
     func makeUIView(context: Context) -> PlayerView {
-        PlayerView(url: url)
+        PlayerView(url: url, gravity: gravity)
     }
 
     func updateUIView(_ view: PlayerView, context: Context) {}
