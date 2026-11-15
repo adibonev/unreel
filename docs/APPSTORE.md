@@ -344,7 +344,7 @@ Unreel no está afiliada con Instagram ni con Meta. Instagram es una marca de Me
 ## French (France)
 
 
-**Name** (26/30) ✓: `Unreel : Bloqueur de Reels`
+**Name** (26/30) ✓: `Unreel : Bloqueur de Reels`
 
 **Subtitle** (27/30) ✓: `Stop au scroll, temps gagné`
 
