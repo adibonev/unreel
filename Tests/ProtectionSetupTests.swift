@@ -28,6 +28,14 @@ struct ProtectionSetupTests {
         #expect(!Protection.isSetUp(isApproved: true, apps: 0, categories: 0, websites: 1))
     }
 
+    // Set up without the Instagram app (owner, 2026-11-15): no app is right, and categories still aren't.
+    @Test func withoutApp() {
+        #expect(Protection.isSetUp(isApproved: true, apps: 0, categories: 0, websites: 0, withoutApp: true))
+        #expect(Protection.isSetUp(isApproved: true, apps: 1, categories: 0, websites: 0, withoutApp: true))
+        #expect(!Protection.isSetUp(isApproved: true, apps: 0, categories: 1, websites: 0, withoutApp: true))
+        #expect(!Protection.isSetUp(isApproved: false, apps: 0, categories: 0, websites: 0, withoutApp: true))
+    }
+
     @Test func screenTimeNotAllowed() {
         #expect(!Protection.isSetUp(isApproved: false, apps: 1, categories: 0, websites: 0))
     }

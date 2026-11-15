@@ -185,8 +185,26 @@ final class Redirect {
         waitTask = nil
     }
 
-    // Instagram's URL scheme is listed in LSApplicationQueriesSchemes, so this needs no launch.
+    // Instagram's URL scheme is listed in LSApplicationQueriesSchemes, so this needs no launch. Checked at
+    // launch and on every foreground (it may be installed or deleted meanwhile), and observable, so the
+    // screens that depend on it follow.
     var isInstagramInstalled: Bool {
+        #if DEBUG
+        if let installed = Self.isInstagramInstalledForSnapshots {
+            return installed
+        }
+        #endif
+        return isInstalledAtLastCheck
+    }
+
+    #if DEBUG
+    // Screenshot tests only (the simulator has no Instagram app).
+    static var isInstagramInstalledForSnapshots: Bool?
+    #endif
+
+    private var isInstalledAtLastCheck = Redirect.checkInstalled()
+
+    private static func checkInstalled() -> Bool {
         UIApplication.shared.canOpenURL(URL(string: "instagram://")!)
     }
 
@@ -222,6 +240,11 @@ final class Redirect {
     // Back from Instagram, by the automation or by hand. The action may not have run yet: up to 1 s
     // is left for it before the test ends without it.
     func appDidBecomeActive() {
+        let installed = Self.checkInstalled()
+        if installed != isInstalledAtLastCheck {
+            isInstalledAtLastCheck = installed
+            write("Instagram app: " + (installed ? "installed now" : "no longer installed"))
+        }
         if isWatching, let leftAt = watchLeftAt {
             watchLeftAt = nil
             write("proof: back in Unreel after \(Self.milliseconds(since: leftAt)) ms")

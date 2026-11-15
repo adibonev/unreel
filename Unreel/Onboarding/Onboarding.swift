@@ -80,6 +80,15 @@ final class Onboarding {
         if next == .number, dailyTime?.daysPerYear == nil {
             next = .demo
         }
+        // Without the Instagram app there's nothing to redirect (owner, 2026-11-15): Screen Time access
+        // alone sets protection up (the web filter), and the automation's steps are skipped.
+        if step == .screenTime, !Redirect.shared.isInstagramInstalled {
+            if Protection.shared.selection.applicationTokens.isEmpty {
+                Protection.shared.setUpWithoutApp()
+            }
+            HomeLog.write("onboarding: no Instagram app, skipping the automation")
+            next = .pin
+        }
         if step == .proof {
             Redirect.shared.stopWatching()
         }

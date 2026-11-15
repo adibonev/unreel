@@ -237,11 +237,17 @@ struct OnboardingView: View {
         return store.isLoggedIn == true
     }
 
+    // Without the Instagram app (owner, 2026-11-15) there's no app to pick: access alone is enough, and
+    // Screen Time keeps instagram.com closed in other browsers.
     private var screenTime: some View {
-        page(symbol: "hourglass", title: "Turn on protection",
-             text: "Unreel only uses it to notice when you open the real Instagram. Apple keeps the details private, and we never see them.",
+        let hasApp = redirect.isInstagramInstalled
+        return page(symbol: "hourglass", title: "Turn on protection",
+             text: hasApp
+                ? "Unreel only uses it to notice when you open the real Instagram. Apple keeps the details private, and we never see them."
+                : "Unreel only uses it to keep instagram.com closed in Safari and other browsers. Apple keeps the details private, and we never see them.",
              // One button at a time (owner, 2026-11-14): "Allow Screen Time access" until it's allowed, then Continue.
-             canContinue: protection.isSetUp, showsContinue: protection.authorization == .approved) {
+             canContinue: hasApp ? protection.isSetUp : protection.authorization == .approved,
+             showsContinue: protection.authorization == .approved) {
             VStack(spacing: Theme.Space.m) {
                 if protection.authorization == .approved {
                     done("Screen Time access is allowed.")
@@ -254,7 +260,12 @@ struct OnboardingView: View {
                     }
                     .disabled(protection.isRequestingAuthorization)
                 }
-                if protection.authorization == .approved {
+                if protection.authorization == .approved, !hasApp {
+                    Text("You don't have the Instagram app, so there's nothing to redirect. Unreel works on its own.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else if protection.authorization == .approved {
                     if protection.isSetUp {
                         done("The Instagram app is selected.")
                     } else {

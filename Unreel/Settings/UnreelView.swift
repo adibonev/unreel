@@ -21,6 +21,7 @@ struct UnreelView: View {
     @State private var withoutPIN: LessStrictChange?
     @State private var isHowItWorksShown = false
     @State private var isTestingAutomation = false
+    @State private var isSettingUpAutomation = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .largeTitle) private var streakSize: CGFloat = Theme.streakSize
@@ -35,9 +36,12 @@ struct UnreelView: View {
     private var redirect: Redirect { Redirect.shared }
     private var hiddenToday: HiddenToday { HiddenToday.shared }
 
-    // After "Stop protection": also over Instagram when the 48 hours end while Unreel is closed.
-    static var stoppedText: Text {
-        Text("Unreel still hides Reels. To open the real Instagram again, delete the Unreel automation. In Shortcuts, tap Automation, swipe left on it and tap Delete.")
+    // After "Stop protection": also over Instagram when the 48 hours end while Unreel is closed. Set up
+    // without the Instagram app, there's no automation to delete.
+    @MainActor static var stoppedText: Text {
+        Protection.shared.isWithoutApp
+            ? Text("Unreel still hides Reels.")
+            : Text("Unreel still hides Reels. To open the real Instagram again, delete the Unreel automation. In Shortcuts, tap Automation, swipe left on it and tap Delete.")
     }
 
     init(store: BrowserStore) {
@@ -63,7 +67,8 @@ struct UnreelView: View {
                     stoppedCard
                 }
                 // While Instagram is locked, the banner says how to get it back instead.
-                if PostMode.isAvailable, protection.status == .on, !protection.isShielded {
+                if PostMode.isAvailable, protection.status == .on, !protection.isShielded, !protection.isWithoutApp,
+                   redirect.isInstagramInstalled {
                     PostWindowCard()
                 }
                 homeFeedSection
@@ -91,6 +96,9 @@ struct UnreelView: View {
         }
         .sheet(isPresented: $isTestingAutomation) {
             AutomationTestView()
+        }
+        .sheet(isPresented: $isSettingUpAutomation) {
+            AutomationSetupView()
         }
         .sheet(item: $pinEntry) { entry in
             PINEntryView(purpose: entry.purpose)
@@ -514,9 +522,12 @@ struct UnreelView: View {
 
     // MARK: Setup
 
-    // A checkmark when Screen Time access and the selection are fine; details only when they aren't.
+    // A checkmark when Screen Time access and the selection are fine; details only when they aren't. Set up
+    // without the Instagram app (owner, 2026-11-15): that row says so, and there's no automation or lock.
     private var setupSection: some View {
-        section("Setup", footer: "Unreel uses Screen Time only to notice when the real Instagram is used.") {
+        section("Setup", footer: protection.isWithoutApp
+                ? "Unreel uses Screen Time only to keep instagram.com closed in other browsers."
+                : "Unreel uses Screen Time only to notice when the real Instagram is used.") {
             VStack(spacing: 0) {
                 if protection.authorization == .approved {
                     statusRow(symbol: "hourglass", Text("Screen Time"), okLabel: Text("Screen Time access is allowed."))
@@ -540,7 +551,9 @@ struct UnreelView: View {
                 }
                 if protection.authorization == .approved {
                     RowDivider()
-                    if protection.isSetUp {
+                    if protection.isWithoutApp {
+                        withoutAppRow
+                    } else if protection.isSetUp {
                         Button {
                             tap("Choose Instagram") {
                                 isPickerPresented = true
@@ -554,11 +567,13 @@ struct UnreelView: View {
                         selectionProblems
                     }
                 }
-                RowDivider()
-                automationRow
-                if protection.status == .on {
+                if !protection.isWithoutApp {
                     RowDivider()
-                    screenTimeLockRow
+                    automationRow
+                    if protection.status == .on {
+                        RowDivider()
+                        screenTimeLockRow
+                    }
                 }
             }
             .themeCard()
@@ -568,6 +583,39 @@ struct UnreelView: View {
     // The Instagram rows use a one-color SF Symbol like the other rows (owner, 2026-11-10: a stand-in, not
     // a recolored Instagram glyph; Meta's glyph stays only where onboarding shows the app).
     private static let instagramSymbol = "camera"
+
+    // Without the Instagram app: not installed, or installed since, with the way to set up the automation.
+    private var withoutAppRow: some View {
+        VStack(alignment: .leading, spacing: Theme.Space.s) {
+            ThemeRow(symbol: Self.instagramSymbol, title: Text("Instagram app"), isPadded: false) {
+                if !redirect.isInstagramInstalled {
+                    Text("Not installed")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.secondary)
+                }
+            }
+            if redirect.isInstagramInstalled {
+                Text("Instagram is installed now. Set up the automation so tapping it opens Unreel.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button {
+                    tap("Set up the automation") {
+                        isSettingUpAutomation = true
+                    }
+                } label: {
+                    Text("Set up the automation")
+                }
+                .buttonStyle(PrimaryButtonStyle())
+            } else {
+                Text("You don't have the Instagram app, so there's nothing to redirect. Unreel works on its own.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(Theme.Space.m)
+    }
 
     // Not working: the proof was skipped in onboarding, or the real Instagram was used with no run of
     // the action for 24 hours (build 86: on iOS 27.2 automations may not fire at all). The shield
