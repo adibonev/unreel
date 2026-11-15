@@ -155,29 +155,69 @@ final class ScreenSnapshotTests: XCTestCase {
         }
     }
 
-    // The paywall step once a plan is active ("Your plan is active", Finish setup): a lifetime purchase in
-    // the run's local StoreKit session, made before the step is shown and cleared after it's left, so
-    // onboarding's own "a plan became active" never fires (it would finish setup in the simulator).
-    func testOnboardingDone() async throws {
-        try skipUnlessWanted("onboarding-done")
+    // D4.4: the end of onboarding, the paywall step once a plan is active ("Here's what you chose", Open my
+    // Feed): a lifetime purchase in the run's local StoreKit session, made before the step is shown and
+    // cleared after it's left. Protection on since today (day 1) through Protection.setSnapshotState; without
+    // and with a PIN (through PINLock's own rules, removed again afterwards); without and with an answer to
+    // the time question (2 hours, through Onboarding's answer(_:)). Everything is put back.
+    func testOnboardingEnd() async throws {
+        try skipUnlessWanted("onb-end")
         let store = try appStore
         let session = try XCTUnwrap(Self.storeKitSession)
         let onboarding = Onboarding.shared
-        let before = onboarding.step
+        let pinLock = PINLock.shared
+        guard !pinLock.isSet else {
+            throw XCTSkip("A PIN is already set in this simulator; not touching it.")
+        }
+        let before = (step: onboarding.step, answer: onboarding.dailyTime)
         session.clearTransactions()
         try await session.buyProduct(identifier: ProductID.lifetime)
         try await waitForEntitlement(true)
-        onboarding.setStepForSnapshots(.paywall)
-        do {
-            try await snapshot("onboarding-done") { OnboardingView(store: store) }
-        } catch {
-            onboarding.setStepForSnapshots(before)
-            throw error
+        defer {
+            onboarding.setStepForSnapshots(before.step)
+            onboarding.answer(before.answer)
+            Protection.shared.setSnapshotState(status: nil, protectedSince: nil)
+            if pinLock.isSet {
+                pinLock.remove()
+            }
         }
-        onboarding.setStepForSnapshots(before)
+        Protection.shared.setSnapshotState(status: .on, protectedSince: Self.streakStart(days: 1))
+        onboarding.setStepForSnapshots(.paywall)
+        for hasPIN in [false, true] {
+            if hasPIN {
+                await pinLock.set("2580")
+            }
+            for answer in [nil, .twoHours] as [DailyTime?] {
+                onboarding.answer(answer)
+                let name = "onb-end" + (hasPIN ? "-pin" : "") + (answer == nil ? "" : "-answered")
+                try await snapshot(name, fullLength: true) { OnboardingView(store: store) }
+            }
+        }
         session.clearTransactions()
         try await waitForEntitlement(false)
         Purchases.shared.dismissEndedNotice()
+    }
+
+    // D4.4: the first run's tips. The simulator has no logged-in feed, so they're drawn over a stand-in for
+    // the browser: Instagram's background as the feed and the real tab bar, so the cut-outs land on the
+    // real tabs. Through CoachMarks.setForSnapshots, which saves nothing; put back after.
+    func testCoachMarks() async throws {
+        let coachMarks = CoachMarks.shared
+        let before = coachMarks.current
+        defer { coachMarks.setForSnapshots(before) }
+        for mark in CoachMarks.Mark.allCases {
+            coachMarks.setForSnapshots(mark)
+            try await snapshot("coach-\(mark)") {
+                ZStack(alignment: .bottom) {
+                    Color(uiColor: .instagramBackground)
+                        .ignoresSafeArea()
+                        .coachMarkTarget(.feed)
+                    InstagramTabBar(tabs: BrowserStore.Tab.allCases, selectedTab: .home, showsUnreel: false,
+                                    messagesBadge: .none, onSelectUnreel: {}) { _ in }
+                }
+                .coachMarks(isShown: true)
+            }
+        }
     }
 
     func testPaywall() async throws {

@@ -64,6 +64,16 @@
         "pt-BR" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Resta %lld hoje"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Restam %lld hoje"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Restam %lld hoje"}}}}}
       }
     },
+    "%lld of %lld" : {
+      "comment" : "First-run tips over the app: which tip this is, of how many (e.g. 1 of 3), next to Skip.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "%lld от %lld" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "%lld von %lld" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%lld de %lld" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "%lld sur %lld" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%lld de %lld" } }
+      }
+    },
     "**Run Immediately** is selected and **Notify When Run** is off." : {
       "comment" : "Redirect test: thing to check. Bold: the Shortcuts app's own labels (as in the setup steps).",
       "localizations" : {
@@ -166,6 +176,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Permitido" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Autorisé" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Permitido" } }
+      }
+    },
+    "Always hidden" : {
+      "comment" : "End of onboarding, the Reels row: Reels are always hidden (there's no setting for them).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Винаги скрити" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Immer ausgeblendet" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Siempre ocultos" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Toujours masqués" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sempre ocultos" } }
       }
     },
     "Automation" : {
@@ -366,6 +386,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não foi possível carregar os planos. Confira sua conexão com a internet e tente de novo." } }
       }
     },
+    "Day %lld" : {
+      "comment" : "End of onboarding, the protection row: the day of the streak (the day protection turns on is day 1).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Ден %lld" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Tag %lld" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Día %lld" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Jour %lld" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Dia %lld" } }
+      }
+    },
     "Days protected" : {
       "comment" : "Unreel tab: label under the streak number (days in a row with protection on; the day it was turned on is day 1).",
       "localizations" : {
@@ -427,7 +457,7 @@
       }
     },
     "Done" : {
-      "comment" : "Redirect screen: closes the screen.",
+      "comment" : "Closes a screen (the Redirect screen, How Unreel works), and ends the last first-run tip.",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Готово" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Fertig" } },
@@ -479,16 +509,6 @@
     "Filter debug" : {
       "comment" : "Debug tool title; removed before App Store submission.",
       "shouldTranslate" : false
-    },
-    "Finish setup" : {
-      "comment" : "Onboarding, last step: button that finishes setup and opens Instagram inside Unreel.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Завърши настройката" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Einrichtung abschließen" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Terminar la configuración" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Terminer la configuration" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Concluir configuração" } }
-      }
     },
     "Follow" : {
       "comment" : "Onboarding demo, a mock Instagram post: the Follow button next to a suggested account. Use Instagram's label in this language.",
@@ -592,6 +612,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "En %@" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Dans %@" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Em %@" } }
+      }
+    },
+    "Here's what you chose" : {
+      "comment" : "End of onboarding: the title over a read-only list of what the user set.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Ето какво избра" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Das hast du gewählt" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esto es lo que elegiste" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Voici ce que vous avez choisi" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Veja o que você escolheu" } }
       }
     },
     "Hidden" : {
@@ -982,6 +1012,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mais recentes primeiro" } }
       }
     },
+    "Next" : {
+      "comment" : "First-run tips over the app: goes to the next tip.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Напред" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Weiter" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Siguiente" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Suivant" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Próximo" } }
+      }
+    },
     "No PIN" : {
       "comment" : "Unreel tab, PIN card: no PIN is set (it's optional).",
       "localizations" : {
@@ -1061,6 +1101,26 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "OK" } }
       }
     },
+    "Off" : {
+      "comment" : "End of onboarding, the Stories and \"Reels sent in DMs\" rows: the setting is off (both are plural nouns).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Изключени" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Aus" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Desactivado" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Désactivé" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Desativado" } }
+      }
+    },
+    "On" : {
+      "comment" : "End of onboarding, the Stories and \"Reels sent in DMs\" rows: the setting is on (both are plural nouns).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Включени" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "An" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Activado" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Activé" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ativado" } }
+      }
+    },
     "On average, people spend 2 h 21 min a day across all social media (DataReportal / GWI, 2026)." : {
       "comment" : "Onboarding, the question step: small note under the answers. The figure is for all social media together (keep it that way, not Instagram), with its source (CLAUDE.md, owner 2026-11-10).",
       "localizations" : {
@@ -1129,6 +1189,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Abre Unreel en lugar de Instagram" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrir Unreel au lieu d’Instagram" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abra o Unreel em vez do Instagram" } }
+      }
+    },
+    "Open my Feed" : {
+      "comment" : "End of onboarding: the button that finishes setup and opens Instagram's feed inside Unreel. Feed is Instagram's name for it.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отвори моя Feed" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Meinen Feed öffnen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abrir mi feed" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrir mon fil" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abrir meu feed" } }
       }
     },
     "Open the **Shortcuts** app and tap **Automation** at the bottom." : {
@@ -1537,6 +1607,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Configure a automação" } }
       }
     },
+    "Set, held by someone else" : {
+      "comment" : "End of onboarding, the PIN row: a PIN is set, and someone the user trusts keeps it.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Зададен, пази го друг човек" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Festgelegt, jemand anderes kennt sie" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Configurado, lo guarda otra persona" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Défini, une autre personne le garde" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Definido, fica com outra pessoa" } }
+      }
+    },
     "Setup" : {
       "comment" : "Unreel tab: section header for Screen Time access and the Instagram selection.",
       "localizations" : {
@@ -1562,6 +1642,20 @@
     "Shield now" : {
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
+    },
+    "Show tips again" : {
+      "comment" : "Debug tool action; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
+    "Skip" : {
+      "comment" : "First-run tips over the app: ends all the tips.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Пропусни" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Überspringen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Omitir" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Passer" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pular" } }
+      }
     },
     "So you don't slip back" : {
       "comment" : "Intro, How it works: title of the highlighted card about how Unreel keeps the user off the real Instagram. Friendly, not stern.",
@@ -2351,6 +2445,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Anual" } }
       }
     },
+    "You can change it any time in the Unreel tab." : {
+      "comment" : "End of onboarding: a quiet line under the list of what the user set; \"it\" is the Home feed order (Friends first or Newest first), which can be changed in the Unreel tab.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Можеш да го смениш по всяко време в таба Unreel." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Du kannst ihn jederzeit im Unreel-Tab ändern." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Puedes cambiarlo cuando quieras en la pestaña Unreel." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous pouvez le changer à tout moment dans l’onglet Unreel." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você pode mudar quando quiser na aba Unreel." } }
+      }
+    },
     "You can skip this. Give your phone to someone you trust and let them pick a 4-digit PIN they keep. Then turning something back on or stopping protection needs that PIN, or waits 48 hours." : {
       "comment" : "Onboarding, PIN step: the 48-hour rule in plain words.",
       "localizations" : {
@@ -2401,6 +2505,38 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você toca no Instagram e o Unreel abre sozinho." } }
       }
     },
+    "You told us %lld hours or more a day." : {
+      "comment" : "End of onboarding, under the list: the user's own answer to the time question (4 hours or more a day in Instagram).",
+      "localizations" : {
+        "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Каза ни, че е %lld час или повече на ден."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Каза ни, че са %lld часа или повече на ден."}}}}},
+        "de" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Du hast %lld Stunde oder mehr am Tag angegeben."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Du hast %lld Stunden oder mehr am Tag angegeben."}}}}},
+        "en" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "You told us %lld hour or more a day."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "You told us %lld hours or more a day."}}}}},
+        "es" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Nos dijiste %lld hora o más al día."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Nos dijiste %lld horas o más al día."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Nos dijiste %lld horas o más al día."}}}}},
+        "fr" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Vous nous avez indiqué %lld heure ou plus par jour."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Vous nous avez indiqué %lld heures ou plus par jour."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Vous nous avez indiqué %lld heures ou plus par jour."}}}}},
+        "pt-BR" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Você nos disse %lld hora ou mais por dia."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Você nos disse %lld horas ou mais por dia."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Você nos disse %lld horas ou mais por dia."}}}}}
+      }
+    },
+    "You told us about %lld hours a day." : {
+      "comment" : "End of onboarding, under the list: the user's own answer to the time question (1, 2 or 3 hours a day in Instagram).",
+      "localizations" : {
+        "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Каза ни, че е около %lld час на ден."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Каза ни, че са около %lld часа на ден."}}}}},
+        "de" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Du hast etwa %lld Stunde am Tag angegeben."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Du hast etwa %lld Stunden am Tag angegeben."}}}}},
+        "en" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "You told us about %lld hour a day."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "You told us about %lld hours a day."}}}}},
+        "es" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Nos dijiste más o menos %lld hora al día."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Nos dijiste unas %lld horas al día."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Nos dijiste unas %lld horas al día."}}}}},
+        "fr" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Vous nous avez indiqué environ %lld heure par jour."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Vous nous avez indiqué environ %lld heures par jour."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Vous nous avez indiqué environ %lld heures par jour."}}}}},
+        "pt-BR" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Você nos disse mais ou menos %lld hora por dia."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Você nos disse umas %lld horas por dia."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Você nos disse umas %lld horas por dia."}}}}}
+      }
+    },
+    "You told us about 30 minutes a day." : {
+      "comment" : "End of onboarding, under the list: the user's own answer to the time question (half an hour a day in Instagram).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Каза ни, че са около 30 минути на ден." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Du hast etwa 30 Minuten am Tag angegeben." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Nos dijiste unos 30 minutos al día." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous nous avez indiqué environ 30 minutes par jour." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você nos disse uns 30 minutos por dia." } }
+      }
+    },
     "You'll lose your %lld-day streak." : {
       "comment" : "Alert on every open while stopping protection waits its 48 hours, and the Unreel tab's line under the streak then: %lld is the streak, days in a row with protection on, the first day included (at least 1).",
       "localizations" : {
@@ -2431,6 +2567,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sua automação abre o Unreel com **Abrir App**. Substitua pela ação **Abrir Unreel** do Unreel (ícone do Unreel)." } }
       }
     },
+    "Your chats, with the unread badge." : {
+      "comment" : "First-run tip pointing at the Messages tab; the badge is the count of unread messages on it.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Чатовете ти, с броя на непрочетените." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Deine Chats, mit dem Zähler für Ungelesenes." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tus chats, con el aviso de no leídos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vos discussions, avec le badge des non-lus." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Suas conversas, com o aviso de não lidas." } }
+      }
+    },
     "Your feed" : {
       "comment" : "Intro, page 3: row title, the Instagram home feed. Also the caption under a small feed picture in onboarding. Keep it short.",
       "localizations" : {
@@ -2449,6 +2595,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu feed, con publicaciones e historias de amigos y sin reels." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre fil, avec les publications et stories de vos amis, sans Reels." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu feed, com posts e stories dos amigos e sem Reels." } }
+      }
+    },
+    "Your feed, without Reels or suggested posts." : {
+      "comment" : "First-run tip over the Home feed. Reels is Instagram's name for them.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Твоят Feed, без Reels и предложени публикации." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dein Feed, ohne Reels und vorgeschlagene Beiträge." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu feed, sin reels ni publicaciones sugeridas." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre fil, sans Reels ni publications suggérées." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu feed, sem Reels nem posts sugeridos." } }
       }
     },
     "Your friends' posts and stories stay." : {
@@ -2481,14 +2637,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu plano terminou" } }
       }
     },
-    "Your plan is active" : {
-      "comment" : "Onboarding, last step: title when the user already has an active trial, subscription or lifetime purchase (e.g. restored after reinstalling).",
+    "Your settings live here. Change the feed order, Stories or the PIN, or stop protection." : {
+      "comment" : "First-run tip pointing at the Unreel tab in the tab bar. Stories is Instagram's feature name.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Планът ти е активен" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dein Abo ist aktiv" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu plan está activo" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre formule est active" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu plano está ativo" } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Тук са настройките ти. Оттук сменяш подредбата на Feed-а, Stories и ПИН-а или спираш защитата." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Hier sind deine Einstellungen. Ändere die Reihenfolge im Feed, Stories oder die PIN, oder beende den Schutz." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Aquí están tus ajustes. Cambia el orden del feed, las historias o el PIN, o detén la protección." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vos réglages sont ici. Changez l’ordre du fil, les stories ou le code PIN, ou arrêtez la protection." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seus ajustes ficam aqui. Mude a ordem do feed, os stories ou o PIN, ou pare a proteção." } }
       }
     },
     "Your story" : {

@@ -72,6 +72,8 @@ final class Onboarding {
             isDone = true
             Penalty.defaults?.set(true, forKey: Self.doneKey)
             HomeLog.write("onboarding: done")
+            // D4.4: the first run's tips over the real UI.
+            CoachMarks.shared.start()
             return
         }
         // "Not sure" has no number.

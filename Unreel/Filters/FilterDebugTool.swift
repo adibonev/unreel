@@ -127,6 +127,13 @@ enum FilterDebugTool {
             ) { _ in
                 Onboarding.shared.reset()
             })
+            // D4.4: the first run's tips again, over Home.
+            alert.addAction(UIAlertAction(
+                title: String(localized: "Show tips again", comment: "Debug tool action; removed before App Store submission."),
+                style: .default
+            ) { _ in
+                CoachMarks.shared.start()
+            })
             alert.addAction(UIAlertAction(
                 title: String(localized: "Switches", comment: "Debug tool action; removed before App Store submission."),
                 style: .default

@@ -4,7 +4,8 @@ import SwiftUI
 // Phase 6b: over the browser until onboarding is done. Every step is a full page; the login step shows
 // the browser's own login page full screen when asked (D4 flow, owner 2026-11-14). Continue is enabled
 // once the step is done: logged in, Screen Time set up, the automation proven by opening Instagram, a PIN
-// set or skipped; the paywall finishes setup once a plan is active.
+// set or skipped; once a plan is active the paywall step shows what the user chose (D4.4) and "Open my
+// Feed" finishes setup.
 // D4.1 (owner, 2026-11-14): in the design system (Theme, direction B2 "Warm paper"), like the Unreel tab
 // and the paywall: the accent tile where the gradient was, one primary button at the bottom over a fade.
 struct OnboardingView: View {
@@ -56,12 +57,6 @@ struct OnboardingView: View {
         }
         .sheet(isPresented: $isChoosingPIN) {
             PINEntryView(purpose: .choose)
-        }
-        // A trial started, a plan bought or restored: setup is done.
-        .onChange(of: purchases.isEntitled) { _, isEntitled in
-            if isEntitled == true, onboarding.step == .paywall {
-                onboarding.next()
-            }
         }
         // A light tap on Continue (a new step).
         .sensoryFeedback(.impact(weight: .light), trigger: onboarding.step)
@@ -380,13 +375,14 @@ struct OnboardingView: View {
         }
     }
 
-    // 6c: the plans. Protection turns on with the trial or purchase; a reinstall with a plan still
-    // active (or one just restored) shows it as active.
+    // 6c: the plans. Protection turns on with the trial or purchase. Then (or straight away, with a plan
+    // still active from before or just restored) D4.4's end: what the user chose, and "Open my Feed"
+    // finishes setup.
     @ViewBuilder
     private var paywall: some View {
         if purchases.isEntitled == true {
-            page(symbol: "checkmark.seal.fill", title: "Your plan is active", canContinue: true, continueTitle: "Finish setup") {
-                EmptyView()
+            page(symbol: nil, title: nil, canContinue: true, continueTitle: "Open my Feed") {
+                SetupSummary(homeFeed: store.homeFeed, isCompact: pageHeight > 0 && pageHeight < Theme.Size.shortPage)
             }
         } else {
             PaywallView()
