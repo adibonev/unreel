@@ -8,7 +8,7 @@ Each one is listed with its source in [Design/feed/CREDITS.md](../Design/feed/CR
 
 ## Instagram glyph (`InstagramGlyph` in the asset catalog, `Design/instagram-glyph.png`)
 
-Instagram's official glyph from Meta's brand resources, used unmodified on a white tile to show Instagram's app in onboarding and the Unreel tab, never larger than Unreel's own tile and never in place of the word "Instagram". Instagram is a trademark of Meta Platforms, Inc.; Unreel is not affiliated with Instagram or Meta.
+The official Instagram Glyph Gradient from Meta's brand pack, used unmodified (no recolor, crop or redraw) and centered on a white rounded tile with clear space around it, to show Instagram's app in onboarding's Home Screen and Shortcuts mocks. Never larger than Unreel's own tile, never a standalone badge, and never in place of the word "Instagram". Instagram is a trademark of Meta Platforms, Inc.; Unreel is not affiliated with Instagram or Meta.
 
 ## Agent skills (`.claude/skills/`, development only, not shipped)
 
