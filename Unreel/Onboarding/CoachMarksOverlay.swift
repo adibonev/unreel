@@ -38,6 +38,7 @@ struct CoachMarksOverlay: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     // Instagram's feed is black in dark mode: the dim is stronger there, so it still reads.
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var coachMarks: CoachMarks { .shared }
 
@@ -93,35 +94,31 @@ struct CoachMarksOverlay: View {
             text(mark)
                 .foregroundStyle(Theme.primary)
                 .fixedSize(horizontal: false, vertical: true)
-            HStack {
-                Button("Skip") {
-                    coachMarks.skip()
-                }
-                .buttonStyle(.plain)
-                .foregroundStyle(Theme.secondary)
-                .padding(.vertical, Theme.Space.s)
-                .contentShape(Rectangle())
-                // Which tip this is, of how many.
-                Text("\(mark.rawValue + 1) of \(CoachMarks.Mark.allCases.count)")
-                    .font(.footnote.monospacedDigit())
-                    .foregroundStyle(Theme.secondary)
-                    .padding(.leading, Theme.Space.xs)
-                Spacer()
-                Button {
-                    coachMarks.next()
-                } label: {
-                    if mark == CoachMarks.Mark.allCases.last {
-                        Text("Done")
-                    } else {
-                        Text("Next")
+            // At accessibility text sizes the button takes the card's width, with Skip and the count under it
+            // (side by side, or one under the other if they don't fit), so no word breaks (D6).
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                    nextButton(mark, isWide: true)
+                    ViewThatFits(in: .horizontal) {
+                        HStack {
+                            skipButton
+                            Spacer(minLength: Theme.Space.xs)
+                            stepCount(mark)
+                        }
+                        VStack(alignment: .leading, spacing: 0) {
+                            skipButton
+                            stepCount(mark)
+                        }
                     }
                 }
-                .buttonStyle(.plain)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Theme.onAccent)
-                .padding(.horizontal, Theme.Space.l)
-                .padding(.vertical, Theme.Space.s)
-                .background(Theme.accent, in: RoundedRectangle(cornerRadius: Theme.Radius.control, style: .continuous))
+            } else {
+                HStack {
+                    skipButton
+                    stepCount(mark)
+                        .padding(.leading, Theme.Space.xs)
+                    Spacer()
+                    nextButton(mark, isWide: false)
+                }
             }
         }
         .padding(Theme.Space.m)
@@ -133,10 +130,48 @@ struct CoachMarksOverlay: View {
         .accessibilityAddTraits(.isModal)
     }
 
+    private var skipButton: some View {
+        Button("Skip") {
+            coachMarks.skip()
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(Theme.secondary)
+        .padding(.vertical, Theme.Space.s)
+        .contentShape(Rectangle())
+    }
+
+    // Which tip this is, of how many.
+    private func stepCount(_ mark: CoachMarks.Mark) -> some View {
+        Text("\(mark.rawValue + 1) of \(CoachMarks.Mark.allCases.count)")
+            .font(.footnote.monospacedDigit())
+            .foregroundStyle(Theme.secondary)
+    }
+
+    private func nextButton(_ mark: CoachMarks.Mark, isWide: Bool) -> some View {
+        Button {
+            coachMarks.next()
+        } label: {
+            Group {
+                if mark == CoachMarks.Mark.allCases.last {
+                    Text("Done")
+                } else {
+                    Text("Next")
+                }
+            }
+            .frame(maxWidth: isWide ? .infinity : nil)
+        }
+        .buttonStyle(.plain)
+        .font(.body.weight(.semibold))
+        .foregroundStyle(Theme.onAccent)
+        .padding(.horizontal, Theme.Space.l)
+        .padding(.vertical, Theme.Space.s)
+        .background(Theme.accent, in: RoundedRectangle(cornerRadius: Theme.Radius.control, style: .continuous))
+    }
+
     private func text(_ mark: CoachMarks.Mark) -> Text {
         switch mark {
         case .unreelTab: Text("Your settings live here. Change the feed order, Stories or the PIN, or stop protection.")
-        case .feed: Text("Your feed, without Reels or suggested posts.")
+        case .feed: Text("Your Feed, without Reels or suggested posts.")
         case .messages: Text("Your chats, with the unread badge.")
         }
     }
