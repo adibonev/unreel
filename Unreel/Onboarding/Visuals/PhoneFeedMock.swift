@@ -165,7 +165,7 @@ struct PhoneFeedMock: View {
             .shadow(color: Theme.shadow.opacity(Theme.shadowOpacity), radius: Theme.Space.l, y: Theme.Space.s)
             .dynamicTypeSize(...DynamicTypeSize.large)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text("Your feed, with friends' posts and stories and no Reels."))
+            .accessibilityLabel(Text("Your Feed, with friends' posts and Stories and no Reels."))
             .task {
                 await playStory()
             }

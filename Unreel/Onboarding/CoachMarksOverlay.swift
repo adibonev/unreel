@@ -136,7 +136,7 @@ struct CoachMarksOverlay: View {
     private func text(_ mark: CoachMarks.Mark) -> Text {
         switch mark {
         case .unreelTab: Text("Your settings live here. Change the feed order, Stories or the PIN, or stop protection.")
-        case .feed: Text("Your feed, without Reels or suggested posts.")
+        case .feed: Text("Your Feed, without Reels or suggested posts.")
         case .messages: Text("Your chats, with the unread badge.")
         }
     }

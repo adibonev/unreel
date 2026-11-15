@@ -26,7 +26,7 @@ struct FeedTile: View {
                 }
                 .frame(width: size, height: size)
                 .shadow(color: Theme.shadow.opacity(Theme.shadowOpacity), radius: Theme.Space.xs, y: Theme.Space.xxs)
-            Text("Your feed")
+            Text("Your Feed")
                 .font(.footnote)
                 .foregroundStyle(Theme.primary)
                 .lineLimit(1)

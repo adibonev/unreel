@@ -187,7 +187,7 @@ struct OnboardingView: View {
                             .foregroundStyle(Theme.primary)
                             .accessibilityAddTraits(.isHeader)
                         if isLoggedIn {
-                            done("You're in. This is your feed, without Reels.")
+                            done("You're in. This is your Feed, without Reels.")
                         } else {
                             Text("Instagram runs inside Unreel. You log in once and stay logged in on this iPhone.")
                                 .foregroundStyle(Theme.secondary)
@@ -356,7 +356,7 @@ struct OnboardingView: View {
 
     private var pin: some View {
         page(symbol: "lock.fill", title: "Want it stricter?",
-             text: "You can skip this. Give your phone to someone you trust and let them pick a 4-digit PIN they keep. Then turning something back on or stopping protection needs that PIN, or waits 48 hours.",
+             text: "You can skip this. Give your phone to someone you trust and let them pick a 4-digit PIN they keep. After that, turning something back on or stopping protection needs that PIN, or a 48-hour wait.",
              canContinue: true, continueTitle: PINLock.shared.isSet ? "Continue" : "Not now",
              // One accent button: while "Set a PIN" is the main action, skipping it is the secondary one.
              isContinuePrimary: PINLock.shared.isSet) {

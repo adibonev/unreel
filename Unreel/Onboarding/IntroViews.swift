@@ -93,7 +93,7 @@ struct HowItWorks: View {
             VStack(alignment: .leading, spacing: Theme.Space.m) {
                 step(1, "Tap Instagram", "On your Home Screen, as always.")
                 step(2, "Unreel opens instead", "It takes about a second. A Shortcuts automation does it.")
-                step(3, "Instagram without the Reels", "You scroll your feed and chat with friends inside Unreel.")
+                step(3, "Instagram without Reels", "You scroll your Feed and chat with friends inside Unreel.")
             }
             // How Unreel keeps you from slipping back: a section like the Unreel tab's, with Unreel's mark.
             VStack(alignment: .leading, spacing: Theme.Space.xs) {

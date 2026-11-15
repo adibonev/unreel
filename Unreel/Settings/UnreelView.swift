@@ -279,7 +279,7 @@ struct UnreelView: View {
                 ? AnyLayout(VStackLayout(spacing: Theme.Space.s))
                 : AnyLayout(HStackLayout(alignment: .top, spacing: Theme.Space.s))
             layout {
-                feedCard(.friendsFirst, symbol: "person.2.fill", "Friends first", "Instagram's own order, with friends' posts and stories first. You'll still see ads.")
+                feedCard(.friendsFirst, symbol: "person.2.fill", "Friends first", "Instagram's own order, with friends' posts and Stories first. You'll still see ads.")
                 feedCard(.newestFirst, symbol: "clock.fill", "Newest first", "Accounts you follow, newest first, with no ads.")
             }
             .fixedSize(horizontal: false, vertical: true)
@@ -392,7 +392,7 @@ struct UnreelView: View {
     private var togglesSection: some View {
         section("Allowed", footer: "Turning something off works right away. Turning it back on needs the PIN, or takes 48 hours without it.") {
             VStack(spacing: 0) {
-                toggleRow(.stories, symbol: "circle.dashed.inset.filled", "Stories", "When it's off, Unreel hides stories and highlights.")
+                toggleRow(.stories, symbol: "circle.dashed.inset.filled", "Stories", "When it's off, Unreel hides Stories and Highlights.")
                 RowDivider()
                 toggleRow(.reelsInDMs, symbol: "paperplane.fill", "Reels sent in DMs", "A reel someone sends you plays on its own, without the next ones.")
             }

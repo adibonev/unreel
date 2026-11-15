@@ -23,6 +23,10 @@ on:
         description: "Add Bulgarian to the cheap run (the full run always has it)"
         type: boolean
         default: false
+      languages:
+        description: "Also these languages, comma-separated (de,es,fr,pt-BR), e.g. for a text pass (D6)"
+        type: string
+        default: ""
   push:
     branches: ["design/**"]
     paths:
@@ -34,7 +38,8 @@ on:
 jobs:
   shots:
     runs-on: macos-15
-    timeout-minutes: 40
+    # Six languages at three text sizes take far longer than English and Bulgarian.
+    timeout-minutes: ${{ inputs.languages != '' && 150 || 40 }}
     strategy:
       fail-fast: false
       matrix:
@@ -86,9 +91,20 @@ jobs:
           FULL: ${{ inputs.full && 'true' || 'false' }}
           BG: ${{ inputs.bg && 'true' || 'false' }}
           ONLY: ${{ inputs.only }}
+          LANGUAGES: ${{ inputs.languages }}
         run: |
           set -o pipefail
           if [ "$FULL" = "true" ] || [ "$BG" = "true" ]; then PAIRS="en:US bg:BG"; else PAIRS="en:US"; fi
+          for L in $(echo "$LANGUAGES" | tr ',' ' '); do
+            case "$L" in
+              de) PAIRS="$PAIRS de:DE" ;;
+              es) PAIRS="$PAIRS es:ES" ;;
+              fr) PAIRS="$PAIRS fr:FR" ;;
+              pt-BR) PAIRS="$PAIRS pt-BR:BR" ;;
+              bg) case "$PAIRS" in *bg:BG*) ;; *) PAIRS="$PAIRS bg:BG" ;; esac ;;
+              *) echo "Unknown language: $L"; exit 1 ;;
+            esac
+          done
           echo "full: $FULL, only: '${ONLY}', languages: $PAIRS"
           for PAIR in $PAIRS; do
             LANG_CODE=${PAIR%%:*}

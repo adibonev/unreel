@@ -186,7 +186,7 @@ struct PaywallView: View {
 
     // The 48-hour rule (copilot-instructions §2.5), said before buying.
     private func pinLine() -> some View {
-        Text("Turning protection off or making it less strict needs the PIN, or waits 48 hours.")
+        Text("Turning protection off or making it less strict needs the PIN, or a 48-hour wait.")
             .font(.footnote)
             .foregroundStyle(Theme.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
