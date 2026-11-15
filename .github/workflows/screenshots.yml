@@ -34,6 +34,10 @@ on:
         description: "App Store screenshots: Pro Max, light, six languages, composed into store/<lang>/01..06.png"
         type: boolean
         default: false
+      promax:
+        description: "A cheap run on the Pro Max instead of the iPhone SE (e.g. one review screenshot)"
+        type: boolean
+        default: false
   push:
     branches: ["design/**"]
     paths:
@@ -51,7 +55,7 @@ jobs:
       fail-fast: false
       matrix:
         # Pushes have no inputs, so they get the cheap run too.
-        phone: ${{ fromJSON(inputs.store && '["Pro Max"]' || (inputs.full && '["iPhone SE", "Pro Max"]' || '["iPhone SE"]')) }}
+        phone: ${{ fromJSON((inputs.store || inputs.promax) && '["Pro Max"]' || (inputs.full && '["iPhone SE", "Pro Max"]' || '["iPhone SE"]')) }}
     steps:
       - uses: actions/checkout@v4
 
