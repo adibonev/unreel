@@ -2,8 +2,8 @@ name: App Store metadata
 
 # Uploads version 1.0's App Store texts and screenshots with fastlane deliver through the App Store
 # Connect API (owner, 2026-11-15). Never uploads a binary and never submits for review. By hand only:
-#   gh workflow run appstore.yml --ref <branch>                 # only checks the key can edit metadata
-#   gh workflow run appstore.yml --ref <branch> -f upload=true  # checks, then uploads
+#   gh workflow run appstore.yml                 # dry run: checks the key, shows what would change
+#   gh workflow run appstore.yml -f upload=true  # checks, then uploads (only after the owner's OK)
 # The texts come from docs/APPSTORE.md and the screenshots from Design/store/ (.github/scripts/
 # appstore_metadata.py); Bulgarian is skipped. The review contact's phone and the demo Instagram account
 # come from the optional secrets ASC_REVIEW_PHONE, ASC_REVIEW_DEMO_USER, ASC_REVIEW_DEMO_PASSWORD.
@@ -11,16 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       upload:
-        description: "Upload the metadata and screenshots (otherwise only check the key's access)"
+        description: "Upload the metadata and screenshots (otherwise a dry run: what would change)"
         type: boolean
         default: false
-  # A push to this branch only checks the key (a push has no inputs, so upload is off).
-  push:
-    branches: ["store/upload"]
-    paths:
-      - .github/workflows/appstore.yml
-      - .github/scripts/appstore_access_check.py
-
 concurrency:
   group: appstore-metadata
   cancel-in-progress: false
@@ -57,7 +50,6 @@ jobs:
           python3 .github/scripts/appstore_access_check.py
 
       - name: Metadata and screenshots from docs/APPSTORE.md and Design/store
-        if: ${{ inputs.upload }}
         env:
           REVIEW_PHONE: ${{ secrets.ASC_REVIEW_PHONE }}
           DEMO_USER: ${{ secrets.ASC_REVIEW_DEMO_USER }}
@@ -69,6 +61,10 @@ jobs:
           [ -n "$DEMO_USER" ] && printf '%s' "$DEMO_USER" > "$R/demo_user.txt"
           [ -n "$DEMO_PASSWORD" ] && printf '%s' "$DEMO_PASSWORD" > "$R/demo_password.txt"
           ls "$R"
+
+      - name: Dry run (what the upload would change; nothing is written)
+        if: ${{ !inputs.upload }}
+        run: python3 .github/scripts/appstore_dry_run.py "$RUNNER_TEMP/deliver"
 
       - uses: ruby/setup-ruby@v1
         if: ${{ inputs.upload }}
