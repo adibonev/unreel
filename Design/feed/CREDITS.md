@@ -10,7 +10,6 @@ The photos and clips in onboarding's feed mocks: the story page, the demo, and "
 |---|---|---|
 | FeedEiffel | the Eiffel Tower | the owner's own photo (`IMG_5893.jpg`), cropped so the person in it is left out |
 | FeedCity | Shanghai at night | Yiran Ding, [Unsplash](https://unsplash.com/photos/shanghai-city-skyline-at-night-JQRyYCC2OIM) |
-| FeedCoffee | latte art | Nathan Dumlao, [Unsplash](https://unsplash.com/photos/top-view-photography-of-heart-latte-coffee-XOhI_kW_TaM) |
 | FeedDog | a golden retriever | Victor G, [Unsplash](https://unsplash.com/photos/golden-retriever-x5oPmHmY3kQ) |
 | FeedPancakes | pancakes with orange and blueberries | Monika Grabkowska, [Unsplash](https://unsplash.com/photos/pancake-with-orange-and-blueberries-beside-scattered-chocolate-and-coffee-beans-P1aohbiT-EY) |
 | FeedBeach | a sandy beach | Lopez Robin, [Unsplash](https://unsplash.com/photos/sandy-beach-with-turquoise-ocean-apax4M-4kFI) |

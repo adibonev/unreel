@@ -3,10 +3,12 @@ import SwiftUI
 import UIKit
 
 // A clip in the feed mocks (a Reel): its frame at 1 s as a still, with the clip playing muted in a loop
-// over it while it's on screen (a page that isn't shown has no player). With Reduce Motion only the still.
+// over it while it's on screen (a page that isn't shown has no player) and its caller says it's in view
+// (the demo's scrolling feed). With Reduce Motion only the still.
 // The files are in Unreel/Resources/Clips, their sources in Design/feed/CREDITS.md.
 struct ClipView: View {
     let name: String
+    var isPlaying = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var still: UIImage?
     @State private var isOnScreen = false
@@ -33,7 +35,7 @@ struct ClipView: View {
             return false
         }
         #endif
-        return isOnScreen && !reduceMotion
+        return isOnScreen && isPlaying && !reduceMotion
     }
 
     var body: some View {

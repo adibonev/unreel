@@ -17,7 +17,8 @@ import XCTest
 // States the simulator can't reach (no Screen Time; the 48 hours run on uptime; no Instagram feed) are set
 // through DEBUG-only seams, Protection.setSnapshotState, PendingChanges.setForSnapshots,
 // HiddenToday.setForSnapshots, and for onboarding Onboarding.setStepForSnapshots,
-// PhoneFeedMock.storyFrameForSnapshots (the story's loop held at one moment), FeedDemo.startsFilteredForSnapshots,
+// PhoneFeedMock.storyFrameForSnapshots (the story's loop held at one moment), PhoneFeedMock.demoScrollForSnapshots
+// (the demo's scrolling feed held in one place), FeedDemo.startsFilteredForSnapshots,
 // OnboardingView.isLoggedInForSnapshots, HowUnreelWorksView(screen:) and ClipView.isStillForSnapshots (the
 // feed clips as one still frame, so every picture shows the same frame); the PIN lock, the ended trial and
 // the active plan go through the app's own rules (PINLock, a local StoreKit session). Each test puts back
@@ -100,6 +101,7 @@ final class ScreenSnapshotTests: XCTestCase {
         defer {
             onboarding.setStepForSnapshots(before)
             PhoneFeedMock.storyFrameForSnapshots = nil
+            PhoneFeedMock.demoScrollForSnapshots = nil
             FeedDemo.startsFilteredForSnapshots = false
             OnboardingView.isLoggedInForSnapshots = nil
         }
@@ -110,7 +112,9 @@ final class ScreenSnapshotTests: XCTestCase {
         }
         onboarding.setStepForSnapshots(.demo)
         for (name, isFiltered) in [("onb-demo", false), ("onb-demo-unreel", true)] {
+            // Instagram's feed scrolled to its first Reel; the feed with Unreel from the top.
             FeedDemo.startsFilteredForSnapshots = isFiltered
+            PhoneFeedMock.demoScrollForSnapshots = isFiltered ? .top : .firstReel
             try await snapshot(name, fullLength: true) { OnboardingView(store: store) }
         }
         onboarding.setStepForSnapshots(.howItWorks)
@@ -192,9 +196,13 @@ final class ScreenSnapshotTests: XCTestCase {
 
     // The Unreel tab's sheet: the demo on Instagram and on With Unreel, and how it works.
     func testHowUnreelWorks() async throws {
-        defer { FeedDemo.startsFilteredForSnapshots = false }
+        defer {
+            FeedDemo.startsFilteredForSnapshots = false
+            PhoneFeedMock.demoScrollForSnapshots = nil
+        }
         for (name, isFiltered) in [("how-unreel-works", false), ("how-unreel-works-unreel", true)] {
             FeedDemo.startsFilteredForSnapshots = isFiltered
+            PhoneFeedMock.demoScrollForSnapshots = isFiltered ? .top : .firstReel
             try await snapshot(name, fullLength: true) { HowUnreelWorksView() }
         }
         FeedDemo.startsFilteredForSnapshots = false

@@ -5,9 +5,12 @@ import SwiftUI
 // - The story (the welcome page) loops in about 6 s. The feed scrolls down to a Reel (a clip playing, with
 //   a "Reels" label), a "Hidden" chip covers it, it collapses and the next friend's post moves up, then the
 //   loop starts over. With Reduce Motion it's one still frame, the Reel already under its chip.
-// - The demo (FeedDemo) shows Instagram's feed with a row of two Reels and a suggested post above the
-//   friends' posts. With Unreel those collapse (a short spring), the friends' posts move up and the Reels
-//   tab becomes Unreel's shield, as in the app's own tab bar. With Reduce Motion the two feeds crossfade.
+// - The demo (FeedDemo; owner, 2026-11-15) shows Instagram's feed as Instagram shows it: a friend's post, a
+//   Reel, a suggested post, another Reel and another friend's post, the Reels full width. The feed scrolls
+//   by itself (AutoScroll) and the clips play only while in view. With Unreel the Reels and the suggested
+//   post collapse one after another, the friends' posts close the gaps, the Reels tab becomes Unreel's
+//   shield as in the app's own tab bar, and the scrolling goes on over the shorter feed. With Reduce Motion
+//   nothing scrolls and the two feeds crossfade.
 // D4.1: in the design system's colors with one soft shadow. Its text has the drawing's own sizes and its
 // symbols are held at the default size, so nothing in it grows with Dynamic Type (owner, 2026-11-14). The
 // pages scale it to fit (its full size: `size`).
@@ -24,6 +27,14 @@ struct PhoneFeedMock: View {
         case hidden
         case collapsed
     }
+
+    #if DEBUG
+    // Where the demo's feed is held in screenshots: at the top, or scrolled to the first Reel.
+    enum DemoScroll {
+        case top
+        case firstReel
+    }
+    #endif
 
     private struct Story {
         let user: String
@@ -53,17 +64,18 @@ struct PhoneFeedMock: View {
         static let storyAvatar: CGFloat = 34
         static let postAvatar: CGFloat = 20
         static let ring: CGFloat = 2
-        // The story's Reel: full width, 4:5 like the clips.
+        // A Reel in the feed: full width, 4:5 like the clips.
         static let reelHeight: CGFloat = 275
-        // The demo's row of two Reels: 4:5 tiles side by side.
-        static let reelTileWidth: CGFloat = 100
-        static let reelTileHeight: CGFloat = 125
-        static let reelTileRadius: CGFloat = 6
         // The veil over a hidden Reel, and the dark backdrop of the "Reels" label on a clip.
         static let veil = 0.75
         static let labelBackdrop = 0.55
-        // The demo's collapse (a spring) or, with Reduce Motion, its crossfade.
+        // The demo's switch: each post's collapse (a spring) or, with Reduce Motion, the crossfade; the
+        // posts go one after another, this far apart; the scrolling holds this long meanwhile.
         static let switchDuration = 0.35
+        static let stagger = 0.1
+        static let switchHold = 0.6
+        // How often the demo checks which clips are in view.
+        static let visibilityCheck = 0.25
     }
 
     // The whole picture with its frame, unscaled: with the full screen, or with a screen of another height
@@ -79,8 +91,7 @@ struct PhoneFeedMock: View {
         frameHeight - Scale.bezel * 2
     }
 
-    // The demo's shortest screen: the stories, the Reels row and the suggested post's name still show above
-    // the tab bar.
+    // The demo's shortest screen (the iPhone SE): the stories and most of a post above the tab bar.
     static let shortestDemoScreen: CGFloat = 330
 
     private static let stories = [
@@ -97,60 +108,97 @@ struct PhoneFeedMock: View {
         Post(user: "tom_r", avatar: "FeedStreet", photo: "FeedPancakes", likedBy: "lena.v", likes: 54),
     ]
 
+    // The demo's friends: one at the top, one at the bottom.
     private static let demoPosts = [
         Post(user: "maya.k", avatar: "FeedBeach", photo: "FeedEiffel", likedBy: "tom_r", likes: 128),
-        Post(user: "tom_r", avatar: "FeedStreet", photo: "FeedCoffee", likedBy: "lena.v", likes: 54),
-        Post(user: "lena.v", avatar: "FeedBridge", photo: "FeedPancakes", likedBy: "maya.k", likes: 87),
+        Post(user: "biscuit", avatar: "FeedDog", photo: "FeedDog", likedBy: "maya.k", likes: 342),
     ]
+
+    // The demo's feed in blocks, top to bottom: the stories, maya.k's post, a Reel, the suggested post,
+    // another Reel, biscuit's post. With Unreel the three in the middle collapse, in this order.
+    private static let demoBlockCount = 6
+    private static let hidableBlocks = [2, 3, 4]
+    private static let blockClips = [2: "reel-drummer", 4: "reel-dance"]
 
     #if DEBUG
     // Screenshot tests only (Tests/ScreenSnapshotTests.swift); Debug builds only, so never in TestFlight:
-    // the story holds this moment instead of looping, so a picture doesn't depend on when it's taken.
+    // the story holds this moment instead of looping, and the demo's feed holds this place instead of
+    // scrolling, so a picture doesn't depend on when it's taken.
     static var storyFrameForSnapshots: StoryFrame?
+    static var demoScrollForSnapshots: DemoScroll?
     #endif
 
     let mode: Mode
-    var screenHeight = Theme.Size.picture
+    let screenHeight: CGFloat
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var storyFrame = StoryFrame.top
     @State private var isStoryFeedShown = true
     // How far the story scrolls: to the Reel's top (the height of what's above it).
     @State private var reelTop: CGFloat = 0
+    // The demo: how many of the hidable blocks are collapsed, each block's own height, the height of the
+    // screen's feed area, the scrolling, and the clips in view.
+    @State private var hiddenBlocks: Int
+    @State private var blockHeights = [CGFloat](repeating: 0, count: PhoneFeedMock.demoBlockCount)
+    @State private var viewportHeight: CGFloat = 0
+    @State private var autoScroll: AutoScroll?
+    @State private var clipsInView: Set<String> = []
+
+    init(mode: Mode, screenHeight: CGFloat = Theme.Size.picture) {
+        self.mode = mode
+        self.screenHeight = screenHeight
+        var hidden = 0
+        if case .demo(let isFiltered) = mode, isFiltered {
+            hidden = Self.hidableBlocks.count
+        }
+        _hiddenBlocks = State(initialValue: hidden)
+    }
 
     var body: some View {
-        VStack(spacing: 0) {
-            // Over the feed, which scrolls under it in the story.
-            topBar
-                .background(Theme.card)
-                .zIndex(1)
-            // The feed at its own height (longer than the screen), cut off at the screen's bottom.
-            Group {
-                switch mode {
-                case .story: storyFeed
-                case .demo(let isFiltered): demoFeed(isFiltered: isFiltered)
+        screen
+            .frame(width: Scale.width, height: screenHeight, alignment: .top)
+            .clipped()
+            .foregroundStyle(Theme.primary)
+            .background(Theme.card)
+            .clipShape(RoundedRectangle(cornerRadius: Scale.screenRadius, style: .continuous))
+            .padding(Scale.bezel)
+            .background(Theme.deviceFrame, in: RoundedRectangle(cornerRadius: Scale.screenRadius + Scale.bezel, style: .continuous))
+            .shadow(color: Theme.shadow.opacity(Theme.shadowOpacity), radius: Theme.Space.l, y: Theme.Space.s)
+            .dynamicTypeSize(...DynamicTypeSize.large)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("Your feed, with friends' posts and stories and no Reels."))
+            .task {
+                await playStory()
+            }
+            .task(id: mode) {
+                await playDemo()
+            }
+            // The page settles the phone's size after measuring: the scrolling goes on over the new screen.
+            .onChange(of: viewportHeight) {
+                if autoScroll != nil {
+                    replan(hold: 0)
                 }
             }
-            .fixedSize(horizontal: false, vertical: true)
-        }
-        .frame(width: Scale.width, height: screenHeight, alignment: .top)
-        .clipped()
-        .overlay(alignment: .bottom) {
-            switch mode {
-            case .story: EmptyView()
-            case .demo(let isFiltered): tabBar(isFiltered: isFiltered)
+    }
+
+    @ViewBuilder
+    private var screen: some View {
+        switch mode {
+        case .story:
+            VStack(spacing: 0) {
+                // Over the feed, which scrolls under it.
+                topBar
+                    .background(Theme.card)
+                    .zIndex(1)
+                // The feed at its own height (longer than the screen), cut off at the screen's bottom.
+                storyFeed
+                    .fixedSize(horizontal: false, vertical: true)
             }
-        }
-        .foregroundStyle(Theme.primary)
-        .background(Theme.card)
-        .clipShape(RoundedRectangle(cornerRadius: Scale.screenRadius, style: .continuous))
-        .padding(Scale.bezel)
-        .background(Theme.deviceFrame, in: RoundedRectangle(cornerRadius: Scale.screenRadius + Scale.bezel, style: .continuous))
-        .shadow(color: Theme.shadow.opacity(Theme.shadowOpacity), radius: Theme.Space.l, y: Theme.Space.s)
-        .dynamicTypeSize(...DynamicTypeSize.large)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Your feed, with friends' posts and stories and no Reels."))
-        .task {
-            await playStory()
+        case .demo(let isFiltered):
+            VStack(spacing: 0) {
+                topBar
+                demoViewport(isFiltered: isFiltered)
+                tabBar(isFiltered: isFiltered)
+            }
         }
     }
 
@@ -203,37 +251,12 @@ struct PhoneFeedMock: View {
         .opacity(isStoryFeedShown ? 1 : 0)
     }
 
-    // A stranger's Reel: its header, the clip with the "Reels" label, and the post's icons; under the
-    // "Hidden" chip, then collapsed.
+    // The story's Reel: under the "Hidden" chip, then collapsed.
     private var storyReel: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            postHeader(user: "drum.daily", avatar: nil)
-            ClipView(name: "reel-drummer")
-                .frame(width: Scale.width, height: Scale.reelHeight)
-                .overlay(alignment: .topLeading) {
-                    Label {
-                        Text("Reels")
-                    } icon: {
-                        Image(systemName: "play.rectangle.on.rectangle")
-                    }
-                    .font(.system(size: Scale.small, weight: .semibold))
-                    .foregroundStyle(Theme.onAccent)
-                    .padding(.horizontal, Theme.Space.xs)
-                    .padding(.vertical, Theme.Space.xxs)
-                    .background(Theme.deviceFrame.opacity(Scale.labelBackdrop), in: Capsule())
-                    .padding(Theme.Space.xs)
-                }
-                .overlay {
-                    if storyFrame == .hidden || storyFrame == .collapsed {
-                        hiddenVeil
-                            .transition(.opacity)
-                    }
-                }
-            postIcons
-        }
-        .frame(height: storyFrame == .collapsed ? 0 : nil, alignment: .top)
-        .opacity(storyFrame == .collapsed ? 0 : 1)
-        .clipped()
+        reelPost(user: "drum.daily", clip: "reel-drummer", isHidden: storyFrame == .hidden || storyFrame == .collapsed)
+            .frame(height: storyFrame == .collapsed ? 0 : nil, alignment: .top)
+            .opacity(storyFrame == .collapsed ? 0 : 1)
+            .clipped()
     }
 
     // A veil in the screen's own color over the Reel and a neutral chip: the same picture in light and dark.
@@ -294,56 +317,148 @@ struct PhoneFeedMock: View {
 
     // MARK: The demo
 
-    @ViewBuilder
-    private func demoFeed(isFiltered: Bool) -> some View {
-        if reduceMotion {
-            ZStack(alignment: .top) {
-                demoPosts(showsHidden: true)
-                    .opacity(isFiltered ? 0 : 1)
-                demoPosts(showsHidden: false)
-                    .opacity(isFiltered ? 1 : 0)
-            }
-            .animation(.easeInOut(duration: Scale.switchDuration), value: isFiltered)
-        } else {
-            demoPosts(showsHidden: !isFiltered)
-                .animation(.spring(duration: Scale.switchDuration), value: isFiltered)
-        }
-    }
-
-    private func demoPosts(showsHidden: Bool) -> some View {
-        VStack(spacing: 0) {
-            storyRow
-            if showsHidden {
-                reelsRow
-                    .transition(.opacity)
-                suggestedPost
-                    .transition(.opacity)
-            }
-            ForEach(Self.demoPosts) { post in
-                self.post(post)
-            }
-        }
-    }
-
-    // Instagram's row of Reels in the feed: two different clips side by side (owner, 2026-11-15).
-    private var reelsRow: some View {
-        VStack(alignment: .leading, spacing: Theme.Space.xs) {
-            Label {
-                Text("Reels")
-            } icon: {
-                Image(systemName: "play.rectangle.on.rectangle")
-            }
-            .font(.system(size: Scale.name, weight: .semibold))
-            HStack(spacing: Theme.Space.xxs) {
-                ForEach(["reel-drummer", "reel-dance"], id: \.self) { clip in
-                    ClipView(name: clip)
-                        .frame(width: Scale.reelTileWidth, height: Scale.reelTileHeight)
-                        .clipShape(RoundedRectangle(cornerRadius: Scale.reelTileRadius, style: .continuous))
+    // The screen's feed area: the feed at its own height, moved by the scrolling and cut off at the area's
+    // edges (the top bar and the tab bar stay put).
+    private func demoViewport(isFiltered: Bool) -> some View {
+        Color.clear
+            .overlay(alignment: .top) {
+                if reduceMotion {
+                    // Nothing scrolls; the two feeds crossfade.
+                    ZStack(alignment: .top) {
+                        demoPosts(hidden: 0)
+                            .opacity(isFiltered ? 0 : 1)
+                        demoPosts(hidden: Self.hidableBlocks.count)
+                            .opacity(isFiltered ? 1 : 0)
+                    }
+                    .animation(.easeInOut(duration: Scale.switchDuration), value: isFiltered)
+                } else if let offset = snapshotOffset {
+                    demoPosts(hidden: hiddenBlocks)
+                        .offset(y: -offset)
+                } else {
+                    // Built once per change, only moved on each frame.
+                    let posts = demoPosts(hidden: hiddenBlocks)
+                    TimelineView(.animation(paused: autoScroll == nil)) { context in
+                        posts
+                            .offset(y: -(autoScroll?.offset(at: context.date) ?? 0))
+                    }
                 }
             }
+            .clipped()
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { viewportHeight = $0 }
+    }
+
+    private var snapshotOffset: CGFloat? {
+        #if DEBUG
+        switch Self.demoScrollForSnapshots {
+        case .top: return 0
+        case .firstReel: return blockHeights[0] + blockHeights[1]
+        case nil: return nil
         }
-        .padding(Theme.Space.xs)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        #else
+        return nil
+        #endif
+    }
+
+    // The demo's feed with `hidden` of the hidable blocks collapsed (see hidableBlocks).
+    private func demoPosts(hidden: Int) -> some View {
+        VStack(spacing: 0) {
+            demoBlock(0, hidden: hidden) {
+                storyRow
+            }
+            demoBlock(1, hidden: hidden) {
+                post(Self.demoPosts[0])
+            }
+            demoBlock(2, hidden: hidden) {
+                reelPost(user: "drum.daily", clip: "reel-drummer", isPlaying: clipsInView.contains("reel-drummer"))
+            }
+            demoBlock(3, hidden: hidden) {
+                suggestedPost
+            }
+            demoBlock(4, hidden: hidden) {
+                reelPost(user: "dance.daily", clip: "reel-dance", isPlaying: clipsInView.contains("reel-dance"))
+            }
+            demoBlock(5, hidden: hidden) {
+                post(Self.demoPosts[1])
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    // One block of the demo's feed at its own height (measured, for the scrolling), collapsed when hidden.
+    private func demoBlock<Content: View>(_ index: Int, hidden: Int, @ViewBuilder _ content: () -> Content) -> some View {
+        let isCollapsed = Self.isCollapsed(index, hidden: hidden)
+        return content()
+            .fixedSize(horizontal: false, vertical: true)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { blockHeights[index] = $0 }
+            .frame(height: isCollapsed ? 0 : nil, alignment: .top)
+            .opacity(isCollapsed ? 0 : 1)
+            .clipped()
+    }
+
+    private static func isCollapsed(_ block: Int, hidden: Int) -> Bool {
+        hidableBlocks.prefix(hidden).contains(block)
+    }
+
+    // A switch: the three posts Unreel hides collapse one after another (or come back in the opposite
+    // order) while the scrolling holds, then it goes on over the new feed. Meanwhile and after, the clips
+    // play only while their post is in view. Ends with the view, or at the next switch.
+    private func playDemo() async {
+        guard case .demo(let isFiltered) = mode else { return }
+        let target = isFiltered ? Self.hidableBlocks.count : 0
+        guard !reduceMotion else {
+            hiddenBlocks = target
+            return
+        }
+        if hiddenBlocks != target {
+            replan(hidden: target, hold: Scale.switchHold)
+            let steps = target > hiddenBlocks ? Array((hiddenBlocks + 1)...target) : Array((target..<hiddenBlocks).reversed())
+            for step in steps {
+                withAnimation(.spring(duration: Scale.switchDuration)) {
+                    hiddenBlocks = step
+                }
+                try? await Task.sleep(for: .seconds(Scale.stagger))
+            }
+        }
+        while !Task.isCancelled {
+            if autoScroll == nil {
+                replan(hold: AutoScroll.pauseAtTop)
+            }
+            let inView = visibleClips(at: autoScroll?.offset(at: .now) ?? 0)
+            if inView != clipsInView {
+                clipsInView = inView
+            }
+            try? await Task.sleep(for: .seconds(Scale.visibilityCheck))
+        }
+    }
+
+    // Scrolling over the feed with `hidden` blocks collapsed, from wherever it is now; nothing until the feed
+    // and the screen are measured.
+    private func replan(hidden: Int? = nil, hold: Double) {
+        guard let range = scrollRange(hidden: hidden ?? hiddenBlocks) else { return }
+        let now = Date.now
+        autoScroll = AutoScroll(at: now, from: autoScroll?.offset(at: now) ?? 0, range: range, hold: hold)
+    }
+
+    private func scrollRange(hidden: Int) -> CGFloat? {
+        guard viewportHeight > 0, !blockHeights.contains(0) else { return nil }
+        let feedHeight = blockHeights.indices
+            .filter { !Self.isCollapsed($0, hidden: hidden) }
+            .reduce(CGFloat(0)) { $0 + blockHeights[$1] }
+        return max(0, feedHeight - viewportHeight)
+    }
+
+    // The clips whose post shows on the screen with the feed scrolled this far.
+    private func visibleClips(at offset: CGFloat) -> Set<String> {
+        var top: CGFloat = 0
+        var clips: Set<String> = []
+        for block in blockHeights.indices where !Self.isCollapsed(block, hidden: hiddenBlocks) {
+            let bottom = top + blockHeights[block]
+            if let clip = Self.blockClips[block], bottom > offset, top < offset + viewportHeight {
+                clips.insert(clip)
+            }
+            top = bottom
+        }
+        return clips
     }
 
     // A post from an account you don't follow: "Suggested for you" under the name, and Follow.
@@ -453,6 +568,38 @@ struct PhoneFeedMock: View {
         .font(.system(size: Scale.icon))
         .padding(.horizontal, Theme.Space.xs)
         .padding(.top, Theme.Space.xs)
+    }
+
+    // A stranger's Reel as Instagram shows it in the feed: the account, the clip full width with the
+    // "Reels" label and its play glyph, and the post's icons. The clip plays while `isPlaying`; `isHidden`
+    // covers it with the "Hidden" chip (the story).
+    private func reelPost(user: String, clip: String, isPlaying: Bool = true, isHidden: Bool = false) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            postHeader(user: user, avatar: nil)
+            ClipView(name: clip, isPlaying: isPlaying)
+                .frame(width: Scale.width, height: Scale.reelHeight)
+                .overlay(alignment: .topLeading) {
+                    Label {
+                        Text("Reels")
+                    } icon: {
+                        Image(systemName: "play.rectangle.on.rectangle")
+                    }
+                    .font(.system(size: Scale.small, weight: .semibold))
+                    .foregroundStyle(Theme.onAccent)
+                    .padding(.horizontal, Theme.Space.xs)
+                    .padding(.vertical, Theme.Space.xxs)
+                    .background(Theme.deviceFrame.opacity(Scale.labelBackdrop), in: Capsule())
+                    .padding(Theme.Space.xs)
+                }
+                .overlay {
+                    if isHidden {
+                        hiddenVeil
+                            .transition(.opacity)
+                    }
+                }
+            postIcons
+                .padding(.bottom, Theme.Space.xs)
+        }
     }
 
     // A friend's square photo post: the header, the photo, the icons and a "liked by" line.
