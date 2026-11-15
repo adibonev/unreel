@@ -1410,7 +1410,7 @@
       "comment" : "Unreel tab, PIN toggle: watching a reel someone sent in a direct message. Reels is Instagram's feature name.",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Reels, изпратени в съобщения" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "In Nachrichten gesendete Reels" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Reels in Nachrichten" } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Reels enviados por mensaje" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Reels envoyés en message" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reels enviados por mensagem" } }
@@ -2112,7 +2112,7 @@
       "comment" : "Unreel tab: a change waiting its 48 hours (the \"Reels sent in DMs\" setting goes on).",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Включване на Reels, изпратени в съобщения" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "In Nachrichten gesendete Reels einschalten" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Reels in Nachrichten einschalten" } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Activar reels enviados por mensaje" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Activer les Reels envoyés en message" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ativar Reels enviados por mensagem" } }
