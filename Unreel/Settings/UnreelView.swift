@@ -36,6 +36,21 @@ struct UnreelView: View {
     private var redirect: Redirect { Redirect.shared }
     private var hiddenToday: HiddenToday { HiddenToday.shared }
 
+    #if DEBUG
+    // Screenshot tests only (the App Store's Home feed frame, owner 2026-11-15): the tab starts at the Home
+    // feed label, without the title, the hero and Post in Instagram above it. Debug builds only, so
+    // TestFlight and the App Store never get it.
+    static var startsAtHomeFeedForSnapshots = false
+    #endif
+
+    private static var startsAtHomeFeed: Bool {
+        #if DEBUG
+        return startsAtHomeFeedForSnapshots
+        #else
+        return false
+        #endif
+    }
+
     // After "Stop protection": also over Instagram when the 48 hours end while Unreel is closed. Set up
     // without the Instagram app, there's no automation to delete.
     @MainActor static var stoppedText: Text {
@@ -56,18 +71,21 @@ struct UnreelView: View {
             content
                 .navigationTitle(Text(verbatim: "Unreel"))
                 .navigationBarTitleDisplayMode(.large)
+                .toolbar(Self.startsAtHomeFeed ? .hidden : .automatic, for: .navigationBar)
         }
     }
 
     private var content: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Space.l) {
-                hero
+                if !Self.startsAtHomeFeed {
+                    hero
+                }
                 if protection.status == .stopped {
                     stoppedCard
                 }
                 // While Instagram is locked, the banner says how to get it back instead.
-                if PostMode.isAvailable, protection.status == .on, !protection.isShielded, !protection.isWithoutApp,
+                if PostMode.isAvailable, !Self.startsAtHomeFeed, protection.status == .on, !protection.isShielded, !protection.isWithoutApp,
                    redirect.isInstagramInstalled {
                     PostWindowCard()
                 }

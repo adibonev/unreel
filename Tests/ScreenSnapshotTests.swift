@@ -23,7 +23,7 @@ import XCTest
 // OnboardingView.isLoggedInForSnapshots, HowUnreelWorksView(screen:) and ClipView.isStillForSnapshots (the
 // feed clips as one still frame, so every picture shows the same frame); the PIN lock, the ended trial and
 // the active plan go through the app's own rules (PINLock, a local StoreKit session). Each test puts back
-// what it changed.
+// what it changed. SNAPSHOT_VARIANTS (e.g. "light") keeps only those variants: the App Store run is light only.
 @MainActor
 final class ScreenSnapshotTests: XCTestCase {
     private struct Variant {
@@ -48,10 +48,13 @@ final class ScreenSnapshotTests: XCTestCase {
     private var language = "en"
     private var isFull = false
     private var only = ""
+    private var variantNames = ""
 
     // The cheap default: light and dark; the full run adds the largest text size.
     private var variants: [Variant] {
-        isFull ? Self.allVariants : Array(Self.allVariants.prefix(2))
+        let all = isFull ? Self.allVariants : Array(Self.allVariants.prefix(2))
+        let wanted = variantNames.split(separator: ",").map(String.init)
+        return wanted.isEmpty ? all : all.filter { wanted.contains($0.name) }
     }
 
     override func setUpWithError() throws {
@@ -62,6 +65,7 @@ final class ScreenSnapshotTests: XCTestCase {
         language = ProcessInfo.processInfo.environment["SNAPSHOT_LANG"] ?? "en"
         isFull = ProcessInfo.processInfo.environment["SNAPSHOT_FULL"] == "true"
         only = ProcessInfo.processInfo.environment["SNAPSHOT_ONLY"] ?? ""
+        variantNames = ProcessInfo.processInfo.environment["SNAPSHOT_VARIANTS"] ?? ""
         try FileManager.default.createDirectory(at: outputDirectory, withIntermediateDirectories: true)
         ClipView.isStillForSnapshots = true
         Redirect.isInstagramInstalledForSnapshots = true
@@ -318,6 +322,59 @@ final class ScreenSnapshotTests: XCTestCase {
                     }
             }
         }
+    }
+
+    // The App Store's feed frame (owner, 2026-11-15): the demo's feed alone as a phone screen, Instagram's
+    // scrolled to the drummer Reel and the same feed with Unreel. The mock without its frame
+    // (PhoneFeedMock.isBareForSnapshots) at its own size, with a status bar's room above it, at the window's
+    // top left; .github/scripts/store_screenshots.py crops it (FEED_POINTS). Put back after.
+    static let storeFeedStatusBar: CGFloat = 24
+    static let storeFeedHeight: CGFloat = 478
+
+    func testStoreFeed() async throws {
+        defer {
+            PhoneFeedMock.isBareForSnapshots = false
+            PhoneFeedMock.demoScrollForSnapshots = nil
+        }
+        PhoneFeedMock.isBareForSnapshots = true
+        let width = PhoneFeedMock.screenWidthForSnapshots
+        for (name, isFiltered) in [("store-feed-instagram", false), ("store-feed-unreel", true)] {
+            PhoneFeedMock.demoScrollForSnapshots = isFiltered ? .top : .firstReel
+            try await snapshot(name) {
+                VStack(spacing: 0) {
+                    Theme.card
+                        .frame(height: Self.storeFeedStatusBar)
+                    PhoneFeedMock(mode: .demo(isFiltered: isFiltered),
+                                  screenHeight: Self.storeFeedHeight - Self.storeFeedStatusBar)
+                }
+                .frame(width: width, height: Self.storeFeedHeight)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .background(Theme.background)
+                .ignoresSafeArea()
+            }
+        }
+    }
+
+    // The App Store's Unreel tab frames (owner, 2026-11-15): protection on for 7 days with that milestone's
+    // glow and modest counts hidden today (37 Reels, 12 suggested), and the tab starting at the Home feed
+    // label (UnreelView.startsAtHomeFeedForSnapshots). Everything is put back after.
+    func testStoreUnreelTab() async throws {
+        let store = try appStore
+        let milestonesBefore = Milestones.shared.record
+        defer {
+            UnreelView.startsAtHomeFeedForSnapshots = false
+            HiddenToday.shared.setForSnapshots(nil)
+            Milestones.shared.setForSnapshots(milestonesBefore)
+            Protection.shared.setSnapshotState(status: nil, protectedSince: nil)
+        }
+        let start = Self.streakStart(days: 7)
+        let today = LocalDay(.now, calendar: .current)
+        Protection.shared.setSnapshotState(status: .on, protectedSince: start)
+        Milestones.shared.setForSnapshots(MilestoneRule.recording(7, on: today, streakStart: start, record: nil))
+        HiddenToday.shared.setForSnapshots(HiddenDay(day: HiddenDay.key(for: .now, calendar: .current), reels: 37, suggested: 12))
+        try await snapshot("store-unreel-tab") { UnreelView(store: store) }
+        UnreelView.startsAtHomeFeedForSnapshots = true
+        try await snapshot("store-home-feed") { UnreelView(store: store) }
     }
 
     // A less strict change waiting its 48 hours without the PIN: about 47 hours left, and about 5 minutes.
