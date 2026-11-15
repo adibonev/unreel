@@ -16,12 +16,12 @@ Copyright: `2026 Adalbert Bonev`
 
 **Name** (21/30) ✓: `Unreel: Reels Blocker`
 
-**Subtitle** (28/30) ✓: `Stop scrolling, keep friends`
+**Subtitle** (29/30) ✓: `Stop scrolling, use time well`
 
 **Promotional text** (167/170) ✓:
 > Keep your friends' posts, Stories and messages. Reels, Explore and suggested posts stay hidden, and stopping protection takes 48 hours or the PIN of someone you trust.
 
-**Keywords** (95/100) ✓: `screen,time,focus,social,media,detox,doomscroll,phone,habit,limit,wellbeing,distraction,digital`
+**Keywords** (100/100) ✓: `screen,focus,social,media,detox,doomscroll,phone,habit,limit,wellbeing,distraction,digital,addiction`
 
 **Description** (3618/4000) ✓:
 ```
@@ -82,12 +82,12 @@ Unreel is not affiliated with Instagram or Meta. Instagram is a trademark of Met
 
 **Name** (17/30) ✓: `Unreel: Без Reels`
 
-**Subtitle** (28/30) ✓: `Без скролване, само приятели`
+**Subtitle** (28/30) ✓: `Спри скрола, ползвай времето`
 
 **Promotional text** (164/170) ✓:
 > Постовете и Stories на приятелите ти и съобщенията ти остават. Reels, Explore и предложените публикации са скрити, а спирането на защитата чака 48 часа или ПИН код.
 
-**Keywords** (97/100) ✓: `блокер,блокиране,екранно,време,фокус,социални,мрежи,детокс,зависимост,навик,лимит,скрол,дигитален`
+**Keywords** (99/100) ✓: `блокер,блокиране,екранно,време,фокус,социални,мрежи,детокс,зависимост,навик,лимит,телефон,дигитален`
 
 **Description** (3717/4000) ✓:
 ```
@@ -148,7 +148,7 @@ Unreel няма връзка с Instagram или Meta. Instagram е търгов
 
 **Name** (24/30) ✓: `Unreel: Reels blockieren`
 
-**Subtitle** (29/30) ✓: `Freunde sehen, nicht scrollen`
+**Subtitle** (29/30) ✓: `Weniger scrollen, Zeit nutzen`
 
 **Promotional text** (162/170) ✓:
 > Beiträge und Stories deiner Freunde und deine Nachrichten bleiben. Reels, Erkunden und Vorschläge sind weg. Schutz beenden dauert 48 Stunden oder braucht die PIN.
@@ -214,12 +214,12 @@ Unreel ist nicht mit Instagram oder Meta verbunden. Instagram ist eine Marke von
 
 **Name** (27/30) ✓: `Unreel: Bloqueador de Reels`
 
-**Subtitle** (27/30) ✓: `Tus amigos sí, el scroll no`
+**Subtitle** (29/30) ✓: `Deja el scroll, usa tu tiempo`
 
 **Promotional text** (164/170) ✓:
 > Las publicaciones e historias de tus amigos y tus mensajes se quedan. Los reels, Explorar y lo sugerido se ocultan, y detener la protección lleva 48 horas o el PIN.
 
-**Keywords** (95/100) ✓: `bloquear,tiempo,uso,pantalla,concentración,redes,sociales,detox,digital,adicción,hábitos,límite`
+**Keywords** (94/100) ✓: `bloquear,uso,pantalla,concentración,redes,sociales,detox,digital,adicción,hábitos,límite,móvil`
 
 **Description** (3923/4000) ✓:
 ```
@@ -280,12 +280,12 @@ Unreel no está afiliada con Instagram ni con Meta. Instagram es una marca de Me
 
 **Name** (26/30) ✓: `Unreel : Bloqueur de Reels`
 
-**Subtitle** (30/30) ✓: `Vos amis, pas le scroll infini`
+**Subtitle** (27/30) ✓: `Stop au scroll, temps gagné`
 
 **Promotional text** (158/170) ✓:
 > Les publications et stories de vos amis et vos messages restent. Reels, Explorer et suggestions sont masqués. Arrêter la protection prend 48 h ou le code PIN.
 
-**Keywords** (97/100) ✓: `bloquer,temps,écran,concentration,focus,réseaux,sociaux,détox,digitale,addiction,habitudes,limite`
+**Keywords** (98/100) ✓: `bloquer,écran,concentration,focus,réseaux,sociaux,détox,digitale,addiction,habitudes,limite,mobile`
 
 **Description** (3990/4000) ✓:
 ```
@@ -346,12 +346,12 @@ Unreel n’est pas affilié à Instagram ni à Meta. Instagram est une marque de
 
 **Name** (27/30) ✓: `Unreel: Bloqueador de Reels`
 
-**Subtitle** (28/30) ✓: `Seus amigos, sem rolar à toa`
+**Subtitle** (30/30) ✓: `Pare de rolar, use bem o tempo`
 
 **Promotional text** (159/170) ✓:
 > Os posts e stories dos seus amigos e suas mensagens continuam. Reels, Explorar e posts sugeridos ficam ocultos, e parar a proteção leva 48 horas ou pede o PIN.
 
-**Keywords** (99/100) ✓: `bloquear,tempo,tela,foco,concentração,redes,sociais,detox,digital,vício,hábitos,limite,parar,scroll`
+**Keywords** (95/100) ✓: `bloquear,tela,foco,concentração,redes,sociais,detox,digital,vício,hábitos,limite,scroll,celular`
 
 **Description** (3781/4000) ✓:
 ```
