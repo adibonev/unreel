@@ -21,7 +21,7 @@ Copyright: `2026 Adalbert Bonev`
 **Promotional text** (167/170) ✓:
 > Keep your friends' posts, Stories and messages. Reels, Explore and suggested posts stay hidden, and stopping protection takes 48 hours or the PIN of someone you trust.
 
-**Keywords** (99/100) ✓: `screen,time,focus,social,media,detox,doomscroll,scrolling,habit,limit,wellbeing,distraction,digital`
+**Keywords** (95/100) ✓: `screen,time,focus,social,media,detox,doomscroll,phone,habit,limit,wellbeing,distraction,digital`
 
 **Description** (3618/4000) ✓:
 ```
@@ -77,7 +77,7 @@ Unreel is not affiliated with Instagram or Meta. Instagram is a trademark of Met
 
 ---
 
-## Bulgarian
+## Bulgarian (draft: the owner checks whether App Store Connect offers it)
 
 
 **Name** (17/30) ✓: `Unreel: Без Reels`
