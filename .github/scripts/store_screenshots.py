@@ -7,6 +7,7 @@ real screen below inside a thin device outline. Six frames per language, in the 
 
 Usage: store_screenshots.py <raw snapshots dir> <output dir>   ->   <output>/<lang>/01.png ... 06.png
 """
+import json
 import sys
 from pathlib import Path
 
@@ -27,7 +28,7 @@ FRAMES = [
         "fr": "Vos amis, sans Reels",
         "pt-BR": "Seus amigos, sem Reels",
     }),
-    (("onb-demo", "onb-demo-unreel"), {
+    (("store-feed-instagram", "store-feed-unreel"), {
         "en": "Reels vanish from your Feed",
         "bg": "Reels изчезват от твоя Feed",
         "de": "Reels verschwinden aus deinem Feed",
@@ -79,14 +80,20 @@ BOTTOM = 96
 BEZEL = 10                  # the thin device outline
 SCREEN_RADIUS = 55 * 3      # the Pro Max display's corner radius at 3x
 PAIR_MARGIN = 40            # two phones: side margins
-PAIR_GAP = 40               # two phones: the gap between them
+PAIR_GAP = 48               # two phones: the gap between them
+CAPTION_SIZE = 60           # under each of the two phones
+CAPTION_GAP = 32
+# The feed frame's snapshot (ScreenSnapshotTests.testStoreFeed): the mock alone at the window's top left,
+# this many points of a 440-point-wide window.
+FEED_POINTS = (220, 478)
+CATALOG = Path(__file__).resolve().parents[2] / "Unreel/Resources/Localizable.xcstrings"
 
 
-def headline_font():
+def headline_font(size=HEADLINE_SIZE):
     # The system font (SF Pro) on the macOS runner, bold like Theme.title; Helvetica if it's missing.
     for path in ["/System/Library/Fonts/SFNS.ttf", "/System/Library/Fonts/Helvetica.ttc"]:
         try:
-            font = ImageFont.truetype(path, HEADLINE_SIZE)
+            font = ImageFont.truetype(path, size)
         except OSError:
             continue
         try:
@@ -120,7 +127,7 @@ def wrap(draw, text, font, width):
     return list(min(splits, key=lambda ab: max(draw.textlength(ab[0], font=font), draw.textlength(ab[1], font=font))))
 
 
-def compose(screen_paths, headline: str, font) -> Image.Image:
+def compose(screen_paths, headline: str, font, captions=None) -> Image.Image:
     canvas = Image.new("RGB", (WIDTH, HEIGHT), PAPER)
     draw = ImageDraw.Draw(canvas)
     lines = wrap(draw, headline, font, WIDTH - 2 * MARGIN)
@@ -138,23 +145,42 @@ def compose(screen_paths, headline: str, font) -> Image.Image:
     phone_h = HEIGHT - top - BOTTOM
     if len(screen_paths) == 1:
         # One phone takes the rest of the height.
-        phone(canvas, draw, screen_paths[0], phone_h, WIDTH // 2, top)
+        phone(canvas, draw, Image.open(screen_paths[0]).convert("RGB"), phone_h, WIDTH // 2, top)
     else:
-        # Two phones side by side, each as wide as fits with the side margins and a gap, centered vertically
-        # in the same space.
+        # The feed frame: two phones side by side, each as wide as fits, with a caption under it. Two phones
+        # this wide are shorter than the space, so the right one sits lower (a stagger) to fill its height.
+        caption_font = headline_font(CAPTION_SIZE)
         width = (WIDTH - 2 * PAIR_MARGIN - PAIR_GAP) // 2
-        sample = Image.open(screen_paths[0])
-        height = round(width * sample.height / sample.width)
-        y = top + (phone_h - height) // 2
-        for i, path in enumerate(screen_paths):
+        screens = [feed_screen(path) for path in screen_paths]
+        height = round(width * screens[0].height / screens[0].width) + 2 * BEZEL
+        block = height + CAPTION_GAP + CAPTION_SIZE
+        stagger = (phone_h - block) // 2
+        for i, (screen, caption) in enumerate(zip(screens, captions)):
             centre = PAIR_MARGIN + width // 2 + i * (width + PAIR_GAP)
-            phone(canvas, draw, path, height, centre, y)
+            y = top + i * stagger + (phone_h - block - stagger) // 2
+            phone(canvas, draw, screen, height, centre, y)
+            w = draw.textlength(caption, font=caption_font)
+            draw.text((centre - w / 2, y + height + CAPTION_GAP), caption, font=caption_font, fill=INK)
     return canvas
 
 
-def phone(canvas, draw, screen_path: Path, height, centre_x, top):
+def feed_screen(path: Path) -> Image.Image:
+    """The feed mock's part of its snapshot (at the window's top left, FEED_POINTS of a 440-point window)."""
+    raw = Image.open(path).convert("RGB")
+    scale = raw.width / 440
+    return raw.crop((0, 0, round(FEED_POINTS[0] * scale), round(FEED_POINTS[1] * scale)))
+
+
+def caption_texts(lang):
+    """The demo switch's own words: "Instagram" and the catalog's "With Unreel" in this language."""
+    if lang == "en":
+        return ["Instagram", "With Unreel"]
+    strings = json.loads(CATALOG.read_text(encoding="utf-8"))["strings"]
+    return ["Instagram", strings["With Unreel"]["localizations"][lang]["stringUnit"]["value"]]
+
+
+def phone(canvas, draw, screen: Image.Image, height, centre_x, top):
     """The screen, scaled to `height` with its outline, centered on centre_x."""
-    screen = Image.open(screen_path).convert("RGB")
     scale = (height - 2 * BEZEL) / screen.height
     sw, sh = round(screen.width * scale), round(screen.height * scale)
     screen = screen.resize((sw, sh), Image.LANCZOS)
@@ -182,7 +208,7 @@ def main():
             if absent:
                 missing += absent
                 continue
-            image = compose(sources, headlines[lang], font)
+            image = compose(sources, headlines[lang], font, caption_texts(lang))
             assert image.size == (WIDTH, HEIGHT)
             image.save(out / lang / f"{number:02d}.png", optimize=True)
     print(f"store screenshots: {len(LANGS) * len(FRAMES) - len(missing)} written")

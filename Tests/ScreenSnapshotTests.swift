@@ -324,6 +324,37 @@ final class ScreenSnapshotTests: XCTestCase {
         }
     }
 
+    // The App Store's feed frame (owner, 2026-11-15): the demo's feed alone as a phone screen, Instagram's
+    // scrolled to the drummer Reel and the same feed with Unreel. The mock without its frame
+    // (PhoneFeedMock.isBareForSnapshots) at its own size, with a status bar's room above it, at the window's
+    // top left; .github/scripts/store_screenshots.py crops it (FEED_POINTS). Put back after.
+    static let storeFeedStatusBar: CGFloat = 24
+    static let storeFeedHeight: CGFloat = 478
+
+    func testStoreFeed() async throws {
+        defer {
+            PhoneFeedMock.isBareForSnapshots = false
+            PhoneFeedMock.demoScrollForSnapshots = nil
+        }
+        PhoneFeedMock.isBareForSnapshots = true
+        let width = PhoneFeedMock.screenWidthForSnapshots
+        for (name, isFiltered) in [("store-feed-instagram", false), ("store-feed-unreel", true)] {
+            PhoneFeedMock.demoScrollForSnapshots = isFiltered ? .top : .firstReel
+            try await snapshot(name) {
+                VStack(spacing: 0) {
+                    Theme.card
+                        .frame(height: Self.storeFeedStatusBar)
+                    PhoneFeedMock(mode: .demo(isFiltered: isFiltered),
+                                  screenHeight: Self.storeFeedHeight - Self.storeFeedStatusBar)
+                }
+                .frame(width: width, height: Self.storeFeedHeight)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .background(Theme.background)
+                .ignoresSafeArea()
+            }
+        }
+    }
+
     // The App Store's Unreel tab frames (owner, 2026-11-15): protection on for 7 days with that milestone's
     // glow and modest counts hidden today (37 Reels, 12 suggested), and the tab starting at the Home feed
     // label (UnreelView.startsAtHomeFeedForSnapshots). Everything is put back after.

@@ -126,7 +126,19 @@ struct PhoneFeedMock: View {
     // scrolling, so a picture doesn't depend on when it's taken.
     static var storyFrameForSnapshots: StoryFrame?
     static var demoScrollForSnapshots: DemoScroll?
+    // The App Store's feed frame (owner, 2026-11-15): the screen alone, without the phone's frame, corners
+    // and shadow (the store image draws its own outline), and the screen's width for that picture.
+    static var isBareForSnapshots = false
+    static var screenWidthForSnapshots: CGFloat { Scale.width }
     #endif
+
+    private static var isBare: Bool {
+        #if DEBUG
+        return isBareForSnapshots
+        #else
+        return false
+        #endif
+    }
 
     let mode: Mode
     let screenHeight: CGFloat
@@ -159,10 +171,11 @@ struct PhoneFeedMock: View {
             .clipped()
             .foregroundStyle(Theme.primary)
             .background(Theme.card)
-            .clipShape(RoundedRectangle(cornerRadius: Scale.screenRadius, style: .continuous))
-            .padding(Scale.bezel)
-            .background(Theme.deviceFrame, in: RoundedRectangle(cornerRadius: Scale.screenRadius + Scale.bezel, style: .continuous))
-            .shadow(color: Theme.shadow.opacity(Theme.shadowOpacity), radius: Theme.Space.l, y: Theme.Space.s)
+            .clipShape(RoundedRectangle(cornerRadius: Self.isBare ? 0 : Scale.screenRadius, style: .continuous))
+            .padding(Self.isBare ? 0 : Scale.bezel)
+            .background(Self.isBare ? Color.clear : Theme.deviceFrame,
+                        in: RoundedRectangle(cornerRadius: Scale.screenRadius + Scale.bezel, style: .continuous))
+            .shadow(color: Self.isBare ? .clear : Theme.shadow.opacity(Theme.shadowOpacity), radius: Theme.Space.l, y: Theme.Space.s)
             .dynamicTypeSize(...DynamicTypeSize.large)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text("Your Feed, with friends' posts and Stories and no Reels."))
