@@ -2,7 +2,8 @@ import SwiftUI
 
 // D4.4 (owner, 2026-11-15): the end of onboarding, once the trial has started or a plan is bought or found.
 // What the user set, read-only, in the Unreel tab's row style and from the real settings (the PIN only as
-// set or not), and their own answer to the time question if they gave one. Nothing is worked out beyond
+// set or not); under it that the feed order can change any time, and their own answer to the time
+// question if they gave one. Nothing is worked out beyond
 // D4.2's number and nothing is promised. When it appears the shield's milestone glow comes and goes once,
 // with one success haptic; with Reduce Motion the glow just stays.
 struct SetupSummary: View {
@@ -30,13 +31,17 @@ struct SetupSummary: View {
             }
             VStack(alignment: .leading, spacing: Theme.Space.xs) {
                 settings
-                if let answer {
-                    answer
-                        .font(.footnote)
-                        .foregroundStyle(Theme.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.horizontal, Theme.Space.xs)
+                // Quiet lines under the card (owner, 2026-11-15: in the row, the note took three lines).
+                VStack(alignment: .leading, spacing: Theme.Space.xxs) {
+                    Text("You can change it any time in the Unreel tab.")
+                    if let answer {
+                        answer
+                    }
                 }
+                .font(.footnote)
+                .foregroundStyle(Theme.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, Theme.Space.xs)
             }
         }
         .frame(maxWidth: .infinity)
@@ -51,8 +56,7 @@ struct SetupSummary: View {
             row("play.rectangle.on.rectangle", Text("Reels"), value: Text("Always hidden"))
             RowDivider()
             row(homeFeed == .friendsFirst ? "person.2.fill" : "clock.fill", Text("Home feed"),
-                value: homeFeed == .friendsFirst ? Text("Friends first") : Text("Newest first"),
-                hint: Text("You can change it any time in the Unreel tab."))
+                value: homeFeed == .friendsFirst ? Text("Friends first") : Text("Newest first"))
             RowDivider()
             row("circle.dashed.inset.filled", Text("Stories"), value: onOff(.stories))
             RowDivider()
@@ -86,13 +90,9 @@ struct SetupSummary: View {
     }
 
     // A read-only row: the setting with its value at the end, or under it at accessibility text sizes.
-    private func row(_ symbol: String, _ title: Text, value: Text? = nil, hint: Text? = nil) -> some View {
+    private func row(_ symbol: String, _ title: Text, value: Text? = nil) -> some View {
         let isLarge = dynamicTypeSize.isAccessibilitySize
-        var description = hint
-        if isLarge, let value {
-            description = hint.map { value + Text(verbatim: "\n") + $0 } ?? value
-        }
-        return ThemeRow(symbol: symbol, title: title, description: description) {
+        return ThemeRow(symbol: symbol, title: title, description: isLarge ? value : nil) {
             if !isLarge, let value {
                 value
                     .font(.subheadline)

@@ -36,6 +36,8 @@ extension View {
 struct CoachMarksOverlay: View {
     let targets: [CoachMarks.Mark: Anchor<CGRect>]
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    // Instagram's feed is black in dark mode: the dim is stronger there, so it still reads.
+    @Environment(\.colorScheme) private var colorScheme
 
     private var coachMarks: CoachMarks { .shared }
 
@@ -51,7 +53,8 @@ struct CoachMarksOverlay: View {
                 let cornerRadius = mark == .feed ? Theme.Radius.card : hole.height / 2
                 ZStack(alignment: .bottomLeading) {
                     Spotlight(hole: hole, cornerRadius: cornerRadius)
-                        .fill(Theme.shadow.opacity(Theme.dimOpacity), style: FillStyle(eoFill: true))
+                        .fill(Theme.shadow.opacity(colorScheme == .dark ? Theme.darkDimOpacity : Theme.dimOpacity),
+                              style: FillStyle(eoFill: true))
                         .contentShape(Rectangle())
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 0) {
@@ -98,6 +101,11 @@ struct CoachMarksOverlay: View {
                 .foregroundStyle(Theme.secondary)
                 .padding(.vertical, Theme.Space.s)
                 .contentShape(Rectangle())
+                // Which tip this is, of how many.
+                Text("\(mark.rawValue + 1) of \(CoachMarks.Mark.allCases.count)")
+                    .font(.footnote.monospacedDigit())
+                    .foregroundStyle(Theme.secondary)
+                    .padding(.leading, Theme.Space.xs)
                 Spacer()
                 Button {
                     coachMarks.next()

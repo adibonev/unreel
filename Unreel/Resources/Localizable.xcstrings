@@ -64,6 +64,16 @@
         "pt-BR" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Resta %lld hoje"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Restam %lld hoje"}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Restam %lld hoje"}}}}}
       }
     },
+    "%lld of %lld" : {
+      "comment" : "First-run tips over the app: which tip this is, of how many (e.g. 1 of 3), next to Skip.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "%lld от %lld" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "%lld von %lld" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%lld de %lld" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "%lld sur %lld" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%lld de %lld" } }
+      }
+    },
     "**Run Immediately** is selected and **Notify When Run** is off." : {
       "comment" : "Redirect test: thing to check. Bold: the Shortcuts app's own labels (as in the setup steps).",
       "localizations" : {
@@ -2436,7 +2446,7 @@
       }
     },
     "You can change it any time in the Unreel tab." : {
-      "comment" : "End of onboarding, the Home feed row, under the chosen order (Friends first or Newest first).",
+      "comment" : "End of onboarding: a quiet line under the list of what the user set; \"it\" is the Home feed order (Friends first or Newest first), which can be changed in the Unreel tab.",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Можеш да го смениш по всяко време в таба Unreel." } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Du kannst ihn jederzeit im Unreel-Tab ändern." } },
