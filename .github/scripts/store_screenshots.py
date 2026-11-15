@@ -31,7 +31,7 @@ FRAMES = [
         "en": "Reels vanish from your Feed",
         "bg": "Reels изчезват от твоя Feed",
         "de": "Reels verschwinden aus deinem Feed",
-        "es": "Los reels desaparecen del feed",
+        "es": "Adiós a los reels",
         "fr": "Les Reels quittent votre fil",
         "pt-BR": "Os Reels somem do feed",
     }),
@@ -45,7 +45,7 @@ FRAMES = [
     }),
     ("unreel-tab-on-7d", {
         "en": "Count your days protected",
-        "bg": "Брой дните си със защита",
+        "bg": "Дните ти със защита растат",
         "de": "Zähl deine geschützten Tage",
         "es": "Cuenta tus días protegidos",
         "fr": "Comptez vos jours protégés",
@@ -65,7 +65,7 @@ FRAMES = [
         "de": "Aufhören dauert 48 Stunden",
         "es": "Dejarlo lleva 48 horas",
         "fr": "Arrêter prend 48 heures",
-        "pt-BR": "Desistir leva 48 horas",
+        "pt-BR": "Parar leva 48 horas",
     }),
 ]
 LANGS = ["en", "bg", "de", "es", "fr", "pt-BR"]
