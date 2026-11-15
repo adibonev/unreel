@@ -6,7 +6,7 @@ promotional text of the editable iOS version to the value it already has. A 403 
 can't edit metadata. If there's no editable version yet, it tries the same on the app info's en-US name.
 Nothing visible changes either way.
 
-Env: ASC_KEY_PATH, ASC_KEY_ID, ASC_ISSUER_ID.
+Env: ASC_KEY_PATH, ASC_KEY_ID, ASC_ISSUER_ID (from the repo secrets, as in testflight.yml).
 """
 import json
 import os
