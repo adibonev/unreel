@@ -62,6 +62,43 @@ private extension String {
 // paywall, and turns filter layers off one by one.
 @MainActor
 enum FilterDebugTool {
+    // Debug tool (until Phase 7; owner, 2026-11-15: in TestFlight like Reset onboarding): the streak's day,
+    // the milestones as unseen, and each milestone's moment.
+    private static func presentMilestones() {
+        let alert = UIAlertController(
+            title: String(localized: "Milestones", comment: "Debug tool action; removed before App Store submission."),
+            message: nil,
+            preferredStyle: .actionSheet
+        )
+        for days in MilestoneRule.days {
+            alert.addAction(UIAlertAction(
+                title: String(localized: "Streak day \(days)", comment: "Debug tool action; removed before App Store submission."),
+                style: .default
+            ) { _ in
+                Protection.shared.setStreakDaysForDebug(days)
+            })
+        }
+        alert.addAction(UIAlertAction(
+            title: String(localized: "Mark milestones unseen", comment: "Debug tool action; removed before App Store submission."),
+            style: .default
+        ) { _ in
+            Milestones.shared.markAllUnseen()
+        })
+        for days in MilestoneRule.days {
+            alert.addAction(UIAlertAction(
+                title: String(localized: "Preview \(days) days", comment: "Debug tool action; removed before App Store submission."),
+                style: .default
+            ) { _ in
+                // As it shows, sized to its content; nothing is marked as seen.
+                let sheet = UIHostingController(rootView: MilestoneSheet(days: days))
+                sheet.sheetPresentationController?.detents = [.medium(), .large()]
+                topViewController()?.present(sheet, animated: true)
+            })
+        }
+        alert.addAction(closeAction())
+        topViewController()?.present(alert, animated: true)
+    }
+
     static func present(store: BrowserStore) {
         guard let webTab = store.selectedWebTab, let top = topViewController(), !isShowingDebugUI(top) else { return }
         Task {
@@ -126,6 +163,13 @@ enum FilterDebugTool {
                 style: .default
             ) { _ in
                 Onboarding.shared.reset()
+            })
+            // D5: the streak's day, the milestones as unseen, each milestone's moment.
+            alert.addAction(UIAlertAction(
+                title: String(localized: "Milestones", comment: "Debug tool action; removed before App Store submission."),
+                style: .default
+            ) { _ in
+                presentMilestones()
             })
             // D4.4: the first run's tips again, over Home.
             alert.addAction(UIAlertAction(

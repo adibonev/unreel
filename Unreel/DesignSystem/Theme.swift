@@ -13,6 +13,9 @@ enum Theme {
 
     static let background = Theme.color(0xF7F4EF, 0x0E0E10)
     static let card = Theme.color(0xFFFFFF, 0x1C1C1F)
+    // A sheet over the app (D5's milestone): the paper in light mode, the card's graphite in dark mode, so
+    // its edge reads over the dimmed near-black screen behind it (owner, 2026-11-15).
+    static let sheet = Theme.color(0xF7F4EF, 0x1C1C1F)
     // Hairlines between rows, the beige secondary button and neutral badges.
     static let separator = Theme.color(0xECE6DC, 0x2C2C30)
     static let primary = Theme.color(0x1F1B16, 0xF5F5F7)
@@ -65,11 +68,8 @@ enum Theme {
 
     // MARK: Moments
 
-    // The milestone glow behind the shield: a soft accent glow at 7, 30 and 100 days, static. For now it
-    // shows on those days; the "first open on or after the milestone, gone the day after it was seen" rule
-    // comes in D5.
+    // The milestone glow behind the shield: a soft accent glow, static (when it shows: MilestoneRule).
     enum Glow {
-        static let milestones: Set<Int> = [7, 30, 100]
         static let opacity = 0.45
         // Relative to the shield's height.
         static let size: CGFloat = 1.8

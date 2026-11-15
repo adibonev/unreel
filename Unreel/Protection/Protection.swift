@@ -273,6 +273,14 @@ final class Protection {
         Streak.days(since: protectedSince, now: .now, calendar: .current)
     }
 
+    // Debug tool (until Phase 7; D5): the streak as if protection turned on `days - 1` days ago, so today is
+    // day `days`. A new start, so the milestones start over too.
+    func setStreakDaysForDebug(_ days: Int) {
+        protectedSince = Calendar.current.date(byAdding: .day, value: -(days - 1), to: .now)
+        Self.defaults?.set(protectedSince, forKey: Self.protectedSinceKey)
+        HomeLog.write("streak: set to day \(days) (debug)")
+    }
+
     // "Stop protection" ends (with the PIN, or after 48 hours): the monitor stops, the shield and the
     // web filter go, the streak resets (see statusMayHaveChanged). The screens then tell how to remove
     // the automation; Unreel itself keeps hiding Reels.
