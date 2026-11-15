@@ -18,8 +18,10 @@ struct ClipView: View {
     static var isStillForSnapshots = false
     #endif
 
-    // The still of each clip, read once.
+    // The still of each clip, read once, one clip at a time: two read at once (the demo's Reels row) came
+    // out solid green on the simulator (run 43660543879).
     private static var stills: [String: UIImage] = [:]
+    private static var lastRead: Task<UIImage?, Never>?
 
     private var url: URL? {
         Bundle.main.url(forResource: name, withExtension: "mp4")
@@ -66,13 +68,21 @@ struct ClipView: View {
             return still
         }
         guard let url else { return nil }
-        let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
-        generator.appliesPreferredTrackTransform = true
-        guard let frame = try? await generator.image(at: CMTime(seconds: 1, preferredTimescale: 600)).image else {
-            return nil
+        let previous = lastRead
+        let read = Task { () -> UIImage? in
+            _ = await previous?.value
+            let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
+            generator.appliesPreferredTrackTransform = true
+            guard let frame = try? await generator.image(at: CMTime(seconds: 1, preferredTimescale: 600)).image else {
+                return nil
+            }
+            return UIImage(cgImage: frame)
         }
-        let still = UIImage(cgImage: frame)
-        stills[name] = still
+        lastRead = read
+        let still = await read.value
+        if let still {
+            stills[name] = still
+        }
         return still
     }
 }
