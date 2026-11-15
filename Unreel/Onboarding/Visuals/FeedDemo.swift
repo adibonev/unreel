@@ -8,11 +8,15 @@ import SwiftUI
 // each switch, and VoiceOver hears what changed. The mock is a picture, so its text doesn't grow; the lines
 // do.
 struct FeedDemo: View {
-    // The phone's smallest readable scale; below it the phone's screen gets shorter instead.
+    // The phone's smallest readable scale; below it the phone's screen gets shorter instead. Under half its
+    // size it stops shrinking and the page scrolls.
     private static let readableScale: CGFloat = 0.65
+    private static let smallestScale: CGFloat = 0.5
 
-    // The height the page gives the demo, so the phone fits on short screens (the iPhone SE).
+    // The height the page gives the demo, so the phone fits on short screens (the iPhone SE), and who to
+    // tell whether it fits without scrolling (onboarding then keeps no room for the fade above Continue).
     let availableHeight: CGFloat
+    let fitsChanged: (Bool) -> Void
     @State private var isFiltered: Bool
     @State private var headerHeight: CGFloat = 0
     @State private var linesHeight: CGFloat = 0
@@ -23,8 +27,9 @@ struct FeedDemo: View {
     static var startsFilteredForSnapshots = false
     #endif
 
-    init(availableHeight: CGFloat) {
+    init(availableHeight: CGFloat, fitsChanged: @escaping (Bool) -> Void = { _ in }) {
         self.availableHeight = availableHeight
+        self.fitsChanged = fitsChanged
         #if DEBUG
         _isFiltered = State(initialValue: Self.startsFilteredForSnapshots)
         #else
@@ -50,7 +55,15 @@ struct FeedDemo: View {
         if room >= shortest * Self.readableScale {
             return (Self.readableScale, PhoneFeedMock.screenHeight(frameHeight: room / Self.readableScale))
         }
-        return (max(0.5, room / shortest), PhoneFeedMock.shortestDemoScreen)
+        return (max(Self.smallestScale, room / shortest), PhoneFeedMock.shortestDemoScreen)
+    }
+
+    // The title, the switch, the phone (at least at half its size) and both lines fit the given height.
+    // True until measured.
+    private var fits: Bool {
+        guard availableHeight > 0, headerHeight > 0, linesHeight > 0 else { return true }
+        let room = availableHeight - headerHeight - linesHeight - Theme.Space.m * 2
+        return room >= PhoneFeedMock.frameSize(screenHeight: PhoneFeedMock.shortestDemoScreen).height * Self.smallestScale
     }
 
     private var phoneView: some View {
@@ -91,6 +104,9 @@ struct FeedDemo: View {
         }
         .frame(maxWidth: .infinity)
         .sensoryFeedback(.impact(weight: .light), trigger: isFiltered)
+        .onChange(of: fits, initial: true) { _, fits in
+            fitsChanged(fits)
+        }
         .onChange(of: isFiltered) { _, filtered in
             let change = filtered
                 ? String(localized: "Reels, Explore and suggested posts are hidden.")

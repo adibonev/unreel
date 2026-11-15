@@ -11,6 +11,8 @@ struct OnboardingView: View {
     var store: BrowserStore
     // The login step's "Log in to Instagram" shows the web view under this view (see login).
     @State private var isLoginPageShown = false
+    // The demo fits its page without scrolling (see demo).
+    @State private var isDemoFitting = true
     @State private var selection = Protection.shared.selection
     @State private var isPickerPresented = false
     @State private var isChoosingPIN = false
@@ -149,10 +151,14 @@ struct OnboardingView: View {
     }
 
     // D4 flow: Instagram's feed and the feed with Unreel, one switch apart (FeedDemo).
+    // When it fits without scrolling (the default text size, the iPhone SE too), nothing scrolls under
+    // Continue, so the page keeps no room for the fade there and the phone gets it (owner, 2026-11-15).
     private var demo: some View {
-        page(symbol: nil, title: nil, canContinue: true) {
-            // What's left of the scroll area under its padding and above the fade.
-            FeedDemo(availableHeight: pageHeight - Theme.Space.m * 2 - Theme.fadeHeight)
+        page(symbol: nil, title: nil, canContinue: true, fadesAboveContinue: !isDemoFitting) {
+            // What's left of the scroll area under its padding (and above the fade, when there is one).
+            FeedDemo(availableHeight: pageHeight - Theme.Space.m * 2 - (isDemoFitting ? 0 : Theme.fadeHeight)) { fits in
+                isDemoFitting = fits
+            }
         }
     }
 
@@ -418,6 +424,7 @@ struct OnboardingView: View {
     private func page<Content: View>(symbol: String?, title: LocalizedStringKey?, text: LocalizedStringKey? = nil, canContinue: Bool,
                                      continueTitle: LocalizedStringKey = "Continue", isContinuePrimary: Bool = true,
                                      showsContinue: Bool = true, isCompactWhenShort: Bool = false,
+                                     fadesAboveContinue: Bool = true,
                                      @ViewBuilder content: () -> Content) -> some View {
         let isCompact = isCompactWhenShort && pageHeight > 0 && pageHeight < Theme.Size.shortPage
         return VStack(spacing: 0) {
@@ -462,7 +469,7 @@ struct OnboardingView: View {
                 }
                 .padding(.horizontal, Theme.Space.l)
                 .padding(.vertical, Theme.Space.m)
-                .padding(.bottom, Theme.fadeHeight)
+                .padding(.bottom, fadesAboveContinue ? Theme.fadeHeight : 0)
                 .entranceEffect()
             }
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pageHeight = $0 }
@@ -479,8 +486,10 @@ struct OnboardingView: View {
                     .padding(.bottom, Theme.Space.xs)
                     .background(Theme.background)
                     .background(alignment: .top) {
-                        EdgeFade()
-                            .offset(y: -Theme.fadeHeight)
+                        if fadesAboveContinue {
+                            EdgeFade()
+                                .offset(y: -Theme.fadeHeight)
+                        }
                     }
             }
         }
