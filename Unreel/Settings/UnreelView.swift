@@ -148,12 +148,11 @@ struct UnreelView: View {
         .accessibilityElement(children: .combine)
     }
 
-    // The milestone moment (owner, 2026-11-10): the glow on 7, 30 and 100 days while protection is on and
-    // no stop is waiting (owner, 2026-11-11; off, stopping or no entitlement: no glow). The "first open on
-    // or after the milestone, gone the day after it was seen" rule comes in D5.
+    // The milestone glow (owner, 2026-11-10; D5, 2026-11-15): on the day a milestone of 7, 30 or 100 days was
+    // first shown, gone the next local day, and only while protection is on and no stop is waiting (owner,
+    // 2026-11-11; off, stopping or no entitlement: no glow). The rule is MilestoneRule's.
     private var showsMilestoneGlow: Bool {
-        protection.status == .on && !pending.isPending(.stopProtection)
-            && Theme.Glow.milestones.contains(protection.streakDays)
+        Milestones.shared.glows()
     }
 
     // What Unreel hid in Home's feed today (owner, 2026-11-09), the daily reward (owner, 2026-11-11): two

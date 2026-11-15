@@ -104,6 +104,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Com PIN é na hora" } }
       }
     },
+    "A hundred days" : {
+      "comment" : "Streak milestone moment (a sheet with the shield and the day count above it): the title at 100 days protected in a row.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Сто дни" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Hundert Tage" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cien días" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Cent jours" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cem dias" } }
+      }
+    },
     "A reel someone sends you plays on its own, without the next ones." : {
       "comment" : "Protection screen: what the \"Reels sent in DMs\" toggle allows: only that one reel plays, no swiping on to the next reels.",
       "localizations" : {
@@ -112,6 +122,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Solo se reproduce el reel que alguien te envía, sin los siguientes." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Seul le reel qu’on vous envoie est lu, sans les suivants." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Só o reel que alguém envia para você é reproduzido, sem os próximos." } }
+      }
+    },
+    "A whole month" : {
+      "comment" : "Streak milestone moment (a sheet with the shield and the day count above it): the title at 30 days protected in a row.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Цял месец" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Ein ganzer Monat" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Un mes entero" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Un mois entier" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Um mês inteiro" } }
       }
     },
     "About 30 minutes" : {
@@ -457,7 +477,7 @@
       }
     },
     "Done" : {
-      "comment" : "Closes a screen (the Redirect screen, How Unreel works), and ends the last first-run tip.",
+      "comment" : "Closes a screen (the Redirect screen, How Unreel works, a streak milestone's moment), and ends the last first-run tip.",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Готово" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Fertig" } },
@@ -958,6 +978,10 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Perdeu horas nos Reels de novo?" } }
       }
     },
+    "Mark milestones unseen" : {
+      "comment" : "Debug tool action; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
     "Measure performance" : {
       "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
@@ -981,6 +1005,10 @@
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les messages restent, avec leurs notifications." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "As mensagens continuam, com as notificações." } }
       }
+    },
+    "Milestones" : {
+      "comment" : "Debug tool action; removed before App Store submission.",
+      "shouldTranslate" : false
     },
     "Monthly" : {
       "comment" : "Paywall: name of the monthly subscription plan.",
@@ -1257,6 +1285,10 @@
     },
     "Preload tabs" : {
       "comment" : "Debug switch; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
+    "Preview %lld days" : {
+      "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
     },
     "Privacy Policy" : {
@@ -1746,6 +1778,10 @@
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Stories" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Stories" } }
       }
+    },
+    "Streak day %lld" : {
+      "comment" : "Debug tool action; removed before App Store submission.",
+      "shouldTranslate" : false
     },
     "Subscribe" : {
       "comment" : "Paywall: main button for a subscription plan when the user already used the free trial.",
@@ -2557,6 +2593,36 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pronto. Este é o seu feed, sem Reels." } }
       }
     },
+    "You've kept protection on every day for a hundred days." : {
+      "comment" : "Streak milestone moment (a sheet with the shield and the day count above it): the line under the title at 100 days.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Сто дни поред защитата ти е включена." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Du hast den Schutz hundert Tage lang jeden Tag angelassen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Llevas cien días con la protección activada todos los días." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous avez gardé la protection activée chaque jour pendant cent jours." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você manteve a proteção ativada todos os dias por cem dias." } }
+      }
+    },
+    "You've kept protection on every day for a month." : {
+      "comment" : "Streak milestone moment (a sheet with the shield and the day count above it): the line under the title at 30 days.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Месец поред защитата ти е включена." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Du hast den Schutz einen Monat lang jeden Tag angelassen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Llevas un mes con la protección activada todos los días." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous avez gardé la protection activée chaque jour pendant un mois." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você manteve a proteção ativada todos os dias por um mês." } }
+      }
+    },
+    "You've kept protection on every day for a week." : {
+      "comment" : "Streak milestone moment (a sheet with the shield and the day count above it): the line under the title at 7 days.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Седмица поред защитата ти е включена." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Du hast den Schutz eine Woche lang jeden Tag angelassen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Llevas una semana con la protección activada todos los días." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous avez gardé la protection activée chaque jour pendant une semaine." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você manteve a proteção ativada todos os dias por uma semana." } }
+      }
+    },
     "Your automation opens Unreel with **Open App**. Replace it with the **Open Unreel** action under Unreel (Unreel's icon)." : {
       "comment" : "Redirect test result: how to fix the wrong action. Bold: Shortcuts' Open App action and Unreel's action name, as in the setup steps.",
       "localizations" : {
@@ -2605,6 +2671,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu feed, sin reels ni publicaciones sugeridas." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre fil, sans Reels ni publications suggérées." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu feed, sem Reels nem posts sugeridos." } }
+      }
+    },
+    "Your first week" : {
+      "comment" : "Streak milestone moment (a sheet with the shield and the day count above it): the title at 7 days protected in a row.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Първата ти седмица" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Deine erste Woche" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu primera semana" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre première semaine" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sua primeira semana" } }
       }
     },
     "Your friends' posts and stories stay." : {

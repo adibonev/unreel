@@ -16,7 +16,7 @@ import XCTest
 //
 // States the simulator can't reach (no Screen Time; the 48 hours run on uptime; no Instagram feed) are set
 // through DEBUG-only seams, Protection.setSnapshotState, PendingChanges.setForSnapshots,
-// HiddenToday.setForSnapshots, and for onboarding Onboarding.setStepForSnapshots,
+// HiddenToday.setForSnapshots, Milestones.setForSnapshots, and for onboarding Onboarding.setStepForSnapshots,
 // PhoneFeedMock.storyFrameForSnapshots (the story's loop held at one moment), PhoneFeedMock.demoScrollForSnapshots
 // (the demo's scrolling feed held in one place), FeedDemo.startsFilteredForSnapshots,
 // OnboardingView.isLoggedInForSnapshots, HowUnreelWorksView(screen:) and ClipView.isStillForSnapshots (the
@@ -252,15 +252,41 @@ final class ScreenSnapshotTests: XCTestCase {
     // MARK: - States
 
     // Protection on with a 1, 7, 30 and 100-day streak (the day it turned on is day 1): the milestone glow
-    // shows at 7, 30 and 100, not at 1. The others only change the hero, so only the 7-day one is shot at
-    // full length.
+    // shows at 7, 30 and 100, not at 1. D5: it shows on the day the milestone was first shown, set here as
+    // today through Milestones.setForSnapshots (nothing saved; put back after). The others only change the
+    // hero, so only the 7-day one is shot at full length.
     func testUnreelTabStreaks() async throws {
         let store = try appStore
-        defer { Protection.shared.setSnapshotState(status: nil, protectedSince: nil) }
+        let before = Milestones.shared.record
+        defer {
+            Protection.shared.setSnapshotState(status: nil, protectedSince: nil)
+            Milestones.shared.setForSnapshots(before)
+        }
         for days in [1, 7, 30, 100] {
-            Protection.shared.setSnapshotState(status: .on, protectedSince: Self.streakStart(days: days))
+            let start = Self.streakStart(days: days)
+            Protection.shared.setSnapshotState(status: .on, protectedSince: start)
             XCTAssertEqual(Protection.shared.streakDays, days)
+            let shownToday = MilestoneRule.days.contains(days)
+                ? MilestoneRule.recording(days, on: LocalDay(.now, calendar: .current), streakStart: start, record: nil)
+                : nil
+            Milestones.shared.setForSnapshots(shownToday)
             try await snapshot("unreel-tab-on-\(days)d", fullLength: days == 7) { UnreelView(store: store) }
+        }
+    }
+
+    // D5: each milestone's moment as it shows, a sheet over the Unreel tab, with protection on for that many
+    // days (Protection.setSnapshotState, put back after). The sheet's onAppear marks nothing here.
+    func testMilestones() async throws {
+        let store = try appStore
+        defer { Protection.shared.setSnapshotState(status: nil, protectedSince: nil) }
+        for days in MilestoneRule.days {
+            Protection.shared.setSnapshotState(status: .on, protectedSince: Self.streakStart(days: days))
+            try await snapshot("d5-milestone-\(days)") {
+                UnreelView(store: store)
+                    .sheet(isPresented: .constant(true)) {
+                        MilestoneSheet(days: days)
+                    }
+            }
         }
     }
 

@@ -115,6 +115,12 @@ final class BrowserStore {
     // Like the native app, an open chat and the story viewer (/stories/<user>/…, /stories/highlights/…)
     // have no tab bar; logged-out pages need the whole screen, Instagram's sheets (Share, "+") too. The web view always runs to the bottom
     // edge under the floating bar, so hiding it frees the full height.
+    // The tab on screen shows one of Instagram's login pages (D5: no milestone over it).
+    var isOnLoginPage: Bool {
+        guard let path = selectedWebTab?.path else { return false }
+        return Self.loggedOutPaths.contains { path.hasPrefix($0) }
+    }
+
     var isTabBarHidden: Bool {
         guard !showsUnreel, let webTab = selectedWebTab else { return false }
         let path = webTab.path
