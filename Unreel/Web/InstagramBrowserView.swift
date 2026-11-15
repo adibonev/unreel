@@ -22,6 +22,7 @@ struct InstagramBrowserView: View {
                     isCovered: store.showsUnreel
                 )
                 .ignoresSafeArea(edges: .bottom)
+                .coachMarkTarget(.feed)
             }
 
             // Phase 6a: over the web views, which stay in place (hidden) under it.
@@ -51,6 +52,7 @@ struct InstagramBrowserView: View {
             .animation(.easeInOut(duration: 0.2), value: store.isTabBarHidden)
             .ignoresSafeArea(.keyboard)
         }
+        .coachMarks(isShown: showsCoachMarks)
         // Above the pages, not over them: Instagram's header stays visible.
         .safeAreaInset(edge: .top, spacing: 0) {
             if Protection.shared.isShielded {
@@ -87,6 +89,11 @@ struct InstagramBrowserView: View {
             case .stopped: UnreelView.stoppedText
             }
         }
+    }
+
+    // D4.4: the first run's tips, once onboarding is done and a plan is active (not under the paywall).
+    private var showsCoachMarks: Bool {
+        Onboarding.shared.isDone && Purchases.shared.isEntitled == true
     }
 
     private var noticeTitle: Text {
@@ -128,7 +135,8 @@ struct InstagramTabBar: View {
                 switch item {
                 case .web(let tab):
                     let selected = !showsUnreel && tab == selectedTab
-                    button(selected: selected, title: Text(tab.title), badge: tab == .messages ? messagesBadge : .none) {
+                    button(selected: selected, title: Text(tab.title), badge: tab == .messages ? messagesBadge : .none,
+                           coachMark: tab == .messages ? .messages : nil) {
                         onSelect(tab)
                     } icon: {
                         Image(systemName: selected ? tab.selectedSymbol : tab.symbol)
@@ -136,7 +144,8 @@ struct InstagramTabBar: View {
                     }
                 case .unreel:
                     // Unreel's mark (the app icon's): outlined, solid when selected, like Instagram's icons.
-                    button(selected: showsUnreel, title: Text(verbatim: "Unreel"), badge: .none, tint: .unreelAccent) {
+                    button(selected: showsUnreel, title: Text(verbatim: "Unreel"), badge: .none, tint: .unreelAccent,
+                           coachMark: .unreelTab) {
                         onSelectUnreel()
                     } icon: {
                         UnreelMarkShape(isFilled: showsUnreel)
@@ -152,8 +161,10 @@ struct InstagramTabBar: View {
         .padding(.bottom, 4)
     }
 
-    // Unreel's own tab carries its accent; Instagram's tabs stay neutral.
+    // Unreel's own tab carries its accent; Instagram's tabs stay neutral. The Unreel and Messages tabs are
+    // coach marks' targets (D4.4).
     private func button<Icon: View>(selected: Bool, title: Text, badge: BrowserStore.DMBadge, tint: Color = .primary,
+                                    coachMark: CoachMarks.Mark? = nil,
                                     action: @escaping () -> Void, @ViewBuilder icon: () -> Icon) -> some View {
         Button(action: action) {
             icon()
@@ -167,6 +178,7 @@ struct InstagramTabBar: View {
         .buttonStyle(.plain)
         .accessibilityLabel(title)
         .accessibilityAddTraits(selected ? .isSelected : [])
+        .coachMarkTarget(coachMark)
     }
 }
 

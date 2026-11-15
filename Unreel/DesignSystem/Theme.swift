@@ -100,6 +100,8 @@ enum Theme {
     // and the icons and the phone in the pictures.
     static let shadow = Theme.color(0x1F1B16, 0x000000)
     static let shadowOpacity = 0.15
+    // The dim around a coach mark's cut-out (D4.4), in the shadow's color.
+    static let dimOpacity = 0.55
     // A phone's frame in the pictures: near-black in both modes, like a real phone (a light frame was the
     // brightest thing on the dark welcome page).
     static let deviceFrame = Theme.color(0x1F1B16, 0x000000)
