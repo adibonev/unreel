@@ -10,6 +10,8 @@ struct PlanCard: View {
     let product: Product?
     let trialDays: Int?
     let isSelected: Bool
+    // The user's own plan: lifetime "You already own this", a running subscription "Current plan".
+    var isOwned = false
     let action: () -> Void
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -54,7 +56,12 @@ struct PlanCard: View {
                                 .font(.footnote)
                                 .foregroundStyle(Theme.secondary)
                         }
-                        if let trialDays {
+                        if isOwned {
+                            Label(plan == .lifetime ? LocalizedStringKey("You already own this") : LocalizedStringKey("Current plan"),
+                                  systemImage: "checkmark")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(Theme.mark)
+                        } else if let trialDays {
                             Text("\(trialDays) days free")
                                 .font(.footnote.weight(.semibold))
                                 .foregroundStyle(Theme.mark)
