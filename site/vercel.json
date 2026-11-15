@@ -1,0 +1,17 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/terms", "destination": "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/", "permanent": false },
+    { "source": "/:lang(bg|de|es|fr|pt-BR)/terms", "destination": "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    }
+  ]
+}

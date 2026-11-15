@@ -1283,7 +1283,7 @@
       "shouldTranslate" : false
     },
     "Privacy Policy" : {
-      "comment" : "Paywall: link to Unreel's privacy policy.",
+      "comment" : "Paywall and the Unreel tab: link to Unreel's Privacy Policy on its website.",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Политика за поверителност" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Datenschutzrichtlinie" } },
@@ -1802,6 +1802,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Sugerencias para ti" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Suggestions pour vous" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sugestões para você" } }
+      }
+    },
+    "Support" : {
+      "comment" : "Unreel tab: link to the Support page on Unreel's website (help and the contact email).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Поддръжка" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Hilfe" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ayuda" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Assistance" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Suporte" } }
       }
     },
     "Switches" : {

@@ -73,6 +73,7 @@ struct UnreelView: View {
                 togglesSection
                 pinSection
                 howItWorksRow
+                siteLinks
                 setupSection
                 if protection.status == .on, !pending.isPending(.stopProtection) {
                     stopSection
@@ -445,6 +446,29 @@ struct UnreelView: View {
         }
         .buttonStyle(.plain)
         .themeCard()
+    }
+
+    // Our website's Privacy Policy and Support pages, in the app's language (SiteLinks; owner, 2026-11-15).
+    private var siteLinks: some View {
+        VStack(spacing: 0) {
+            siteLink("hand.raised", Text("Privacy Policy"), SiteLinks.privacyPolicy)
+            RowDivider()
+            siteLink("envelope", Text("Support"), SiteLinks.support)
+        }
+        .themeCard()
+    }
+
+    private func siteLink(_ symbol: String, _ title: Text, _ url: URL) -> some View {
+        Link(destination: url) {
+            ThemeRow(symbol: symbol, title: title) {
+                Image(systemName: "arrow.up.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Theme.secondary)
+                    .accessibilityHidden(true)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     private var pinSection: some View {

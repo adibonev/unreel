@@ -13,3 +13,6 @@ DerivedData/
 *.p8
 
 .DS_Store
+
+# Vercel CLI link (site/)
+.vercel
