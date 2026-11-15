@@ -754,6 +754,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram não mandou você de volta ao Unreel. O Tempo de Uso ainda o bloqueia depois de um minuto." } }
       }
     },
+    "Instagram is installed now. Set up the automation so tapping it opens Unreel." : {
+      "comment" : "Unreel tab, setup card: set up without the Instagram app, which is installed now; above the \"Set up the automation\" button. \"it\" = Instagram.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Вече имаш Instagram. Настрой автоматизацията, за да се отваря Unreel, когато го докоснеш." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram ist jetzt installiert. Richte die Automation ein, damit sich beim Tippen darauf Unreel öffnet." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ya tienes Instagram instalado. Configura la automatización para que, al tocarlo, se abra Unreel." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram est maintenant installé. Configurez l’automatisation pour qu’Unreel s’ouvre quand vous le touchez." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram está instalado agora. Configure a automação para que, ao tocar nele, o Unreel abra." } }
+      }
+    },
     "Instagram isn't installed" : {
       "comment" : "Redirect test result: Instagram couldn't be opened.",
       "localizations" : {
@@ -1068,6 +1078,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "No se encontró ninguna compra anterior para esta cuenta de Apple." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun achat antérieur n’a été trouvé pour ce compte Apple." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhuma compra anterior foi encontrada para esta Conta Apple." } }
+      }
+    },
+    "Not installed" : {
+      "comment" : "Unreel tab, setup card: the Instagram app row when the app isn't installed. Short: next to the row title.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Не е инсталирано" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nicht installiert" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No instalada" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Pas installée" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não instalado" } }
       }
     },
     "Not now" : {
@@ -2221,6 +2241,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel perdeu o acesso ao Tempo de Uso. Permita de novo para ativar a proteção." } }
       }
     },
+    "Unreel only uses it to keep instagram.com closed in Safari and other browsers. Apple keeps the details private, and we never see them." : {
+      "comment" : "Onboarding, Screen Time step without the Instagram app: why Screen Time access is needed. \"it\" = Screen Time access.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel го ползва само за да държи instagram.com затворен в Safari и другите браузъри. Apple пази подробностите и ние не ги виждаме." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel nutzt es nur, um instagram.com in Safari und anderen Browsern gesperrt zu halten. Apple hält die Details privat, und wir sehen sie nie." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel solo lo usa para mantener instagram.com cerrado en Safari y otros navegadores. Apple mantiene los detalles en privado y nosotros nunca los vemos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel s’en sert seulement pour garder instagram.com fermé dans Safari et les autres navigateurs. Apple garde les détails privés, et nous ne les voyons jamais." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel só usa isso para manter o instagram.com fechado no Safari e em outros navegadores. A Apple mantém os detalhes privados e nós nunca os vemos." } }
+      }
+    },
     "Unreel only uses it to notice when you open the real Instagram. Apple keeps the details private, and we never see them." : {
       "comment" : "Onboarding, Screen Time step: why Screen Time access is needed. \"it\" = Screen Time access.",
       "localizations" : {
@@ -2261,6 +2291,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel abre no lugar" } }
       }
     },
+    "Unreel still hides Reels." : {
+      "comment" : "After protection is stopped, when Unreel was set up without the Instagram app (there's no automation to delete).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel продължава да скрива Reels." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel blendet Reels weiterhin aus." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel sigue ocultando los reels." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel masque toujours les Reels." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel continua ocultando os Reels." } }
+      }
+    },
     "Unreel still hides Reels. To open the real Instagram again, delete the Unreel automation. In Shortcuts, tap Automation, swipe left on it and tap Delete." : {
       "comment" : "After protection is stopped: how to remove the automation that sends the real Instagram app to Unreel. Shortcuts, Automation and Delete are Apple's names in the Shortcuts app; use them in this language.",
       "localizations" : {
@@ -2269,6 +2309,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel sigue ocultando los reels. Para volver a abrir el Instagram real, elimina la automatización de Unreel. En Atajos, toca Automatización, desliza hacia la izquierda sobre ella y toca Eliminar." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel masque toujours les Reels. Pour rouvrir le vrai Instagram, supprimez l’automatisation Unreel. Dans Raccourcis, touchez Automatisation, balayez-la vers la gauche et touchez Supprimer." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel continua ocultando os Reels. Para abrir o Instagram de verdade de novo, apague a automação do Unreel. No Atalhos, toque em Automação, deslize para a esquerda sobre ela e toque em Apagar." } }
+      }
+    },
+    "Unreel uses Screen Time only to keep instagram.com closed in other browsers." : {
+      "comment" : "Unreel tab, setup card footer when set up without the Instagram app: why Unreel asks for Screen Time access.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel използва Екранно време само за да държи instagram.com затворен в другите браузъри." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel nutzt Bildschirmzeit nur, um instagram.com in anderen Browsern gesperrt zu halten." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel usa Tiempo de uso solo para mantener instagram.com cerrado en otros navegadores." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel utilise Temps d’écran uniquement pour garder instagram.com fermé dans les autres navigateurs." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel usa o Tempo de Uso só para manter o instagram.com fechado em outros navegadores." } }
       }
     },
     "Unreel uses Screen Time only to notice when the real Instagram is used." : {
@@ -2500,6 +2550,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Puedes saltarte esto. Dale el teléfono a alguien de confianza y deja que elija un PIN de 4 dígitos y se lo quede. Después, para volver a activar algo o detener la protección, necesitarás ese PIN o esperar 48 horas." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous pouvez passer cette étape. Donnez votre téléphone à une personne de confiance et laissez-la choisir un code PIN à 4 chiffres qu’elle garde. Ensuite, pour réactiver quelque chose ou arrêter la protection, il faudra ce code PIN ou attendre 48 heures." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você pode pular isto. Entregue o celular a alguém de confiança e deixe essa pessoa escolher um PIN de 4 dígitos e guardar. Depois, para reativar algo ou parar a proteção, você vai precisar desse PIN ou esperar 48 horas." } }
+      }
+    },
+    "You don't have the Instagram app, so there's nothing to redirect. Unreel works on its own." : {
+      "comment" : "Onboarding's Screen Time step and the Unreel tab's setup card when the Instagram app isn't installed: setup goes on without the app pick and the automation.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Нямаш приложението Instagram, така че няма какво да пренасочваме. Unreel работи и сам." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Du hast die Instagram-App nicht, also gibt es nichts umzuleiten. Unreel funktioniert auch allein." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No tienes la app de Instagram, así que no hay nada que redirigir. Unreel funciona por su cuenta." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous n’avez pas l’app Instagram, il n’y a donc rien à rediriger. Unreel fonctionne tout seul." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você não tem o app do Instagram, então não há nada para redirecionar. O Unreel funciona sozinho." } }
       }
     },
     "You open Instagram to see your friends, and twenty minutes later you're watching strangers' videos. Reels are made to keep you there. We made Unreel so you get your friends and your messages without them." : {

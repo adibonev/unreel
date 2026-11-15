@@ -37,6 +37,7 @@ final class Protection {
     private static let wasApprovedKey = "protectionWasApproved"
     private static let stoppedKey = "protectionStopped"
     private static let protectedSinceKey = "protectedSince"
+    private static let withoutAppKey = "setUpWithoutApp"
     private static let monitorLogReadKey = "monitorLogReadUpTo"
     // The browser hole (builds 60–62): Screen Time's web content filter blocks instagram.com in Safari
     // and Chrome but also in Unreel's own web view, so it's on only while Unreel isn't in the foreground.
@@ -54,6 +55,10 @@ final class Protection {
     // Screen Time access was approved at least once (kept in the App Group).
     private(set) var wasApproved: Bool
     private(set) var selection: FamilyActivitySelection
+    // Set up without the Instagram app (owner, 2026-11-15): it isn't installed, so there's no app to pick,
+    // redirect or shield, and protection is the web filter on instagram.com alone. Kept in the App Group
+    // until an app is picked (the Unreel tab offers it once Instagram is installed).
+    private(set) var isWithoutApp: Bool
     // The real Instagram is shielded: Unreel shows a banner until the automation is back.
     private(set) var isShielded = Penalty.isShielded
     private(set) var isStopped: Bool
@@ -84,6 +89,21 @@ final class Protection {
     @ObservationIgnored private var snapshotStatus: Status?
     @ObservationIgnored private var beforeSnapshot: (authorization: AuthorizationStatus, protectedSince: Date?,
                                                      isMonitorWorking: Bool, isCheckingMonitor: Bool)?
+    @ObservationIgnored private var withoutAppBeforeSnapshot: Bool?
+
+    // Screenshot tests only: the Unreel tab set up without the Instagram app (nil puts the real flag back).
+    // Not saved.
+    func setWithoutAppForSnapshots(_ withoutApp: Bool?) {
+        if let withoutApp {
+            if withoutAppBeforeSnapshot == nil {
+                withoutAppBeforeSnapshot = isWithoutApp
+            }
+            isWithoutApp = withoutApp
+        } else if let before = withoutAppBeforeSnapshot {
+            isWithoutApp = before
+            withoutAppBeforeSnapshot = nil
+        }
+    }
 
     // Nil puts the real state back.
     func setSnapshotState(status: Status?, protectedSince: Date?) {
@@ -119,16 +139,18 @@ final class Protection {
         }
         #endif
         return Self.isSetUp(isApproved: authorization == .approved, apps: selection.applicationTokens.count,
-                            categories: selection.categoryTokens.count, websites: selection.webDomainTokens.count)
+                            categories: selection.categoryTokens.count, websites: selection.webDomainTokens.count,
+                            withoutApp: isWithoutApp)
     }
 
     // Exactly one app (Instagram) and no categories. A website is accepted, never required (owner, build
     // 90): the picker lists only websites in Screen Time's history, so after App & Website Activity was
     // turned off and on, or for anyone who never opened instagram.com in Safari, there's none to pick;
     // and the token isn't used: the web filter (c) blocks instagram.com by name (instagramDomains), the
-    // monitor and the shield use only the app.
-    nonisolated static func isSetUp(isApproved: Bool, apps: Int, categories: Int, websites: Int) -> Bool {
-        isApproved && apps == 1 && categories == 0
+    // monitor and the shield use only the app. Without the Instagram app installed (withoutApp), no app at
+    // all is right.
+    nonisolated static func isSetUp(isApproved: Bool, apps: Int, categories: Int, websites: Int, withoutApp: Bool = false) -> Bool {
+        isApproved && categories == 0 && (apps == 1 || withoutApp && apps == 0)
     }
 
     var status: Status {
@@ -163,6 +185,7 @@ final class Protection {
         isStopped = Self.defaults?.bool(forKey: Self.stoppedKey) == true
         protectedSince = Self.defaults?.object(forKey: Self.protectedSinceKey) as? Date
         selection = Penalty.selection ?? FamilyActivitySelection()
+        isWithoutApp = Self.defaults?.bool(forKey: Self.withoutAppKey) == true
         // Besides the check on every foreground: the status can arrive late after launch.
         authorizationUpdates = AuthorizationCenter.shared.$authorizationStatus
             .receive(on: DispatchQueue.main)
@@ -207,6 +230,20 @@ final class Protection {
         Self.defaults?.removeObject(forKey: Penalty.setupKey)
         HomeLog.write("protection: selected \(newSelection.applicationTokens.count) app(s), \(newSelection.categoryTokens.count) "
             + "categories, \(newSelection.webDomainTokens.count) website(s)")
+        if isWithoutApp, newSelection.applicationTokens.count == 1 {
+            isWithoutApp = false
+            Self.defaults?.removeObject(forKey: Self.withoutAppKey)
+            HomeLog.write("protection: the Instagram app is picked now (no longer set up without it)")
+        }
+        statusMayHaveChanged()
+    }
+
+    // Onboarding's Screen Time step when Instagram isn't installed: access alone sets protection up.
+    func setUpWithoutApp() {
+        guard !isWithoutApp else { return }
+        isWithoutApp = true
+        Self.defaults?.set(true, forKey: Self.withoutAppKey)
+        HomeLog.write("protection: set up without the Instagram app (web filter only)")
         statusMayHaveChanged()
     }
 
@@ -316,7 +353,7 @@ final class Protection {
 
     // The Unreel tab's "Check again": the monitor starts over (its count restarts too).
     func restartMonitoring() {
-        guard status == .on else { return }
+        guard status == .on, !selection.applicationTokens.isEmpty else { return }
         let center = DeviceActivityCenter()
         center.stopMonitoring([Penalty.activity])
         HomeLog.write("monitor: restarting (Check again)")
@@ -432,6 +469,12 @@ final class Protection {
         switch status {
         case .checking:
             return
+        case .on where selection.applicationTokens.isEmpty:
+            // Set up without the Instagram app: nothing to watch or shield (the web filter still works).
+            guard isRunning else { return }
+            center.stopMonitoring([Penalty.activity])
+            Self.defaults?.removeObject(forKey: Penalty.setupKey)
+            HomeLog.write("monitor: stopped (no app selected)")
         case .on:
             guard !isRequestingAuthorization,
                   !isRunning || Self.defaults?.string(forKey: Penalty.setupKey) != Penalty.setup else { return }

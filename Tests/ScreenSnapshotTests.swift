@@ -17,7 +17,8 @@ import XCTest
 // States the simulator can't reach (no Screen Time; the 48 hours run on uptime; no Instagram feed) are set
 // through DEBUG-only seams, Protection.setSnapshotState, PendingChanges.setForSnapshots,
 // HiddenToday.setForSnapshots, Milestones.setForSnapshots, and for onboarding Onboarding.setStepForSnapshots,
-// PhoneFeedMock.storyFrameForSnapshots (the story's loop held at one moment), PhoneFeedMock.demoScrollForSnapshots
+// Redirect.isInstagramInstalledForSnapshots (installed in every test unless it says otherwise; the
+// simulator has none), Protection.setWithoutAppForSnapshots, PhoneFeedMock.storyFrameForSnapshots (the story's loop held at one moment), PhoneFeedMock.demoScrollForSnapshots
 // (the demo's scrolling feed held in one place), FeedDemo.startsFilteredForSnapshots,
 // OnboardingView.isLoggedInForSnapshots, HowUnreelWorksView(screen:) and ClipView.isStillForSnapshots (the
 // feed clips as one still frame, so every picture shows the same frame); the PIN lock, the ended trial and
@@ -63,6 +64,7 @@ final class ScreenSnapshotTests: XCTestCase {
         only = ProcessInfo.processInfo.environment["SNAPSHOT_ONLY"] ?? ""
         try FileManager.default.createDirectory(at: outputDirectory, withIntermediateDirectories: true)
         ClipView.isStillForSnapshots = true
+        Redirect.isInstagramInstalledForSnapshots = true
         // Before any paywall loads its plans, so every paywall gets plans, prices and trial eligibility
         // from the same place. Run 42864494825's trial-ended paywall said "Start 7-day free trial", most
         // likely because the plain paywall had loaded the plans from Apple's sandbox before the session
@@ -78,6 +80,7 @@ final class ScreenSnapshotTests: XCTestCase {
 
     override func tearDownWithError() throws {
         ClipView.isStillForSnapshots = false
+        Redirect.isInstagramInstalledForSnapshots = nil
     }
 
     // The app's own store (the test runs inside the app), so no second BrowserStore with its side effects.
@@ -98,6 +101,8 @@ final class ScreenSnapshotTests: XCTestCase {
         let store = try appStore
         let onboarding = Onboarding.shared
         let before = onboarding.step
+        // As the simulator is: no Instagram app, so the proof step says it isn't installed.
+        Redirect.isInstagramInstalledForSnapshots = false
         defer {
             onboarding.setStepForSnapshots(before)
             PhoneFeedMock.storyFrameForSnapshots = nil
@@ -250,6 +255,31 @@ final class ScreenSnapshotTests: XCTestCase {
     }
 
     // MARK: - States
+
+    // Without the Instagram app (owner, 2026-11-15): onboarding's Screen Time step once access is allowed
+    // (no app to pick), the Unreel tab set up without it, the same tab once Instagram is installed, and the
+    // sheet that sets up the automation then. Through Protection.setSnapshotState (Screen Time approved),
+    // Protection.setWithoutAppForSnapshots and Redirect.isInstagramInstalledForSnapshots; put back after.
+    func testWithoutInstagramApp() async throws {
+        let store = try appStore
+        let onboarding = Onboarding.shared
+        let before = onboarding.step
+        defer {
+            onboarding.setStepForSnapshots(before)
+            Protection.shared.setSnapshotState(status: nil, protectedSince: nil)
+            Protection.shared.setWithoutAppForSnapshots(nil)
+            Redirect.shared.stopWatching()
+        }
+        Protection.shared.setSnapshotState(status: .on, protectedSince: Self.streakStart(days: 3))
+        Protection.shared.setWithoutAppForSnapshots(true)
+        Redirect.isInstagramInstalledForSnapshots = false
+        onboarding.setStepForSnapshots(.screenTime)
+        try await snapshot("no-app-onb-screen-time", fullLength: true) { OnboardingView(store: store) }
+        try await snapshot("no-app-unreel-tab", fullLength: true) { UnreelView(store: store) }
+        Redirect.isInstagramInstalledForSnapshots = true
+        try await snapshot("no-app-unreel-tab-installed", fullLength: true) { UnreelView(store: store) }
+        try await snapshot("no-app-automation-setup", fullLength: true) { AutomationSetupView() }
+    }
 
     // Protection on with a 1, 7, 30 and 100-day streak (the day it turned on is day 1): the milestone glow
     // shows at 7, 30 and 100, not at 1. D5: it shows on the day the milestone was first shown, set here as
