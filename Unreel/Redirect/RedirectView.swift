@@ -15,6 +15,7 @@ struct RedirectView: View {
         "Select **Run Immediately** and turn off **Notify When Run**. Tap **Next**.",
         "Tap **New Blank Automation**, then **Add Action**.",
         "Search for **Unreel**. In the Unreel section, choose **Open Unreel** with Unreel's icon, not the one with the arrow icon (that's Shortcuts' **Open App**).",
+        "Make sure **Open When Run** is on.",
         "Tap **Done**.",
     ]
 

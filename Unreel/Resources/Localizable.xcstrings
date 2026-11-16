@@ -864,16 +864,6 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Instale o Instagram pela App Store e teste de novo." } }
       }
     },
-    "Is Opened" : {
-      "comment" : "Shortcuts automation mock: Apple's Shortcuts trigger label for an app. Use the exact label Shortcuts shows in this language.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Е отворено" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wird geöffnet" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Se abre" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Est ouverte" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "For Aberto" } }
-      }
-    },
     "It takes about a second. A Shortcuts automation does it." : {
       "comment" : "Intro, How it works, step 2 detail (under \"Unreel opens instead\"). Shortcuts is Apple's app: use its name in this language.",
       "localizations" : {
@@ -996,6 +986,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Otra vez horas perdidas en reels?" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Encore des heures perdues sur les Reels ?" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Perdeu horas nos Reels de novo?" } }
+      }
+    },
+    "Make sure **Open When Run** is on." : {
+      "comment" : "Redirect setup step 8 (before \"Tap Done\"). Bold: the switch's label exactly as Shortcuts shows it (same as \"Open When Run\").",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Провери дали **Отваряне при изпълнение** е включено." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Achte darauf, dass **Bei Ausführung öffnen** eingeschaltet ist." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Comprueba que **Abrir al ejecutar** esté activado." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vérifiez que **Ouvrir lors de l’exécution** est activé." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Confira se **Abrir ao Executar** está ativado." } }
       }
     },
     "Mark milestones unseen" : {
@@ -1240,6 +1240,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abra o Unreel em vez do Instagram" } }
       }
     },
+    "Open When Run" : {
+      "comment" : "Shortcuts mock and the setup steps: the switch under the Open Unreel action, exactly as iOS 26 Shortcuts shows it in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отваряне при изпълнение" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Bei Ausführung öffnen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abrir al ejecutar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrir lors de l’exécution" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abrir ao Executar" } }
+      }
+    },
     "Open my Feed" : {
       "comment" : "End of onboarding: the button that finishes setup and opens Instagram's feed inside Unreel. Feed is Instagram's name for it.",
       "localizations" : {
@@ -1258,6 +1268,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Abre la app **Atajos** y toca **Automatización** en la parte inferior." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ouvrez l’app **Raccourcis** et touchez **Automatisation** en bas." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abra o app **Atalhos** e toque em **Automação** na parte inferior." } }
+      }
+    },
+    "Opened" : {
+      "comment" : "Shortcuts mock: the state token in the trigger (\"When Instagram is [Opened]\"), exactly as iOS 26 Shortcuts shows it in this language.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "отворено" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "geöffnet" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "abre" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "ouverte" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aberto" } }
       }
     },
     "PIN" : {
@@ -1508,16 +1528,6 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Restaurar compras" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Restaurer les achats" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Restaurar compras" } }
-      }
-    },
-    "Run Immediately" : {
-      "comment" : "Shortcuts automation mock: Apple's Shortcuts option. Use the exact label Shortcuts shows in this language.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Изпълнение веднага" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Sofort ausführen" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ejecutar inmediatamente" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Exécuter immédiatement" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Executar Imediatamente" } }
       }
     },
     "Safari and other browsers can't open it while you're out of Unreel." : {
@@ -2401,14 +2411,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O que muda no seu feed" } }
       }
     },
-    "When" : {
-      "comment" : "Shortcuts automation mock: Apple's Shortcuts label before the trigger (\"When Instagram Is Opened\"). Use the word Shortcuts shows in this language.",
+    "When %1$@ is %2$@" : {
+      "comment" : "Shortcuts mock: the automation's trigger as iOS 26 Shortcuts shows it (\"When [Instagram] [+] is [Opened]\"). %1$@ = the app token, %2$@ = the state token (\"Opened\"). Keep the words, their capitals and their order exactly as Shortcuts shows them in this language.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Когато" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wenn" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cuando" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Quand" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Quando" } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Когато %1$@ е %2$@" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wenn %1$@ %2$@ wird" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cuando %1$@ se %2$@" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Quand %1$@ est %2$@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Quando %1$@ for %2$@" } }
       }
     },
     "When it's off, Unreel hides Stories and Highlights." : {
@@ -2439,6 +2449,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Cuando abras Instagram, se abrirá Unreel en su lugar. Instagram sigue en tu iPhone, así que sus notificaciones siguen llegando." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Quand vous ouvrez Instagram, Unreel s’ouvre à la place. Instagram reste sur votre iPhone, vous recevez donc toujours ses notifications." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Quando você abre o Instagram, o Unreel abre no lugar. O Instagram continua no seu iPhone, então as notificações dele continuam chegando." } }
+      }
+    },
+    "When you're done, it should look like this." : {
+      "comment" : "Under the Shortcuts mock (onboarding's automation step, the automation setup sheet): the finished automation looks like the picture above.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Накрая трябва да изглежда така." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wenn du fertig bist, sollte es so aussehen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cuando termines, debería verse así." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Une fois que vous avez terminé, cela devrait ressembler à ceci." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Quando terminar, deve ficar assim." } }
       }
     },
     "With Unreel" : {
