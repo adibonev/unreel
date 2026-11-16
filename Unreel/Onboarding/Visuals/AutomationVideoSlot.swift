@@ -14,7 +14,13 @@ struct AutomationVideoSlot: View {
                 .frame(maxWidth: .infinity)
                 .accessibilityHidden(true)
         } else {
-            ShortcutsMock()
+            VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                ShortcutsMock()
+                Text("When you're done, it should look like this.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 }

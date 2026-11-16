@@ -32,6 +32,7 @@ struct AutomationSetupView: View {
                         .buttonStyle(PrimaryButtonStyle())
                     }
                     VStack(alignment: .leading, spacing: Theme.Space.s) {
+                        AutomationVideoSlot()
                         Text("Open Unreel instead of Instagram")
                             .font(.headline)
                             .foregroundStyle(Theme.primary)
