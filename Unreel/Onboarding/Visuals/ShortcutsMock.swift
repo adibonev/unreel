@@ -18,15 +18,20 @@ struct ShortcutsMock: View {
         availableWidth > 0 ? availableWidth / Self.designWidth : 1
     }
 
+    // The page's width comes from an empty frame, so the drawing (360 pt before it's scaled) never
+    // widens the page: it's drawn over that frame, scaled to it (SE screenshots: it pushed the page wider).
     var body: some View {
-        drawing
-            .frame(width: Self.designWidth)
-            .fixedSize(horizontal: false, vertical: true)
-            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
-            .scaleEffect(scale, anchor: .topLeading)
-            .frame(width: Self.designWidth * scale, height: height * scale, alignment: .topLeading)
-            .frame(maxWidth: .infinity, alignment: .leading)
+        Color.clear
+            .frame(maxWidth: .infinity)
+            .frame(height: height * scale)
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { availableWidth = $0 }
+            .overlay(alignment: .topLeading) {
+                drawing
+                    .frame(width: Self.designWidth)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
+                    .scaleEffect(scale, anchor: .topLeading)
+            }
             .dynamicTypeSize(.large)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(Self.triggerSentence) + Text(verbatim: ", ") + Text("Open Unreel")
