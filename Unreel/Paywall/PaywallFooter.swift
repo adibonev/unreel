@@ -49,9 +49,9 @@ struct PaywallFooter: View {
                 }
             }
             .buttonStyle(PrimaryButtonStyle())
-            // Lifetime can't be bought twice: owned, its button stays off (Restore Purchases stays).
+            // With lifetime owned nothing can be bought: the button stays off (Restore Purchases stays).
             .disabled(product == nil || purchases.isPurchasing || purchases.isRestoring
-                      || (plan == .lifetime && purchases.isOwned(.lifetime)))
+                      || purchases.isOwned(.lifetime))
             if let product {
                 terms(price: product.displayPrice)
                     .font(.footnote)

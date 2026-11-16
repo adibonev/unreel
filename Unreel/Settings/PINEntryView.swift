@@ -98,7 +98,10 @@ struct PINEntryView: View {
                 canDelete: !digits.isEmpty && !isBusy,
                 onDigit: { typeDigit($0) },
                 onDelete: { digits.removeLast() },
-                onCancel: { dismiss() }
+                onCancel: {
+                    HomeLog.write("pin: cancelled")
+                    dismiss()
+                }
             )
             if step == .check {
                 Button("I don't have the PIN") {
