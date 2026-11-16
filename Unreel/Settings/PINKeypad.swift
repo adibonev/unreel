@@ -31,6 +31,9 @@ struct PINKeypad: View {
                     .foregroundStyle(.primary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
+                    // Like the keys, it grows only as far as it still fits its key (D8: German "Abbrechen"
+                    // was cut to "Abbrec…" at the largest sizes on the iPhone SE).
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                     .frame(width: keySize, height: keySize)
                 key("0")
                 Button(action: onDelete) {
