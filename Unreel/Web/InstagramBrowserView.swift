@@ -27,11 +27,15 @@ struct InstagramBrowserView: View {
 
             // D8: the page didn't load for lack of a connection.
             if let selectedWebTab = store.selectedWebTab, selectedWebTab.isOffline, !store.showsUnreel {
-                OfflineNotice {
-                    selectedWebTab.retryAfterOffline()
-                }
-                .padding(.horizontal, Theme.Space.l)
-                .frame(maxHeight: .infinity)
+                // Over a frame of the screen's own size: the loading skeleton behind is wider than the
+                // screen, and the card took its width (D8 screenshots).
+                Color.clear
+                    .overlay {
+                        OfflineNotice {
+                            selectedWebTab.retryAfterOffline()
+                        }
+                        .padding(.horizontal, Theme.Space.l)
+                    }
             }
 
             // Phase 6a: over the web views, which stay in place (hidden) under it.

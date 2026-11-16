@@ -256,8 +256,11 @@ final class ScreenSnapshotTests: XCTestCase {
         try await snapshot("offline-notice") {
             ZStack {
                 PageSkeleton()
-                OfflineNotice {}
-                    .padding(.horizontal, Theme.Space.l)
+                Color.clear
+                    .overlay {
+                        OfflineNotice {}
+                            .padding(.horizontal, Theme.Space.l)
+                    }
             }
         }
     }
