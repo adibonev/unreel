@@ -348,6 +348,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Confira se funciona" } }
       }
     },
+    "Check your internet connection, then try again." : {
+      "comment" : "Over Instagram's page when it didn't load for lack of a connection: under the title, above Try again.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Провери връзката си с интернет и опитай пак." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Prüf deine Internetverbindung und versuch es noch mal." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Comprueba tu conexión a internet y vuelve a intentarlo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vérifiez votre connexion Internet, puis réessayez." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Confira sua conexão com a internet e tente de novo." } }
+      }
+    },
     "Choose Instagram" : {
       "comment" : "Onboarding and Unreel tab: button that opens Screen Time's app picker to select the Instagram app.",
       "localizations" : {
@@ -361,11 +371,12 @@
     "Choose a new 4-digit PIN" : {
       "comment" : "PIN screen: header above the PIN field when choosing a PIN.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Избери нов 4-цифрен ПИН код" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Neue 4-stellige PIN wählen" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige un PIN nuevo de 4 dígitos" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Choisissez un nouveau code PIN à 4 chiffres" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolha um novo PIN de 4 dígitos" } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose a new 4‑digit PIN" } },
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Избери нов 4‑цифрен ПИН код" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Neue 4‑stellige PIN wählen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige un PIN nuevo de 4 dígitos" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Choisissez un nouveau code PIN à 4 chiffres" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolha um novo PIN de 4 dígitos" } }
       }
     },
     "Close" : {
@@ -607,11 +618,12 @@
     "Give the phone to someone you trust. They choose the 4 digits and keep them." : {
       "comment" : "PIN screen: hint when choosing a new PIN. The person who chooses it keeps it; the user doesn't know it.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Дай телефона на човек, на когото имаш доверие. Той избира 4-те цифри и ги пази." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Gib das Handy jemandem, dem du vertraust. Diese Person wählt die 4 Ziffern und behält sie." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Dale el teléfono a alguien de confianza. Esa persona elige los 4 dígitos y los guarda." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Donnez le téléphone à une personne de confiance. Elle choisit les 4 chiffres et les garde." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entregue o celular a alguém de confiança. Essa pessoa escolhe os 4 dígitos e guarda." } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Give the phone to someone you trust. They choose the 4 digits and keep them." } },
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Дай телефона на човек, на когото имаш доверие. Той избира 4‑те цифри и ги пази." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Gib das Handy jemandem, dem du vertraust. Diese Person wählt die 4 Ziffern und behält sie." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Dale el teléfono a alguien de confianza. Esa persona elige los 4 dígitos y los guarda." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Donnez le téléphone à une personne de confiance. Elle choisit les 4 chiffres et les garde." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entregue o celular a alguém de confiança. Essa pessoa escolhe os 4 dígitos e guarda." } }
       }
     },
     "Go to your Home Screen and open Instagram. Unreel should open by itself." : {
@@ -752,6 +764,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "App de Instagram" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "App Instagram" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "App do Instagram" } }
+      }
+    },
+    "Instagram didn't load." : {
+      "comment" : "Over Instagram's page when it didn't load for lack of a connection: title.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram не се зареди." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram wurde nicht geladen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo cargar Instagram." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram ne s’est pas chargé." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram não carregou." } }
       }
     },
     "Instagram didn't send you back to Unreel. Screen Time still locks it after a minute." : {
@@ -1173,11 +1195,12 @@
     "On average, people spend 2 h 21 min a day across all social media (DataReportal / GWI, 2026)." : {
       "comment" : "Onboarding, the question step: small note under the answers. The figure is for all social media together (keep it that way, not Instagram), with its source (CLAUDE.md, owner 2026-11-10).",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Средно хората прекарват 2 ч 21 мин на ден във всички социални мрежи общо (DataReportal / GWI, 2026)." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Im Durchschnitt verbringen Menschen 2 Std. 21 Min. am Tag in allen sozialen Netzwerken zusammen (DataReportal / GWI, 2026)." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "De media, la gente pasa 2 h 21 min al día en todas las redes sociales juntas (DataReportal / GWI, 2026)." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En moyenne, les gens passent 2 h 21 min par jour sur l’ensemble des réseaux sociaux (DataReportal / GWI, 2026)." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Em média, as pessoas passam 2 h 21 min por dia somando todas as redes sociais (DataReportal / GWI, 2026)." } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "On average, people spend 2 h 21 min a day across all social media (DataReportal / GWI, 2026)." } },
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Средно хората прекарват 2 ч 21 мин на ден във всички социални мрежи общо (DataReportal / GWI, 2026)." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Im Durchschnitt verbringen Menschen 2 Std. 21 Min. am Tag in allen sozialen Netzwerken zusammen (DataReportal / GWI, 2026)." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "De media, la gente pasa 2 h 21 min al día en todas las redes sociales juntas (DataReportal / GWI, 2026)." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En moyenne, les gens passent 2 h 21 min par jour sur l’ensemble des réseaux sociaux (DataReportal / GWI, 2026)." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Em média, as pessoas passam 2 h 21 min por dia somando todas as redes sociais (DataReportal / GWI, 2026)." } }
       }
     },
     "On your Home Screen, as always." : {
@@ -1743,11 +1766,12 @@
     "Start %lld-day free trial" : {
       "comment" : "Paywall: main button for a subscription plan with a free trial. %lld is the trial's length in days, e.g. 7.",
       "localizations" : {
-        "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Пробвай %lld ден безплатно"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Пробвай %lld дни безплатно"}}}}},
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "%lld Tage gratis testen" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Empezar prueba gratis de %lld días" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Commencer l’essai gratuit de %lld jours" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Começar teste grátis de %lld dias" } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Start %lld‑day free trial" } },
+        "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Пробвай %lld ден безплатно"}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Пробвай %lld дни безплатно"}}}}},
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "%lld Tage gratis testen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Empezar prueba gratis de %lld días" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Commencer l’essai gratuit de %lld jours" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Começar teste grátis de %lld dias" } }
       }
     },
     "Start the 48 hours" : {
@@ -2514,7 +2538,7 @@
     "Without the automation" : {
       "comment" : "Onboarding, \"When you open Instagram\": row title, what happens if the Shortcuts automation isn't set up.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Без автоматизацията" } },
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Без автоматизация" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Ohne die Automation" } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin la automatización" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Sans l’automatisation" } },
@@ -2585,11 +2609,12 @@
     "You can skip this. Give your phone to someone you trust and let them pick a 4-digit PIN they keep. After that, turning something back on or stopping protection needs that PIN, or a 48-hour wait." : {
       "comment" : "Onboarding, PIN step: the 48-hour rule in plain words.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Можеш да пропуснеш това. Дай телефона на човек, на когото имаш доверие, и нека той избере 4-цифрен ПИН код и го пази. След това, за да включиш нещо обратно или да спреш защитата, ще ти трябва този ПИН код, или ще изчакаш 48 часа." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Das kannst du überspringen. Gib dein Handy jemandem, dem du vertraust, und lass die Person eine 4-stellige PIN wählen, die sie behält. Danach brauchst du diese PIN, um etwas wieder einzuschalten oder den Schutz zu beenden. Ohne PIN dauert es 48 Stunden." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Puedes saltarte esto. Dale el teléfono a alguien de confianza y deja que elija un PIN de 4 dígitos y se lo quede. Después, para volver a activar algo o detener la protección, necesitarás ese PIN o esperar 48 horas." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous pouvez passer cette étape. Donnez votre téléphone à une personne de confiance et laissez-la choisir un code PIN à 4 chiffres qu’elle garde. Ensuite, pour réactiver quelque chose ou arrêter la protection, il faudra ce code PIN ou attendre 48 heures." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você pode pular isto. Entregue o celular a alguém de confiança e deixe essa pessoa escolher um PIN de 4 dígitos e guardar. Depois, para reativar algo ou parar a proteção, você vai precisar desse PIN ou esperar 48 horas." } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "You can skip this. Give your phone to someone you trust and let them pick a 4‑digit PIN they keep. After that, turning something back on or stopping protection needs that PIN, or a 48‑hour wait." } },
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Можеш да пропуснеш това. Дай телефона на човек, на когото имаш доверие, и нека той избере 4‑цифрен ПИН код и го пази. След това, за да включиш нещо обратно или да спреш защитата, ще ти трябва този ПИН код, или ще изчакаш 48 часа." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Das kannst du überspringen. Gib dein Handy jemandem, dem du vertraust, und lass die Person eine 4‑stellige PIN wählen, die sie behält. Danach brauchst du diese PIN, um etwas wieder einzuschalten oder den Schutz zu beenden. Ohne PIN dauert es 48 Stunden." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Puedes saltarte esto. Dale el teléfono a alguien de confianza y deja que elija un PIN de 4 dígitos y se lo quede. Después, para volver a activar algo o detener la protección, necesitarás ese PIN o esperar 48 horas." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous pouvez passer cette étape. Donnez votre téléphone à une personne de confiance et laissez-la choisir un code PIN à 4 chiffres qu’elle garde. Ensuite, pour réactiver quelque chose ou arrêter la protection, il faudra ce code PIN ou attendre 48 heures." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você pode pular isto. Entregue o celular a alguém de confiança e deixe essa pessoa escolher um PIN de 4 dígitos e guardar. Depois, para reativar algo ou parar a proteção, você vai precisar desse PIN ou esperar 48 horas." } }
       }
     },
     "You don't have the Instagram app, so there's nothing to redirect. Unreel works on its own." : {
@@ -2677,11 +2702,12 @@
     "You'll lose your %lld-day streak." : {
       "comment" : "Alert on every open while stopping protection waits its 48 hours, and the Unreel tab's line under the streak then: %lld is the streak, days in a row with protection on, the first day included (at least 1).",
       "localizations" : {
-        "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Ще загубиш поредицата си от %lld ден."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Ще загубиш поредицата си от %lld дни."}}}}},
-        "de" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Du verlierst deine Serie von %lld Tag."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Du verlierst deine Serie von %lld Tagen."}}}}},
-        "es" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Perderás tu racha de %lld día."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Perderás tu racha de %lld días."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Perderás tu racha de %lld días."}}}}},
-        "fr" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Vous perdrez votre série de %lld jour."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Vous perdrez votre série de %lld jours."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Vous perdrez votre série de %lld jours."}}}}},
-        "pt-BR" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Você vai perder sua sequência de %lld dia."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Você vai perder sua sequência de %lld dias."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Você vai perder sua sequência de %lld dias."}}}}}
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "You'll lose your %lld‑day streak." } },
+        "bg" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Ще загубиш поредицата си от %lld ден."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Ще загубиш поредицата си от %lld дни."}}}}},
+        "de" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Du verlierst deine Serie von %lld Tag."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Du verlierst deine Serie von %lld Tagen."}}}}},
+        "es" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Perderás tu racha de %lld día."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Perderás tu racha de %lld días."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Perderás tu racha de %lld días."}}}}},
+        "fr" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Vous perdrez votre série de %lld jour."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Vous perdrez votre série de %lld jours."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Vous perdrez votre série de %lld jours."}}}}},
+        "pt-BR" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Você vai perder sua sequência de %lld dia."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Você vai perder sua sequência de %lld dias."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Você vai perder sua sequência de %lld dias."}}}}}
       }
     },
     "You're in. This is your Feed, without Reels." : {

@@ -3,7 +3,13 @@ import UIKit
 
 // Hidden debug switches until Phase 7; read at launch, so changes apply after a force quit.
 enum DebugSwitches {
+    #if UNREEL_DEBUG_TOOLS
     private static let defaults = UserDefaults.standard
+    #else
+    // The submission build (no debug tools, D8): every switch reads off, whatever a TestFlight build of
+    // the same app left in UserDefaults (an empty domain nothing writes to).
+    private static let defaults = UserDefaults(suiteName: "com.adi.unreel.debug-switches-off") ?? .standard
+    #endif
 
     static var contentRulesOff: Bool {
         get { defaults.bool(forKey: "debug.contentRulesOff") }
@@ -60,6 +66,8 @@ private extension String {
 // line), shares a structure-only copy of
 // the page and the URL log, times the reel route guard, shields or lifts the real Instagram, shows the
 // paywall, and turns filter layers off one by one.
+// Compiled in only with the debug tools (D8, owner 2026-11-16): never in the submission build.
+#if UNREEL_DEBUG_TOOLS
 @MainActor
 enum FilterDebugTool {
     // Debug tool (until Phase 7; owner, 2026-11-15: in TestFlight like Reset onboarding): the streak's day,
@@ -290,3 +298,4 @@ enum FilterDebugTool {
         return top
     }
 }
+#endif

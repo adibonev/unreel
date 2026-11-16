@@ -21,29 +21,47 @@ struct ThemeRow<Title: View, Trailing: View>: View {
         self.trailing = trailing()
     }
 
+    // At accessibility sizes the trailing control goes under the title, as in iOS Settings, so the title
+    // gets the row's whole width (D8: on the iPhone SE long Bulgarian words broke mid-word and German
+    // "Datenschutzrichtlinie" was cut beside a check or an arrow).
     var body: some View {
-        HStack(spacing: Theme.Space.m) {
-            if let symbol, !dynamicTypeSize.isAccessibilitySize {
-                Image(systemName: symbol)
-                    .font(.body)
-                    .foregroundStyle(Theme.secondary)
-                    .frame(width: iconWidth)
-                    .accessibilityHidden(true)
-            }
-            VStack(alignment: .leading, spacing: Theme.Space.xxs) {
-                title
-                    .foregroundStyle(Theme.primary)
-                if let description {
-                    description
-                        .font(.footnote)
-                        .foregroundStyle(Theme.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                    texts
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    trailing
+                }
+            } else {
+                HStack(spacing: Theme.Space.m) {
+                    if let symbol {
+                        Image(systemName: symbol)
+                            .font(.body)
+                            .foregroundStyle(Theme.secondary)
+                            .frame(width: iconWidth)
+                            .accessibilityHidden(true)
+                    }
+                    texts
+                    Spacer(minLength: Theme.Space.xs)
+                    trailing
                 }
             }
-            Spacer(minLength: Theme.Space.xs)
-            trailing
         }
         .padding(isPadded ? Theme.Space.m : 0)
+    }
+
+    private var texts: some View {
+        VStack(alignment: .leading, spacing: Theme.Space.xxs) {
+            title
+                .foregroundStyle(Theme.primary)
+                .fixedSize(horizontal: false, vertical: true)
+            if let description {
+                description
+                    .font(.footnote)
+                    .foregroundStyle(Theme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
     }
 }
 

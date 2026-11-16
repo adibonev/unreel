@@ -30,6 +30,10 @@ on:
         description: "Also these languages, comma-separated (de,es,fr,pt-BR), e.g. for a text pass (D6)"
         type: string
         default: ""
+      variants:
+        description: "Only these variants, comma-separated (light, dark, light-xxxl), e.g. light,light-xxxl for a cheap run with the largest text size"
+        type: string
+        default: ""
       store:
         description: "App Store screenshots: Pro Max, light, six languages, composed into store/<lang>/01..06.png"
         type: boolean
@@ -104,9 +108,10 @@ jobs:
           ONLY: ${{ inputs.only }}
           LANGUAGES: ${{ inputs.languages }}
           STORE: ${{ inputs.store && 'true' || 'false' }}
+          VARIANTS_INPUT: ${{ inputs.variants }}
         run: |
           set -o pipefail
-          VARIANTS=""
+          VARIANTS="$VARIANTS_INPUT"
           if [ "$STORE" = "true" ]; then
             # The six screens of the App Store frames ("onb-end" lets its test run; it draws onb-end-pin-answered).
             ONLY="onb-demo-unreel,onboarding-pin,store-,onb-end"
@@ -126,6 +131,11 @@ jobs:
             esac
           done
           echo "full: $FULL, only: '${ONLY}', languages: $PAIRS"
+          # Each language's whole xcodebuild output goes to shots/logs/<lang>.log (D8: run 43748869977's
+          # failing test was cut off by the tail). A failing language doesn't stop the others or the
+          # pictures; the last step fails the run if any did (shots/logs/failed.txt).
+          mkdir -p shots/logs
+          : > shots/logs/failed.txt
           for PAIR in $PAIRS; do
             LANG_CODE=${PAIR%%:*}
             REGION=${PAIR##*:}
@@ -137,8 +147,10 @@ jobs:
               -derivedDataPath build \
               -only-testing:UnreelTests/ScreenSnapshotTests \
               -testLanguage "$LANG_CODE" -testRegion "$REGION" \
-              2>&1 | tail -n 40
+              2>&1 | tee "shots/logs/$LANG_CODE.log" | tail -n 40 || echo "$LANG_CODE" >> shots/logs/failed.txt
+            grep -E "error:|failed \(|Test Case .* failed" "shots/logs/$LANG_CODE.log" > "shots/logs/$LANG_CODE-failures.txt" || true
           done
+          echo "Languages with a failure: $(cat shots/logs/failed.txt | tr '\n' ' ')"
           ls shots/raw | wc -l
 
       - name: Contact sheets
@@ -164,6 +176,14 @@ jobs:
           name: screenshots-${{ matrix.phone == 'iPhone SE' && 'se' || 'promax' }}
           path: shots
           retention-days: 14
+
+      - name: Fail if a language's tests failed
+        run: |
+          if [ -s shots/logs/failed.txt ]; then
+            echo "Tests failed in: $(cat shots/logs/failed.txt | tr '\n' ' ')"
+            cat shots/logs/*-failures.txt
+            exit 1
+          fi
 
   # Artifacts live in blob storage that Claude's sandbox can't reach, so the pictures also go to the
   # orphan branch `screenshots` (force-pushed each run, so no history piles up): `git fetch origin

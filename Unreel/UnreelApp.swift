@@ -30,9 +30,11 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = scene as? UIWindowScene else { return }
 
         let window = ShakeWindow(windowScene: windowScene)
+        #if UNREEL_DEBUG_TOOLS
         window.onShake = { [store] in
             FilterDebugTool.present(store: store)
         }
+        #endif
         window.backgroundColor = .systemBackground
         window.rootViewController = UIHostingController(rootView: ContentView(store: store))
         window.makeKeyAndVisible()

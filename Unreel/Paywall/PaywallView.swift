@@ -78,7 +78,8 @@ struct PaywallView: View {
                     VStack(spacing: Theme.Space.xs) {
                         ForEach(Plan.allCases, id: \.self) { item in
                             PlanCard(plan: item, product: purchases.products[item.productID], trialDays: purchases.trialDays(for: item),
-                                     isSelected: item == plan, isOwned: purchases.isOwned(item)) {
+                                     isSelected: item == plan, isOwned: purchases.isOwned(item),
+                                     isUnavailable: item.isSubscription && purchases.isOwned(.lifetime)) {
                                 withAnimation(reduceMotion ? nil : .snappy) {
                                     plan = item
                                 }
@@ -141,6 +142,12 @@ struct PaywallView: View {
         }
         .onAppear {
             purchases.paywallDidAppear()
+        }
+        // With lifetime owned, Lifetime is the selected plan (the others can't be chosen).
+        .onChange(of: purchases.isOwned(.lifetime), initial: true) { _, ownsLifetime in
+            if ownsLifetime {
+                plan = .lifetime
+            }
         }
         .onDisappear {
             purchases.paywallDidDisappear()

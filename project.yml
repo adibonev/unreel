@@ -54,9 +54,16 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.adi.unreel
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # D8 (owner, 2026-11-16): the debug tools (the shake and long-press menu, Measure performance, the
+        # URL log file) are compiled in only with UNREEL_DEBUG_TOOLS. On for every build; the TestFlight
+        # workflow's "submission" run sets UNREEL_DEBUG_TOOLS_CONDITION= to leave them out.
+        UNREEL_DEBUG_TOOLS_CONDITION: UNREEL_DEBUG_TOOLS
       # CI archives with manual App Store signing (.github/scripts/app_store_profiles.py).
       configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG $(UNREEL_DEBUG_TOOLS_CONDITION)
         Release:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(UNREEL_DEBUG_TOOLS_CONDITION)
           CODE_SIGN_STYLE: Manual
           CODE_SIGN_IDENTITY: Apple Distribution
           PROVISIONING_PROFILE_SPECIFIER: Unreel CI com.adi.unreel

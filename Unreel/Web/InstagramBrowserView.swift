@@ -25,6 +25,19 @@ struct InstagramBrowserView: View {
                 .coachMarkTarget(.feed)
             }
 
+            // D8: the page didn't load for lack of a connection.
+            if let selectedWebTab = store.selectedWebTab, selectedWebTab.isOffline, !store.showsUnreel {
+                // Over a frame of the screen's own size: the loading skeleton behind is wider than the
+                // screen, and the card took its width (D8 screenshots).
+                Color.clear
+                    .overlay {
+                        OfflineNotice {
+                            selectedWebTab.retryAfterOffline()
+                        }
+                        .padding(.horizontal, Theme.Space.l)
+                    }
+            }
+
             // Phase 6a: over the web views, which stay in place (hidden) under it.
             if store.showsUnreel {
                 UnreelView(store: store)
@@ -42,9 +55,11 @@ struct InstagramBrowserView: View {
                     ) { tab in
                         store.select(tab)
                     }
-                    // Hidden debug tool (until Phase 7).
+                    // Hidden debug tool (until Phase 7), only with the debug tools compiled in (D8).
                     .simultaneousGesture(LongPressGesture(minimumDuration: 2).onEnded { _ in
+                        #if UNREEL_DEBUG_TOOLS
                         FilterDebugTool.present(store: store)
+                        #endif
                     })
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
@@ -212,11 +227,19 @@ private struct DMBadgeView: View {
 struct PageSkeleton: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 14) {
-                ForEach(0..<6, id: \.self) { _ in
-                    Circle().frame(width: 64, height: 64)
+            // The stories row runs off the right edge, drawn over a frame of the page's width, so it never
+            // makes the page wider than the screen (D8: six circles are 478 pt, and everything drawn over
+            // the skeleton, like the offline card, took that width).
+            Color.clear
+                .frame(height: 64)
+                .overlay(alignment: .leading) {
+                    HStack(spacing: 14) {
+                        ForEach(0..<6, id: \.self) { _ in
+                            Circle().frame(width: 64, height: 64)
+                        }
+                    }
                 }
-            }
+                .clipped()
             HStack(spacing: 10) {
                 Circle().frame(width: 32, height: 32)
                 RoundedRectangle(cornerRadius: 4).frame(width: 120, height: 12)

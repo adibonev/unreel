@@ -101,6 +101,7 @@ struct UnreelView: View {
                 if protection.status == .on, !pending.isPending(.stopProtection) {
                     stopSection
                 }
+                versionFooter
             }
             .padding(.horizontal, Theme.Space.m)
             .padding(.top, Theme.Space.xs)
@@ -130,7 +131,9 @@ struct UnreelView: View {
                     PendingChanges.shared.start(change)
                 }
             }
-            Button("Cancel", role: .cancel) {}
+            Button("Cancel", role: .cancel) {
+                HomeLog.write("less strict: 48 hours not started (Cancel)")
+            }
         } message: { _ in
             Text("Without the PIN, this happens in 48 hours. You can cancel it until then.")
         }
@@ -140,6 +143,20 @@ struct UnreelView: View {
                 protection.save(newSelection)
             }
         }
+    }
+
+    // The version and build, with a marker when the debug tools are compiled in (D8), so the TestFlight
+    // build and the submission build can be told apart on the device. Not translated: a name and numbers.
+    private var versionFooter: some View {
+        let info = Bundle.main.infoDictionary
+        var line = "Unreel \(info?["CFBundleShortVersionString"] as? String ?? "?") (\(info?["CFBundleVersion"] as? String ?? "?"))"
+        #if UNREEL_DEBUG_TOOLS
+        line += " · debug tools"
+        #endif
+        return Text(verbatim: line)
+            .font(.caption2)
+            .foregroundStyle(Theme.secondary)
+            .frame(maxWidth: .infinity)
     }
 
     // MARK: Hero
@@ -796,8 +813,10 @@ struct UnreelView: View {
     // "I don't have the PIN" leads to the 48 hours too.
     private func askForLessStrict(_ change: LessStrictChange) {
         if pinLock.isSet {
+            HomeLog.write("less strict: \(change.logName), asking for the PIN")
             pinEntry = PINEntry(purpose: .allow(change))
         } else {
+            HomeLog.write("less strict: \(change.logName), no PIN set, asking to start the 48 hours")
             withoutPIN = change
         }
     }

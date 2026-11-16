@@ -322,6 +322,15 @@ final class WebTab: NSObject {
     // tab from (WebKitErrorDomain 105, then WebKit's ContentFilterBlockedPage, build 60), loaded again
     // once Unreel has turned the filter off; and the loads since then.
     @ObservationIgnored private var filterBlockedURL: URL?
+    // D8: the page didn't load for lack of a connection; the browser shows OfflineNotice over it until a
+    // page loads (or "Try again" loads the one that failed).
+    private(set) var isOffline = false
+    @ObservationIgnored private var offlineURL: URL?
+    private static let offlineErrorCodes: Set<Int> = [
+        NSURLErrorNotConnectedToInternet, NSURLErrorTimedOut, NSURLErrorNetworkConnectionLost,
+        NSURLErrorCannotFindHost, NSURLErrorCannotConnectToHost, NSURLErrorDNSLookupFailed,
+        NSURLErrorInternationalRoamingOff, NSURLErrorDataNotAllowed,
+    ]
     @ObservationIgnored private var filterReloads = 0
     // A captcha's window opened from a login page (see presentLoginWindow).
     @ObservationIgnored private var loginWindow: UIViewController?
@@ -955,6 +964,26 @@ final class WebTab: NSObject {
         load(path: url.absoluteString, reason: "filter (c) off, page was blocked")
     }
 
+    private func noteOffline(_ error: Error) {
+        let error = error as NSError
+        guard error.domain == NSURLErrorDomain, Self.offlineErrorCodes.contains(error.code) else { return }
+        offlineURL = error.userInfo[NSURLErrorFailingURLErrorKey] as? URL
+        if !isOffline {
+            isOffline = true
+            logEvent("offline: the page didn't load (\(error.code)), showing Try again")
+        }
+    }
+
+    // "Try again": the page that failed, else the current one.
+    func retryAfterOffline() {
+        isOffline = false
+        if let url = offlineURL, isInstagram(url: url) {
+            load(path: url.absoluteString, reason: "try again after offline")
+        } else {
+            reload(reason: "try again after offline")
+        }
+    }
+
     private func noteFilterBlock(_ error: Error) {
         let error = error as NSError
         guard error.domain == "WebKitErrorDomain", error.code == 105 else { return }
@@ -1093,6 +1122,7 @@ extension WebTab: WKNavigationDelegate {
         if tab == .home, let active = store.ownStoryActive {
             setOwnStory(active: active)
         }
+        isOffline = false
         showPage()
         finishRefreshing()
     }
@@ -1100,6 +1130,7 @@ extension WebTab: WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
         logNavigationError(error)
         noteFilterBlock(error)
+        noteOffline(error)
         hideRefreshCover()
         showPage()
         finishRefreshing()
@@ -1108,6 +1139,7 @@ extension WebTab: WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
         logNavigationError(error)
         noteFilterBlock(error)
+        noteOffline(error)
         hideRefreshCover()
         showPage()
         finishRefreshing()

@@ -12,6 +12,8 @@ struct PlanCard: View {
     let isSelected: Bool
     // The user's own plan: lifetime "You already own this", a running subscription "Current plan".
     var isOwned = false
+    // A subscription while lifetime is owned: shown dimmed, can't be chosen.
+    var isUnavailable = false
     let action: () -> Void
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -94,6 +96,8 @@ struct PlanCard: View {
             .contentShape(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
         }
         .buttonStyle(.plain)
+        .disabled(isUnavailable)
+        .opacity(isUnavailable ? 0.4 : 1)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }

@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      submission:
+        description: "The App Review build: the same version without the debug tools (own build number)"
+        type: boolean
+        default: false
 
 concurrency:
   group: testflight
@@ -88,6 +93,7 @@ jobs:
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/Unreel.xcarchive" \
             CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            ${{ inputs.submission && 'UNREEL_DEBUG_TOOLS_CONDITION=' || '' }} \
             2>&1 | tee "$RUNNER_TEMP/archive.log" | tail -n 200
 
       - name: Export and upload to TestFlight

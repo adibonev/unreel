@@ -16,6 +16,13 @@ struct AutomationSetupView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Space.l) {
+                    // The title here, not in the bar, so it wraps on whole words (D8: Bulgarian
+                    // "Настрой автоматизацията" was cut in the bar, which can't grow to two lines).
+                    Text("Set up the automation")
+                        .font(Theme.title)
+                        .foregroundStyle(Theme.primary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
                     VStack(alignment: .leading, spacing: Theme.Space.s) {
                         if protection.hasOneApp, !protection.hasCategories {
                             Label("The Instagram app is selected.", systemImage: "checkmark.circle.fill")
@@ -67,7 +74,6 @@ struct AutomationSetupView: View {
                 .padding(Theme.Space.m)
             }
             .background(Theme.background.ignoresSafeArea())
-            .navigationTitle(Text("Set up the automation"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

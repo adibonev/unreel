@@ -143,6 +143,11 @@ final class Purchases {
     // The view passes SwiftUI's purchase action (it knows the scene to show the sheet in).
     func purchase(_ plan: Plan, using purchase: (Product) async throws -> Product.PurchaseResult) async {
         guard let product = products[plan.productID], !isPurchasing, !isRestoring else { return }
+        // Lifetime covers everything: nothing more to buy.
+        if entitlement == .lifetime {
+            HomeLog.write("purchase: \(plan) refused, lifetime already owned")
+            return
+        }
         isPurchasing = true
         notice = nil
         HomeLog.write("purchase: \(plan) started" + (plan.isSubscription ? (trialDays(for: plan) == nil ? ", no trial" : ", free trial") : "")
