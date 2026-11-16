@@ -250,6 +250,18 @@ final class ScreenSnapshotTests: XCTestCase {
         try await waitForEntitlement(false)
     }
 
+    // D8: the message over Instagram's page when it didn't load for lack of a connection, over the
+    // loading skeleton as when the first load fails.
+    func testOfflineNotice() async throws {
+        try await snapshot("offline-notice") {
+            ZStack {
+                PageSkeleton()
+                OfflineNotice {}
+                    .padding(.horizontal, Theme.Space.l)
+            }
+        }
+    }
+
     func testPINChoose() async throws {
         try await snapshot("pin-choose", fullLength: true) { PINEntryView(purpose: .choose) }
     }

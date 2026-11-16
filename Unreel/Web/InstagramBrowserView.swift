@@ -25,6 +25,15 @@ struct InstagramBrowserView: View {
                 .coachMarkTarget(.feed)
             }
 
+            // D8: the page didn't load for lack of a connection.
+            if let selectedWebTab = store.selectedWebTab, selectedWebTab.isOffline, !store.showsUnreel {
+                OfflineNotice {
+                    selectedWebTab.retryAfterOffline()
+                }
+                .padding(.horizontal, Theme.Space.l)
+                .frame(maxHeight: .infinity)
+            }
+
             // Phase 6a: over the web views, which stay in place (hidden) under it.
             if store.showsUnreel {
                 UnreelView(store: store)
