@@ -227,11 +227,19 @@ private struct DMBadgeView: View {
 struct PageSkeleton: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 14) {
-                ForEach(0..<6, id: \.self) { _ in
-                    Circle().frame(width: 64, height: 64)
+            // The stories row runs off the right edge, drawn over a frame of the page's width, so it never
+            // makes the page wider than the screen (D8: six circles are 478 pt, and everything drawn over
+            // the skeleton, like the offline card, took that width).
+            Color.clear
+                .frame(height: 64)
+                .overlay(alignment: .leading) {
+                    HStack(spacing: 14) {
+                        ForEach(0..<6, id: \.self) { _ in
+                            Circle().frame(width: 64, height: 64)
+                        }
+                    }
                 }
-            }
+                .clipped()
             HStack(spacing: 10) {
                 Circle().frame(width: 32, height: 32)
                 RoundedRectangle(cornerRadius: 4).frame(width: 120, height: 12)
