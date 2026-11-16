@@ -251,7 +251,7 @@ final class ScreenSnapshotTests: XCTestCase {
     }
 
     func testPINChoose() async throws {
-        try await snapshot("pin-choose") { PINEntryView(purpose: .choose) }
+        try await snapshot("pin-choose", fullLength: true) { PINEntryView(purpose: .choose) }
     }
 
     func testUnreelTab() async throws {
@@ -470,7 +470,7 @@ final class ScreenSnapshotTests: XCTestCase {
             _ = await pinLock.check("0000")
         }
         XCTAssertNotNil(pinLock.record?.lockRemaining(at: TrustedClock.shared.reading), "PIN entry isn't locked")
-        try await snapshot("pin-locked") { PINEntryView(purpose: .allow(.stopProtection)) }
+        try await snapshot("pin-locked", fullLength: true) { PINEntryView(purpose: .allow(.stopProtection)) }
     }
 
     // A trial that ended without a purchase, the real way: the run's local StoreKit session buys the
