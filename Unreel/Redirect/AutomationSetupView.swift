@@ -69,6 +69,15 @@ struct AutomationSetupView: View {
             .navigationTitle(Text("Set up the automation"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                // Up to two lines on whole words (D8: Bulgarian "Настрой автоматизацията" was cut on one).
+                ToolbarItem(placement: .principal) {
+                    Text("Set up the automation")
+                        .font(.headline)
+                        .foregroundStyle(Theme.primary)
+                        .multilineTextAlignment(.center)
+                        .lineLimit(2)
+                        .accessibilityAddTraits(.isHeader)
+                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") {
                         dismiss()
