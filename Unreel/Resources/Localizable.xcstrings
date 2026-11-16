@@ -348,6 +348,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Confira se funciona" } }
       }
     },
+    "Check your internet connection, then try again." : {
+      "comment" : "Over Instagram's page when it didn't load for lack of a connection: under the title, above Try again.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Провери връзката си с интернет и опитай пак." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Prüf deine Internetverbindung und versuch es noch mal." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Comprueba tu conexión a internet y vuelve a intentarlo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vérifiez votre connexion Internet, puis réessayez." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Confira sua conexão com a internet e tente de novo." } }
+      }
+    },
     "Choose Instagram" : {
       "comment" : "Onboarding and Unreel tab: button that opens Screen Time's app picker to select the Instagram app.",
       "localizations" : {
@@ -754,6 +764,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "App de Instagram" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "App Instagram" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "App do Instagram" } }
+      }
+    },
+    "Instagram didn't load." : {
+      "comment" : "Over Instagram's page when it didn't load for lack of a connection: title.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram не се зареди." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram wurde nicht geladen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo cargar Instagram." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram ne s’est pas chargé." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram não carregou." } }
       }
     },
     "Instagram didn't send you back to Unreel. Screen Time still locks it after a minute." : {
@@ -2518,7 +2538,7 @@
     "Without the automation" : {
       "comment" : "Onboarding, \"When you open Instagram\": row title, what happens if the Shortcuts automation isn't set up.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Без автоматизацията" } },
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Без автоматизация" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Ohne die Automation" } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin la automatización" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Sans l’automatisation" } },
