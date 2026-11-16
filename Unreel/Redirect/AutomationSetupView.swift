@@ -31,8 +31,9 @@ struct AutomationSetupView: View {
                         }
                         .buttonStyle(PrimaryButtonStyle())
                     }
+                    // What it looks like when done, above the steps' card (not in it).
+                    AutomationVideoSlot()
                     VStack(alignment: .leading, spacing: Theme.Space.s) {
-                        AutomationVideoSlot()
                         Text("Open Unreel instead of Instagram")
                             .font(.headline)
                             .foregroundStyle(Theme.primary)
