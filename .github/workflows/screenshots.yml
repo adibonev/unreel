@@ -30,6 +30,10 @@ on:
         description: "Also these languages, comma-separated (de,es,fr,pt-BR), e.g. for a text pass (D6)"
         type: string
         default: ""
+      variants:
+        description: "Only these variants, comma-separated (light, dark, light-xxxl), e.g. light,light-xxxl for a cheap run with the largest text size"
+        type: string
+        default: ""
       store:
         description: "App Store screenshots: Pro Max, light, six languages, composed into store/<lang>/01..06.png"
         type: boolean
@@ -104,9 +108,10 @@ jobs:
           ONLY: ${{ inputs.only }}
           LANGUAGES: ${{ inputs.languages }}
           STORE: ${{ inputs.store && 'true' || 'false' }}
+          VARIANTS_INPUT: ${{ inputs.variants }}
         run: |
           set -o pipefail
-          VARIANTS=""
+          VARIANTS="$VARIANTS_INPUT"
           if [ "$STORE" = "true" ]; then
             # The six screens of the App Store frames ("onb-end" lets its test run; it draws onb-end-pin-answered).
             ONLY="onb-demo-unreel,onboarding-pin,store-,onb-end"

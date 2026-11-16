@@ -3,16 +3,16 @@ import Foundation
 // Debug tool (until Phase 7): every URL log line also goes to a file in Caches, so the run before
 // a restart can still be shared (build 65: Unreel restarted and the run we needed was gone). The
 // first line of a run moves the last run's file to "previous". Capped: past 2 MB the oldest half
-// goes. Written only in Debug and TestFlight builds: an App Store build never writes it (owner, 2026-11-15;
-// the Privacy Policy says nothing of a log).
+// goes. Written only with the debug tools compiled in (D8, owner 2026-11-16): the submission build, which
+// App Review and the App Store get, never writes it (the Privacy Policy says nothing of a log). A receipt
+// check can't tell: App Review's install has a sandbox receipt, like TestFlight's.
 @MainActor
 enum URLLogFile {
-    // TestFlight's receipt is the sandbox one; the App Store's isn't.
     static let isWritten: Bool = {
-        #if DEBUG
+        #if UNREEL_DEBUG_TOOLS
         return true
         #else
-        return Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+        return false
         #endif
     }()
 

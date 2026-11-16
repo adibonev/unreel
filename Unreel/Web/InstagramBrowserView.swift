@@ -42,9 +42,11 @@ struct InstagramBrowserView: View {
                     ) { tab in
                         store.select(tab)
                     }
-                    // Hidden debug tool (until Phase 7).
+                    // Hidden debug tool (until Phase 7), only with the debug tools compiled in (D8).
                     .simultaneousGesture(LongPressGesture(minimumDuration: 2).onEnded { _ in
+                        #if UNREEL_DEBUG_TOOLS
                         FilterDebugTool.present(store: store)
+                        #endif
                     })
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                 }

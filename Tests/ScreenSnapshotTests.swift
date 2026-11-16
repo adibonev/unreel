@@ -52,9 +52,10 @@ final class ScreenSnapshotTests: XCTestCase {
 
     // The cheap default: light and dark; the full run adds the largest text size.
     private var variants: [Variant] {
-        let all = isFull ? Self.allVariants : Array(Self.allVariants.prefix(2))
+        // SNAPSHOT_VARIANTS picks from all of them, so a cheap run can also take the largest text size.
         let wanted = variantNames.split(separator: ",").map(String.init)
-        return wanted.isEmpty ? all : all.filter { wanted.contains($0.name) }
+        guard wanted.isEmpty else { return Self.allVariants.filter { wanted.contains($0.name) } }
+        return isFull ? Self.allVariants : Array(Self.allVariants.prefix(2))
     }
 
     override func setUpWithError() throws {
@@ -534,9 +535,10 @@ final class ScreenSnapshotTests: XCTestCase {
         try (lines.joined(separator: "\n") + "\n").write(to: file, atomically: true, encoding: .utf8)
     }
 
-    // StoreKit's local session can take a moment to show a change in the current entitlements.
+    // StoreKit's local session can take a moment to show a change in the current entitlements. Up to 20 s
+    // (D8: run 43748869977 failed once in its German pass, most likely here when it waited only 5 s).
     private func waitForEntitlement(_ entitled: Bool) async throws {
-        for _ in 0..<20 {
+        for _ in 0..<80 {
             await Purchases.shared.refresh("snapshot test")
             if Purchases.shared.isEntitled == entitled {
                 return
