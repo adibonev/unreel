@@ -11,6 +11,8 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Protection.shared.turnOffAwayFilterAtLaunch()
         // A fresh install deletes a PIN the Keychain kept from an earlier one.
         _ = PINLock.shared
+        // 1.0.1: Meta app events (activation and purchases only; MetaEvents.swift).
+        MetaEvents.start(application, launchOptions: launchOptions)
         return true
     }
 
@@ -74,6 +76,8 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         Redirect.shared.appDidBecomeActive()
         Protection.shared.refresh()
         PostMode.shared.refresh()
+        // By hand: the SDK's automatic events are off (Info.plist).
+        MetaEvents.activate()
     }
 
     func sceneWillResignActive(_ scene: UIScene) {

@@ -15,6 +15,14 @@ settings:
     SWIFT_VERSION: "5.0"
     SWIFT_EMIT_LOC_STRINGS: YES
 
+packages:
+  # 1.0.1: Meta app events (Unreel/Paywall/MetaEvents.swift), FacebookCore only. Pinned to 18.0.3: 18.1.0
+  # through 19.0.1 ship arm64e slices that fail to launch on iOS 17 and 18 after an App Store update
+  # (github.com/meta/facebook-ios-sdk/issues/3997); move up only to a release with that fixed.
+  Facebook:
+    url: https://github.com/facebook/facebook-ios-sdk
+    exactVersion: 18.0.3
+
 targets:
   Unreel:
     type: application
@@ -44,6 +52,18 @@ targets:
         NSPhotoLibraryUsageDescription: Select photos to upload on Instagram.
         NSCameraUsageDescription: Take photos or videos to upload on Instagram.
         NSMicrophoneUsageDescription: Record audio for videos uploaded on Instagram.
+        # Meta app events (MetaEvents.swift). No App Tracking Transparency and no IDFA: advertiser ID
+        # collection off, and the SDK's automatic events off (activation is logged by hand, purchases by
+        # our StoreKit code). No NSUserTrackingUsageDescription.
+        FacebookAppID: "2318546588934477"
+        FacebookClientToken: 4f3d63054beb56f33b058408caeb4061
+        FacebookDisplayName: Unreel
+        FacebookAutoLogAppEventsEnabled: false
+        FacebookAdvertiserIDCollectionEnabled: false
+        # Meta's SKAdNetwork IDs (developers.facebook.com/docs/SKAdNetwork, Requirements, step 3).
+        SKAdNetworkItems:
+          - SKAdNetworkIdentifier: v9wttpbfk9.skadnetwork
+          - SKAdNetworkIdentifier: n38lu8286q.skadnetwork
     entitlements:
       path: Config/Unreel.entitlements
       properties:
@@ -71,6 +91,8 @@ targets:
       - target: UnreelMonitor
       - target: UnreelShieldConfig
       - target: UnreelShieldAction
+      - package: Facebook
+        product: FacebookCore
 
   UnreelMonitor:
     type: app-extension

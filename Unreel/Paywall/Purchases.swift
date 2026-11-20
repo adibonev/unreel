@@ -69,6 +69,8 @@ final class Purchases {
                 switch result {
                 case .verified(let transaction):
                     HomeLog.write("purchase: update, verified, " + Self.describe(transaction) + paywall)
+                    // A purchase that didn't come back to our purchase call (Ask to Buy, another device).
+                    MetaEvents.logPurchase(transaction, product: products[transaction.productID], source: "update")
                     await transaction.finish()
                 case .unverified(let transaction, let error):
                     HomeLog.write("purchase: update, unverified (\(error)), " + Self.describe(transaction) + paywall)
@@ -158,6 +160,7 @@ final class Purchases {
             switch result {
             case .success(.verified(let transaction)):
                 HomeLog.write("purchase: \(plan) success, verified, " + Self.describe(transaction))
+                MetaEvents.logPurchase(transaction, product: product, source: "purchase")
                 await transaction.finish()
                 await refresh("purchase")
                 if entitlement?.isActive == true {
