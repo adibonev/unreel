@@ -26,25 +26,25 @@ PAIR_CAPTIONS = ["Without Unreel", "With Unreel"]
 
 PAGES = {
     "mirror": [
-        ("36 days a year. Take them back.", NUMBER),
+        ("30 days a year. Take them back.", NUMBER),
         ("Keep your DMs and Stories", DMS_STORIES),
         ("Reels gone for good", PAIR),
         ("Someone else holds the PIN", PIN),
-        ("Count your free evenings", STREAK),
+        ("Your streak of Reels-free days", STREAK),
     ],
     "pin": [
         ("Someone else holds the PIN", PIN),
         ("Reels gone for good", PAIR),
         ("Keep your DMs and Stories", DMS_STORIES),
-        ("No way back in. Not even at 2 AM.", LOCKED),
-        ("Count your free evenings", STREAK),
+        ("48 hours to ease up. Or their PIN.", LOCKED),
+        ("Your streak of Reels-free days", STREAK),
     ],
     "keep-dms": [
         ("Keep your DMs and Stories", DMS_STORIES),
         ("Friends’ posts. No Reels.", FEED),
         ("Reels gone for good", PAIR),
         ("Someone else holds the PIN", PIN),
-        ("Count your free evenings", STREAK),
+        ("Your streak of Reels-free days", STREAK),
     ],
 }
 
