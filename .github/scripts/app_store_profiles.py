@@ -2,15 +2,19 @@
 """Installs one App Store provisioning profile per target for the CI distribution certificate.
 
 Profiles are named "Unreel CI <bundle id>" (project.yml and ExportOptions.plist refer to these
-names). An existing active profile that already contains the certificate is reused; otherwise
-it is (re)created through the App Store Connect API.
+names). An existing active profile that already contains the certificate and grants
+com.apple.developer.family-controls is reused; otherwise it is (re)created through the App Store
+Connect API. With FRESH_PROFILES=true (the "submission" run) every profile is recreated, so it carries
+the App ID's current capabilities. Prints each App ID's capabilities and each profile's entitlements,
+and fails if a profile still lacks Family Controls.
 
-Env: ASC_KEY_PATH, ASC_KEY_ID, ASC_ISSUER_ID, DIST_CERT_P12_BASE64, DIST_CERT_PASSWORD.
+Env: ASC_KEY_PATH, ASC_KEY_ID, ASC_ISSUER_ID, DIST_CERT_P12_BASE64, DIST_CERT_PASSWORD, FRESH_PROFILES.
 """
 import base64
 import json
 import os
 import pathlib
+import plistlib
 import sys
 import time
 import urllib.error
@@ -22,6 +26,8 @@ from cryptography.hazmat.primitives.serialization import pkcs12
 
 API = "https://api.appstoreconnect.apple.com/v1"
 BUNDLE_IDS = ["com.adi.unreel", "com.adi.unreel.monitor", "com.adi.unreel.shieldconfig", "com.adi.unreel.shieldaction"]
+FAMILY_CONTROLS = "com.apple.developer.family-controls"
+FRESH = os.environ.get("FRESH_PROFILES") == "true"
 PROFILE_DIRS = [
     pathlib.Path.home() / "Library/MobileDevice/Provisioning Profiles",
     pathlib.Path.home() / "Library/Developer/Xcode/UserData/Provisioning Profiles",
@@ -74,20 +80,34 @@ def bundle_id_id(identifier):
     sys.exit(f"Bundle id {identifier} not found")
 
 
-def profile_for(identifier, cert_id):
+def profile_entitlements(profile):
+    """The Entitlements dict inside a profile's CMS-signed plist."""
+    content = base64.b64decode(profile["profileContent"])
+    start, end = content.index(b"<?xml"), content.index(b"</plist>") + len(b"</plist>")
+    return plistlib.loads(content[start:end]).get("Entitlements", {})
+
+
+def profile_for(identifier, cert_id, bundle_id):
     name = f"Unreel CI {identifier}"
     for item in call("GET", "/profiles", {"filter[name]": name, "limit": 200})["data"]:
         certificates = call("GET", f"/profiles/{item['id']}/relationships/certificates")["data"]
-        if item["attributes"]["profileState"] == "ACTIVE" and any(c["id"] == cert_id for c in certificates):
+        reusable = (
+            not FRESH
+            and item["attributes"]["profileState"] == "ACTIVE"
+            and any(c["id"] == cert_id for c in certificates)
+            and profile_entitlements(item["attributes"]).get(FAMILY_CONTROLS)
+        )
+        if reusable:
             print(f"Reusing {name}")
             return item["attributes"]
+        print(f"Deleting {name} ({item['attributes']['profileState']}, created {item['attributes'].get('createdDate')})")
         call("DELETE", f"/profiles/{item['id']}")
     print(f"Creating {name}")
     created = call("POST", "/profiles", body={"data": {
         "type": "profiles",
         "attributes": {"name": name, "profileType": "IOS_APP_STORE"},
         "relationships": {
-            "bundleId": {"data": {"type": "bundleIds", "id": bundle_id_id(identifier)}},
+            "bundleId": {"data": {"type": "bundleIds", "id": bundle_id}},
             "certificates": {"data": [{"type": "certificates", "id": cert_id}]},
         },
     }})
@@ -98,11 +118,26 @@ def main():
     cert_id = certificate_id()
     for directory in PROFILE_DIRS:
         directory.mkdir(parents=True, exist_ok=True)
+    missing = []
     for identifier in BUNDLE_IDS:
-        profile = profile_for(identifier, cert_id)
+        bundle_id = bundle_id_id(identifier)
+        try:  # Diagnostics only.
+            capabilities = call("GET", f"/bundleIds/{bundle_id}/bundleIdCapabilities", {"limit": 200})["data"]
+            print(f"{identifier} capabilities: {sorted(c['attributes']['capabilityType'] for c in capabilities)}")
+        except SystemExit as error:
+            print(f"{identifier} capabilities: not readable ({error})")
+        profile = profile_for(identifier, cert_id, bundle_id)
+        entitlements = profile_entitlements(profile)
+        print(f"  profile {profile['uuid']} created {profile.get('createdDate')} expires {profile.get('expirationDate')}")
+        print("  entitlements: " + json.dumps(entitlements, sort_keys=True, default=str))
+        if not entitlements.get(FAMILY_CONTROLS):
+            missing.append(identifier)
         content = base64.b64decode(profile["profileContent"])
         for directory in PROFILE_DIRS:
             (directory / f"{profile['uuid']}.mobileprovision").write_bytes(content)
+    if missing:
+        sys.exit(f"No {FAMILY_CONTROLS} in the App Store profile for: {', '.join(missing)}. "
+                 "Enable Family Controls on these App IDs in the developer portal.")
 
 
 main()

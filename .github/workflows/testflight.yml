@@ -74,10 +74,13 @@ jobs:
           rm "$RUNNER_TEMP/dist.p12"
           security find-identity -v -p codesigning "$KEYCHAIN"
 
+      # Prints each profile's entitlements and fails if one lacks Family Controls. The "submission" run
+      # recreates all four profiles so they carry the App IDs' current capabilities.
       - name: Install App Store provisioning profiles
         env:
           DIST_CERT_P12_BASE64: ${{ secrets.DIST_CERT_P12_BASE64 }}
           DIST_CERT_PASSWORD: ${{ secrets.DIST_CERT_PASSWORD }}
+          FRESH_PROFILES: ${{ inputs.submission && 'true' || 'false' }}
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
@@ -95,6 +98,26 @@ jobs:
             CURRENT_PROJECT_VERSION=${{ github.run_number }} \
             ${{ inputs.submission && 'UNREEL_DEBUG_TOOLS_CONDITION=' || '' }} \
             2>&1 | tee "$RUNNER_TEMP/archive.log" | tail -n 200
+
+      # App Review rejects a Screen Time app whose binaries lack the Family Controls entitlement (build 129).
+      # Checks the archive and an IPA exported with the upload's own options, before anything is uploaded.
+      - name: Check Family Controls entitlements
+        run: |
+          set -o pipefail
+          plutil -replace destination -string export -o "$RUNNER_TEMP/ExportCheck.plist" ExportOptions.plist
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/Unreel.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportCheck.plist" \
+            -exportPath "$RUNNER_TEMP/ipa" \
+            2>&1 | tee "$RUNNER_TEMP/export-check.log" | tail -n 20
+          mkdir -p "$RUNNER_TEMP/ipa/unzipped"
+          unzip -q "$RUNNER_TEMP"/ipa/*.ipa -d "$RUNNER_TEMP/ipa/unzipped"
+          FAIL=0
+          echo "======== Archive"
+          bash .github/scripts/check_family_controls.sh "$RUNNER_TEMP/Unreel.xcarchive/Products/Applications/Unreel.app" || FAIL=1
+          echo "======== Exported IPA"
+          bash .github/scripts/check_family_controls.sh "$RUNNER_TEMP/ipa/unzipped/Payload/Unreel.app" || FAIL=1
+          exit $FAIL
 
       - name: Export and upload to TestFlight
         run: |
