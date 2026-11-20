@@ -2399,24 +2399,24 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel continua ocultando os Reels. Para abrir o Instagram de verdade de novo, apague a automação do Unreel. No Atalhos, toque em Automação, deslize para a esquerda sobre ela e toque em Apagar." } }
       }
     },
-    "Unreel tells Meta when you start a trial or buy a plan, so we know which ads work. Nothing from Instagram is ever sent." : {
+    "Unreel tells Meta when you install or open the app, start a trial or buy a plan, so we know which ads work. Nothing from Instagram is ever sent." : {
       "comment" : "Onboarding, the ad measurement step: under the title, above the \"Allow\" and \"No thanks\" buttons.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel казва на Meta, когато започнеш пробен период или купиш план, за да знаем кои реклами работят. От Instagram никога не се изпраща нищо." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel sagt Meta Bescheid, wenn du einen Testzeitraum startest oder einen Plan kaufst, damit wir wissen, welche Werbung funktioniert. Aus Instagram wird nie etwas gesendet." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel avisa a Meta cuando empiezas una prueba o compras un plan, para que sepamos qué anuncios funcionan. Nunca se envía nada de Instagram." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel prévient Meta quand vous commencez un essai ou achetez une formule, pour que nous sachions quelles publicités marchent. Rien d’Instagram n’est jamais envoyé." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel avisa a Meta quando você começa um teste ou compra um plano, para sabermos quais anúncios funcionam. Nunca é enviado nada do Instagram." } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel казва на Meta, когато инсталираш или отвориш приложението, започнеш пробен период или купиш план, за да знаем кои реклами работят. От Instagram никога не се изпраща нищо." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel sagt Meta Bescheid, wenn du die App installierst oder öffnest, einen Testzeitraum startest oder einen Plan kaufst, damit wir wissen, welche Werbung funktioniert. Aus Instagram wird nie etwas gesendet." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel avisa a Meta cuando instalas o abres la app, empiezas una prueba o compras un plan, para que sepamos qué anuncios funcionan. Nunca se envía nada de Instagram." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel prévient Meta quand vous installez ou ouvrez l’app, commencez un essai ou achetez une formule, pour que nous sachions quelles publicités marchent. Rien d’Instagram n’est jamais envoyé." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel avisa a Meta quando você instala ou abre o app, começa um teste ou compra um plano, para sabermos quais anúncios funcionam. Nunca é enviado nada do Instagram." } }
       }
     },
-    "Unreel tells Meta when you start a trial or buy a plan. Nothing from Instagram is sent." : {
+    "Unreel tells Meta when you install or open the app, start a trial or buy a plan. Nothing from Instagram is sent." : {
       "comment" : "Unreel tab, under the \"Ad measurement\" switch: what the switch allows.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel казва на Meta, когато започнеш пробен период или купиш план. От Instagram не се изпраща нищо." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel sagt Meta Bescheid, wenn du einen Testzeitraum startest oder einen Plan kaufst. Aus Instagram wird nichts gesendet." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel avisa a Meta cuando empiezas una prueba o compras un plan. No se envía nada de Instagram." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel prévient Meta quand vous commencez un essai ou achetez une formule. Rien d’Instagram n’est envoyé." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel avisa a Meta quando você começa um teste ou compra um plano. Nada do Instagram é enviado." } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel казва на Meta, когато инсталираш или отвориш приложението, започнеш пробен период или купиш план. От Instagram не се изпраща нищо." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel sagt Meta Bescheid, wenn du die App installierst oder öffnest, einen Testzeitraum startest oder einen Plan kaufst. Aus Instagram wird nichts gesendet." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel avisa a Meta cuando instalas o abres la app, empiezas una prueba o compras un plan. No se envía nada de Instagram." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel prévient Meta quand vous installez ou ouvrez l’app, commencez un essai ou achetez une formule. Rien d’Instagram n’est envoyé." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel avisa a Meta quando você instala ou abre o app, começa um teste ou compra um plano. Nada do Instagram é enviado." } }
       }
     },
     "Unreel uses Screen Time only to keep instagram.com closed in other browsers." : {

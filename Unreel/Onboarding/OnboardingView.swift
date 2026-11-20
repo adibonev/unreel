@@ -393,7 +393,7 @@ struct OnboardingView: View {
     // accessibility text sizes (the PIN card's buttons).
     private var adMeasurement: some View {
         page(symbol: "chart.bar.fill", title: "Help us measure our ads?",
-             text: "Unreel tells Meta when you start a trial or buy a plan, so we know which ads work. Nothing from Instagram is ever sent.",
+             text: "Unreel tells Meta when you install or open the app, start a trial or buy a plan, so we know which ads work. Nothing from Instagram is ever sent.",
              canContinue: true, showsContinue: false) {
             let layout = dynamicTypeSize.isAccessibilitySize
                 ? AnyLayout(VStackLayout(spacing: Theme.Space.xs))

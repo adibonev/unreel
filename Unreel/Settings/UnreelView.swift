@@ -518,7 +518,7 @@ struct UnreelView: View {
             }
         )) {
             ThemeRow(symbol: "chart.bar", title: Text("Ad measurement"),
-                     description: Text("Unreel tells Meta when you start a trial or buy a plan. Nothing from Instagram is sent."),
+                     description: Text("Unreel tells Meta when you install or open the app, start a trial or buy a plan. Nothing from Instagram is sent."),
                      isPadded: false)
         }
         .padding(Theme.Space.m)
