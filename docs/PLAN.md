@@ -78,7 +78,7 @@ Owner's review (2026-11-20), approved with these changes:
 
 Open TODOs:
 1. **Events Manager, before release:** turn off automatic app event logging (and automatic in-app purchase logging) for app 2318546588934477. In SDK 18.x Meta's server setting wins over our Info.plist `NO`, so if it stays on the SDK would also send its own purchase events (counted twice), session events and SDK crash reports. Check in Test Events that only our four events arrive.
-2. Privacy wording: approved in all six languages (owner, 2026-11-20; the owner checks the Bulgarian app strings), with the extra review-note and description cuts. `site/` is regenerated (`python Design/site/build.py`) and "Last updated" set only after the OK; the site page must be live before 1.0.1 is released. The App Privacy label is changed in App Store Connect with the 1.0.1 submission.
+2. Privacy wording: approved in all six languages (owner, 2026-11-20; the owner checks the Bulgarian app strings), with the extra review-note and description cuts. `site/` is regenerated (2026-11-20). Left: "Last updated" (`Design/site/content.py`, six languages, still 15 November) set to the day 1.0.1 goes live, then `python Design/site/build.py`; the site page must be live before 1.0.1 is released. The App Privacy label is changed in App Store Connect with the 1.0.1 submission.
 3. Trial to paid isn't reported: the conversion happens at the first renewal, often with the app closed. Needs App Store Server Notifications V2 to the Conversions API on a server of our own, out of scope for 1.0.1.
 4. Version 1.0.1 (`MARKETING_VERSION`) only when the owner says.
 5. Move off 18.0.3 only to an SDK release whose XCFrameworks are arm64-only again (check with `lipo -archs`).
