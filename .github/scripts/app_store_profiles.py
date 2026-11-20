@@ -90,6 +90,8 @@ def profile_entitlements(profile):
 def profile_for(identifier, cert_id, bundle_id):
     name = f"Unreel CI {identifier}"
     for item in call("GET", "/profiles", {"filter[name]": name, "limit": 200})["data"]:
+        if item["attributes"]["name"] != name:  # The filter matches by prefix: skip the extensions' profiles.
+            continue
         certificates = call("GET", f"/profiles/{item['id']}/relationships/certificates")["data"]
         reusable = (
             not FRESH
