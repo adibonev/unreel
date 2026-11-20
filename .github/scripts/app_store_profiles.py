@@ -122,7 +122,7 @@ def main():
     for identifier in BUNDLE_IDS:
         bundle_id = bundle_id_id(identifier)
         try:  # Diagnostics only.
-            capabilities = call("GET", f"/bundleIds/{bundle_id}/bundleIdCapabilities", {"limit": 200})["data"]
+            capabilities = call("GET", f"/bundleIds/{bundle_id}/bundleIdCapabilities")["data"]
             print(f"{identifier} capabilities: {sorted(c['attributes']['capabilityType'] for c in capabilities)}")
         except SystemExit as error:
             print(f"{identifier} capabilities: not readable ({error})")
