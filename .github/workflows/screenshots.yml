@@ -11,6 +11,8 @@ name: Screenshots
 # "store" makes the App Store screenshots (owner, 2026-11-15): the Pro Max only, light only, all six
 # languages, just the six screens they use, composed by .github/scripts/store_screenshots.py into
 # store/<lang>/01.png ... 06.png (1320 x 2868) on the screenshots branch.
+# "cpp" makes the Custom Product Pages' screenshots (owner, 2026-11-21): the Pro Max, light, English, the
+# screens they use, composed by .github/scripts/cpp_screenshots.py into cpp/<page>/01.png ... 05.png.
 on:
   workflow_dispatch:
     inputs:
@@ -42,6 +44,10 @@ on:
         description: "A cheap run on the Pro Max instead of the iPhone SE (e.g. one review screenshot)"
         type: boolean
         default: false
+      cpp:
+        description: "Custom Product Pages: Pro Max, light, English, composed into cpp/<page>/01..05.png"
+        type: boolean
+        default: false
   push:
     branches: ["design/**"]
     paths:
@@ -59,7 +65,7 @@ jobs:
       fail-fast: false
       matrix:
         # Pushes have no inputs, so they get the cheap run too.
-        phone: ${{ fromJSON((inputs.store || inputs.promax) && '["Pro Max"]' || (inputs.full && '["iPhone SE", "Pro Max"]' || '["iPhone SE"]')) }}
+        phone: ${{ fromJSON((inputs.store || inputs.promax || inputs.cpp) && '["Pro Max"]' || (inputs.full && '["iPhone SE", "Pro Max"]' || '["iPhone SE"]')) }}
     steps:
       - uses: actions/checkout@v4
 
@@ -108,6 +114,7 @@ jobs:
           ONLY: ${{ inputs.only }}
           LANGUAGES: ${{ inputs.languages }}
           STORE: ${{ inputs.store && 'true' || 'false' }}
+          CPP: ${{ inputs.cpp && 'true' || 'false' }}
           VARIANTS_INPUT: ${{ inputs.variants }}
         run: |
           set -o pipefail
@@ -116,6 +123,13 @@ jobs:
             # The six screens of the App Store frames ("onb-end" lets its test run; it draws onb-end-pin-answered).
             ONLY="onb-demo-unreel,onboarding-pin,store-,onb-end"
             LANGUAGES="bg,de,es,fr,pt-BR"
+            VARIANTS="light"
+            FULL="false"
+          fi
+          if [ "$CPP" = "true" ]; then
+            # The Custom Product Pages' screens (cpp_screenshots.py), English only.
+            ONLY="onb-number-2h,onb-demo-unreel,onboarding-pin,store-,cpp-"
+            LANGUAGES=""
             VARIANTS="light"
             FULL="false"
           fi
@@ -168,6 +182,18 @@ jobs:
         with:
           name: store
           path: store
+          retention-days: 14
+
+      - name: Custom Product Page screenshots
+        if: ${{ inputs.cpp }}
+        run: python3 .github/scripts/cpp_screenshots.py shots/raw cpp
+
+      - name: Upload Custom Product Page screenshots
+        if: ${{ inputs.cpp }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpp
+          path: cpp
           retention-days: 14
 
       - name: Upload

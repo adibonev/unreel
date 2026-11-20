@@ -408,6 +408,52 @@ final class ScreenSnapshotTests: XCTestCase {
         try await snapshot("store-home-feed") { UnreelView(store: store) }
     }
 
+    // App Store Custom Product Pages (owner, 2026-11-21), drawn only when asked for ("cpp-"):
+    // - the Unreel tab from its Home feed label with a PIN set, so the toggle that's off shows its lock badge
+    //   and the PIN row says it's set (protection on for 7 days; the PIN through PINLock's own rules);
+    // - the store's feed with Unreel at 6x, for a frame where it fills a whole phone, drawn two ways
+    //   (drawHierarchy and layer.render) to see which one stays sharp.
+    // Everything is put back after.
+    func testCustomProductPages() async throws {
+        try skipUnlessWanted("cpp-")
+        let store = try appStore
+        let pinLock = PINLock.shared
+        guard !pinLock.isSet else {
+            throw XCTSkip("A PIN is already set in this simulator; not touching it.")
+        }
+        defer {
+            UnreelView.startsAtHomeFeedForSnapshots = false
+            Protection.shared.setSnapshotState(status: nil, protectedSince: nil)
+            PhoneFeedMock.isBareForSnapshots = false
+            PhoneFeedMock.demoScrollForSnapshots = nil
+            if pinLock.isSet {
+                pinLock.remove()
+            }
+        }
+        Protection.shared.setSnapshotState(status: .on, protectedSince: Self.streakStart(days: 7))
+        await pinLock.set("2580")
+        UnreelView.startsAtHomeFeedForSnapshots = true
+        try await snapshot("cpp-unreel-tab-pin") { UnreelView(store: store) }
+
+        PhoneFeedMock.isBareForSnapshots = true
+        PhoneFeedMock.demoScrollForSnapshots = .top
+        let width = PhoneFeedMock.screenWidthForSnapshots
+        for (name, usesLayerRender) in [("cpp-feed-unreel-6x", false), ("cpp-feed-unreel-6x-layer", true)] {
+            try await snapshot(name, scale: 6, usesLayerRender: usesLayerRender) {
+                VStack(spacing: 0) {
+                    Theme.card
+                        .frame(height: Self.storeFeedStatusBar)
+                    PhoneFeedMock(mode: .demo(isFiltered: true),
+                                  screenHeight: Self.storeFeedHeight - Self.storeFeedStatusBar)
+                }
+                .frame(width: width, height: Self.storeFeedHeight)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .background(Theme.background)
+                .ignoresSafeArea()
+            }
+        }
+    }
+
     // A less strict change waiting its 48 hours without the PIN: about 47 hours left, and about 5 minutes.
     func testUnreelTabPending() async throws {
         let store = try appStore
@@ -567,7 +613,8 @@ final class ScreenSnapshotTests: XCTestCase {
 
     // Every variant's window stays until the screen is done: an alert on one (the trial-ended notice)
     // must not be dismissed by tearing its window down before the next variant is drawn.
-    private func snapshot<Content: View>(_ name: String, fullLength: Bool = false,
+    private func snapshot<Content: View>(_ name: String, fullLength: Bool = false, scale: CGFloat? = nil,
+                                         usesLayerRender: Bool = false,
                                          @ViewBuilder _ content: () -> Content) async throws {
         guard isWanted(name) else { return }
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
@@ -583,7 +630,7 @@ final class ScreenSnapshotTests: XCTestCase {
 
             // Lets SwiftUI lay out, load images and finish entrance animations.
             try await Task.sleep(for: .seconds(1.5))
-            try save(window, name, variant)
+            try save(window, name, variant, scale: scale, usesLayerRender: usesLayerRender)
 
             if fullLength, let scrollView = Self.mainScrollView(in: host.view) {
                 try await savePages(window, scrollView, name, variant)
@@ -633,10 +680,21 @@ final class ScreenSnapshotTests: XCTestCase {
         return onScreen.max { $0.contentSize.height < $1.contentSize.height }
     }
 
-    private func save(_ window: UIWindow, _ name: String, _ variant: Variant) throws {
-        let renderer = UIGraphicsImageRenderer(bounds: window.bounds)
-        let image = renderer.image { _ in
-            window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+    // `scale` draws at that many pixels per point instead of the screen's; `usesLayerRender` draws with the
+    // layer's render(in:) instead of drawHierarchy (both only for the Custom Product Pages' feed).
+    private func save(_ window: UIWindow, _ name: String, _ variant: Variant, scale: CGFloat? = nil,
+                      usesLayerRender: Bool = false) throws {
+        let format = UIGraphicsImageRendererFormat.preferred()
+        if let scale {
+            format.scale = scale
+        }
+        let renderer = UIGraphicsImageRenderer(bounds: window.bounds, format: format)
+        let image = renderer.image { context in
+            if usesLayerRender {
+                window.layer.render(in: context.cgContext)
+            } else {
+                window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+            }
         }
 
         let data = try XCTUnwrap(image.pngData())
