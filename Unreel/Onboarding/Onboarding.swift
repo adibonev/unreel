@@ -4,8 +4,9 @@ import Observation
 // Phase 6b: onboarding for a fresh install, in order: welcome (the story), the time question and its
 // number (D4.2; the number only with an answer), the before/after demo and how it works (D4 flow, owner
 // 2026-11-14), Instagram login (the feed without Reels), Screen Time, what happens when you open
-// Instagram (2026-11-07), the automation, proof that it works, an optional PIN, the paywall (6c). Done is
-// kept in the App Group, which goes with the app: a reinstall starts over.
+// Instagram (2026-11-07), the automation, proof that it works, an optional PIN, ad measurement (1.0.1,
+// only where the user must agree first: MetaConsent), the paywall (6c). Done is kept in the App Group,
+// which goes with the app: a reinstall starts over.
 @MainActor
 @Observable
 final class Onboarding {
@@ -21,6 +22,7 @@ final class Onboarding {
         case automation
         case proof
         case pin
+        case adMeasurement
         case paywall
     }
 
@@ -89,6 +91,10 @@ final class Onboarding {
             HomeLog.write("onboarding: no Instagram app, skipping the automation")
             next = .pin
         }
+        // 1.0.1 (owner, 2026-11-20): only where Meta app events need the user's OK and there's no answer yet.
+        if next == .adMeasurement, !MetaConsent.shared.shouldAsk {
+            next = .paywall
+        }
         if step == .proof {
             Redirect.shared.stopWatching()
         }
@@ -126,6 +132,7 @@ final class Onboarding {
         }
         PendingChanges.shared.cancelAll()
         Redirect.shared.setProofSkipped(false)
+        MetaConsent.shared.reset()
         answer(nil)
         step = .welcome
         isDone = false

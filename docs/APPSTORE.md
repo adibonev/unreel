@@ -5,7 +5,15 @@ Rules: "Instagram" never goes in the name, subtitle or keywords (Apple 2.3.7 / 5
 
 URLs: Support https://unreelapp.vercel.app/support · Privacy https://unreelapp.vercel.app/privacy (each language has its own page under /bg, /de, /es, /fr, /pt-BR; the description links it).
 Category: Primary **Productivity**, Secondary **Social Networking**.
-Privacy ("App Privacy"): **Data Not Collected**.
+Privacy ("App Privacy"): **Data Not Collected** (1.0). From 1.0.1 (Meta app events, owner's review 2026-11-20): **Data collected**, none of it linked to the user, none used for tracking:
+
+| Data type | Purposes | Linked to user | Tracking |
+|---|---|---|---|
+| Identifiers › Device ID (the SDK's random install ID) | Developer's Advertising or Marketing, Analytics | No | No |
+| Purchases › Purchase History | Developer's Advertising or Marketing, Analytics | No | No |
+| Usage Data › Product Interaction (installs and opens) | Developer's Advertising or Marketing, Analytics | No | No |
+
+Not "Third-Party Advertising": Unreel shows no third-party ads. No Diagnostics (the SDK's crash reports run only with automatic logging, which is off).
 Copyright: `2026 Adalbert Bonev`
 
 
@@ -23,7 +31,7 @@ Copyright: `2026 Adalbert Bonev`
 
 **Keywords** (100/100) ✓: `screen,focus,social,media,detox,doomscroll,phone,habit,limit,wellbeing,distraction,digital,addiction`
 
-**Description** (3618/4000) ✓:
+**Description** (3794/4000) ✓:
 ```
 Unreel is Instagram without Reels. Your friends' posts, their Stories and your messages stay. Reels, Explore and posts from accounts you don't follow are hidden.
 
@@ -61,7 +69,7 @@ WHAT UNREEL CAN'T DO
 Unreel shows Instagram's website, so calls, Live, Repost and music on posts aren't there. It works with Instagram only, and it can't keep you from deleting it. If you stop protection, it ends 48 hours later (at once with the PIN), and Unreel shows you how to remove the automation.
 
 PRIVACY
-Unreel doesn't collect any data. There's no account, no server of ours, no analytics and no ads. Your Instagram password goes straight to Instagram, and your settings and the PIN stay on your iPhone. Read more: https://unreelapp.vercel.app/privacy
+Unreel has no account and no server of ours. Your Instagram password goes straight to Instagram, and your settings and the PIN stay on your iPhone. To measure our ads, Unreel tells Meta when it's installed or opened and when you start a trial or buy a plan. In the EU, the UK, Norway, Iceland, Liechtenstein and Switzerland, it asks you first. Nothing from Instagram is sent. Read more: https://unreelapp.vercel.app/privacy
 
 PLANS
 Unreel needs a plan to work: monthly or yearly, each with a 7-day free trial, or a one-time lifetime purchase. Payment is charged to your Apple Account when you confirm the purchase, or when the free trial ends. A subscription renews automatically unless you cancel it at least 24 hours before the end of the current period, and your account is charged for the renewal within 24 hours before that period ends. You can manage or cancel subscriptions in your Apple Account settings. Any unused part of a free trial ends when you buy a subscription.
@@ -89,7 +97,7 @@ Unreel is not affiliated with Instagram or Meta. Instagram is a trademark of Met
 
 **Keywords** (99/100) ✓: `блокер,блокиране,екранно,време,фокус,социални,мрежи,детокс,зависимост,навик,лимит,телефон,дигитален`
 
-**Description** (3717/4000) ✓:
+**Description** (3920/4000) ✓:
 ```
 Unreel е Instagram без Reels. Публикациите и Stories на приятелите ти и съобщенията ти остават. Reels, Explore и постовете от профили, които не следваш, са скрити.
 
@@ -127,7 +135,7 @@ Unreel е Instagram без Reels. Публикациите и Stories на пр�
 Unreel показва сайта на Instagram, затова обажданията, Live, Repost и музиката към постове ги няма. Работи само с Instagram и не може да ти попречи да го изтриеш. Ако спреш защитата, тя спира след 48 часа (веднага с ПИН кода) и Unreel ти показва как да махнеш автоматизацията.
 
 ПОВЕРИТЕЛНОСТ
-Unreel не събира никакви данни. Няма профил, няма наш сървър, няма анализи и реклами. Паролата ти за Instagram отива направо в Instagram, а настройките и ПИН кодът остават на твоя iPhone. Повече: https://unreelapp.vercel.app/bg/privacy
+Unreel няма профил и няма наш сървър. Паролата ти за Instagram отива направо в Instagram, а настройките и ПИН кодът остават на твоя iPhone. За да измерваме рекламите си, Unreel казва на Meta, когато е инсталиран или отворен и когато започнеш пробен период или купиш план. В ЕС, Обединеното кралство, Норвегия, Исландия, Лихтенщайн и Швейцария първо те пита. Нищо от Instagram не се изпраща. Повече: https://unreelapp.vercel.app/bg/privacy
 
 ПЛАНОВЕ
 Unreel работи с план: месечен или годишен, всеки със 7 дни безплатно, или еднократна доживотна покупка. Плащането се таксува от Apple акаунта ти, когато потвърдиш покупката или когато свърши безплатният период. Абонаментът се подновява автоматично, освен ако не го откажеш поне 24 часа преди края на текущия период, а подновяването се таксува в рамките на 24 часа преди края му. Управляваш и отказваш абонаменти от настройките на Apple акаунта си. Неизползваната част от безплатния период отпада, когато купиш абонамент.
@@ -155,7 +163,7 @@ Unreel няма връзка с Instagram или Meta. Instagram е търгов
 
 **Keywords** (96/100) ✓: `blocker,bildschirmzeit,fokus,social,media,detox,digital,handysucht,limit,ablenkung,doomscrolling`
 
-**Description** (3981/4000) ✓:
+**Description** (3990/4000) ✓:
 ```
 Unreel ist Instagram ohne Reels. Die Beiträge und Stories deiner Freunde und deine Nachrichten bleiben. Reels, Erkunden und Beiträge von Accounts, denen du nicht folgst, sind ausgeblendet.
 
@@ -175,25 +183,25 @@ WAS UNREEL AUSBLENDET
 • Reels, die dir Freunde in Nachrichten schicken. Du kannst sie erlauben, dann siehst du nur das geschickte Reel, ohne zum nächsten zu wischen.
 
 SO FUNKTIONIERT ES
-Zu Beginn zeigt eine kurze Demo, was sich in deinem Feed ändert. Dann meldest du dich in Unreel bei Instagram an. Eine Kurzbefehle-Automation, die du einmal einrichtest, öffnet Unreel, sobald du auf dem Home-Bildschirm auf Instagram tippst. So bleibt alles wie gewohnt.
+Du meldest dich in Unreel bei Instagram an. Eine Kurzbefehle-Automation, die du einmal einrichtest, öffnet Unreel, sobald du auf dem Home-Bildschirm auf Instagram tippst.
 
 DAMIT DU NICHT ZURÜCKRUTSCHST
 • Nutzt du die echte Instagram-App eine Minute lang, sperrt Bildschirmzeit sie und schickt dich zu Unreel.
 • Safari und andere Browser können instagram.com nicht öffnen, solange du nicht in Unreel bist.
-• Alles, was Unreel weniger streng macht, wartet 48 Stunden: Stories oder Reels in Nachrichten wieder einschalten, die PIN ändern oder entfernen und den Schutz beenden. Eine wartende Änderung kannst du abbrechen, und Strengeres gilt sofort.
+• Alles, was Unreel weniger streng macht, wartet 48 Stunden: Stories oder Reels in Nachrichten wieder einschalten, die PIN ändern oder entfernen und den Schutz beenden. Strengeres gilt sofort.
 • Eine 4-stellige PIN ist freiwillig. Eine Person, der du vertraust, wählt und behält sie, und mit ihr gilt eine Änderung sofort.
 
 GESCHÜTZTE TAGE
 Der Unreel-Tab zählt die Tage, an denen dein Schutz aktiv ist, und wie viele Reels und vorgeschlagene Beiträge er heute ausgeblendet hat. Nach 7, 30 und 100 Tagen gibt es einen kleinen Moment dafür.
 
 IN INSTAGRAM POSTEN
-Manches gibt es nur in der Instagram-App, etwa Musik in Beiträgen oder Enge Freunde. Ab iOS 26 öffnet „In Instagram posten“ die echte App für 15 Minuten, zweimal am Tag.
+Für Musik in Beiträgen oder Enge Freunde öffnet ab iOS 26 „In Instagram posten“ die echte App für 15 Minuten, zweimal am Tag.
 
 WAS UNREEL NICHT KANN
 Unreel zeigt die Instagram-Website, deshalb fehlen Anrufe, Live, Repost und Musik in Beiträgen. Es funktioniert nur mit Instagram und kann dich nicht davon abhalten, es zu löschen. Beendest du den Schutz, endet er 48 Stunden später (mit der PIN sofort), und Unreel zeigt dir, wie du die Automation entfernst.
 
 DATENSCHUTZ
-Unreel erfasst keine Daten. Es gibt kein Konto, keinen eigenen Server, keine Analyse und keine Werbung. Dein Instagram-Passwort geht direkt an Instagram, und deine Einstellungen und die PIN bleiben auf deinem iPhone. Mehr dazu: https://unreelapp.vercel.app/de/privacy
+Unreel hat kein Konto und keinen eigenen Server. Dein Instagram-Passwort geht direkt an Instagram, und deine Einstellungen und die PIN bleiben auf deinem iPhone. Um unsere Werbung zu messen, sagt Unreel Meta Bescheid, wenn es installiert oder geöffnet wird und wenn du einen Testzeitraum startest oder einen Plan kaufst. In der EU, im Vereinigten Königreich, in Norwegen, Island, Liechtenstein und der Schweiz fragt es dich vorher. Aus Instagram wird nichts gesendet.
 
 PLÄNE
 Unreel braucht einen Plan: monatlich oder jährlich, jeweils mit 7 Tagen gratis, oder einen einmaligen lebenslangen Kauf. Die Zahlung wird deinem Apple Account belastet, wenn du den Kauf bestätigst oder der kostenlose Testzeitraum endet. Ein Abo verlängert sich automatisch, wenn du es nicht mindestens 24 Stunden vor Ende des laufenden Zeitraums kündigst, und die Verlängerung wird innerhalb von 24 Stunden vor dessen Ende belastet. Abos verwaltest und kündigst du in den Einstellungen deines Apple Accounts. Ein ungenutzter Rest des Testzeitraums verfällt, wenn du ein Abo kaufst.
@@ -221,7 +229,7 @@ Unreel ist nicht mit Instagram oder Meta verbunden. Instagram ist eine Marke von
 
 **Keywords** (94/100) ✓: `bloquear,uso,pantalla,concentración,redes,sociales,detox,digital,adicción,hábitos,límite,móvil`
 
-**Description** (3923/4000) ✓:
+**Description** (3945/4000) ✓:
 ```
 Unreel es Instagram sin reels. Las publicaciones e historias de tus amigos y tus mensajes se quedan. Los reels, Explorar y las publicaciones de cuentas que no sigues se ocultan.
 
@@ -241,12 +249,12 @@ LO QUE UNREEL OCULTA
 • Los reels que tus amigos te mandan por mensaje. Puedes permitirlos, y entonces ves solo el reel enviado, sin pasar al siguiente.
 
 CÓMO FUNCIONA
-La configuración empieza con una breve demo de lo que cambia en tu feed. Después inicias sesión en Instagram dentro de Unreel. Una automatización de Atajos, que configuras una vez, abre Unreel cada vez que tocas Instagram en la pantalla de inicio, así que tu costumbre no cambia.
+Inicias sesión en Instagram dentro de Unreel. Una automatización de Atajos, que configuras una vez, abre Unreel cada vez que tocas Instagram en la pantalla de inicio, así que tu costumbre no cambia.
 
 PARA QUE NO VUELVAS A CAER
 • Si usas la app real de Instagram un minuto, Tiempo de uso la bloquea y te manda a Unreel.
 • Safari y otros navegadores no pueden abrir instagram.com mientras no estás en Unreel.
-• Todo lo que hace Unreel menos estricto espera 48 horas: volver a activar las historias o los reels por mensaje, cambiar o quitar el PIN y detener la protección. Puedes cancelar un cambio en espera, y lo más estricto se aplica al instante.
+• Todo lo que hace Unreel menos estricto espera 48 horas: volver a activar las historias o los reels por mensaje, cambiar o quitar el PIN y detener la protección. Lo más estricto se aplica al instante.
 • Un PIN de 4 cifras es opcional. Lo elige y lo guarda alguien de confianza, y con él el cambio se aplica al momento.
 
 DÍAS PROTEGIDOS
@@ -259,7 +267,7 @@ LO QUE UNREEL NO PUEDE HACER
 Unreel muestra la web de Instagram, así que no tiene llamadas, Live, Repost ni música en las publicaciones. Solo funciona con Instagram y no puede impedir que lo borres. Si detienes la protección, termina 48 horas después (al instante con el PIN) y Unreel te explica cómo quitar la automatización.
 
 PRIVACIDAD
-Unreel no recoge ningún dato. No hay cuenta, ni servidor nuestro, ni analíticas, ni anuncios. Tu contraseña de Instagram va directamente a Instagram, y tus ajustes y el PIN se quedan en tu iPhone. Más información: https://unreelapp.vercel.app/es/privacy
+Unreel no tiene cuenta ni servidor nuestro. Tu contraseña de Instagram va directamente a Instagram, y tus ajustes y el PIN se quedan en tu iPhone. Para medir nuestros anuncios, Unreel avisa a Meta cuando se instala o se abre y cuando empiezas una prueba o compras un plan. En la UE, el Reino Unido, Noruega, Islandia, Liechtenstein y Suiza, primero te lo pregunta. No se envía nada de Instagram.
 
 PLANES
 Unreel necesita un plan: mensual o anual, cada uno con 7 días de prueba gratis, o una compra única de por vida. El pago se carga a tu cuenta de Apple al confirmar la compra o al terminar la prueba gratuita. La suscripción se renueva automáticamente salvo que la canceles al menos 24 horas antes de que acabe el periodo actual, y la renovación se cobra en las 24 horas previas al final de ese periodo. Puedes gestionar o cancelar las suscripciones en los ajustes de tu cuenta de Apple. La parte no usada de la prueba gratuita se pierde al comprar una suscripción.
@@ -287,7 +295,7 @@ Unreel no está afiliada con Instagram ni con Meta. Instagram es una marca de Me
 
 **Keywords** (100/100) ✓: `bloquear,pantalla,concentración,redes,sociales,detox,digital,adicción,hábitos,límite,celular,enfoque`
 
-**Description** (3940/4000) ✓:
+**Description** (3960/4000) ✓:
 ```
 Unreel es Instagram sin reels. Las publicaciones e historias de tus amigos y tus mensajes se quedan. Los reels, Explorar y las publicaciones de cuentas que no sigues se ocultan.
 
@@ -307,12 +315,12 @@ LO QUE UNREEL OCULTA
 • Los reels que tus amigos te mandan por mensaje. Puedes permitirlos, y entonces ves solo el reel enviado, sin pasar al siguiente.
 
 CÓMO FUNCIONA
-La configuración empieza con una breve demo de lo que cambia en tu feed. Después inicias sesión en Instagram dentro de Unreel. Una automatización de Atajos, que configuras una vez, abre Unreel cada vez que tocas Instagram en la pantalla de inicio, así que tu costumbre no cambia.
+Inicias sesión en Instagram dentro de Unreel. Una automatización de Atajos, que configuras una vez, abre Unreel cada vez que tocas Instagram en la pantalla de inicio, así que tu costumbre no cambia.
 
 PARA QUE NO VUELVAS A CAER
 • Si usas la app real de Instagram un minuto, Tiempo en pantalla la bloquea y te manda a Unreel.
 • Safari y otros navegadores no pueden abrir instagram.com mientras no estás en Unreel.
-• Todo lo que hace Unreel menos estricto espera 48 horas: volver a activar las historias o los reels por mensaje, cambiar o quitar el PIN y detener la protección. Puedes cancelar un cambio en espera, y lo más estricto se aplica al instante.
+• Todo lo que hace Unreel menos estricto espera 48 horas: volver a activar las historias o los reels por mensaje, cambiar o quitar el PIN y detener la protección. Lo más estricto se aplica al instante.
 • Un PIN de 4 cifras es opcional. Lo elige y lo guarda alguien de confianza, y con él el cambio se aplica al momento.
 
 DÍAS PROTEGIDOS
@@ -325,7 +333,7 @@ LO QUE UNREEL NO PUEDE HACER
 Unreel muestra la web de Instagram, así que no tiene llamadas, Live, Repost ni música en las publicaciones. Solo funciona con Instagram y no puede impedir que lo borres. Si detienes la protección, termina 48 horas después (al instante con el PIN) y Unreel te explica cómo quitar la automatización.
 
 PRIVACIDAD
-Unreel no recopila ningún dato. No hay cuenta, ni servidor nuestro, ni analíticas, ni anuncios. Tu contraseña de Instagram va directamente a Instagram, y tu configuración y el PIN se quedan en tu iPhone. Más información: https://unreelapp.vercel.app/es/privacy
+Unreel no tiene cuenta ni servidor nuestro. Tu contraseña de Instagram va directamente a Instagram, y tu configuración y el PIN se quedan en tu iPhone. Para medir nuestros anuncios, Unreel avisa a Meta cuando se instala o se abre y cuando empiezas una prueba o compras un plan. En la UE, el Reino Unido, Noruega, Islandia, Liechtenstein y Suiza, primero te lo pregunta. No se envía nada de Instagram.
 
 PLANES
 Unreel necesita un plan: mensual o anual, cada uno con 7 días de prueba gratis, o una compra única de por vida. El pago se carga a tu cuenta de Apple al confirmar la compra o al terminar la prueba gratuita. La suscripción se renueva automáticamente salvo que la canceles al menos 24 horas antes de que acabe el periodo actual, y la renovación se cobra en las 24 horas previas al final de ese periodo. Puedes gestionar o cancelar las suscripciones en la configuración de tu cuenta de Apple. La parte no usada de la prueba gratuita se pierde al comprar una suscripción.
@@ -353,7 +361,7 @@ Unreel no está afiliada con Instagram ni con Meta. Instagram es una marca de Me
 
 **Keywords** (98/100) ✓: `bloquer,écran,concentration,focus,réseaux,sociaux,détox,digitale,addiction,habitudes,limite,mobile`
 
-**Description** (3990/4000) ✓:
+**Description** (3981/4000) ✓:
 ```
 Unreel, c’est Instagram sans Reels. Les publications et stories de vos amis et vos messages restent. Les Reels, Explorer et les publications des comptes que vous ne suivez pas sont masqués.
 
@@ -373,25 +381,25 @@ CE QU’UNREEL MASQUE
 • Les Reels que vos amis vous envoient en message. Si vous les autorisez, vous ne voyez que le Reel envoyé, sans passer au suivant.
 
 COMMENT ÇA MARCHE
-Une courte démo montre d’abord ce qui change dans votre fil. Ensuite, vous vous connectez à Instagram dans Unreel. Une automatisation Raccourcis, configurée une fois, ouvre Unreel dès que vous touchez Instagram sur l’écran d’accueil. Vos habitudes ne changent pas.
+Vous vous connectez à Instagram dans Unreel. Une automatisation Raccourcis, configurée une fois, ouvre Unreel dès que vous touchez Instagram sur l’écran d’accueil. Vos habitudes ne changent pas.
 
 POUR NE PAS REPLONGER
 • Après une minute dans la vraie app Instagram, Temps d’écran la verrouille et vous renvoie vers Unreel.
 • Hors d’Unreel, Safari et les autres navigateurs n’ouvrent pas instagram.com.
-• Tout ce qui rend Unreel moins strict attend 48 heures : réactiver les stories ou les Reels en message, changer ou supprimer le code PIN, arrêter la protection. Un changement en attente s’annule à tout moment, et le plus strict s’applique tout de suite.
+• Tout ce qui rend Unreel moins strict attend 48 heures : réactiver les stories ou les Reels en message, changer ou supprimer le code PIN, arrêter la protection. Le plus strict s’applique tout de suite.
 • Un code PIN à 4 chiffres est facultatif. Une personne de confiance le choisit et le garde, et avec lui, tout s’applique immédiatement.
 
 JOURS PROTÉGÉS
 L’onglet Unreel compte vos jours de protection, et les Reels et publications suggérées masqués aujourd’hui. À 7, 30 et 100 jours, un petit moment le souligne.
 
 PUBLIER DANS INSTAGRAM
-La musique sur les publications ou les Amis proches n’existent que dans l’app Instagram. Avec iOS 26 ou plus récent, « Publier dans Instagram » ouvre la vraie app pendant 15 minutes, deux fois par jour.
+Pour la musique ou les Amis proches, avec iOS 26 ou plus récent, « Publier dans Instagram » ouvre la vraie app pendant 15 minutes, deux fois par jour.
 
 CE QU’UNREEL NE FAIT PAS
 Unreel affiche le site web d’Instagram : les appels, le Live, Repost et la musique sur les publications n’y sont pas. Il ne marche qu’avec Instagram et ne peut pas vous empêcher de le supprimer. Arrêtée, la protection prend fin 48 heures plus tard (tout de suite avec le code PIN), et Unreel vous explique comment supprimer l’automatisation.
 
 CONFIDENTIALITÉ
-Unreel ne collecte aucune donnée. Ni compte, ni serveur à nous, ni outil d’analyse, ni publicité. Votre mot de passe Instagram va directement à Instagram, et vos réglages et le code PIN restent sur votre iPhone. En savoir plus : https://unreelapp.vercel.app/fr/privacy
+Unreel n’a ni compte ni serveur à nous. Votre mot de passe Instagram va directement à Instagram, et vos réglages et le code PIN restent sur votre iPhone. Pour mesurer nos publicités, Unreel prévient Meta quand il est installé ou ouvert et quand vous commencez un essai ou achetez une formule. Dans l’UE, au Royaume-Uni, en Norvège, en Islande, au Liechtenstein et en Suisse, il vous le demande d’abord. Rien d’Instagram n’est envoyé.
 
 FORMULES
 Unreel fonctionne avec une formule : mensuelle ou annuelle, chacune avec 7 jours d’essai gratuit, ou un achat unique à vie. Le paiement est débité de votre compte Apple à la confirmation de l’achat ou à la fin de l’essai gratuit. Un abonnement se renouvelle automatiquement, sauf si vous le résiliez au moins 24 heures avant la fin de la période en cours, et le renouvellement est débité dans les 24 heures précédant sa fin. Gérez ou résiliez vos abonnements dans les réglages de votre compte Apple. Toute partie inutilisée d’un essai gratuit est perdue à l’achat d’un abonnement.
@@ -419,7 +427,7 @@ Unreel n’est pas affilié à Instagram ni à Meta. Instagram est une marque de
 
 **Keywords** (95/100) ✓: `bloquear,tela,foco,concentração,redes,sociais,detox,digital,vício,hábitos,limite,scroll,celular`
 
-**Description** (3781/4000) ✓:
+**Description** (3984/4000) ✓:
 ```
 O Unreel é o Instagram sem Reels. Os posts e stories dos seus amigos e suas mensagens continuam. Reels, Explorar e posts de contas que você não segue ficam ocultos.
 
@@ -457,7 +465,7 @@ O QUE O UNREEL NÃO FAZ
 O Unreel mostra o site do Instagram, então chamadas, Live, Repost e música nos posts não estão lá. Ele só funciona com o Instagram e não impede que você o apague. Se você parar a proteção, ela termina 48 horas depois (na hora com o PIN), e o Unreel mostra como remover a automação.
 
 PRIVACIDADE
-O Unreel não coleta nenhum dado. Não há conta, nem servidor nosso, nem análises, nem anúncios. Sua senha do Instagram vai direto para o Instagram, e seus ajustes e o PIN ficam no seu iPhone. Saiba mais: https://unreelapp.vercel.app/pt-BR/privacy
+O Unreel não tem conta nem servidor nosso. Sua senha do Instagram vai direto para o Instagram, e seus ajustes e o PIN ficam no seu iPhone. Para medir nossos anúncios, o Unreel avisa a Meta quando é instalado ou aberto e quando você começa um teste ou compra um plano. Na UE, no Reino Unido, na Noruega, na Islândia, em Liechtenstein e na Suíça, ele pergunta antes. Nada do Instagram é enviado. Saiba mais: https://unreelapp.vercel.app/pt-BR/privacy
 
 PLANOS
 O Unreel precisa de um plano: mensal ou anual, cada um com 7 dias de teste grátis, ou uma compra única vitalícia. O pagamento é cobrado na sua Conta Apple quando você confirma a compra ou quando o teste grátis termina. A assinatura é renovada automaticamente, a menos que você cancele pelo menos 24 horas antes do fim do período atual, e a renovação é cobrada nas 24 horas antes do fim desse período. Você pode gerenciar ou cancelar assinaturas nos ajustes da sua Conta Apple. A parte não usada do teste grátis é perdida quando você compra uma assinatura.
@@ -479,7 +487,7 @@ O Unreel não é afiliado ao Instagram nem à Meta. Instagram é uma marca regis
 
 **Contact:** Adalbert Bonev · supportunreel@gmail.com · phone (fill in).
 
-**Notes** (3996/4000) ✓:
+**Notes** (3994/4000) ✓:
 ```
 Unreel shows Instagram's own website (instagram.com) in a WKWebView and hides Reels, Explore and suggested posts on the device, with CSS and DOM filtering of the page. It uses no private Instagram API, stores no Instagram content and has no server. Please log in with the test Instagram account in Sign-In Information. If Instagram asks that account for a security code, write to supportunreel@gmail.com.
 
@@ -487,13 +495,13 @@ THE INSTAGRAM APP IS OPTIONAL
 With the Instagram app installed on the review device, you can test the redirect and the Screen Time lock. Without it, setup skips the app pick, the automation and its check, and Unreel works on its own.
 
 THE FLOW
-1. A short story, one question about your daily time on Instagram (the answer stays on the device), a before-and-after demo of the Feed, and How it works.
+1. One question about your daily time on Instagram (the answer stays on the device), and How it works.
 2. Log in to Instagram, inside Unreel.
 3. Screen Time: allow access. With the Instagram app installed, pick it in Apple's picker.
 4. With the Instagram app: the Shortcuts automation (see below), then "Check that it works": go to the Home Screen and tap Instagram. If the automation doesn't bring you back, "Continue without it" appears after about 30 seconds.
 5. Optional PIN: tap "Not now" to skip it.
-6. The paywall: monthly or yearly with a 7-day free trial, or lifetime (StoreKit 2, sandbox). Restore Purchases, Terms of Use (Apple's standard EULA) and the Privacy Policy are on the same screen.
-7. A summary of the choices and three short tips. Then Instagram without Reels, with the Unreel tab (shield icon) in the middle of the tab bar.
+6. The paywall: monthly or yearly with a 7-day free trial, or lifetime. Restore Purchases, Terms of Use (Apple's standard EULA) and the Privacy Policy are on the same screen.
+7. Instagram without Reels, with the Unreel tab (shield icon) in the middle of the tab bar.
 
 WHY WE NEED FAMILY CONTROLS
 The user sets Unreel up for themselves (FamilyControls .individual authorization). Without it, Unreel would be one tap away from the full Instagram app. Screen Time is only the backstop:
@@ -502,13 +510,16 @@ The user sets Unreel up for themselves (FamilyControls .individual authorization
 Apple gives Unreel only an opaque token for the picked app. Nothing leaves the device. Unreel never restricts any other app.
 
 WHY WE NEED THE SHORTCUTS AUTOMATION
-An app can't take over another app's launch on iOS. The user creates a personal automation, "When Instagram is opened, Open Unreel" (our App Intent), with Run Immediately on. Tapping Instagram on the Home Screen then lands in Unreel, the habit stays the same, and the Instagram app stays installed so its notifications keep coming. Unreel can't create or change the automation; the user does it in the Shortcuts app with the steps shown.
+An app can't take over another app's launch on iOS. The user creates a personal automation, "When Instagram is opened, Open Unreel" (our App Intent), with Run Immediately on. Tapping Instagram on the Home Screen then lands in Unreel, the habit stays the same, and the Instagram app stays installed so its notifications keep coming.
 
 PIN AND THE 48-HOUR WAIT
-Making Unreel stricter works at once. Making it less strict (turning Stories or Reels sent in DMs back on, changing or removing the PIN, stopping protection) needs the optional 4-digit PIN, chosen by someone the user trusts, or waits 48 hours. A waiting change shows a countdown and can be cancelled. Five wrong PINs lock entry for an hour. The 48 hours are measured with the Date header of https://www.apple.com, so changing the device clock doesn't shorten them.
+Making Unreel stricter works at once. Making it less strict (turning Stories or Reels sent in DMs back on, changing or removing the PIN, stopping protection) needs the optional 4-digit PIN, chosen by someone the user trusts, or waits 48 hours. The 48 hours are measured with the Date header of https://www.apple.com, so changing the device clock doesn't shorten them.
 
 POST IN INSTAGRAM (iOS 26 AND LATER)
-Some things work only in the Instagram app, such as music on posts or Close Friends. In the Unreel tab, Post in Instagram opens the real app for 15 minutes, at most twice a day, with no PIN. During that window the Open Unreel action stays in the background and Screen Time doesn't shield the app. A notification comes a minute before the end, and the user can end it early. On iOS 17 to 25, and without the Instagram app, this row isn't shown.
+In the Unreel tab, Post in Instagram opens the real app for 15 minutes, at most twice a day, with no PIN. During that window the Open Unreel action stays in the background and Screen Time doesn't shield the app. On iOS 17 to 25, and without the Instagram app, this row isn't shown.
+
+META APP EVENTS
+Unreel uses the Facebook SDK (FacebookCore) to measure its ads: app activation, StartTrial, Subscribe and Purchase, with plan, price and currency. There's no ATT prompt because Unreel doesn't track: automatic events and advertiser ID collection are off, the IDFA is never read, and nothing from Instagram is sent. With an EU/EEA, UK or Swiss storefront, the SDK starts only after the user taps Allow on a screen before the paywall (a switch in the Unreel tab changes it).
 
 PURCHASES
 Unreel needs an active plan. Without one it shows only the paywall and never locks Instagram. If a subscription ends, Unreel stops the monitor, lifts the shield, turns off the web filter and explains how to delete the automation.

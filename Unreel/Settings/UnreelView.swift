@@ -492,13 +492,36 @@ struct UnreelView: View {
     }
 
     // Our website's Privacy Policy and Support pages, in the app's language (SiteLinks; owner, 2026-11-15).
+    // Above them, where the user had to agree to Meta app events first (MetaConsent), the switch for it.
     private var siteLinks: some View {
         VStack(spacing: 0) {
+            if MetaConsent.shared.showsSetting {
+                adMeasurementRow
+                RowDivider()
+            }
             siteLink("hand.raised", Text("Privacy Policy"), SiteLinks.privacyPolicy)
             RowDivider()
             siteLink("envelope", Text("Support"), SiteLinks.support)
         }
         .themeCard()
+    }
+
+    // 1.0.1 (owner, 2026-11-20): onboarding's "Help us measure our ads?" answer. Free both ways and at
+    // once: it has nothing to do with protection, so no PIN and no 48 hours.
+    private var adMeasurementRow: some View {
+        Toggle(isOn: Binding(
+            get: { MetaConsent.shared.allowsMeasurement },
+            set: { newValue in
+                tap("ad measurement \(newValue ? "on" : "off")") {
+                    MetaConsent.shared.set(newValue, from: "Unreel tab")
+                }
+            }
+        )) {
+            ThemeRow(symbol: "chart.bar", title: Text("Ad measurement"),
+                     description: Text("Unreel tells Meta when you start a trial or buy a plan. Nothing from Instagram is sent."),
+                     isPadded: false)
+        }
+        .padding(Theme.Space.m)
     }
 
     private func siteLink(_ symbol: String, _ title: Text, _ url: URL) -> some View {

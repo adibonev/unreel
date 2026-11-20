@@ -43,6 +43,7 @@ struct OnboardingView: View {
             case .automation: automation
             case .proof: proof
             case .pin: pin
+            case .adMeasurement: adMeasurement
             case .paywall: paywall
             }
         }
@@ -383,6 +384,30 @@ struct OnboardingView: View {
                 }
             }
             .frame(maxWidth: .infinity)
+        }
+    }
+
+    // 1.0.1 (owner, 2026-11-20): only where Meta app events need the user's OK (MetaConsent). Owner's text.
+    // Two equal beige buttons in the page, like the login step's own button, so neither answer is pushed;
+    // either one goes on to the paywall, and the Unreel tab can change it later. Side by side, stacked at
+    // accessibility text sizes (the PIN card's buttons).
+    private var adMeasurement: some View {
+        page(symbol: "chart.bar.fill", title: "Help us measure our ads?",
+             text: "Unreel tells Meta when you start a trial or buy a plan, so we know which ads work. Nothing from Instagram is ever sent.",
+             canContinue: true, showsContinue: false) {
+            let layout = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(spacing: Theme.Space.xs))
+                : AnyLayout(HStackLayout(spacing: Theme.Space.s))
+            layout {
+                wideButton("Allow", prominent: false) {
+                    MetaConsent.shared.set(true, from: "onboarding")
+                    onboarding.next()
+                }
+                wideButton("No thanks", prominent: false) {
+                    MetaConsent.shared.set(false, from: "onboarding")
+                    onboarding.next()
+                }
+            }
         }
     }
 

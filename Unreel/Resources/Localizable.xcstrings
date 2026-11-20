@@ -154,6 +154,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Contas que você segue, mais recentes primeiro e sem anúncios." } }
       }
     },
+    "Ad measurement" : {
+      "comment" : "Unreel tab, the switch above Privacy Policy (only in the EU/EEA, the UK and Switzerland, or after the onboarding question): Meta app events on or off. Short: a row title next to a switch.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Измерване на рекламите" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Werbung messen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Medición de anuncios" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Mesure des publicités" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Medição de anúncios" } }
+      }
+    },
     "After a minute of use, Screen Time locks it until the automation is back." : {
       "comment" : "Intro, How it works card: one line. \"it\" = the real Instagram app. Screen Time is Apple's feature name: use its name in this language.",
       "localizations" : {
@@ -177,6 +187,16 @@
     "All filters off" : {
       "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
+    },
+    "Allow" : {
+      "comment" : "Onboarding, the ad measurement step: the button that allows Meta app events. Same size and look as \"No thanks\" next to it; keep it short.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Разреши" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Erlauben" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Permitir" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Autoriser" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Permitir" } }
+      }
     },
     "Allow Screen Time access" : {
       "comment" : "Unreel tab: button that asks iOS for Screen Time access.",
@@ -656,6 +676,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Em %@" } }
       }
     },
+    "Help us measure our ads?" : {
+      "comment" : "Onboarding, the ad measurement step (only in the EU/EEA, the UK and Switzerland): the title, a question. \"our ads\" = Unreel's own ads on Facebook and Instagram.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Ще ни помогнеш ли да измерим рекламите си?" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Hilfst du uns, unsere Werbung zu messen?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Nos ayudas a medir nuestros anuncios?" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous nous aidez à mesurer nos publicités ?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Quer nos ajudar a medir nossos anúncios?" } }
+      }
+    },
     "Here's what you chose" : {
       "comment" : "End of onboarding: the title over a read-only list of what the user set.",
       "localizations" : {
@@ -1110,6 +1140,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "No se encontró ninguna compra anterior para esta cuenta de Apple." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun achat antérieur n’a été trouvé pour ce compte Apple." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhuma compra anterior foi encontrada para esta Conta Apple." } }
+      }
+    },
+    "No thanks" : {
+      "comment" : "Onboarding, the ad measurement step: the button that declines Meta app events. Same size and look as \"Allow\" next to it; keep it short.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Не, благодаря" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nein, danke" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No, gracias" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Non merci" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não, obrigado" } }
       }
     },
     "Not installed" : {
@@ -1652,6 +1692,10 @@
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Sélectionnez une seule app, Instagram." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Selecione só um app, o Instagram." } }
       }
+    },
+    "Send test events to Meta" : {
+      "comment" : "Debug switch; removed before App Store submission.",
+      "shouldTranslate" : false
     },
     "Set PIN" : {
       "comment" : "Unreel tab: button to choose a PIN when there is none.",
@@ -2353,6 +2397,26 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel sigue ocultando los reels. Para volver a abrir el Instagram real, elimina la automatización de Unreel. En Atajos, toca Automatización, desliza hacia la izquierda sobre ella y toca Eliminar." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel masque toujours les Reels. Pour rouvrir le vrai Instagram, supprimez l’automatisation Unreel. Dans Raccourcis, touchez Automatisation, balayez-la vers la gauche et touchez Supprimer." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel continua ocultando os Reels. Para abrir o Instagram de verdade de novo, apague a automação do Unreel. No Atalhos, toque em Automação, deslize para a esquerda sobre ela e toque em Apagar." } }
+      }
+    },
+    "Unreel tells Meta when you start a trial or buy a plan, so we know which ads work. Nothing from Instagram is ever sent." : {
+      "comment" : "Onboarding, the ad measurement step: under the title, above the \"Allow\" and \"No thanks\" buttons.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel казва на Meta, когато започнеш пробен период или купиш план, за да знаем кои реклами работят. От Instagram никога не се изпраща нищо." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel sagt Meta Bescheid, wenn du einen Testzeitraum startest oder einen Plan kaufst, damit wir wissen, welche Werbung funktioniert. Aus Instagram wird nie etwas gesendet." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel avisa a Meta cuando empiezas una prueba o compras un plan, para que sepamos qué anuncios funcionan. Nunca se envía nada de Instagram." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel prévient Meta quand vous commencez un essai ou achetez une formule, pour que nous sachions quelles publicités marchent. Rien d’Instagram n’est jamais envoyé." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel avisa a Meta quando você começa um teste ou compra um plano, para sabermos quais anúncios funcionam. Nunca é enviado nada do Instagram." } }
+      }
+    },
+    "Unreel tells Meta when you start a trial or buy a plan. Nothing from Instagram is sent." : {
+      "comment" : "Unreel tab, under the \"Ad measurement\" switch: what the switch allows.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel казва на Meta, когато започнеш пробен период или купиш план. От Instagram не се изпраща нищо." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel sagt Meta Bescheid, wenn du einen Testzeitraum startest oder einen Plan kaufst. Aus Instagram wird nichts gesendet." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel avisa a Meta cuando empiezas una prueba o compras un plan. No se envía nada de Instagram." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel prévient Meta quand vous commencez un essai ou achetez une formule. Rien d’Instagram n’est envoyé." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel avisa a Meta quando você começa um teste ou compra um plano. Nada do Instagram é enviado." } }
       }
     },
     "Unreel uses Screen Time only to keep instagram.com closed in other browsers." : {

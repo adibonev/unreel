@@ -14,7 +14,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from content import (APPLE_PRIVACY, EMAIL, INSTAGRAM_PRIVACY, LANGS, NAMES, PRIVACY, SUBSCRIPTIONS,
+from content import (APPLE_PRIVACY, EMAIL, INSTAGRAM_PRIVACY, LANGS, META_PRIVACY, NAMES, PRIVACY, SUBSCRIPTIONS,
                      SUPPORT, UI)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -43,7 +43,7 @@ def french(s):
 
 def inline(s, lang):
     """Escapes text, then links [[text|KEY]] and the support email."""
-    links = {'IGP': INSTAGRAM_PRIVACY, 'APP': APPLE_PRIVACY, 'SUBS': SUBSCRIPTIONS}
+    links = {'IGP': INSTAGRAM_PRIVACY, 'APP': APPLE_PRIVACY, 'META': META_PRIVACY, 'SUBS': SUBSCRIPTIONS}
     if lang == 'fr':
         s = french(s)
     s = html.escape(s, quote=False)

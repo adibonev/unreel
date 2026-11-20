@@ -44,6 +44,13 @@ enum DebugSwitches {
         set { defaults.set(newValue, forKey: "debug.measurePerformance") }
     }
 
+    // 1.0.1 (owner, 2026-11-20): Meta app events from a test install (TestFlight's sandbox purchases), off
+    // by default so test purchases don't reach Meta; on only to check the events once. Applies at once.
+    static var sendTestEventsToMeta: Bool {
+        get { defaults.bool(forKey: "debug.sendTestEventsToMeta") }
+        set { defaults.set(newValue, forKey: "debug.sendTestEventsToMeta") }
+    }
+
     static var summary: String {
         [
             allFiltersOff ? "all filters OFF" : nil,
@@ -203,10 +210,19 @@ enum FilterDebugTool {
     private static func presentSwitches(store: BrowserStore) {
         let alert = UIAlertController(
             title: String(localized: "Switches", comment: "Debug tool action; removed before App Store submission."),
-            message: String(localized: "Switches apply after you force quit Unreel.", comment: "Debug tool hint; removed before App Store submission."),
+            message: String(localized: "Switches apply after you force quit Unreel.", comment: "Debug tool hint; removed before App Store submission.")
+                + "\n\nMeta: " + MetaEvents.debugLine,
             preferredStyle: .actionSheet
         )
         let reopen = { presentSwitches(store: store) }
+
+        // At once: the SDK starts if the consent allows it too (the line above says why it doesn't).
+        addSwitch(to: alert, title: String(localized: "Send test events to Meta", comment: "Debug switch; removed before App Store submission."),
+                  isOn: DebugSwitches.sendTestEventsToMeta) {
+            DebugSwitches.sendTestEventsToMeta.toggle()
+            MetaEvents.startIfAllowed("debug switch")
+            reopen()
+        }
 
         addSwitch(to: alert, title: String(localized: "Measure performance", comment: "Debug switch; removed before App Store submission."),
                   isOn: DebugSwitches.measurePerformance) {

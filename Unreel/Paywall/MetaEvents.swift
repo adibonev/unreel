@@ -10,20 +10,60 @@ import UIKit
 // automatic events (also its own purchase logging, so nothing is counted twice); activateApp is called
 // here by hand. Purchases are logged from our purchase success path and from Transaction.updates, once
 // per transaction ID.
+// Owner's review (2026-11-20): the SDK isn't started at all until events may go (maySend): in the EU/EEA,
+// the UK and Switzerland only after the user allows it (MetaConsent), and from a test install (TestFlight,
+// App Review, Debug: sandbox purchases) only with the debug switch "Send test events to Meta". Once
+// started it stays for the run, and every event checks maySend again (consent can be taken back).
 @MainActor
 enum MetaEvents {
     private static let loggedKey = "metaLoggedTransactions"
     // Enough to cover any transaction that could come again; the oldest go first.
     private static let loggedLimit = 50
 
-    // Automatic events and advertiser ID collection are off in Info.plist (FacebookAutoLogAppEventsEnabled,
+    private static var isStarted = false
+
+    // TestFlight and App Review installs have the sandbox App Store receipt, and their purchases are
+    // sandbox ones; Debug builds (the simulator's screenshot tests) count as test too.
+    private static let isTestInstall: Bool = {
+        #if DEBUG
+        return true
+        #else
+        return Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+        #endif
+    }()
+
+    private static var maySend: Bool {
+        MetaConsent.shared.allowsMeasurement && (!isTestInstall || DebugSwitches.sendTestEventsToMeta)
+    }
+
+    // At launch; the storefront's country and its changes are read from then on.
+    static func start() {
+        MetaConsent.shared.watchStorefront()
+        startIfAllowed("launch")
+    }
+
+    // At launch, and again when the consent, the storefront or the debug switch changes. Automatic events
+    // and advertiser ID collection are off in Info.plist (FacebookAutoLogAppEventsEnabled,
     // FacebookAdvertiserIDCollectionEnabled); the SDK reads them from there.
-    static func start(_ application: UIApplication, launchOptions: [UIApplication.LaunchOptionsKey: Any]?) {
-        ApplicationDelegate.shared.application(application, didFinishLaunchingWithOptions: launchOptions)
+    static func startIfAllowed(_ reason: String) {
+        guard !isStarted else { return }
+        guard maySend else {
+            debugLog("SDK not started (\(reason)): " + debugLine)
+            return
+        }
+        ApplicationDelegate.shared.application(UIApplication.shared, didFinishLaunchingWithOptions: nil)
+        isStarted = true
+        debugLog("SDK started (\(reason))")
+        // Started after this activation's sceneDidBecomeActive (an answer, the storefront arriving): this
+        // one counts too, so an install is counted from its first allowed open.
+        if UIApplication.shared.applicationState == .active {
+            activate()
+        }
     }
 
     // On every activation: Meta counts the install from the first one.
     static func activate() {
+        guard isStarted, maySend else { return }
         AppEvents.shared.activateApp()
         debugLog("activate")
     }
@@ -33,6 +73,10 @@ enum MetaEvents {
     static func logPurchase(_ transaction: StoreKit.Transaction, product: Product?, source: String) {
         guard transaction.reason == .purchase, transaction.ownershipType == .purchased,
               transaction.revocationDate == nil else { return }
+        guard isStarted, maySend else {
+            debugLog("\(transaction.productID) not sent (\(source)): " + debugLine)
+            return
+        }
         let id = String(transaction.id)
         var logged = UserDefaults.standard.stringArray(forKey: loggedKey) ?? []
         guard !logged.contains(id) else {
@@ -77,6 +121,15 @@ enum MetaEvents {
         }
         guard let price = transaction.price, let currency = transaction.currency?.identifier else { return nil }
         return (NSDecimalNumber(decimal: price).doubleValue, currency)
+    }
+
+    // The debug tool's Switches and the URL log: why events go or don't. Not translated.
+    static var debugLine: String {
+        let consent = MetaConsent.shared
+        return ["storefront " + (consent.storefront ?? "unknown"),
+                "consent " + (consent.choice.map { $0 ? "allowed" : "declined" } ?? (consent.needsConsent ? "not asked yet" : "not needed")),
+                isTestInstall ? "test install, test events " + (DebugSwitches.sendTestEventsToMeta ? "on" : "off") : "App Store install",
+                isStarted ? "SDK started" : "SDK not started"].joined(separator: ", ")
     }
 
     // Only in builds with the debug tools (TestFlight), in the URL log.
