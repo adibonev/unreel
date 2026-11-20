@@ -679,7 +679,7 @@
     "Help us measure our ads?" : {
       "comment" : "Onboarding, the ad measurement step (only in the EU/EEA, the UK and Switzerland): the title, a question. \"our ads\" = Unreel's own ads on Facebook and Instagram.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Ще ни помогнеш ли да измерим рекламите си?" } },
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Ще ни помогнеш с рекламите?" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Hilfst du uns, unsere Werbung zu messen?" } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Nos ayudas a medir nuestros anuncios?" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous nous aidez à mesurer nos publicités ?" } },
