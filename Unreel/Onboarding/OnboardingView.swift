@@ -58,6 +58,13 @@ struct OnboardingView: View {
         .sheet(isPresented: $isChoosingPIN) {
             PINEntryView(purpose: .choose)
         }
+        // "Try demo" on the login step; "Exit demo" closes it, back on that step.
+        .fullScreenCover(isPresented: Binding(
+            get: { DemoMode.shared.isOn },
+            set: { if !$0 { DemoMode.shared.exit() } }
+        )) {
+            DemoModeView()
+        }
         // A light tap on Continue (a new step).
         .sensoryFeedback(.impact(weight: .light), trigger: onboarding.step)
         // Logged in on Instagram's page: back to the login step's page, which says so.
@@ -196,8 +203,22 @@ struct OnboardingView: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     if !isLoggedIn {
-                        wideButton("Log in to Instagram", prominent: true) {
-                            isLoginPageShown = true
+                        VStack(spacing: Theme.Space.xs) {
+                            wideButton("Log in to Instagram", prominent: true) {
+                                isLoginPageShown = true
+                            }
+                            // App Review (build 132): a local demo without a login (DemoMode).
+                            Button {
+                                DemoMode.shared.open()
+                            } label: {
+                                Text("Try demo")
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(Theme.mark)
+                                    .padding(.horizontal, Theme.Space.m)
+                                    .frame(minHeight: Theme.Space.xxl)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
                 }
