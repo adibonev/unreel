@@ -457,6 +457,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apagar" } }
       }
     },
+    "Demo mode" : {
+      "comment" : "Demo mode: label at the top of every demo screen, saying this is a local demo, not the user's Instagram.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Демо режим" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Demomodus" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Modo demo" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Mode démo" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Modo demo" } }
+      }
+    },
     "Didn't work" : {
       "comment" : "Redirect test result: the automation didn't bring you back within 3 s.",
       "localizations" : {
@@ -535,6 +545,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Vuelve a introducir el PIN nuevo" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Saisissez à nouveau le nouveau code PIN" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Digite o novo PIN de novo" } }
+      }
+    },
+    "Exit demo" : {
+      "comment" : "Demo mode: button at the top that closes the demo and goes back to the login step.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Излез от демото" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Demo beenden" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Salir de la demo" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Quitter la démo" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sair da demo" } }
       }
     },
     "Feed" : {
@@ -656,6 +676,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Em %@" } }
       }
     },
+    "Here Unreel shows Instagram's own page, so it needs a login. The demo covers your Feed and the Unreel tab." : {
+      "comment" : "Demo mode: shown on the Search, Messages and Profile tabs, which are Instagram's own pages in the real app. Feed is Instagram's name (keep it as in \"Log in to see your Feed\").",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Тук Unreel показва страницата на самия Instagram, затова трябва да влезеш. Демото показва твоя Feed и таба Unreel." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Hier zeigt Unreel die Seite von Instagram selbst, dafür musst du angemeldet sein. Die Demo zeigt deinen Feed und den Unreel-Tab." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Aquí Unreel muestra la página del propio Instagram, así que hay que iniciar sesión. La demo muestra tu feed y la pestaña Unreel." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ici, Unreel affiche la page d’Instagram lui-même, il faut donc être connecté. La démo montre votre fil et l’onglet Unreel." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aqui o Unreel mostra a página do próprio Instagram, então é preciso entrar. A demo mostra seu feed e a aba Unreel." } }
+      }
+    },
     "Here's what you chose" : {
       "comment" : "End of onboarding: the title over a read-only list of what the user set.",
       "localizations" : {
@@ -744,6 +774,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "No tengo el PIN" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Je n’ai pas le code PIN" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não tenho o PIN" } }
+      }
+    },
+    "In the demo, the PIN is 1234." : {
+      "comment" : "Demo mode: under the PIN dots and under the Unreel tab's PIN card. 1234 is the demo's fixed PIN; keep the digits.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "В демото ПИН кодът е 1234." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "In der Demo ist die PIN 1234." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "En la demo, el PIN es 1234." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Dans la démo, le code PIN est 1234." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Na demo, o PIN é 1234." } }
       }
     },
     "In the list, select the Instagram app." : {
@@ -1337,6 +1377,16 @@
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
     },
+    "Plans" : {
+      "comment" : "Demo mode, Unreel tab: row that opens the paywall (the subscription plans and the lifetime purchase).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Планове" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Pläne" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Planes" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Formules" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Planos" } }
+      }
+    },
     "Post in Instagram" : {
       "comment" : "Unreel tab: card title, and the title of its confirmation. Opens the real Instagram app for 15 minutes (twice a day) to post what the website can't.",
       "localizations" : {
@@ -1868,6 +1918,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sugestões para você" } }
       }
     },
+    "Suggested posts" : {
+      "comment" : "Demo mode, Unreel tab: row under \"Always hidden\". Posts Instagram suggests from accounts the user doesn't follow.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Предложени публикации" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Vorgeschlagene Beiträge" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Publicaciones sugeridas" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Publications suggérées" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Posts sugeridos" } }
+      }
+    },
     "Support" : {
       "comment" : "Unreel tab: link to the Support page on Unreel's website (help and the contact email).",
       "localizations" : {
@@ -2112,6 +2172,16 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Os dois PINs não coincidem. Escolha de novo." } }
       }
     },
+    "There's no switch for these, even with the PIN." : {
+      "comment" : "Demo mode, Unreel tab: footer under \"Always hidden\" (Reels and suggested posts). They can't be turned back on at all.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "За тях няма превключвател, дори с ПИН кода." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dafür gibt es keinen Schalter, auch nicht mit der PIN." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No tienen interruptor, ni siquiera con el PIN." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ils n’ont pas d’interrupteur, même avec le code PIN." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não dá para ligar, nem com o PIN." } }
+      }
+    },
     "They still come from Instagram. Tap one and it opens in Unreel." : {
       "comment" : "Onboarding, \"When you open Instagram\", row \"Notifications\": one line. \"They\"/\"one\" = notifications.",
       "localizations" : {
@@ -2180,6 +2250,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Reintentar" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Réessayer" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tentar de novo" } }
+      }
+    },
+    "Try demo" : {
+      "comment" : "Onboarding, login step: small text button under \"Log in to Instagram\" that opens a local demo of Unreel without logging in (for App Review).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Пробвай демото" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Demo ausprobieren" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Probar la demo" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Essayer la démo" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Testar a demo" } }
       }
     },
     "Turn on Reels sent in DMs" : {
@@ -2574,6 +2654,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Acción incorrecta" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Mauvaise action" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ação errada" } }
+      }
+    },
+    "Wrong PIN. In the demo, it's 1234." : {
+      "comment" : "Demo mode, PIN screen: after a wrong PIN. 1234 is the demo's fixed PIN; keep the digits.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Грешен ПИН код. В демото е 1234." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Falsche PIN. In der Demo ist sie 1234." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "PIN incorrecto. En la demo es 1234." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Code PIN incorrect. Dans la démo, c’est 1234." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "PIN incorreto. Na demo, é 1234." } }
       }
     },
     "Yearly" : {
