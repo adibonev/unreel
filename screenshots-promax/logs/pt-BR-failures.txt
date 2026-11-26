@@ -1,0 +1,3 @@
+2026-11-26 13:24:10.763543+0000 Unreel[22118:65475] -canOpenURL: failed for URL: "instagram://" - error: "A operação não pôde ser concluída. (OSStatus erro -10814.)"
+2026-11-26 13:24:10.763980+0000 Unreel[22118:65475] -canOpenURL: failed for URL: "instagram://" - error: "A operação não pôde ser concluída. (OSStatus erro -10814.)"
+2026-11-26 13:24:12.233082+0000 Unreel[22118:65539] [ProcessSuspension] 0x11326c3c0 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'XPCConnectionTerminationWatchdog' for process with PID=22127, error: (null)

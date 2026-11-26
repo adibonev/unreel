@@ -1,0 +1,5 @@
+isTrialEligible (what the paywall uses): nil (not known)
+isEligibleForIntroOffer asked again now: no yearly product
+trialDays(for: .yearly): nil
+entitlement: none, ended notice: false
+products loaded: 0 of 3

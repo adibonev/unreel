@@ -1,0 +1,124 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Unreel.xcodeproj -scheme Unreel -destination "platform=iOS Simulator,id=41629560-9FB4-465B-A3C3-1D3B8239225E" -derivedDataPath build "-only-testing:UnreelTests/ScreenSnapshotTests" -testLanguage bg -testRegion BG
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:41629560-9FB4-465B-A3C3-1D3B8239225E, OS:26.2, name:iPhone 16 Pro Max }
+{ platform:iOS Simulator, arch:x86_64, id:41629560-9FB4-465B-A3C3-1D3B8239225E, OS:26.2, name:iPhone 16 Pro Max }
+2026-11-26 13:22:05.847866+0000 Unreel[13158:43819] [interface] Unable to get “shield.applications” from store with container “com.adi.unreel” and name “penalty.” Error: Error Domain=ManagedSettingsAgent.ManagedSettingsAgentError Code=0 "(null)"
+2026-11-26 13:22:05.848908+0000 Unreel[13158:43819] [interface] Unable to clear all settings for store with container “com.adi.unreel” and name “browserHoleExperiment.” Error: Error Domain=ManagedSettingsAgent.ManagedSettingsAgentError Code=0 "(null)"
+2026-11-26 13:22:05.849677+0000 Unreel[13158:43819] [interface] Unable to clear all settings for store with container “com.adi.unreel” and name “filterWhileAwayExperiment.” Error: Error Domain=ManagedSettingsAgent.ManagedSettingsAgentError Code=0 "(null)"
+2026-11-26 13:22:05.850295+0000 Unreel[13158:43819] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+2026-11-26 13:22:05.850723+0000 Unreel[13158:43819] [authorization] Failed to get service proxy: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.FamilyControlsAgent was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.FamilyControlsAgent was invalidated from this process.}
+2026-11-26 13:22:05.853450+0000 Unreel[13158:43819] [monitor] Failed to fetch activities:Error Domain=UsageTrackingErrorDomain Code=2 "This application has not been authorized for Family Controls." UserInfo={NSLocalizedDescription=This application has not been authorized for Family Controls., NSLocalizedRecoverySuggestion=See the Family Controls module for more details about authorization to access the user’s device activity.}
+2026-11-26 13:22:05.854126+0000 Unreel[13158:43819] [monitor] Failed to fetch schedule: Error Domain=UsageTrackingErrorDomain Code=2 "This application has not been authorized for Family Controls." UserInfo={NSLocalizedDescription=This application has not been authorized for Family Controls., NSLocalizedRecoverySuggestion=See the Family Controls module for more details about authorization to access the user’s device activity.}
+2026-11-26 13:22:05.854747+0000 Unreel[13158:43819] [monitor] Failed to fetch events: Error Domain=UsageTrackingErrorDomain Code=2 "This application has not been authorized for Family Controls." UserInfo={NSLocalizedDescription=This application has not been authorized for Family Controls., NSLocalizedRecoverySuggestion=See the Family Controls module for more details about authorization to access the user’s device activity.}
+2026-11-26 13:22:05.855549+0000 Unreel[13158:43819] [interface] Unable to get “webContent.blockedByFilter” from store with container “com.adi.unreel” and name “awayFilter.” Error: Error Domain=ManagedSettingsAgent.ManagedSettingsAgentError Code=0 "(null)"
+2026-11-26 13:22:05.875346+0000 Unreel[13158:43874] [default] Failed to resolve host network app id to config: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: 3CE33720-FBBE-4648-8A57-17219874ACC1])
+2026-11-26 13:22:05.911455+0000 Unreel[13158:43819] [interface] Unable to get “webContent.blockedByFilter” from store with container “com.adi.unreel” and name “awayFilter.” Error: Error Domain=ManagedSettingsAgent.ManagedSettingsAgentError Code=0 "(null)"
+2026-11-26 13:22:06.179611+0000 Unreel[13158:43819] -canOpenURL: failed for URL: "instagram://" - error: "Операцията не може да бъде завършена. (OSStatus грешка -10814.)"
+2026-11-26 13:22:06.180108+0000 Unreel[13158:43819] -canOpenURL: failed for URL: "instagram://" - error: "Операцията не може да бъде завършена. (OSStatus грешка -10814.)"
+2026-11-26 13:22:06.185699+0000 Unreel[13158:43819] [monitor] Failed to fetch activities:Error Domain=UsageTrackingErrorDomain Code=2 "This application has not been authorized for Family Controls." UserInfo={NSLocalizedDescription=This application has not been authorized for Family Controls., NSLocalizedRecoverySuggestion=See the Family Controls module for more details about authorization to access the user’s device activity.}
+2026-11-26 13:22:06.186098+0000 Unreel[13158:43819] [interface] Unable to get “shield.applications” from store with container “com.adi.unreel” and name “penalty.” Error: Error Domain=ManagedSettingsAgent.ManagedSettingsAgentError Code=0 "(null)"
+2026-11-26 13:22:06.197265+0000 Unreel[13158:43819] [monitor] Failed to fetch activities:Error Domain=UsageTrackingErrorDomain Code=2 "This application has not been authorized for Family Controls." UserInfo={NSLocalizedDescription=This application has not been authorized for Family Controls., NSLocalizedRecoverySuggestion=See the Family Controls module for more details about authorization to access the user’s device activity.}
+2026-11-26 13:22:06.197812+0000 Unreel[13158:43819] [monitor] Failed to fetch activities:Error Domain=UsageTrackingErrorDomain Code=2 "This application has not been authorized for Family Controls." UserInfo={NSLocalizedDescription=This application has not been authorized for Family Controls., NSLocalizedRecoverySuggestion=See the Family Controls module for more details about authorization to access the user’s device activity.}
+2026-11-26 13:22:06.198006+0000 Unreel[13158:43819] [interface] Unable to get “shield.applications” from store with container “com.adi.unreel” and name “penalty.” Error: Error Domain=ManagedSettingsAgent.ManagedSettingsAgentError Code=0 "(null)"
+2026-11-26 13:22:06.208683+0000 Unreel[13158:43819] [monitor] Failed to fetch activities:Error Domain=UsageTrackingErrorDomain Code=2 "This application has not been authorized for Family Controls." UserInfo={NSLocalizedDescription=This application has not been authorized for Family Controls., NSLocalizedRecoverySuggestion=See the Family Controls module for more details about authorization to access the user’s device activity.}
+2026-11-26 13:22:06.209023+0000 Unreel[13158:43819] [interface] Unable to get “shield.applications” from store with container “com.adi.unreel” and name “penalty.” Error: Error Domain=ManagedSettingsAgent.ManagedSettingsAgentError Code=0 "(null)"
+2026-11-26 13:22:06.209609+0000 Unreel[13158:43819] [monitor] Failed to fetch activities:Error Domain=UsageTrackingErrorDomain Code=2 "This application has not been authorized for Family Controls." UserInfo={NSLocalizedDescription=This application has not been authorized for Family Controls., NSLocalizedRecoverySuggestion=See the Family Controls module for more details about authorization to access the user’s device activity.}
+2026-11-26 13:22:06.210570+0000 Unreel[13158:43819] [monitor] Failed to fetch activities:Error Domain=UsageTrackingErrorDomain Code=2 "This application has not been authorized for Family Controls." UserInfo={NSLocalizedDescription=This application has not been authorized for Family Controls., NSLocalizedRecoverySuggestion=See the Family Controls module for more details about authorization to access the user’s device activity.}
+2026-11-26 13:22:06.210784+0000 Unreel[13158:43819] [interface] Unable to get “shield.applications” from store with container “com.adi.unreel” and name “penalty.” Error: Error Domain=ManagedSettingsAgent.ManagedSettingsAgentError Code=0 "(null)"
+2026-11-26 13:22:06.329823+0000 Unreel[13158:43872] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-11-26 13:22:06.353873+0000 Unreel[13158:43872] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-11-26 13:22:07.816297+0000 Unreel[13158:43819] [interface] Unable to get “shield.applications” from store with container “com.adi.unreel” and name “penalty.” Error: Error Domain=ManagedSettingsAgent.ManagedSettingsAgentError Code=0 "(null)"
+2026-11-26 13:22:07.816663+0000 Unreel[13158:43819] [interface] Unable to get “webContent.blockedByFilter” from store with container “com.adi.unreel” and name “awayFilter.” Error: Error Domain=ManagedSettingsAgent.ManagedSettingsAgentError Code=0 "(null)"
+2026-11-26 13:22:07.817807+0000 Unreel[13158:43819] [monitor] Failed to fetch activities:Error Domain=UsageTrackingErrorDomain Code=2 "This application has not been authorized for Family Controls." UserInfo={NSLocalizedDescription=This application has not been authorized for Family Controls., NSLocalizedRecoverySuggestion=See the Family Controls module for more details about authorization to access the user’s device activity.}
+2026-11-26 13:22:07.818219+0000 Unreel[13158:43819] [interface] Unable to get “shield.applications” from store with container “com.adi.unreel” and name “penalty.” Error: Error Domain=ManagedSettingsAgent.ManagedSettingsAgentError Code=0 "(null)"
+2026-11-26 13:22:07.854917+0000 Unreel[13158:43819] [monitor] Failed to fetch activities:Error Domain=UsageTrackingErrorDomain Code=2 "This application has not been authorized for Family Controls." UserInfo={NSLocalizedDescription=This application has not been authorized for Family Controls., NSLocalizedRecoverySuggestion=See the Family Controls module for more details about authorization to access the user’s device activity.}
+2026-11-26 13:22:07.863127+0000 Unreel[13158:43819] [monitor] Failed to fetch activities:Error Domain=UsageTrackingErrorDomain Code=2 "This application has not been authorized for Family Controls." UserInfo={NSLocalizedDescription=This application has not been authorized for Family Controls., NSLocalizedRecoverySuggestion=See the Family Controls module for more details about authorization to access the user’s device activity.}
+2026-11-26 13:22:07.863456+0000 Unreel[13158:43819] [interface] Unable to get “shield.applications” from store with container “com.adi.unreel” and name “penalty.” Error: Error Domain=ManagedSettingsAgent.ManagedSettingsAgentError Code=0 "(null)"
+2026-11-26 13:22:07.864051+0000 Unreel[13158:43941] [] (Fig) signalled err=-12900 at <>:1233
+2026-11-26 13:22:07.872629+0000 Unreel[13158:43951] [] (Fig) signalled err=-12900 at <>:1233
+2026-11-26 13:22:07.872772+0000 Unreel[13158:43819] [monitor] Failed to fetch activities:Error Domain=UsageTrackingErrorDomain Code=2 "This application has not been authorized for Family Controls." UserInfo={NSLocalizedDescription=This application has not been authorized for Family Controls., NSLocalizedRecoverySuggestion=See the Family Controls module for more details about authorization to access the user’s device activity.}
+2026-11-26 13:22:07.873117+0000 Unreel[13158:43819] [interface] Unable to get “shield.applications” from store with container “com.adi.unreel” and name “penalty.” Error: Error Domain=ManagedSettingsAgent.ManagedSettingsAgentError Code=0 "(null)"
+2026-11-26 13:22:07.873809+0000 Unreel[13158:43951] [] <<<< VRP >>>> signalled err=-12852 at <>:2326
+2026-11-26 13:22:07.873847+0000 Unreel[13158:43819] [monitor] Failed to fetch activities:Error Domain=UsageTrackingErrorDomain Code=2 "This application has not been authorized for Family Controls." UserInfo={NSLocalizedDescription=This application has not been authorized for Family Controls., NSLocalizedRecoverySuggestion=See the Family Controls module for more details about authorization to access the user’s device activity.}
+2026-11-26 13:22:07.889510+0000 Unreel[13158:43819] [monitor] Failed to fetch activities:Error Domain=UsageTrackingErrorDomain Code=2 "This application has not been authorized for Family Controls." UserInfo={NSLocalizedDescription=This application has not been authorized for Family Controls., NSLocalizedRecoverySuggestion=See the Family Controls module for more details about authorization to access the user’s device activity.}
+2026-11-26 13:22:07.890256+0000 Unreel[13158:43819] [interface] Unable to get “shield.applications” from store with container “com.adi.unreel” and name “penalty.” Error: Error Domain=ManagedSettingsAgent.ManagedSettingsAgentError Code=0 "(null)"
+Test Suite 'Selected tests' started at 2026-11-26 13:22:07.938.
+Test Suite 'UnreelTests.xctest' started at 2026-11-26 13:22:07.938.
+Test Suite 'ScreenSnapshotTests' started at 2026-11-26 13:22:07.938.
+Test Case '-[UnreelTests.ScreenSnapshotTests testCoachMarks]' started.
+Test Case '-[UnreelTests.ScreenSnapshotTests testCoachMarks]' passed (0.057 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testDemoMode]' started.
+2026-11-26 13:22:08.818065+0000 Unreel[13158:43989] [ResourceLoadStatistics] WebContent[13180] Unable to hide query parameters from script (missing data)
+2026-11-26 13:22:08.841306+0000 Unreel[13158:43874] [assertion] Error acquiring assertion: <Error Domain=RBSServiceErrorDomain Code=1 "((target is not running or doesn't have entitlement com.apple.developer.web-browser-engine.rendering AND target is not running or doesn't have entitlement com.apple.developer.web-browser-engine.networking AND target is not running or doesn't have entitlement com.apple.developer.web-browser-engine.webcontent))" UserInfo={NSLocalizedFailureReason=((target is not running or doesn't have entitlement com.apple.developer.web-browser-engine.rendering AND target is not running or doesn't have entitlement com.apple.developer.web-browser-engine.networking AND target is not running or doesn't have entitlement com.apple.developer.web-browser-engine.webcontent))}>
+2026-11-26 13:22:08.841467+0000 Unreel[13158:43874] [ProcessSuspension] 0x1122443c0 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'XPCConnectionTerminationWatchdog' for process with PID=13174, error: (null)
+2026-11-26 13:22:09.729764+0000 Unreel[13158:43955] [] (Fig) signalled err=-12900 at <>:1233
+2026-11-26 13:22:09.730044+0000 Unreel[13158:43955] [] <<<< VRP >>>> signalled err=-12852 at <>:2326
+2026-11-26 13:22:12.758308+0000 Unreel[13158:43951] [] (Fig) signalled err=-12900 at <>:1233
+2026-11-26 13:22:12.758747+0000 Unreel[13158:43951] [] <<<< VRP >>>> signalled err=-12852 at <>:2326
+Test Case '-[UnreelTests.ScreenSnapshotTests testDemoMode]' passed (7.220 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testHowUnreelWorks]' started.
+Test Case '-[UnreelTests.ScreenSnapshotTests testHowUnreelWorks]' passed (0.005 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testLoginStepSizes]' started.
+Test Case '-[UnreelTests.ScreenSnapshotTests testLoginStepSizes]' passed (4.027 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testMilestones]' started.
+Test Case '-[UnreelTests.ScreenSnapshotTests testMilestones]' passed (0.007 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testOfflineNotice]' started.
+Test Case '-[UnreelTests.ScreenSnapshotTests testOfflineNotice]' passed (0.004 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testOnboarding]' started.
+2026-11-26 13:22:23.591433+0000 Unreel[13158:45772] [] (Fig) signalled err=-12900 at <>:1233
+2026-11-26 13:22:23.598423+0000 Unreel[13158:45779] [] (Fig) signalled err=-12900 at <>:1233
+Test Case '-[UnreelTests.ScreenSnapshotTests testOnboarding]' passed (10.333 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testOnboardingEnd]' started.
+/Users/runner/work/unreel/unreel/Tests/ScreenSnapshotTests.swift:575: -[UnreelTests.ScreenSnapshotTests testOnboardingEnd] : Test skipped - Not in SNAPSHOT_ONLY (onb-story,onb-demo-unreel,unreel-tab-on-7d,onb-login,demo-).
+Test Case '-[UnreelTests.ScreenSnapshotTests testOnboardingEnd]' skipped (0.013 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testOnboardingQuestion]' started.
+Test Case '-[UnreelTests.ScreenSnapshotTests testOnboardingQuestion]' passed (0.005 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testPaywall]' started.
+Test Case '-[UnreelTests.ScreenSnapshotTests testPaywall]' passed (0.002 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testPaywallOwned]' started.
+/Users/runner/work/unreel/unreel/Tests/ScreenSnapshotTests.swift:575: -[UnreelTests.ScreenSnapshotTests testPaywallOwned] : Test skipped - Not in SNAPSHOT_ONLY (onb-story,onb-demo-unreel,unreel-tab-on-7d,onb-login,demo-).
+Test Case '-[UnreelTests.ScreenSnapshotTests testPaywallOwned]' skipped (0.001 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testPaywallTrialEnded]' started.
+/Users/runner/work/unreel/unreel/Tests/ScreenSnapshotTests.swift:575: -[UnreelTests.ScreenSnapshotTests testPaywallTrialEnded] : Test skipped - Not in SNAPSHOT_ONLY (onb-story,onb-demo-unreel,unreel-tab-on-7d,onb-login,demo-).
+Test Case '-[UnreelTests.ScreenSnapshotTests testPaywallTrialEnded]' skipped (0.002 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testPINChoose]' started.
+Test Case '-[UnreelTests.ScreenSnapshotTests testPINChoose]' passed (0.001 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testPINLocked]' started.
+/Users/runner/work/unreel/unreel/Tests/ScreenSnapshotTests.swift:575: -[UnreelTests.ScreenSnapshotTests testPINLocked] : Test skipped - Not in SNAPSHOT_ONLY (onb-story,onb-demo-unreel,unreel-tab-on-7d,onb-login,demo-).
+Test Case '-[UnreelTests.ScreenSnapshotTests testPINLocked]' skipped (0.001 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testStoreFeed]' started.
+Test Case '-[UnreelTests.ScreenSnapshotTests testStoreFeed]' passed (0.002 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testStoreUnreelTab]' started.
+Test Case '-[UnreelTests.ScreenSnapshotTests testStoreUnreelTab]' passed (0.001 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testUnreelTab]' started.
+Test Case '-[UnreelTests.ScreenSnapshotTests testUnreelTab]' passed (0.001 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testUnreelTabHiddenToday]' started.
+Test Case '-[UnreelTests.ScreenSnapshotTests testUnreelTabHiddenToday]' passed (0.001 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testUnreelTabOff]' started.
+Test Case '-[UnreelTests.ScreenSnapshotTests testUnreelTabOff]' passed (0.001 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testUnreelTabPending]' started.
+Test Case '-[UnreelTests.ScreenSnapshotTests testUnreelTabPending]' passed (0.003 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testUnreelTabStopping]' started.
+Test Case '-[UnreelTests.ScreenSnapshotTests testUnreelTabStopping]' passed (0.001 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testUnreelTabStreaks]' started.
+Test Case '-[UnreelTests.ScreenSnapshotTests testUnreelTabStreaks]' passed (3.974 seconds).
+Test Case '-[UnreelTests.ScreenSnapshotTests testWithoutInstagramApp]' started.
+Test Case '-[UnreelTests.ScreenSnapshotTests testWithoutInstagramApp]' passed (0.003 seconds).
+Test Suite 'ScreenSnapshotTests' passed at 2026-11-26 13:22:33.612.
+	 Executed 23 tests, with 4 tests skipped and 0 failures (0 unexpected) in 25.667 (25.674) seconds
+Test Suite 'UnreelTests.xctest' passed at 2026-11-26 13:22:33.613.
+	 Executed 23 tests, with 4 tests skipped and 0 failures (0 unexpected) in 25.667 (25.675) seconds
+Test Suite 'Selected tests' passed at 2026-11-26 13:22:33.613.
+	 Executed 23 tests, with 4 tests skipped and 0 failures (0 unexpected) in 25.667 (25.675) seconds
+2026-11-26 13:22:34.059 xcodebuild[12466:42246] [MT] IDETestOperationsObserverDebug: 30.693 elapsed -- Testing started completed.
+2026-11-26 13:22:34.059 xcodebuild[12466:42246] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-26 13:22:34.059 xcodebuild[12466:42246] [MT] IDETestOperationsObserverDebug: 30.693 sec, +30.693 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/unreel/unreel/build/Logs/Test/Test-Unreel-2026.11.26_13-22-02-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
