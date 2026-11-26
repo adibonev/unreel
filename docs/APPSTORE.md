@@ -479,12 +479,12 @@ O Unreel não é afiliado ao Instagram nem à Meta. Instagram é uma marca regis
 
 **Contact:** Adalbert Bonev · supportunreel@gmail.com · phone (fill in).
 
-**Notes** (3993/4000) ✓:
+**Notes** (3934/4000) ✓:
 ```
-To review without Instagram, tap Try demo on the login step. Demo mode runs offline with sample posts and shows every feature, including the Unreel tab and the real paywall. Demo PIN: 1234.
+To review without Instagram, tap Try demo on the login step. Demo mode runs offline with sample posts and shows the main features: the Feed without short videos, the Unreel tab, the PIN (1234), a 48-hour waiting change and the real paywall. Screen Time, the Shortcuts redirect, Search, Messages and Profile need a real Instagram login and the Instagram app.
 
 DEMO MODE
-Home shows friends' posts and Stories, with short videos and suggested posts left out. The Unreel tab has Days protected, Hidden today, the Stories and Videos sent in DMs switches, the PIN, Plans (the real paywall, StoreKit sandbox) and Stop protection. Turning a switch on asks for the PIN; "I don't have the PIN" starts a 48-hour wait instead, shown under Waiting with a countdown and Cancel. Search, Messages and Profile need a login. Exit demo (top) goes back to the login step.
+In the Unreel tab, turning a switch on asks for the PIN; "I don't have the PIN" starts the 48-hour wait instead, shown under Waiting with a countdown and Cancel. Plans opens the real paywall (StoreKit sandbox). Exit demo (top) goes back to the login step.
 
 WITH INSTAGRAM
 Unreel shows Instagram's own website (instagram.com) in a WKWebView and hides short videos, Explore and suggested posts on the device, with CSS and DOM filtering of the page. It uses no private API, stores no Instagram content and has no server. The test account is in Sign-In Information. The security code is Instagram's own check on new devices, not ours, so we can't turn it off. Please use Try demo, or request a call.
