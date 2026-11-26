@@ -114,14 +114,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cem dias" } }
       }
     },
-    "A reel someone sends you plays on its own, without the next ones." : {
-      "comment" : "Unreel tab: what the \"Reels sent in DMs\" toggle allows: only that one reel plays, no swiping on to the next reels.",
+    "A video someone sends you plays on its own, without the next ones." : {
+      "comment" : "Unreel tab: what the \"Videos sent in DMs\" toggle allows: only that one short video plays, not the ones after it. Never Instagram's feature name for them (App Review 4.1(c)).",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Пуска се само reel-ът, който са ти пратили, без следващите." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nur das Reel, das dir jemand schickt, wird abgespielt, ohne die nächsten." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Solo se reproduce el reel que alguien te envía, sin los siguientes." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Seul le reel qu’on vous envoie est lu, sans les suivants." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Só o reel que alguém envia para você é reproduzido, sem os próximos." } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Пуска се само видеото, което са ти пратили, без следващите." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nur das Video, das dir jemand schickt, wird abgespielt, ohne die nächsten." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Solo se reproduce el vídeo que alguien te envía, sin los siguientes." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Seule la vidéo qu’on vous envoie est lue, sans les suivantes." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Só o vídeo que alguém envia para você é reproduzido, sem os próximos." } }
       }
     },
     "A whole month" : {
@@ -199,7 +199,7 @@
       }
     },
     "Always hidden" : {
-      "comment" : "End of onboarding, the Reels row: Reels are always hidden (there's no setting for them).",
+      "comment" : "End of onboarding, the short videos row: short videos are always hidden (there's no setting for them).",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Винаги скрити" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Immer ausgeblendet" } },
@@ -697,7 +697,7 @@
       }
     },
     "Hidden" : {
-      "comment" : "Onboarding, the story's phone picture: a small chip over a Reel that Unreel hides.",
+      "comment" : "Onboarding, the story's phone picture: a small chip over a short video that Unreel hides.",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Скрито" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Ausgeblendet" } },
@@ -707,7 +707,7 @@
       }
     },
     "Hidden today" : {
-      "comment" : "Unreel tab: small caps label above today's two numbers, how many Reels and suggested posts Unreel hid in the Home feed today.",
+      "comment" : "Unreel tab: small caps label above today's two numbers, how many short videos and suggested posts Unreel hid in the Home feed today.",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Скрити днес" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Heute ausgeblendet" } },
@@ -876,14 +876,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Instagram demorou para abrir. Isso é normal na primeira vez." } }
       }
     },
-    "Instagram without Reels" : {
-      "comment" : "How it works, step 3 title. Reels is Instagram's name for them.",
+    "Instagram without the endless scroll" : {
+      "comment" : "How it works, step 3 title. The endless scroll = the feed of short videos that never ends. Never Instagram's feature name for them (App Review 4.1(c)).",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram без Reels" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram ohne Reels" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram sin reels" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram sans Reels" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Instagram sem Reels" } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram без безкраен скрол" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram ohne endloses Scrollen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram sin scroll infinito" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram sans scroll infini" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Instagram sem rolagem infinita" } }
       }
     },
     "Instagram's own order, with friends' posts and Stories first. You'll still see ads." : {
@@ -896,14 +896,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A ordem do próprio Instagram, com posts e stories dos amigos primeiro. Você ainda vê anúncios." } }
       }
     },
-    "Instagram, without Reels." : {
-      "comment" : "Paywall: the title.",
+    "Instagram, without the endless scroll." : {
+      "comment" : "Paywall: the title, in the spirit of the app's name (Unreel: Ditch the Scroll). Never Instagram's feature name for them (App Review 4.1(c)).",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram, без Reels." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram, ohne Reels." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram, sin reels." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram, sans Reels." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Instagram, sem Reels." } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Instagram, без безкраен скрол." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Instagram, ohne endloses Scrollen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instagram, sin scroll infinito." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instagram, sans scroll infini." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Instagram, sem rolagem infinita." } }
       }
     },
     "Install Instagram from the App Store, then come back here." : {
@@ -1040,14 +1040,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entre para ver seu feed" } }
       }
     },
-    "Lost hours to Reels again?" : {
-      "comment" : "Onboarding, first screen: the title, a question over a phone picture where a Reel gets hidden. Light and friendly.",
+    "Lost hours to short videos again?" : {
+      "comment" : "Onboarding, first screen: the title, a question over a phone picture where a short video gets hidden. Light and friendly.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Писна ли ти да губиш часове в Reels?" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wieder Stunden an Reels verloren?" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Otra vez horas perdidas en reels?" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Encore des heures perdues sur les Reels ?" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Perdeu horas nos Reels de novo?" } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Писна ли ти да губиш часове в кратки видеа?" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Wieder Stunden mit kurzen Videos verloren?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Otra vez horas perdidas en vídeos cortos?" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Encore des heures perdues sur des vidéos courtes ?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Perdeu horas em vídeos curtos de novo?" } }
       }
     },
     "Make sure **Open When Run** is on." : {
@@ -1213,7 +1213,7 @@
       }
     },
     "Off" : {
-      "comment" : "End of onboarding, the Stories and \"Reels sent in DMs\" rows: the setting is off (both are plural nouns).",
+      "comment" : "End of onboarding, the Stories and \"Videos sent in DMs\" rows: the setting is off (both are plural nouns).",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Изключени" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Aus" } },
@@ -1223,7 +1223,7 @@
       }
     },
     "On" : {
-      "comment" : "End of onboarding, the Stories and \"Reels sent in DMs\" rows: the setting is on (both are plural nouns).",
+      "comment" : "End of onboarding, the Stories and \"Videos sent in DMs\" rows: the setting is on (both are plural nouns).",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Включени" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "An" } },
@@ -1499,56 +1499,6 @@
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
     },
-    "Reels" : {
-      "comment" : "The onboarding phone pictures: the label on a Reel (Instagram's Reels; use Instagram's name for them in this language). Also the Unreel tab: small caps label under today's number of hidden Reels.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Reels" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Reels" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reels" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Reels" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reels" } }
-      }
-    },
-    "Reels and suggested posts shown" : {
-      "comment" : "Onboarding demo: VoiceOver announcement after switching back to \"Instagram\" (the feed with Reels and suggested posts).",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Reels и предложените публикации се виждат" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Reels und vorgeschlagene Beiträge sind sichtbar" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reels y publicaciones sugeridas visibles" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Reels et publications suggérées affichés" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reels e posts sugeridos visíveis" } }
-      }
-    },
-    "Reels and suggested posts stay hidden either way." : {
-      "comment" : "Unreel tab: footer of the home feed choice. Suggested posts = posts from accounts the user doesn't follow.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "И в двата случая Reels и предложените публикации остават скрити." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "In beiden Fällen bleiben Reels und vorgeschlagene Beiträge ausgeblendet." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "En ambos casos, los reels y las publicaciones sugeridas siguen ocultos." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Dans les deux cas, les Reels et les publications suggérées restent masqués." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nos dois casos, os Reels e os posts sugeridos continuam ocultos." } }
-      }
-    },
-    "Reels sent in DMs" : {
-      "comment" : "Unreel tab, PIN toggle: watching a reel someone sent in a direct message. Reels is Instagram's feature name.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Reels, изпратени в съобщения" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Reels in Nachrichten" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reels enviados por mensaje" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Reels envoyés en message" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reels enviados por mensagem" } }
-      }
-    },
-    "Reels, Explore and suggested posts are hidden." : {
-      "comment" : "Paywall: first of three benefit lines under the title \"Instagram, without Reels.\" Also the onboarding demo: the first line under the phone, and what VoiceOver says after switching to \"With Unreel\". Reels and Explore are Instagram's feature names.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Reels, Explore и предложените публикации са скрити." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Reels, Erkunden und vorgeschlagene Beiträge sind ausgeblendet." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Los reels, Explorar y las publicaciones sugeridas están ocultos." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les Reels, Explorer et les publications suggérées sont masqués." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Reels, Explorar e posts sugeridos ficam ocultos." } }
-      }
-    },
     "Remove PIN" : {
       "comment" : "Unreel tab: button; asks for the current PIN, then removes it.",
       "localizations" : {
@@ -1779,6 +1729,46 @@
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
     },
+    "Short videos" : {
+      "comment" : "Setup summary and the demo's Unreel tab: the row for short videos, which are always hidden (value \"Always hidden\"). Never Instagram's feature name for them (App Review 4.1(c)).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Кратки видеа" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Kurze Videos" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Vídeos cortos" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vidéos courtes" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Vídeos curtos" } }
+      }
+    },
+    "Short videos and suggested posts shown" : {
+      "comment" : "Onboarding demo: VoiceOver announcement after switching back to \"Instagram\" (the feed with short videos and suggested posts).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Кратките видеа и предложените публикации се виждат" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Kurze Videos und vorgeschlagene Beiträge sind sichtbar" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Vídeos cortos y publicaciones sugeridas visibles" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vidéos courtes et publications suggérées affichées" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Vídeos curtos e posts sugeridos visíveis" } }
+      }
+    },
+    "Short videos and suggested posts stay hidden either way." : {
+      "comment" : "Unreel tab: footer of the home feed choice. Suggested posts = posts from accounts the user doesn't follow.",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "И в двата случая кратките видеа и предложените публикации остават скрити." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "In beiden Fällen bleiben kurze Videos und vorgeschlagene Beiträge ausgeblendet." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "En ambos casos, los vídeos cortos y las publicaciones sugeridas siguen ocultos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Dans les deux cas, les vidéos courtes et les publications suggérées restent masquées." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nos dois casos, os vídeos curtos e os posts sugeridos continuam ocultos." } }
+      }
+    },
+    "Short videos, Explore and suggested posts are hidden." : {
+      "comment" : "Paywall: first of three benefit lines under the title \"Instagram, without the endless scroll.\" Also the onboarding demo: the first line under the phone, and what VoiceOver says after switching to \"With Unreel\". Explore is Instagram's feature name; never Instagram's name for short videos (App Review 4.1(c)).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Кратките видеа, Explore и предложените публикации са скрити." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Kurze Videos, Erkunden und vorgeschlagene Beiträge sind ausgeblendet." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Los vídeos cortos, Explorar y las publicaciones sugeridas están ocultos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les vidéos courtes, Explorer et les publications suggérées sont masqués." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Vídeos curtos, Explorar e posts sugeridos ficam ocultos." } }
+      }
+    },
     "Show tips again" : {
       "comment" : "Debug tool action; removed before App Store submission.",
       "shouldTranslate" : false
@@ -1796,7 +1786,7 @@
     "So you don't slip back" : {
       "comment" : "Intro, How it works: title of the highlighted card about how Unreel keeps the user off the real Instagram. Friendly, not stern.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "За да не се върнеш към Reels" } },
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "За да не се върнеш към безкрайния скрол" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Damit du nicht zurückfällst" } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Para que no recaigas" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Pour ne pas replonger" } },
@@ -1899,7 +1889,7 @@
       }
     },
     "Suggested" : {
-      "comment" : "Unreel tab: small caps label under today's number of hidden suggested posts (posts from accounts the user doesn't follow), next to Reels. Short, one word if possible.",
+      "comment" : "Unreel tab: small caps label under today's number of hidden suggested posts (posts from accounts the user doesn't follow), next to Videos. Short, one word if possible.",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Предложени" } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Vorschläge" } },
@@ -2173,7 +2163,7 @@
       }
     },
     "There's no switch for these, even with the PIN." : {
-      "comment" : "Demo mode, Unreel tab: footer under \"Always hidden\" (Reels and suggested posts). They can't be turned back on at all.",
+      "comment" : "Demo mode, Unreel tab: footer under \"Always hidden\" (short videos and suggested posts). They can't be turned back on at all.",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "За тях няма превключвател, дори с ПИН кода." } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Dafür gibt es keinen Schalter, auch nicht mit der PIN." } },
@@ -2262,16 +2252,6 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Testar a demo" } }
       }
     },
-    "Turn on Reels sent in DMs" : {
-      "comment" : "Unreel tab: a change waiting its 48 hours (the \"Reels sent in DMs\" setting goes on).",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Включване на Reels, изпратени в съобщения" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Reels in Nachrichten einschalten" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Activar reels enviados por mensaje" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Activer les Reels envoyés en message" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ativar Reels enviados por mensagem" } }
-      }
-    },
     "Turn on Stories" : {
       "comment" : "Unreel tab: a change waiting its 48 hours (the Stories setting goes on).",
       "localizations" : {
@@ -2280,6 +2260,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Activar historias" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Activer les stories" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ativar stories" } }
+      }
+    },
+    "Turn on Videos sent in DMs" : {
+      "comment" : "Unreel tab: a change waiting its 48 hours (the \"Videos sent in DMs\" setting goes on). Never Instagram's feature name for them (App Review 4.1(c)).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Включване на видеа, изпратени в съобщения" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Videos in Nachrichten einschalten" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Activar vídeos enviados por mensaje" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Activer les vidéos envoyées en message" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ativar vídeos enviados por mensagem" } }
       }
     },
     "Turn on protection" : {
@@ -2345,14 +2335,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel não é afiliado ao Instagram nem à Meta." } }
       }
     },
-    "Unreel keeps your friends and your messages and hides the Reels." : {
+    "Unreel keeps your friends and your messages and hides the short videos." : {
       "comment" : "Onboarding, the number step: the calm line under the number.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel пази приятелите и съобщенията ти, а Reels ги скрива." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel behält deine Freunde und Nachrichten und blendet die Reels aus." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel conserva a tus amigos y tus mensajes, y oculta los reels." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel garde vos amis et vos messages, et masque les Reels." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel mantém seus amigos e suas mensagens e oculta os Reels." } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel пази приятелите и съобщенията ти, а кратките видеа ги скрива." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel behält deine Freunde und Nachrichten und blendet die kurzen Videos aus." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel conserva a tus amigos y tus mensajes, y oculta los vídeos cortos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel garde vos amis et vos messages, et masque les vidéos courtes." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel mantém seus amigos e suas mensagens e oculta os vídeos curtos." } }
       }
     },
     "Unreel lost its Screen Time access. Allow it again to turn protection back on." : {
@@ -2415,24 +2405,24 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel abre no lugar" } }
       }
     },
-    "Unreel still hides Reels." : {
+    "Unreel still hides short videos." : {
       "comment" : "After protection is stopped, when Unreel was set up without the Instagram app (there's no automation to delete).",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel продължава да скрива Reels." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel blendet Reels weiterhin aus." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel sigue ocultando los reels." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel masque toujours les Reels." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel continua ocultando os Reels." } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel продължава да скрива кратките видеа." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel blendet kurze Videos weiterhin aus." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel sigue ocultando los vídeos cortos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel masque toujours les vidéos courtes." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel continua ocultando os vídeos curtos." } }
       }
     },
-    "Unreel still hides Reels. To open the real Instagram again, delete the Unreel automation. In Shortcuts, tap Automation, swipe left on it and tap Delete." : {
+    "Unreel still hides short videos. To open the real Instagram again, delete the Unreel automation. In Shortcuts, tap Automation, swipe left on it and tap Delete." : {
       "comment" : "After protection is stopped: how to remove the automation that sends the real Instagram app to Unreel. Shortcuts, Automation and Delete are Apple's names in the Shortcuts app; use them in this language.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel продължава да скрива Reels. За да отваряш пак истинския Instagram, изтрий автоматизацията на Unreel. В Бързи команди докосни Автоматизация, плъзни наляво върху нея и докосни Изтрий." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel blendet Reels weiterhin aus. Um wieder das echte Instagram zu öffnen, lösche die Unreel-Automation. Tippe in Kurzbefehle auf Automation, wische darauf nach links und tippe auf Löschen." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel sigue ocultando los reels. Para volver a abrir el Instagram real, elimina la automatización de Unreel. En Atajos, toca Automatización, desliza hacia la izquierda sobre ella y toca Eliminar." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel masque toujours les Reels. Pour rouvrir le vrai Instagram, supprimez l’automatisation Unreel. Dans Raccourcis, touchez Automatisation, balayez-la vers la gauche et touchez Supprimer." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel continua ocultando os Reels. Para abrir o Instagram de verdade de novo, apague a automação do Unreel. No Atalhos, toque em Automação, deslize para a esquerda sobre ela e toque em Apagar." } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel продължава да скрива кратките видеа. За да отваряш пак истинския Instagram, изтрий автоматизацията на Unreel. В Бързи команди докосни Автоматизация, плъзни наляво върху нея и докосни Изтрий." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel blendet kurze Videos weiterhin aus. Um wieder das echte Instagram zu öffnen, lösche die Unreel-Automation. Tippe in Kurzbefehle auf Automation, wische darauf nach links und tippe auf Löschen." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel sigue ocultando los vídeos cortos. Para volver a abrir el Instagram real, elimina la automatización de Unreel. En Atajos, toca Automatización, desliza hacia la izquierda sobre ella y toca Eliminar." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel masque toujours les vidéos courtes. Pour rouvrir le vrai Instagram, supprimez l’automatisation Unreel. Dans Raccourcis, touchez Automatisation, balayez-la vers la gauche et touchez Supprimer." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel continua ocultando os vídeos curtos. Para abrir o Instagram de verdade de novo, apague a automação do Unreel. No Atalhos, toque em Automação, deslize para a esquerda sobre ela e toque em Apagar." } }
       }
     },
     "Unreel uses Screen Time only to keep instagram.com closed in other browsers." : {
@@ -2463,6 +2453,26 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Usa la app de verdad para música o Mejores amigos." } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Utilisez la vraie app pour la musique ou les Amis proches." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Use o app de verdade para música ou Melhores Amigos." } }
+      }
+    },
+    "Videos" : {
+      "comment" : "The onboarding phone pictures: the label on a short video in the mock feed. Also the Unreel tab: small caps label under today's number of hidden short videos. Never Instagram's feature name for them (App Review 4.1(c)).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Видеа" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Videos" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Vídeos" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vidéos" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Vídeos" } }
+      }
+    },
+    "Videos sent in DMs" : {
+      "comment" : "Unreel tab and setup summary, PIN toggle: watching a short video someone sent in a direct message. Never Instagram's feature name for them (App Review 4.1(c)).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Видеа, изпратени в съобщения" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Videos in Nachrichten" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Vídeos enviados por mensaje" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vidéos envoyées en message" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Vídeos enviados por mensagem" } }
       }
     },
     "Waiting" : {
@@ -2717,18 +2727,18 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você não tem o app do Instagram, então não há nada para redirecionar. O Unreel funciona sozinho." } }
       }
     },
-    "You open Instagram to see your friends, and twenty minutes later you're watching strangers' videos. Reels are made to keep you there. We made Unreel so you get your friends and your messages without them." : {
-      "comment" : "Intro, page 1: under the title \"Lost hours to Reels again?\". \"them\" = Reels. Spoken and plain, not a sales line.",
+    "You open Instagram to see your friends, and twenty minutes later you're watching strangers' videos. That endless feed is made to keep you there. We made Unreel so you get your friends and your messages without it." : {
+      "comment" : "Intro, page 1: under the title \"Lost hours to short videos again?\". \"it\" = the endless feed of short videos. Spoken, warm. Never Instagram's feature name for them (App Review 4.1(c)).",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отваряш Instagram, за да видиш приятелите си, а след двайсет минути гледаш клипове на непознати. Reels са направени да те задържат. Направихме Unreel, за да имаш приятелите и съобщенията си без тях." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Du öffnest Instagram, um deine Freunde zu sehen, und zwanzig Minuten später schaust du Videos von Fremden. Reels sollen dich festhalten. Wir haben Unreel gemacht, damit du deine Freunde und Nachrichten ohne sie hast." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abres Instagram para ver a tus amigos y, veinte minutos después, estás viendo vídeos de desconocidos. Los reels están hechos para retenerte. Hicimos Unreel para que tengas a tus amigos y tus mensajes sin ellos." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous ouvrez Instagram pour voir vos amis, et vingt minutes plus tard vous regardez des vidéos d’inconnus. Les Reels sont faits pour vous retenir. Nous avons créé Unreel pour que vous gardiez vos amis et vos messages, sans eux." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você abre o Instagram para ver seus amigos e, vinte minutos depois, está vendo vídeos de desconhecidos. Os Reels são feitos para prender você. Criamos o Unreel para você ter seus amigos e suas mensagens sem eles." } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Отваряш Instagram, за да видиш приятелите си, а след двайсет минути гледаш клипове на непознати. Безкрайният скрол е направен да те задържи. Направихме Unreel, за да имаш приятелите и съобщенията си без него." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Du öffnest Instagram, um deine Freunde zu sehen, und zwanzig Minuten später schaust du Videos von Fremden. Der endlose Feed soll dich festhalten. Wir haben Unreel gemacht, damit du deine Freunde und Nachrichten ohne ihn hast." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abres Instagram para ver a tus amigos y, veinte minutos después, estás viendo vídeos de desconocidos. Ese scroll infinito está hecho para retenerte. Hicimos Unreel para que tengas a tus amigos y tus mensajes sin él." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous ouvrez Instagram pour voir vos amis, et vingt minutes plus tard vous regardez des vidéos d’inconnus. Ce scroll infini est fait pour vous retenir. Nous avons créé Unreel pour que vous gardiez vos amis et vos messages, sans lui." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você abre o Instagram para ver seus amigos e, vinte minutos depois, está vendo vídeos de desconhecidos. Essa rolagem infinita é feita para prender você. Criamos o Unreel para você ter seus amigos e suas mensagens sem ela." } }
       }
     },
     "You scroll your Feed and chat with friends inside Unreel." : {
-      "comment" : "Intro, How it works, step 3 detail (under \"Instagram without the Reels\").",
+      "comment" : "Intro, How it works, step 3 detail (under \"Instagram without the endless scroll\").",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Гледаш своя Feed и си пишеш с приятели направо в Unreel." } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Du scrollst durch deinen Feed und chattest mit Freunden in Unreel." } },
@@ -2737,14 +2747,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você rola o feed e conversa com os amigos dentro do Unreel." } }
       }
     },
-    "You tap Instagram, Unreel opens, and you see your Feed without Reels." : {
+    "You tap Instagram, Unreel opens, and you see your Feed without short videos." : {
       "comment" : "Onboarding, \"When you open Instagram\": VoiceOver description of the picture (Instagram tapped, then Unreel, then the feed).",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Докосваш Instagram, отваря се Unreel и виждаш своя Feed без Reels." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Du tippst auf Instagram, Unreel öffnet sich und du siehst deinen Feed ohne Reels." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tocas Instagram, se abre Unreel y ves tu feed sin reels." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous touchez Instagram, Unreel s’ouvre et vous voyez votre fil sans Reels." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você toca no Instagram, o Unreel abre e você vê seu feed sem Reels." } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Докосваш Instagram, отваря се Unreel и виждаш своя Feed без кратки видеа." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Du tippst auf Instagram, Unreel öffnet sich und du siehst deinen Feed ohne kurze Videos." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tocas Instagram, se abre Unreel y ves tu feed sin vídeos cortos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous touchez Instagram, Unreel s’ouvre et vous voyez votre fil sans vidéos courtes." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você toca no Instagram, o Unreel abre e você vê seu feed sem vídeos curtos." } }
       }
     },
     "You tap Instagram, and Unreel opens by itself." : {
@@ -2800,14 +2810,14 @@
         "pt-BR" : {"variations" : {"plural" : {"one" : {"stringUnit" : {"state" : "translated", "value" : "Você vai perder sua sequência de %lld dia."}}, "other" : {"stringUnit" : {"state" : "translated", "value" : "Você vai perder sua sequência de %lld dias."}}, "many" : {"stringUnit" : {"state" : "translated", "value" : "Você vai perder sua sequência de %lld dias."}}}}}
       }
     },
-    "You're in. This is your Feed, without Reels." : {
+    "You're in. This is your Feed, without short videos." : {
       "comment" : "Onboarding, login step: shown once logged in, with Continue.",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Готово, вътре си. Това е твоят Feed, без Reels." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Du bist drin. Das ist dein Feed, ohne Reels." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ya estás dentro. Este es tu feed, sin reels." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "C’est fait. Voici votre fil, sans Reels." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pronto. Este é o seu feed, sem Reels." } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Готово, вътре си. Това е твоят Feed, без кратки видеа." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Du bist drin. Das ist dein Feed, ohne kurze Videos." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ya estás dentro. Este es tu feed, sin vídeos cortos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "C’est fait. Voici votre fil, sans vidéos courtes." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pronto. Este é o seu feed, sem vídeos curtos." } }
       }
     },
     "You've kept protection on every day for a hundred days." : {
@@ -2840,6 +2850,26 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você manteve a proteção ativada todos os dias por uma semana." } }
       }
     },
+    "Your Feed, with friends' posts and Stories and no short videos." : {
+      "comment" : "Spoken label of the welcome picture: a phone feed with friends' posts, where a short video gets hidden. Never Instagram's feature name for them (App Review 4.1(c)).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Твоят Feed, с публикациите и Stories на приятелите, без кратки видеа." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dein Feed, mit Beiträgen und Stories von Freunden und ohne kurze Videos." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu feed, con publicaciones e historias de amigos y sin vídeos cortos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre fil, avec les publications et stories de vos amis, sans vidéos courtes." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu feed, com posts e stories dos amigos e sem vídeos curtos." } }
+      }
+    },
+    "Your Feed, without short videos or suggested posts." : {
+      "comment" : "First-run tip over the Home feed. Never Instagram's feature name for them (App Review 4.1(c)).",
+      "localizations" : {
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Твоят Feed, без кратки видеа и предложени публикации." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dein Feed, ohne kurze Videos und vorgeschlagene Beiträge." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu feed, sin vídeos cortos ni publicaciones sugeridas." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre fil, sans vidéos courtes ni publications suggérées." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu feed, sem vídeos curtos nem posts sugeridos." } }
+      }
+    },
     "Your automation opens Unreel with **Open App**. Replace it with the **Open Unreel** action under Unreel (Unreel's icon)." : {
       "comment" : "Redirect test result: how to fix the wrong action. Bold: Shortcuts' Open App action and Unreel's action name, as in the setup steps.",
       "localizations" : {
@@ -2870,26 +2900,6 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu feed" } }
       }
     },
-    "Your Feed, with friends' posts and Stories and no Reels." : {
-      "comment" : "Spoken label of the welcome picture: a phone feed with friends' posts, where a Reel gets hidden.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Твоят Feed, с публикациите и Stories на приятелите, без Reels." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dein Feed, mit Beiträgen und Stories von Freunden und ohne Reels." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu feed, con publicaciones e historias de amigos y sin reels." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre fil, avec les publications et stories de vos amis, sans Reels." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu feed, com posts e stories dos amigos e sem Reels." } }
-      }
-    },
-    "Your Feed, without Reels or suggested posts." : {
-      "comment" : "First-run tip over the Home feed. Reels is Instagram's name for them.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Твоят Feed, без Reels и предложени публикации." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Dein Feed, ohne Reels und vorgeschlagene Beiträge." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu feed, sin reels ni publicaciones sugeridas." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre fil, sans Reels ni publications suggérées." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu feed, sem Reels nem posts sugeridos." } }
-      }
-    },
     "Your first week" : {
       "comment" : "Streak milestone moment (a sheet with the shield and the day count above it): the title at 7 days protected in a row.",
       "localizations" : {
@@ -2911,7 +2921,7 @@
       }
     },
     "Your friends' posts, Stories and messages stay." : {
-      "comment" : "Onboarding demo: the second line under the phone, after \"Reels, Explore and suggested posts are hidden.\" Stories is Instagram's feature name.",
+      "comment" : "Onboarding demo: the second line under the phone, after \"Short videos, Explore and suggested posts are hidden.\" Stories is Instagram's feature name.",
       "localizations" : {
         "bg" : { "stringUnit" : { "state" : "translated", "value" : "Публикациите на приятелите ти, Stories и съобщенията остават." } },
         "de" : { "stringUnit" : { "state" : "translated", "value" : "Die Beiträge deiner Freunde, Stories und Nachrichten bleiben." } },

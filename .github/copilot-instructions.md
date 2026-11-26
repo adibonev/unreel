@@ -5,7 +5,7 @@ Read this whole file before every task. Also read `docs/PLAN.md` (phases and don
 
 ## 1. What we are building
 
-**Unreel: Reels Blocker** — an iOS app that lets people use Instagram **without Reels**, and makes it hard to escape back to the real Instagram app.
+**Unreel: Ditch the Scroll** — an iOS app that lets people use Instagram **without Reels**, and makes it hard to escape back to the real Instagram app.
 
 - The user keeps the useful parts of Instagram: feed of people they follow, Stories, DMs, posting, search.
 - Reels are **always** blocked. There is no setting to turn them back on.
@@ -131,7 +131,7 @@ Selector rules (critical — the app is worldwide):
 
 ## 3. Code rules (Karpathy guidelines — mandatory)
 
-User-facing text (onboarding, paywall, Unreel tab, notifications, App Store copy) uses the writing skills **humanizer** and **stop-slop** in `.claude/skills/` (owner, 2026-11-07): warm and plain like a person wrote it, short on screen; no colon-heavy lines, rule-of-three lists, dramatic fragments, em dashes, "built to…", hype, or claims we can't back. The skills are English-only: bg, de, es, fr and pt-BR are written the way people speak each language, not translated word for word. Bulgarian (owner, 2026-11-07): informal "ти" everywhere (screens, buttons, alerts, notifications, the paywall, the Unreel tab, the shield texts), spoken and natural, the way you'd say it to a friend. Instagram's names stay in English as Instagram has them (Feed, Stories, Reels, Explore: "твоят Feed", "Stories на приятелите ти"), never "емисия" or "истории". iOS names stay exact (Екранно време, Бързи команди, Settings paths). String Catalog and the 5 languages still apply.
+User-facing text (onboarding, paywall, Unreel tab, notifications, App Store copy) uses the writing skills **humanizer** and **stop-slop** in `.claude/skills/` (owner, 2026-11-07): warm and plain like a person wrote it, short on screen; no colon-heavy lines, rule-of-three lists, dramatic fragments, em dashes, "built to…", hype, or claims we can't back. The skills are English-only: bg, de, es, fr and pt-BR are written the way people speak each language, not translated word for word. Bulgarian (owner, 2026-11-07): informal "ти" everywhere (screens, buttons, alerts, notifications, the paywall, the Unreel tab, the shield texts), spoken and natural, the way you'd say it to a friend. Instagram's names stay in English as Instagram has them (Feed, Stories, Explore: "твоят Feed", "Stories на приятелите ти"), never "емисия" or "истории". Never say 'Reels' in user-facing text or App Store copy (App Review 4.1(c)); say short videos / кратки видеа. iOS names stay exact (Екранно време, Бързи команди, Settings paths). String Catalog and the 5 languages still apply.
 
 UI work also uses the agent skills in `.claude/skills/` (installed 2026-11-05): **swiftui-pro** (Paul Hudson, MIT: modern SwiftUI API, view composition, data flow, accessibility, Dynamic Type, localization, performance) and **mobile-ios-design** (Seth Hobson, MIT: Apple HIG, semantic colors and fonts, SF Symbols, adaptive layout). Where they conflict, this file and `CLAUDE.md` win: the deployment target stays iOS 17 and the Swift 5 language mode (swiftui-pro assumes iOS 27 and Swift 6.4); the native tab bar stays custom over the long-lived web views (not `TabView`); String Catalog keys stay literal strings (no generated symbols); `UIColor` is fine where SwiftUI has no dynamic equivalent (`UnreelStyle.swift`); "one type per file" and "no view-returning helper properties" apply to new code, never as a refactor of working code; no new dependencies.
 - **Think first**: state assumptions in the PR description; if the task is ambiguous, ask instead of guessing.
@@ -156,7 +156,7 @@ UI work also uses the agent skills in `.claude/skills/` (installed 2026-11-05): 
 ## 5. Identifiers
 | Thing | Value |
 |---|---|
-| App name (store) | Unreel: Reels Blocker — home-screen name "Unreel" |
+| App name (store) | Unreel: Ditch the Scroll (renamed after the 4.1(c) rejection, 2026-11-23) — home-screen name "Unreel" |
 | Bundle IDs | com.adi.unreel, com.adi.unreel.monitor, com.adi.unreel.shieldconfig, com.adi.unreel.shieldaction |
 | App Group | group.com.adi.unreel |
 | Team ID | TUVMJC4VMX |

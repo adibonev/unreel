@@ -31,7 +31,7 @@ struct YearNumber: View {
             .foregroundStyle(Theme.primary)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityAddTraits(.isHeader)
-            Text("Unreel keeps your friends and your messages and hides the Reels.")
+            Text("Unreel keeps your friends and your messages and hides the short videos.")
                 .foregroundStyle(Theme.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }

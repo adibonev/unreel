@@ -69,4 +69,35 @@ struct DemoModeTests {
         #expect(demo.toggles == PINToggle.onByDefault)
         #expect(demo.streakDays == DemoMode.startingStreak)
     }
+
+    // Round 3: without the PIN a change waits 48 hours, can be cancelled, and the PIN makes it at once.
+    @Test func waitingChanges() {
+        let demo = DemoMode.shared
+        let realPending = PendingChanges.shared.all.count
+        demo.open()
+        defer { demo.exit() }
+        #expect(demo.waiting.isEmpty)
+
+        demo.startWaiting(.turnOn(.reelsInDMs))
+        demo.startWaiting(.turnOn(.reelsInDMs))
+        demo.startWaiting(.stopProtection)
+        #expect(demo.waiting.map(\.change) == [.turnOn(.reelsInDMs), .stopProtection])
+        #expect(!demo.toggles.contains(.reelsInDMs))
+        let item = demo.waiting[0]
+        #expect(demo.remaining(item, at: item.start) == PendingChanges.delay)
+        #expect(abs(demo.remaining(item, at: item.start.addingTimeInterval(3600)) - (PendingChanges.delay - 3600)) < 0.01)
+        #expect(demo.remaining(item, at: item.start.addingTimeInterval(PendingChanges.delay + 1)) == 0)
+
+        demo.cancelWaiting(.stopProtection)
+        #expect(demo.waiting.map(\.change) == [.turnOn(.reelsInDMs)])
+        let allowed = demo.allow(.turnOn(.reelsInDMs), pin: DemoMode.pin)
+        #expect(allowed)
+        #expect(demo.waiting.isEmpty)
+
+        // The real waiting changes never moved, and a new visit starts with none.
+        #expect(PendingChanges.shared.all.count == realPending)
+        demo.startWaiting(.turnOn(.stories))
+        demo.open()
+        #expect(demo.waiting.isEmpty)
+    }
 }

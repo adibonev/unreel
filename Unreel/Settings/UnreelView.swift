@@ -55,8 +55,8 @@ struct UnreelView: View {
     // without the Instagram app, there's no automation to delete.
     @MainActor static var stoppedText: Text {
         Protection.shared.isWithoutApp
-            ? Text("Unreel still hides Reels.")
-            : Text("Unreel still hides Reels. To open the real Instagram again, delete the Unreel automation. In Shortcuts, tap Automation, swipe left on it and tap Delete.")
+            ? Text("Unreel still hides short videos.")
+            : Text("Unreel still hides short videos. To open the real Instagram again, delete the Unreel automation. In Shortcuts, tap Automation, swipe left on it and tap Delete.")
     }
 
     init(store: BrowserStore) {
@@ -208,7 +208,7 @@ struct UnreelView: View {
                 ? AnyLayout(VStackLayout(spacing: Theme.Space.s))
                 : AnyLayout(HStackLayout(alignment: .top, spacing: Theme.Space.m))
             layout {
-                stat(hiddenToday.counts.reels, label: "Reels")
+                stat(hiddenToday.counts.reels, label: "Videos")
                 stat(hiddenToday.counts.suggested, label: "Suggested")
             }
         }
@@ -318,7 +318,7 @@ struct UnreelView: View {
 
     // Equally strict both ways: no PIN, at once.
     private var homeFeedSection: some View {
-        section("Home feed", footer: "Reels and suggested posts stay hidden either way.") {
+        section("Home feed", footer: "Short videos and suggested posts stay hidden either way.") {
             let layout = dynamicTypeSize.isAccessibilitySize
                 ? AnyLayout(VStackLayout(spacing: Theme.Space.s))
                 : AnyLayout(HStackLayout(alignment: .top, spacing: Theme.Space.s))
@@ -403,7 +403,7 @@ struct UnreelView: View {
                 VStack(alignment: .leading, spacing: Theme.Space.xxs) {
                     Group {
                         switch change {
-                        case .turnOn(.reelsInDMs): Text("Turn on Reels sent in DMs")
+                        case .turnOn(.reelsInDMs): Text("Turn on Videos sent in DMs")
                         case .turnOn(.stories): Text("Turn on Stories")
                         case .removePIN: Text("Remove the PIN")
                         case .stopProtection: Text("Stop protection")
@@ -438,7 +438,7 @@ struct UnreelView: View {
             VStack(spacing: 0) {
                 toggleRow(.stories, symbol: "circle.dashed.inset.filled", "Stories", "When it's off, Unreel hides Stories and Highlights.")
                 RowDivider()
-                toggleRow(.reelsInDMs, symbol: "paperplane.fill", "Reels sent in DMs", "A reel someone sends you plays on its own, without the next ones.")
+                toggleRow(.reelsInDMs, symbol: "paperplane.fill", "Videos sent in DMs", "A video someone sends you plays on its own, without the next ones.")
             }
             .themeCard()
         }
@@ -840,8 +840,8 @@ struct UnreelView: View {
     }
 }
 
-// The share of a waiting change's 48 hours that has passed.
-private struct ProgressRing: View {
+// The share of a waiting change's 48 hours that has passed (also the demo's Unreel tab).
+struct ProgressRing: View {
     let progress: Double
 
     var body: some View {

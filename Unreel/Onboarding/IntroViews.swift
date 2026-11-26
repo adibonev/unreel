@@ -59,11 +59,11 @@ struct IntroPage: View {
                 .scaleEffect(phoneScale)
                 .frame(width: PhoneFeedMock.size.width * phoneScale, height: PhoneFeedMock.size.height * phoneScale)
             VStack(spacing: Theme.Space.s) {
-                Text("Lost hours to Reels again?")
+                Text("Lost hours to short videos again?")
                     .font(Theme.title)
                     .foregroundStyle(Theme.primary)
                     .accessibilityAddTraits(.isHeader)
-                Text("You open Instagram to see your friends, and twenty minutes later you're watching strangers' videos. Reels are made to keep you there. We made Unreel so you get your friends and your messages without them.")
+                Text("You open Instagram to see your friends, and twenty minutes later you're watching strangers' videos. That endless feed is made to keep you there. We made Unreel so you get your friends and your messages without it.")
                     .foregroundStyle(Theme.secondary)
             }
             .multilineTextAlignment(.center)
@@ -93,7 +93,7 @@ struct HowItWorks: View {
             VStack(alignment: .leading, spacing: Theme.Space.m) {
                 step(1, "Tap Instagram", "On your Home Screen, as always.")
                 step(2, "Unreel opens instead", "It takes about a second. A Shortcuts automation does it.")
-                step(3, "Instagram without Reels", "You scroll your Feed and chat with friends inside Unreel.")
+                step(3, "Instagram without the endless scroll", "You scroll your Feed and chat with friends inside Unreel.")
             }
             // How Unreel keeps you from slipping back: a section like the Unreel tab's, with Unreel's mark.
             VStack(alignment: .leading, spacing: Theme.Space.xs) {

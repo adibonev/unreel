@@ -53,14 +53,14 @@ struct SetupSummary: View {
 
     private var settings: some View {
         VStack(spacing: 0) {
-            row("play.rectangle.on.rectangle", Text("Reels"), value: Text("Always hidden"))
+            row("play.rectangle.on.rectangle", Text("Short videos"), value: Text("Always hidden"))
             RowDivider()
             row(homeFeed == .friendsFirst ? "person.2.fill" : "clock.fill", Text("Home feed"),
                 value: homeFeed == .friendsFirst ? Text("Friends first") : Text("Newest first"))
             RowDivider()
             row("circle.dashed.inset.filled", Text("Stories"), value: onOff(.stories))
             RowDivider()
-            row("paperplane.fill", Text("Reels sent in DMs"), value: onOff(.reelsInDMs))
+            row("paperplane.fill", Text("Videos sent in DMs"), value: onOff(.reelsInDMs))
             RowDivider()
             row("lock.fill", Text("PIN"), value: PINLock.shared.isSet ? Text("Set, held by someone else") : Text("No PIN"))
             RowDivider()

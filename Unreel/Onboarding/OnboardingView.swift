@@ -194,7 +194,7 @@ struct OnboardingView: View {
                             .foregroundStyle(Theme.primary)
                             .accessibilityAddTraits(.isHeader)
                         if isLoggedIn {
-                            done("You're in. This is your Feed, without Reels.")
+                            done("You're in. This is your Feed, without short videos.")
                         } else {
                             Text("Instagram runs inside Unreel. You log in once and stay logged in on this iPhone.")
                                 .foregroundStyle(Theme.secondary)

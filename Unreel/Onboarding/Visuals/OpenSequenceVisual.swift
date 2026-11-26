@@ -29,7 +29,7 @@ struct OpenSequenceVisual: View {
         .frame(maxWidth: .infinity)
         .themeCard()
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("You tap Instagram, Unreel opens, and you see your Feed without Reels."))
+        .accessibilityLabel(Text("You tap Instagram, Unreel opens, and you see your Feed without short videos."))
     }
 
     private var tappedInstagram: some View {

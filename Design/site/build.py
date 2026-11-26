@@ -14,7 +14,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from content import (APPLE_PRIVACY, EMAIL, INSTAGRAM_PRIVACY, LANGS, NAMES, PRIVACY, SUBSCRIPTIONS,
+from content import (APPLE_PRIVACY, EMAIL, INSTAGRAM_PRIVACY, LANGS, NAMES, PRIVACY, REFUNDS, SUBSCRIPTIONS,
                      SUPPORT, UI)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -43,7 +43,7 @@ def french(s):
 
 def inline(s, lang):
     """Escapes text, then links [[text|KEY]] and the support email."""
-    links = {'IGP': INSTAGRAM_PRIVACY, 'APP': APPLE_PRIVACY, 'SUBS': SUBSCRIPTIONS}
+    links = {'IGP': INSTAGRAM_PRIVACY, 'APP': APPLE_PRIVACY, 'SUBS': SUBSCRIPTIONS, 'REFUND': REFUNDS}
     if lang == 'fr':
         s = french(s)
     s = html.escape(s, quote=False)
@@ -112,7 +112,7 @@ def page(lang, name, title, body, description):
 def home(lang, shots):
     steps = [("Tap Instagram", "On your Home Screen, as always."),
              ("Unreel opens instead", "It takes about a second. A Shortcuts automation does it."),
-             ("Instagram without Reels", "You scroll your Feed and chat with friends inside Unreel.")]
+             ("Instagram without the endless scroll", "You scroll your Feed and chat with friends inside Unreel.")]
     features = [("The Instagram app locks", "After a minute of use, Screen Time locks it until the automation is back."),
                 ("instagram.com is blocked", "Safari and other browsers can't open it while you're out of Unreel."),
                 ("Changes wait 48 hours", "This covers turning anything back on and stopping protection."),
@@ -127,8 +127,8 @@ def home(lang, shots):
             f'<img src="/img/{lang}-{n}.jpg" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy">'
             for n, ((w, h), alt) in enumerate(zip(shots, UI[lang]['alts']), 1)) + '</div>'
     body = f'''<section class="hero">
-<h1>{text("Instagram, without Reels.", lang)}</h1>
-<p class="lead">{text("Your friends' posts, Stories and messages stay.", lang)} {text("Reels, Explore and suggested posts are hidden.", lang)}</p>
+<h1>{text("Instagram, without the endless scroll.", lang)}</h1>
+<p class="lead">{text("Your friends' posts, Stories and messages stay.", lang)} {text("Short videos, Explore and suggested posts are hidden.", lang)}</p>
 <span class="store">{inline(UI[lang]["download"], lang)}</span><!-- The App Store link goes here at launch. -->
 </section>
 {shot_html}
@@ -145,7 +145,7 @@ def home(lang, shots):
 </ul>
 <p class="note">{text("Calls, Live, Repost and music on posts aren't on Instagram's website, so Unreel doesn't have them either.", lang)}</p>
 </section>'''
-    description = t("Your friends' posts, Stories and messages stay.", lang) + ' ' + t("Reels, Explore and suggested posts are hidden.", lang)
+    description = t("Your friends' posts, Stories and messages stay.", lang) + ' ' + t("Short videos, Explore and suggested posts are hidden.", lang)
     return page(lang, 'index', 'Unreel', body, description)
 
 

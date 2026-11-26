@@ -9,7 +9,9 @@ Rows marked **variant** are where the catalog isn't consistent yet; the proposal
 | Term (en) | bg | de | es | fr | pt-BR |
 |---|---|---|---|---|---|
 | Feed (Instagram's) | Feed (твоят Feed, Feed-а) | Feed | feed (Feed at the start) | fil | feed |
-| Reels | Reels (one: reel, reel-ът) | Reels (das Reel) | reels (Reels at the start) | Reels (le reel) | Reels (o reel) |
+| short videos (never "Reels", App Review 4.1(c), 2026-11-23) | кратки видеа (едно: кратко видео) | kurze Videos | vídeos cortos | vidéos courtes | vídeos curtos |
+| the endless scroll (taglines) | безкраен скрол | endloses Scrollen | scroll infinito | scroll infini | rolagem infinita |
+| Videos sent in DMs (the toggle) | Видеа, изпратени в съобщения | Videos in Nachrichten | Vídeos enviados por mensaje | Vidéos envoyées en message | Vídeos enviados por mensagem |
 | Stories | Stories (one: Story) | Stories | historias | stories (Stories as a label) | stories (Stories as a label) |
 | Highlights | Highlights | Highlights | historias destacadas | stories à la une | destaques |
 | Explore | Explore | Erkunden | Explorar | Explorer | Explorar |
@@ -43,4 +45,3 @@ Rows marked **variant** are where the catalog isn't consistent yet; the proposal
 | turn on (pt-BR) | pt-BR | "ativar/reativar" (most), "ligar/religar/desligado" (4 lines) | **ativar / reativar / desativado** |
 | plan (de) | de | "Abo" in 2 lines (plans couldn't load; your plan has ended), though Lifetime isn't a subscription | **Plan** |
 | videos (es) | es | "vídeos" (Spain) in onboarding, "videos" in the 2 permission texts | **vídeos**, with Spain's iOS names |
-| Reels (es) | es | "reels" mid-sentence everywhere but one line ("oculta los Reels") | **reels** |
