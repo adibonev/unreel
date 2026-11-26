@@ -178,7 +178,7 @@ struct PhoneFeedMock: View {
             .shadow(color: Self.isBare ? .clear : Theme.shadow.opacity(Theme.shadowOpacity), radius: Theme.Space.l, y: Theme.Space.s)
             .dynamicTypeSize(...DynamicTypeSize.large)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text("Your Feed, with friends' posts and Stories and no Reels."))
+            .accessibilityLabel(Text("Your Feed, with friends' posts and Stories and no short videos."))
             .task {
                 await playStory()
             }
@@ -593,7 +593,7 @@ struct PhoneFeedMock: View {
                 .frame(width: Scale.width, height: Scale.reelHeight)
                 .overlay(alignment: .topLeading) {
                     Label {
-                        Text("Reels")
+                        Text("Videos")
                     } icon: {
                         Image(systemName: "play.rectangle.on.rectangle")
                     }

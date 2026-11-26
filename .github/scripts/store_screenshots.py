@@ -18,23 +18,24 @@ PAPER = (0xF7, 0xF4, 0xEF)      # Theme.background, light
 INK = (0x1F, 0x1B, 0x16)        # Theme.primary, light
 OUTLINE = (0x1F, 0x1B, 0x16)    # Theme.deviceFrame, light
 
-# (snapshot name, headline per language). Headlines: owner's OK, 2026-11-15; no "Instagram" in them.
+# (snapshot name, headline per language). Headlines: owner's OK, 2026-11-15; no "Instagram" in them, and
+# no "Reels" (App Review 4.1(c), 2026-11-23: short videos instead).
 FRAMES = [
     ("onb-demo-unreel", {
-        "en": "Your friends, without Reels",
-        "bg": "Приятелите ти, без Reels",
-        "de": "Deine Freunde, ohne Reels",
-        "es": "Tus amigos, sin reels",
-        "fr": "Vos amis, sans Reels",
-        "pt-BR": "Seus amigos, sem Reels",
+        "en": "Your friends, no endless scroll",
+        "bg": "Приятелите ти, без безкраен скрол",
+        "de": "Deine Freunde, ohne Dauerscrollen",
+        "es": "Tus amigos, sin scroll infinito",
+        "fr": "Vos amis, sans scroll infini",
+        "pt-BR": "Seus amigos, sem rolagem infinita",
     }),
     (("store-feed-instagram", "store-feed-unreel"), {
-        "en": "Reels vanish from your Feed",
-        "bg": "Reels изчезват от твоя Feed",
-        "de": "Reels verschwinden aus deinem Feed",
-        "es": "Adiós a los reels",
-        "fr": "Les Reels quittent votre fil",
-        "pt-BR": "Os Reels somem do feed",
+        "en": "Short videos vanish from your Feed",
+        "bg": "Без кратки видеа във Feed",
+        "de": "Keine kurzen Videos im Feed",
+        "es": "Adiós a los vídeos cortos",
+        "fr": "Les vidéos courtes quittent votre fil",
+        "pt-BR": "Os vídeos curtos somem do feed",
     }),
     ("onboarding-pin", {
         "en": "A friend keeps the PIN",

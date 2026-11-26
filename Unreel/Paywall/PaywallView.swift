@@ -47,7 +47,7 @@ struct PaywallView: View {
             VStack(spacing: Theme.Space.l) {
                 VStack(spacing: Theme.Space.m) {
                     ShieldMark(height: isCompactLayout ? compactShieldHeight : shieldHeight)
-                    Text("Instagram, without Reels.")
+                    Text("Instagram, without the endless scroll.")
                         .font(Theme.title)
                         .foregroundStyle(Theme.primary)
                         .multilineTextAlignment(.center)
@@ -201,7 +201,7 @@ struct PaywallView: View {
     // The What changes wording (IntroViews).
     private func benefits() -> some View {
         VStack(alignment: .leading, spacing: Theme.Space.m) {
-            ThemeRow(symbol: "eye.slash.fill", title: Text("Reels, Explore and suggested posts are hidden."), isPadded: false)
+            ThemeRow(symbol: "eye.slash.fill", title: Text("Short videos, Explore and suggested posts are hidden."), isPadded: false)
             ThemeRow(symbol: "person.2.fill", title: Text("Your friends' posts and stories stay."), isPadded: false)
             ThemeRow(symbol: "paperplane.fill", title: Text("Messages stay, with their notifications."), isPadded: false)
         }

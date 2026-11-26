@@ -96,7 +96,7 @@ struct FeedDemo: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
             phoneView
             VStack(alignment: .leading, spacing: Theme.Space.xs) {
-                line("eye.slash", "Reels, Explore and suggested posts are hidden.", tint: Theme.secondary)
+                line("eye.slash", "Short videos, Explore and suggested posts are hidden.", tint: Theme.secondary)
                 line("checkmark.circle.fill", "Your friends' posts, Stories and messages stay.", tint: Theme.mark)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -109,9 +109,9 @@ struct FeedDemo: View {
         }
         .onChange(of: isFiltered) { _, filtered in
             let change = filtered
-                ? String(localized: "Reels, Explore and suggested posts are hidden.")
-                : String(localized: "Reels and suggested posts shown",
-                         comment: "Onboarding demo: VoiceOver announcement after switching back to \"Instagram\" (the feed with Reels and suggested posts).")
+                ? String(localized: "Short videos, Explore and suggested posts are hidden.")
+                : String(localized: "Short videos and suggested posts shown",
+                         comment: "Onboarding demo: VoiceOver announcement after switching back to \"Instagram\" (the feed with short videos and suggested posts).")
             AccessibilityNotification.Announcement(change).post()
         }
     }

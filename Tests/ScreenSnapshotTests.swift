@@ -142,6 +142,58 @@ final class ScreenSnapshotTests: XCTestCase {
         }
     }
 
+    // Round 3 (App Review, 2026-11-26): "Try demo" on the login step shows without scrolling. The review
+    // device is an iPad Pro 11-inch; up to iPadOS 26 an iPhone-only app runs there in an iPhone-size window,
+    // and the iPhone SE (2nd and 3rd generation), the smallest iPhone iOS 17 runs on, is 375 x 667 points.
+    // "se" has the SE's status bar; "ipad" is the same size with a little less room (a taller status bar
+    // and a home indicator), for margin. Drawn at that size whatever the simulator, at the top left; the
+    // test fails if the page would scroll. It runs in every language of the run (the workflow's inputs).
+    func testLoginStepSizes() async throws {
+        let store = try appStore
+        let onboarding = Onboarding.shared
+        let before = onboarding.step
+        defer {
+            onboarding.setStepForSnapshots(before)
+            OnboardingView.isLoggedInForSnapshots = nil
+        }
+        onboarding.setStepForSnapshots(.login)
+        OnboardingView.isLoggedInForSnapshots = false
+        let sizes: [(String, CGSize, EdgeInsets)] = [
+            ("se", CGSize(width: 375, height: 667), EdgeInsets(top: 20, leading: 0, bottom: 0, trailing: 0)),
+            ("ipad", CGSize(width: 375, height: 667), EdgeInsets(top: 24, leading: 0, bottom: 20, trailing: 0)),
+        ]
+        let lang = language
+        for (name, size, insets) in sizes {
+            let check: (UIView) throws -> Void = { view in
+                let scrollView = try XCTUnwrap(Self.mainScrollView(in: view), "No scroll view on the login step")
+                let inset = scrollView.adjustedContentInset
+                XCTAssertLessThanOrEqual(scrollView.contentSize.height + inset.top + inset.bottom, scrollView.bounds.height + 1,
+                                         "The login step scrolls at \(name) in \(lang), so Try demo may be out of sight")
+            }
+            try await snapshot("onb-login-\(name)", check: check) {
+                OnboardingView(store: store)
+                    .safeAreaPadding(insets)
+                    .frame(width: size.width, height: size.height)
+                    .clipped()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .background(Color.black)
+                    .ignoresSafeArea()
+            }
+        }
+    }
+
+    // Round 3: App Review's demo (DemoMode) as the reviewer sees it: Home, the Unreel tab, and a change
+    // waiting its 48 hours. The demo is closed after.
+    func testDemoMode() async throws {
+        let demo = DemoMode.shared
+        demo.open()
+        defer { demo.exit() }
+        try await snapshot("demo-home") { DemoModeView() }
+        try await snapshot("demo-unreel-tab", fullLength: true) { DemoUnreelView() }
+        demo.startWaiting(.turnOn(.reelsInDMs))
+        try await snapshot("demo-unreel-waiting") { DemoUnreelView() }
+    }
+
     // D4.2: the question with nothing chosen and with 2 hours, and the number for 1 hour, 2 hours and 4 hours
     // or more (after its count-up). The answer goes through Onboarding's own answer(_:), which keeps it in
     // the app's defaults, so the one there before is put back, with the step.
@@ -567,7 +619,9 @@ final class ScreenSnapshotTests: XCTestCase {
 
     // Every variant's window stays until the screen is done: an alert on one (the trial-ended notice)
     // must not be dismissed by tearing its window down before the next variant is drawn.
+    // `check` looks at the drawn view before its picture is saved (testLoginStepSizes).
     private func snapshot<Content: View>(_ name: String, fullLength: Bool = false,
+                                         check: ((UIView) throws -> Void)? = nil,
                                          @ViewBuilder _ content: () -> Content) async throws {
         guard isWanted(name) else { return }
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
@@ -583,6 +637,7 @@ final class ScreenSnapshotTests: XCTestCase {
 
             // Lets SwiftUI lay out, load images and finish entrance animations.
             try await Task.sleep(for: .seconds(1.5))
+            try check?(host.view)
             try save(window, name, variant)
 
             if fullLength, let scrollView = Self.mainScrollView(in: host.view) {

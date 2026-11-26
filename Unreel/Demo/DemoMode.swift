@@ -20,6 +20,17 @@ final class DemoMode {
     private(set) var toggles = PINToggle.onByDefault
     private(set) var isStopped = false
     private(set) var streakDays = DemoMode.startingStreak
+    // Less strict changes asked for without the PIN (round 3, 2026-11-26): they wait 48 hours with a
+    // countdown and can be cancelled, as in the app. Counted on the device clock, since the demo protects
+    // nothing; none of them ever happens within a review.
+    private(set) var waiting: [Waiting] = []
+
+    struct Waiting: Identifiable {
+        let change: LessStrictChange
+        let start: Date
+
+        var id: LessStrictChange { change }
+    }
 
     private init() {}
 
@@ -28,6 +39,7 @@ final class DemoMode {
         toggles = PINToggle.onByDefault
         isStopped = false
         streakDays = Self.startingStreak
+        waiting = []
         isOn = true
         HomeLog.write("demo: opened")
     }
@@ -58,8 +70,24 @@ final class DemoMode {
         case .removePIN:
             break
         }
+        cancelWaiting(change)
         HomeLog.write("demo: \(change.logName) with the demo PIN")
         return true
+    }
+
+    // Without the PIN: the change waits its 48 hours.
+    func startWaiting(_ change: LessStrictChange) {
+        guard !waiting.contains(where: { $0.change == change }) else { return }
+        waiting.append(Waiting(change: change, start: .now))
+        HomeLog.write("demo: \(change.logName) waits 48 hours")
+    }
+
+    func cancelWaiting(_ change: LessStrictChange) {
+        waiting.removeAll { $0.change == change }
+    }
+
+    func remaining(_ item: Waiting, at now: Date) -> TimeInterval {
+        max(0, PendingChanges.delay - now.timeIntervalSince(item.start))
     }
 
     // Stricter: free. The streak starts again at day 1.
