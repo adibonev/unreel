@@ -481,7 +481,7 @@ O Unreel não é afiliado ao Instagram nem à Meta. Instagram é uma marca regis
 
 **Notes** (3949/4000) ✓:
 ```
-Demo video (physical iPhone, version 1.0, build 134): VIDEO_LINK
+Demo video (physical iPhone, version 1.0, build 135): VIDEO_LINK
 
 To review without Instagram, tap Try demo on the login step. Demo mode runs offline with sample posts and shows the main features: the Feed without short videos, the Unreel tab, the PIN (1234), a 48-hour waiting change and the real paywall. Screen Time, the Shortcuts redirect, Search, Messages and Profile need a real Instagram login and the Instagram app.
 
@@ -534,10 +534,10 @@ Hello, and thank you for the review. The new build adds Demo mode for this. On t
 
 ## Resolution Center reply (round 4)
 
-For the 5.1.1(iv) and 2.1 rejection of build 133 (2026-11-30), with build 134 attached; replace VIDEO_LINK first (503 characters with the placeholder):
+For the 5.1.1(iv) and 2.1 rejection of build 133 (2026-11-30), with build 135 attached; replace VIDEO_LINK first (503 characters with the placeholder):
 
 ```
-Hello, thank you for the review. Guideline 5.1.1(iv): the button before the Screen Time permission request now says "Continue" on every screen where it appears, and we removed the illustration of the system prompt. The screen only explains why Unreel uses Screen Time. Guideline 2.1: the demo video of version 1.0 on a physical iPhone, including the Screen Time and notification permission requests and the in-app purchase flow, is linked in the App Review notes: VIDEO_LINK. Build 134 contains the fix.
+Hello, thank you for the review. Guideline 5.1.1(iv): the button before the Screen Time permission request now says "Continue" on every screen where it appears, and we removed the illustration of the system prompt. The screen only explains why Unreel uses Screen Time. Guideline 2.1: the demo video of version 1.0 on a physical iPhone, including the Screen Time and notification permission requests and the in-app purchase flow, is linked in the App Review notes: VIDEO_LINK. Build 135 contains the fix.
 ```
 
 ---
