@@ -266,17 +266,16 @@ struct OnboardingView: View {
              text: hasApp
                 ? "Unreel only uses it to notice when you open the real Instagram. Apple keeps the details private, and we never see them."
                 : "Unreel only uses it to keep instagram.com closed in Safari and other browsers. Apple keeps the details private, and we never see them.",
-             // One button at a time (owner, 2026-11-14): "Allow Screen Time access" until it's allowed, then Continue.
+             // One button at a time (owner, 2026-11-14): our Continue asks iOS for access until it's allowed, then
+             // the page's own Continue. App Review 5.1.1(iv), 2026-11-30: the button before the system prompt
+             // says Continue, and there's no picture of the prompt (it steered the choice).
              canContinue: hasApp ? protection.isSetUp : protection.authorization == .approved,
              showsContinue: protection.authorization == .approved) {
             VStack(spacing: Theme.Space.m) {
                 if protection.authorization == .approved {
                     done("Screen Time access is allowed.")
                 } else {
-                    // What iOS will show next.
-                    ScreenTimePromptMock()
-                        .padding(.bottom, Theme.Space.xxs)
-                    wideButton("Allow Screen Time access", prominent: true) {
+                    wideButton("Continue", prominent: true) {
                         Task { await protection.requestAuthorization() }
                     }
                     .disabled(protection.isRequestingAuthorization)

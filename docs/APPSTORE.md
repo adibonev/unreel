@@ -1,4 +1,4 @@
-# App Store Connect texts (v1.0, resubmission round 3)
+# App Store Connect texts (v1.0, resubmission round 4)
 
 Copy each field as it is. Limits are Apple's, and every count below was checked against them.
 Rules: no third-party product names (Reels, Shorts, TikTok, YouTube, Instagram) in the name, subtitle or keywords, and no "Reels" anywhere in our copy; say short videos (App Review 4.1(c) rejection, 2026-11-23). "Instagram" may appear in the description and promo text, used plainly, with the "not affiliated" line (Apple 2.3.7 / 5.2.1 and Meta's brand rules). Keywords: comma-separated, no spaces, no word that is already in the name or subtitle (Apple indexes those already), nothing that pulls in searches for "Unreels: Reel Video Editor" (no "reel", "video", "editor"). No "best", "#1", numbers about other users or claims we can't back.
@@ -479,26 +479,28 @@ O Unreel não é afiliado ao Instagram nem à Meta. Instagram é uma marca regis
 
 **Contact:** Adalbert Bonev · supportunreel@gmail.com · phone (fill in).
 
-**Notes** (3934/4000) ✓:
+**Notes** (3949/4000) ✓:
 ```
+Demo video (physical iPhone, version 1.0, build 134): VIDEO_LINK
+
 To review without Instagram, tap Try demo on the login step. Demo mode runs offline with sample posts and shows the main features: the Feed without short videos, the Unreel tab, the PIN (1234), a 48-hour waiting change and the real paywall. Screen Time, the Shortcuts redirect, Search, Messages and Profile need a real Instagram login and the Instagram app.
 
 DEMO MODE
 In the Unreel tab, turning a switch on asks for the PIN; "I don't have the PIN" starts the 48-hour wait instead, shown under Waiting with a countdown and Cancel. Plans opens the real paywall (StoreKit sandbox). Exit demo (top) goes back to the login step.
 
 WITH INSTAGRAM
-Unreel shows Instagram's own website (instagram.com) in a WKWebView and hides short videos, Explore and suggested posts on the device, with CSS and DOM filtering of the page. It uses no private API, stores no Instagram content and has no server. The test account is in Sign-In Information. The security code is Instagram's own check on new devices, not ours, so we can't turn it off. Please use Try demo, or request a call.
+Unreel shows Instagram's own website (instagram.com) in a WKWebView and hides short videos, Explore and suggested posts on the device with CSS and DOM filtering. It uses no private API, stores no Instagram content and has no server. The test account is in Sign-In Information. The security code is Instagram's own check on new devices, not ours, so we can't turn it off. Please use Try demo, or request a call.
 
 THE INSTAGRAM APP IS OPTIONAL
-With the Instagram app, you can test the redirect and the Screen Time lock. Without it, setup skips the app pick, the automation and its check, and Unreel works on its own.
+With the Instagram app, you can test the redirect and the Screen Time lock. Without it, setup skips the app pick and the automation, and Unreel works on its own.
 
 THE FLOW
 1. A short intro, one question about daily Instagram time (it stays on the device), a before-and-after demo and How it works.
 2. Log in to Instagram inside Unreel, or tap Try demo.
-3. Screen Time: allow access. With the Instagram app installed, pick it in Apple's picker.
+3. Screen Time: tap Continue, then answer iOS's prompt. With the Instagram app, pick it in Apple's picker.
 4. With the Instagram app: the Shortcuts automation, then a check (tap Instagram on the Home Screen). If it doesn't bring you back, "Continue without it" appears after about 30 seconds.
 5. Optional PIN: tap "Not now" to skip it.
-6. The paywall: monthly or yearly with a 7-day free trial, or lifetime (StoreKit 2, sandbox). Restore Purchases, Terms of Use (Apple's standard EULA) and the Privacy Policy are on the same screen.
+6. The paywall: monthly or yearly with a 7-day free trial, or lifetime (StoreKit 2, sandbox). Restore Purchases, Terms of Use (Apple's EULA) and the Privacy Policy are on it.
 7. A summary and three short tips. Then the Feed, with the Unreel tab (shield icon) in the middle of the tab bar.
 
 WHY WE NEED FAMILY CONTROLS
@@ -514,7 +516,7 @@ PIN AND THE 48-HOUR WAIT
 Making Unreel stricter works at once. Making it less strict (turning Stories or Videos sent in DMs back on, changing or removing the PIN, stopping protection) needs the optional 4-digit PIN, chosen by someone the user trusts, or waits 48 hours with a countdown that can be cancelled. Five wrong PINs lock entry for an hour. The 48 hours use a server's Date header, so changing the device clock doesn't shorten them.
 
 POST IN INSTAGRAM (iOS 26 AND LATER)
-In the Unreel tab, Post in Instagram opens the real app for 15 minutes, at most twice a day. During that window the Open Unreel action stays in the background and Screen Time doesn't shield the app. Not shown on iOS 17 to 25 or without the Instagram app.
+In the Unreel tab, Post in Instagram opens the real app for 15 minutes, at most twice a day. Meanwhile the Open Unreel action stays in the background and the app isn't shielded. Not shown on iOS 17 to 25 or without the Instagram app.
 
 PURCHASES
 Unreel needs an active plan. Without one it shows only the paywall and never locks Instagram. If a subscription ends, Unreel stops the monitor, lifts the shield, turns off the web filter and explains how to delete the automation.
@@ -528,6 +530,14 @@ Paste into the reply to the 2.1(a) rejection when the new build is attached (479
 
 ```
 Hello, and thank you for the review. The new build adds Demo mode for this. On the login step, tap Try demo. It runs offline with sample posts and shows the Feed without short videos, the Unreel tab, the PIN, waiting changes and the real paywall. The demo PIN is 1234. The security code you saw is Instagram's own check on new devices, so we can't turn it off, but the demo doesn't need it. We also fixed the name issue: the app is now called Unreel: Ditch the Scroll. Thank you!
+```
+
+## Resolution Center reply (round 4)
+
+For the 5.1.1(iv) and 2.1 rejection of build 133 (2026-11-30), with build 134 attached; replace VIDEO_LINK first (503 characters with the placeholder):
+
+```
+Hello, thank you for the review. Guideline 5.1.1(iv): the button before the Screen Time permission request now says "Continue" on every screen where it appears, and we removed the illustration of the system prompt. The screen only explains why Unreel uses Screen Time. Guideline 2.1: the demo video of version 1.0 on a physical iPhone, including the Screen Time and notification permission requests and the in-app purchase flow, is linked in the App Review notes: VIDEO_LINK. Build 134 contains the fix.
 ```
 
 ---

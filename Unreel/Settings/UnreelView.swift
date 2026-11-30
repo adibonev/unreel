@@ -242,7 +242,7 @@ struct UnreelView: View {
             }
             return streak <= 1 ? Text("Today counts as your first day.") : nil
         case .off:
-            return Text("Unreel lost its Screen Time access. Allow it again to turn protection back on.")
+            return Text("Unreel lost its Screen Time access. Tap Continue to turn protection back on.")
         case .stopped:
             return Text("Turn protection back on to start a new streak.")
         case .notSetUp:
@@ -571,13 +571,14 @@ struct UnreelView: View {
                         ThemeRow(symbol: "hourglass", title: Text("Screen Time"), isPadded: false)
                         Button {
                             let start = ContinuousClock.now
-                            logTap("Allow Screen Time access", since: start)
+                            logTap("Screen Time: Continue", since: start)
                             Task {
                                 await protection.requestAuthorization()
-                                logTap("Allow Screen Time access, answered", since: start)
+                                logTap("Screen Time: Continue, answered", since: start)
                             }
                         } label: {
-                            Text("Allow Screen Time access")
+                            // App Review 5.1.1(iv), 2026-11-30: Continue, never Allow, before a system prompt.
+                            Text("Continue")
                         }
                         .buttonStyle(PrimaryButtonStyle())
                         .disabled(protection.isRequestingAuthorization)

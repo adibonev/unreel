@@ -178,16 +178,6 @@
       "comment" : "Debug switch; removed before App Store submission.",
       "shouldTranslate" : false
     },
-    "Allow Screen Time access" : {
-      "comment" : "Unreel tab: button that asks iOS for Screen Time access.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Разреши достъп до Екранно време" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Bildschirmzeit-Zugriff erlauben" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Permitir acceso a Tiempo de uso" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Autoriser l’accès à Temps d’écran" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Permitir acesso ao Tempo de Uso" } }
-      }
-    },
     "Allowed" : {
       "comment" : "Unreel tab: section header for the PIN toggles (what Unreel allows on Instagram).",
       "localizations" : {
@@ -485,16 +475,6 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Cerrar" } },
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Fermer" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fechar" } }
-      }
-    },
-    "Don't Allow" : {
-      "comment" : "Mock of iOS's Screen Time permission prompt: the system's second button. Use iOS's own wording in this language.",
-      "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Не позволявай" } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nicht erlauben" } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "No permitir" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ne pas autoriser" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não Permitir" } }
       }
     },
     "Don't select categories, only the Instagram app." : {
@@ -2345,14 +2325,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel mantém seus amigos e suas mensagens e oculta os vídeos curtos." } }
       }
     },
-    "Unreel lost its Screen Time access. Allow it again to turn protection back on." : {
-      "comment" : "Unreel tab: explanation when protection is off.",
+    "Unreel lost its Screen Time access. Tap Continue to turn protection back on." : {
+      "comment" : "Unreel tab: explanation when protection is off because Screen Time access was taken away. \"Continue\" is the button under it (the catalog's \"Continue\", same word as there).",
       "localizations" : {
-        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel вече няма достъп до Екранно време. Разреши го пак, за да включиш защитата." } },
-        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel hat keinen Zugriff mehr auf Bildschirmzeit. Erlaube ihn wieder, um den Schutz einzuschalten." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel perdió el acceso a Tiempo de uso. Vuelve a permitirlo para activar la protección." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel n’a plus accès à Temps d’écran. Autorisez-le à nouveau pour réactiver la protection." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel perdeu o acesso ao Tempo de Uso. Permita de novo para ativar a proteção." } }
+        "bg" : { "stringUnit" : { "state" : "translated", "value" : "Unreel вече няма достъп до Екранно време. Докосни „Продължи“, за да включиш защитата отново." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Unreel hat keinen Zugriff mehr auf Bildschirmzeit. Tippe auf „Weiter“, um den Schutz wieder einzuschalten." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Unreel perdió el acceso a Tiempo de uso. Toca Continuar para volver a activar la protección." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unreel n’a plus accès à Temps d’écran. Touchez Continuer pour réactiver la protection." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Unreel perdeu o acesso ao Tempo de Uso. Toque em Continuar para ativar a proteção de novo." } }
       }
     },
     "Unreel only uses it to keep instagram.com closed in Safari and other browsers. Apple keeps the details private, and we never see them." : {
