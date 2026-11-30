@@ -169,6 +169,25 @@ enum FilterDebugTool {
                 host.rootView = PaywallView(close: { [weak host] in host?.dismiss(animated: true) })
                 topViewController()?.present(host, animated: true)
             })
+            // The App Review demo video (owner, 2026-11-30): the owner's Apple ID owns lifetime in TestFlight;
+            // with this on, lifetime counts as not owned, so the paywall and the purchase sheet can be recorded.
+            alert.addAction(UIAlertAction(
+                title: Purchases.isLifetimeIgnoredForDebug
+                    ? String(localized: "Ignore lifetime (demo): On", comment: "Debug tool action; removed before App Store submission.")
+                    : String(localized: "Ignore lifetime (demo): Off", comment: "Debug tool action; removed before App Store submission."),
+                style: .default
+            ) { _ in
+                let isOn = !Purchases.isLifetimeIgnoredForDebug
+                Penalty.defaults?.set(isOn, forKey: Purchases.debugIgnoreLifetimeKey)
+                HomeLog.write("debug: ignore lifetime " + (isOn ? "on" : "off"))
+                Task {
+                    await Purchases.shared.refresh("debug ignore lifetime")
+                    // Like a new user: no "your plan ended" message on the paywall.
+                    if isOn {
+                        Purchases.shared.dismissEndedNotice()
+                    }
+                }
+            })
             alert.addAction(UIAlertAction(
                 title: String(localized: "Reset onboarding", comment: "Debug tool action; removed before App Store submission."),
                 style: .default

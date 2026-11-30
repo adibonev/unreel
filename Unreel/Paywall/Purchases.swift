@@ -84,11 +84,38 @@ final class Purchases {
         }
     }
 
+    #if UNREEL_DEBUG_TOOLS
+    // Debug tool for the App Review demo video (owner, 2026-11-30): the owner's Apple ID owns lifetime in
+    // TestFlight, so with this on lifetime counts as not owned and the entitlement comes only from a
+    // subscription (or is none), like a new user. Removed before App Store submission.
+    static let debugIgnoreLifetimeKey = "debugIgnoreLifetime"
+
+    static var isLifetimeIgnoredForDebug: Bool {
+        Penalty.defaults?.bool(forKey: debugIgnoreLifetimeKey) == true
+    }
+    #endif
+
+    // Lifetime covers everything (the debug tool above can hide it).
+    private var ownsLifetime: Bool {
+        #if UNREEL_DEBUG_TOOLS
+        if Self.isLifetimeIgnoredForDebug {
+            return false
+        }
+        #endif
+        return entitlement == .lifetime
+    }
+
     func refresh(_ reason: String) async {
         var owned: [Entitlement.Owned] = []
         for await result in StoreKit.Transaction.currentEntitlements {
             switch result {
             case .verified(let transaction):
+                #if UNREEL_DEBUG_TOOLS
+                if Self.isLifetimeIgnoredForDebug, transaction.productID == ProductID.lifetime {
+                    HomeLog.write("entitlement: lifetime ignored (debug)")
+                    continue
+                }
+                #endif
                 owned.append(await Self.owned(transaction))
             case .unverified(let transaction, let error):
                 HomeLog.write("entitlement: \(transaction.productID) failed verification (\(error)), ignored")
@@ -144,7 +171,7 @@ final class Purchases {
     func purchase(_ plan: Plan, using purchase: (Product) async throws -> Product.PurchaseResult) async {
         guard let product = products[plan.productID], !isPurchasing, !isRestoring else { return }
         // Lifetime covers everything: nothing more to buy.
-        if entitlement == .lifetime {
+        if ownsLifetime {
             HomeLog.write("purchase: \(plan) refused, lifetime already owned")
             return
         }
@@ -222,11 +249,11 @@ final class Purchases {
 
     // The plan the user already has: lifetime, or the subscription that's running (the paywall marks it).
     func isOwned(_ plan: Plan) -> Bool {
-        switch entitlement {
-        case .lifetime?: plan == .lifetime
-        case let .subscription(productID, _, _)?: plan.productID == productID
-        default: false
+        if ownsLifetime {
+            return plan == .lifetime
         }
+        guard case let .subscription(productID, _, _)? = entitlement else { return false }
+        return plan.productID == productID
     }
 
     func dismissEndedNotice() {

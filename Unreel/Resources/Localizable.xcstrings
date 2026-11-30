@@ -756,6 +756,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não tenho o PIN" } }
       }
     },
+    "Ignore lifetime (demo): Off" : {
+      "comment" : "Debug tool action; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
+    "Ignore lifetime (demo): On" : {
+      "comment" : "Debug tool action; removed before App Store submission.",
+      "shouldTranslate" : false
+    },
     "In the demo, the PIN is 1234." : {
       "comment" : "Demo mode: under the PIN dots and under the Unreel tab's PIN card. 1234 is the demo's fixed PIN; keep the digits.",
       "localizations" : {
