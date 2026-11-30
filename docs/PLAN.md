@@ -70,9 +70,9 @@ instagram.com can't post with music, share a Story to Close Friends, Repost, go 
 - On-device check: (a) a DM arrives while Unreel is open on Home → the Messages tab shows a badge within a few seconds; (b) open that chat in Unreel's Messages tab and go back → the badge disappears within a few seconds; (c) a DM arrives while Unreel is in the background → coming back, the badge is there. ✅ build 67 (2026-11-03): the badge appeared with a new message (15:08:07) and cleared ~1 s after the chat was opened (15:08:11) (`Fixtures/logs/unreel-urls-1793717790-build67-day-of-use.txt`). Instagram's notifications come again after the shield is lifted (owner, 2026-11-02).
 - Build 69: no flashes while a chat is open. A message arriving in the chat on screen counts as unread in Instagram's nav for 0.3–1.6 s before Instagram marks it read (build 67: 15:17:10, 15:17:16, 15:17:23, and "dm badge: 1" → "none" within 1.6 s on several foregrounds). The app shows a new or higher badge only once it has stayed for 2 s; clearing (or a lower count) is immediate. Suppressed flashes are logged as "dm badge: 1 ignored, gone after N ms". Check: send yourself messages in a chat open in Unreel → no badge flashes; a DM in another chat → the badge appears ~2 s later than before.
 
-## Prices (App Store Connect, owner 2026-11-05)
-- Monthly $2.99 and yearly $19.99 (US), both with a 1-week free trial, 175 countries.
-- Lifetime: the Balkans cheapest (€24.99 / $24.99; North Macedonia $19.99; Romania 99.99 RON; Türkiye 999.99 TRY; Bulgaria €24.99), the rest medium (base: Germany €29.99), US $39.99 and Canada CAD 54.99 the most expensive.
+## Prices (App Store Connect, owner 2026-11-30)
+- Monthly $3.99 / €3.99 and yearly $29.99 / €26.99, both with a 1-week free trial, 175 countries.
+- Lifetime $59.99 / €59.99.
 - The paywall shows StoreKit's `displayPrice` only, so no code depends on these numbers; the `.storekit` config (6c) uses them.
 
 ## App Store URLs (owner, 2026-11-07)
